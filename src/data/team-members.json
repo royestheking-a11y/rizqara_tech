@@ -1,19 +1,17 @@
 [
   {
-    "slug": "aurangzebsunny",
-    "name": "Aurangzeb Sunny",
+    "slug": "mdmizanurrahman",
+    "name": "Md Mizanur Rahman",
     "role": "Founder",
     "roleBn": "প্রতিষ্ঠাতা",
-    "bio": "Visionary leader with 5+ years in tech innovation.",
-    "bioBn": "টেক উদ্ভাবনে ৫+ বছরের অভিজ্ঞতা সম্পন্ন দূরদর্শী নেতা।",
+    "bio": "Founder of RizQara Tech, focused on company strategy and product direction.",
+    "bioBn": "রিজকারা টেকের প্রতিষ্ঠাতা। কোম্পানির কৌশল ও পণ্যের দিকনির্দেশনা নিয়ে কাজ করেন।",
     "focus": [
       "Company strategy",
       "Product direction"
     ],
-    "image": "/aurangzebsunny.png",
-    "linkedin": "https://www.linkedin.com/in/aurangzebsunny/",
     "story": "/founder",
-    "email": "aurangzebsunnyy@gmail.com"
+    "image": "/aurangzebsunny.png"
   },
   {
     "slug": "pritomsarker",
@@ -77,6 +75,20 @@
       "User experience"
     ],
     "image": "/samii.jpg"
+  },
+  {
+    "slug": "aurangzebsunny",
+    "name": "Aurangzeb Sunny",
+    "role": "Software Developer",
+    "roleBn": "সফটওয়্যার ডেভেলপার",
+    "bio": "Software developer at RizQara Tech, working on web applications and business software.",
+    "bioBn": "রিজকারা টেকের সফটওয়্যার ডেভেলপার। ওয়েব অ্যাপ্লিকেশন ও ব্যবসায়িক সফটওয়্যার নিয়ে কাজ করেন।",
+    "focus": [
+      "Software development",
+      "Web applications"
+    ],
+    "linkedin": "https://www.linkedin.com/in/aurangzebsunny/",
+    "email": "aurangzebsunnyy@gmail.com"
   },
   {
     "slug": "taskianewaz",

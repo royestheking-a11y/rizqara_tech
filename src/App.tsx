@@ -1631,11 +1631,11 @@ const MainContent = () => {
                                      <ClientDelivery bookingUrl={bookingUrl} />
                                      
                                      {/* Founder Link Banner */}
-                                     <div className="container mx-auto px-6 pt-32 pb-16 text-center max-w-4xl border-b border-gray-100 mb-16">
+                                     <div className="container mx-auto px-6 pt-32 pb-16 text-center max-w-4xl mb-16">
                                          <h3 className="text-3xl md:text-4xl font-black text-gray-900 mb-6 tracking-tight">Built by a Visionary</h3>
                                          <p className="text-xl text-gray-500 font-light mb-8 leading-relaxed">RizQara Tech wasn't just built on code; it was built on a singular vision to change a million lives. Discover the story, the struggle, and the relentless drive behind our founder.</p>
                                          <Link to="/founder" className="inline-flex items-center gap-3 px-8 py-4 bg-[#500000] text-white font-black rounded-full hover:bg-red-900 transition-colors shadow-xl shadow-red-900/20 text-sm tracking-widest uppercase">
-                                             Meet Aurangzeb Sunny <span className="font-bold text-lg leading-none">&rarr;</span>
+                                             {language === 'bn' ? 'মোঃ মিজানুর রহমানের পরিচয়' : 'Meet Md Mizanur Rahman'} <span className="font-bold text-lg leading-none">&rarr;</span>
                                          </Link>
                                      </div>
 

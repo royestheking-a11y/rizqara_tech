@@ -27,7 +27,7 @@ const pages = {
     '/academy': ['RizQara Tech Academy | Courses and Learning Resources', 'Explore courses and downloadable learning resources from RizQara Tech Academy.'],
     '/team': ['Our Team', 'Meet the RizQara Tech team.'],
     '/gallery': ['Gallery', 'Team activities and events at RizQara Tech.'],
-    '/founder': ['Founder of RizQara Tech', 'Learn about the founder of RizQara Tech.'],
+    '/founder': ['Md Mizanur Rahman | Founder of RizQara Tech', 'Learn about Md Mizanur Rahman and his role as founder of RizQara Tech.'],
     '/vision-2030': ['Vision 2030', 'Explore the future vision of RizQara Tech.'],
     '/registered-company': ['Company Information', 'Company information for RizQara Tech.'],
     '/estimate': ['Software Project Estimator', 'Get a planning range and suggested first-release scope for a website, app, or business software project.'],
@@ -47,6 +47,10 @@ async function renderPage(file, pathname, ready) {
     if (member && !page) {
         page = [member.name + ' — ' + member.role + ' | RizQara Tech', member.bio];
         if (member.image) image = SITE_URL + member.image;
+    }
+    if (pathname === '/founder') {
+        const founder = teamMembers.find(item => item.story === '/founder');
+        if (founder?.image) image = SITE_URL + founder.image;
     }
     if (pathname === restaurant.path) image = restaurant.cover;
     if (pathname === '/estimate') image = SITE_URL + '/images/projects/selected/pocketstock.webp';
