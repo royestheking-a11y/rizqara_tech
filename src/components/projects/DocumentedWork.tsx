@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 import { getSlug } from '../../utils/content';
@@ -35,7 +34,6 @@ export function DocumentedWork({ ids = [ADMIN_CASE, RESTAURANT_CASE] }: { ids?: 
                   <h3>{title}</h3>
                   <p>{evidence}</p>
                 </div>
-                <ArrowUpRight size={20} aria-hidden="true" />
               </div>
             </Link>
           );

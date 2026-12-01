@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 import { getSlug } from '../../utils/content';
@@ -40,7 +40,7 @@ export function ClientDelivery({ bookingUrl }: { bookingUrl: string }) {
                     <div className="rq-client-delivery__actions">
                         <a href={bookingUrl} target="_blank" rel="noopener noreferrer"
                             onClick={() => trackGrowth('booking_clicked')}>
-                            {bn ? 'কল বুক করুন' : 'Book a discovery call'} <ArrowUpRight size={17} aria-hidden="true" />
+                            {bn ? 'কল বুক করুন' : 'Book a discovery call'}
                         </a>
                         <Link to="/estimate">{bn ? 'বাজেটের প্রাথমিক হিসাব' : 'Estimate your project'} <ArrowRight size={17} aria-hidden="true" /></Link>
                     </div>
@@ -53,7 +53,6 @@ export function ClientDelivery({ bookingUrl }: { bookingUrl: string }) {
                             <h3>{bn ? 'হট প্লেট রেস্তোরাঁ' : 'Hot Plate Restaurant'}</h3>
                             <p>{bn ? 'মেনু, টেবিল রিজার্ভেশন ও ক্যাটারিংয়ের ডিজাইন।' : 'Menu browsing, table reservations, and catering requests.'}</p>
                         </div>
-                        <ArrowUpRight size={18} aria-hidden="true" />
                     </Link>
                 )}
             </div>

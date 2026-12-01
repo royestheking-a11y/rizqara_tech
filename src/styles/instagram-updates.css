@@ -1,0 +1,31 @@
+.rq-instagram { padding-block: 44px; color: #311b27; }
+.rq-instagram-page { min-height: 64vh; padding-top: clamp(120px, 13vw, 170px); padding-bottom: 70px; }
+.rq-instagram header, .rq-instagram-admin header, .rq-instagram-admin article {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 24px;
+}
+.rq-instagram :is(h1,h2) { font-size: clamp(30px, 5vw, 54px); line-height: 1.1; font-weight: 720; letter-spacing: -.04em; }
+.rq-instagram header p, .rq-instagram-admin p { color: #654b59; margin-top: 8px; }
+.rq-instagram header a, .rq-instagram-admin button {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border-radius: 12px;
+    background: #69213c; color: white; font-size: 14px; font-weight: 650;
+}
+.rq-instagram-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.rq-instagram-card { background: white; border: 1px solid #e8d8df; border-radius: 18px; overflow: hidden; }
+.rq-instagram-card:hover { border-color: #ac758c; }
+.rq-instagram a:focus-visible, .rq-instagram-admin :is(a, button):focus-visible { outline: 2px solid #9d5b76; outline-offset: 3px; }
+.rq-instagram-media { display: grid; place-items: center; position: relative; aspect-ratio: 4 / 3; background: #f4e9ee; color: #782e50; }
+.rq-instagram-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rq-instagram-media span { position: absolute; top: 12px; right: 12px; border-radius: 10px; padding: 8px; background: white; }
+.rq-instagram-copy { padding: 16px; }
+.rq-instagram-copy time { color: #715361; font-size: 13px; }
+.rq-instagram-copy p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; margin: 8px 0 12px; }
+.rq-instagram-copy strong { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: #69213c; font-size: 13px; }
+.rq-instagram-empty, .rq-instagram-admin { padding: 22px; border-radius: 16px; background: #fbf5f7; border: 1px solid #e8d8df; }
+.rq-instagram-admin h3 { font-size: 20px; font-weight: 700; }
+.rq-instagram-admin article { padding: 14px 0; margin: 0; border-top: 1px solid #e8d8df; }
+.rq-instagram-admin article > div { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+.rq-instagram-admin article a { color: #69213c; text-decoration: underline; }
+.rq-instagram-admin button:disabled { opacity: .6; }
+.rq-instagram-admin [role="alert"] { margin: 12px 0; color: #92274c; }
+@media (max-width: 860px) { .rq-instagram-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .rq-instagram-grid { grid-template-columns: minmax(0, 1fr); } }

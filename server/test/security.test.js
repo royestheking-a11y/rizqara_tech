@@ -245,6 +245,47 @@ test('visitor analytics requires consent, deduplicates events, and protects repo
     assert.equal((await request('/analytics/summary?days=999',{admin:true})).status,400);
 });
 
+test('Instagram refresh and visibility preserve the last good public feed', async () => {
+    const fetchOriginal = global.fetch;
+    const previous = [process.env.INSTAGRAM_ACCESS_TOKEN, process.env.INSTAGRAM_API_VERSION];
+    process.env.INSTAGRAM_ACCESS_TOKEN = 'test-fixture-only';
+    process.env.INSTAGRAM_API_VERSION = 'v27.0';
+    let unavailable = false;
+    const photo = { id: '123', caption: 'Studio update', media_type: 'IMAGE',
+        media_url: 'https://scontent.cdninstagram.net/sample.jpg', permalink: 'https://www.instagram.com/p/Example/',
+        timestamp: '2026-11-25T07:00:00Z' };
+    global.fetch = async (url, options) => {
+        if (!String(url).startsWith('https://graph.instagram.com/')) return fetchOriginal(url, options);
+        assert.equal(options.headers.Authorization, 'Bearer test-fixture-only');
+        if (unavailable) return new Response(null, { status: 503 });
+        return Response.json(String(url).includes('/me?') ? { username: 'rizqaratech', user_id: '999' }
+            : { data: [photo, { ...photo, id: '456', permalink: 'https://example.invalid/p/Example/' }] });
+    };
+    const path = '/instagram/admin/123';
+    const sync = () => request('/instagram/admin/sync', { admin: true, method: 'POST' });
+    try {
+        assert.equal((await request('/instagram/admin')).status, 401);
+        assert.equal((await request(path, { method: 'PATCH', headers: json(), body: '{"hidden":true}' })).status, 401);
+        assert.equal((await sync()).status, 204);
+        const read = async () => (await (await request('/instagram/feed')).json()).posts;
+        assert.deepEqual((await read()).map(item => item.id), ['123']);
+        const visibility = hidden => request(path, { admin: true, method: 'PATCH', headers: json(), body: JSON.stringify({ hidden }) });
+        assert.equal((await visibility(true)).status, 204);
+        assert.equal((await sync()).status, 204);
+        assert.deepEqual(await read(), []);
+        assert.equal((await visibility(false)).status, 204);
+        unavailable = true;
+        assert.equal((await sync()).status, 502);
+        assert.deepEqual((await read()).map(item => item.id), ['123']);
+    } finally {
+        global.fetch = fetchOriginal;
+        for (const [index, key] of ['INSTAGRAM_ACCESS_TOKEN', 'INSTAGRAM_API_VERSION'].entries()) {
+            if (previous[index] === undefined) delete process.env[key];
+            else process.env[key] = previous[index];
+        }
+    }
+});
+
 test('Academy drafts stay private and downloads require confirmation', async () => {
     const course = {
         title: 'Academy test course', description: 'A local test resource.', category: 'Software',

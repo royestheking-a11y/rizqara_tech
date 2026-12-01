@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useData, CaseStudy } from '../../context/DataContext';
 import initialCaseStudies from '../../data/case-studies.json';
 import { selectedConcepts } from '../../data/selected-concepts';
@@ -49,7 +49,7 @@ export function CaseStudyExperience({page=false}:{page?:boolean}) {
         </div>
         {!page && (
           <Link className="rq-studies-all" to="/case-studies">
-            {bn ? 'সব কেস স্টাডি' : 'All case studies'} <ArrowUpRight size={18} />
+            {bn ? 'সব কেস স্টাডি' : 'All case studies'}
           </Link>
         )}
       </header>
@@ -60,7 +60,6 @@ export function CaseStudyExperience({page=false}:{page?:boolean}) {
             <span>{String(i + 1).padStart(2, '0')}</span>
             <img src={s.image} alt="" loading="lazy" />
             <strong>{local(s.title, s.title_bn).split(':')[0]}</strong>
-            <ArrowUpRight size={16} />
           </button>
         ))}
       </div>
@@ -70,7 +69,6 @@ export function CaseStudyExperience({page=false}:{page?:boolean}) {
           <img src={study.image} alt={title} width="1200" height="900" />
           <span className="rq-study-cover-caption">
             <span>RIZQARA TECH / CASE STUDY</span>
-            <ArrowUpRight size={23} />
           </span>
         </Link>
         <div className="rq-study-story">
@@ -81,7 +79,7 @@ export function CaseStudyExperience({page=false}:{page?:boolean}) {
             {study.tech?.slice(0, 5).map(t => <span key={t}>{t}</span>)}
           </div>
           <Link className="rq-study-read" to={`/case-studies/${getSlug(study)}`}>
-            {bn ? 'সম্পূর্ণ কেস স্টাডি পড়ুন' : 'Read the full story'} <ArrowUpRight size={18} />
+            {bn ? 'সম্পূর্ণ কেস স্টাডি পড়ুন' : 'Read the full story'}
           </Link>
         </div>
       </div>
@@ -130,7 +128,6 @@ export function CaseStudyExperience({page=false}:{page?:boolean}) {
                   <p className="rq-study-card-desc">{local(s.description, s.description_bn)}</p>
                   <div className="rq-study-card-footer">
                     <span>{bn ? 'সম্পূর্ণ স্টোরি পড়ুন' : 'Read Case Study'}</span>
-                    <ArrowUpRight size={16} />
                   </div>
                 </div>
               </Link>

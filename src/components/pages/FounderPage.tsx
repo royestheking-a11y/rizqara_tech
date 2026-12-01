@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 import { TeamAvatar, teamMembers } from './TeamProfiles';
@@ -71,7 +71,7 @@ const FounderPage = () => {
                     <p className="rq-founder-lead">{content.intro}</p>
                     <div className="rq-founder-actions">
                         <Link to="/contact" className="rq-founder-primary">{content.contact} <ArrowRight size={18} aria-hidden="true" /></Link>
-                        <Link to={`/${founder.slug}`} className="rq-founder-link">{content.profile} <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                        <Link to={`/${founder.slug}`} className="rq-founder-link">{content.profile}</Link>
                     </div>
                 </div>
                 {portrait ? <img className="rq-founder-portrait" src={portrait} alt={name} width="750" height="750" fetchPriority="high" />
@@ -83,7 +83,7 @@ const FounderPage = () => {
                 <div>
                     <p>{content.origin}</p>
                     <p>{content.today}</p>
-                    <Link className="rq-founder-link" to="/about">{content.company} <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                    <Link className="rq-founder-link" to="/about">{content.company}</Link>
                 </div>
             </section>
 
@@ -96,7 +96,6 @@ const FounderPage = () => {
                     ].map(item => (
                         <Link key={item.path} to={item.path} className="rq-founder-work-card">
                             <div><h3>{item.title}</h3><p>{item.summary}</p></div>
-                            <ArrowUpRight size={22} aria-hidden="true" />
                         </Link>
                     ))}
                 </div>

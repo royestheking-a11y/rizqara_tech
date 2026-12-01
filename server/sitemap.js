@@ -10,7 +10,7 @@ const origin='https://www.rizqara.tech';
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const slug=title=>title.toLowerCase().normalize('NFKC').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'item';
 async function sitemap(){
- const paths=['/','/about','/services','/projects','/case-studies','/blog','/videos','/contact','/team','/gallery','/careers','/founder','/vision-2030','/registered-company','/privacy-policy','/terms-of-service','/estimate','/academy','/academy/responsive-web-sample'];
+ const paths=['/','/about','/services','/projects','/case-studies','/blog','/videos','/contact','/team','/gallery','/updates','/careers','/founder','/vision-2030','/registered-company','/privacy-policy','/terms-of-service','/estimate','/academy','/academy/responsive-web-sample'];
  paths.push(restaurant.path);
  paths.push(...teamMembers.map(member=>'/'+member.slug));
  paths.push(...caseStudies.map(item=>'/case-studies/'+item.slug));

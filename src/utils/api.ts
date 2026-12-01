@@ -17,7 +17,7 @@ function reportAdminSessionEnded(response: Response) {
 export async function apiRequest(path: string, options: RequestInit = {}) {
   const route = path.replace(/^\//, '').split('?')[0];
   const publicSubmission = options.method === 'POST' && /^(messages|careerApplications)$/.test(route);
-  const privateRoute = !publicSubmission && /^(analytics\/summary|courses|messages|careerApplications|applications|auth\/(session|logout))(\/|$)/.test(route);
+  const privateRoute = !publicSubmission && /^(analytics\/summary|instagram\/admin|courses|messages|careerApplications|applications|auth\/(session|logout))(\/|$)/.test(route);
   const response = await fetch(`${API_URL}/${path.replace(/^\//, '')}`, {
     ...options,
     credentials: 'include',

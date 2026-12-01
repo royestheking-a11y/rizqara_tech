@@ -95,6 +95,7 @@ async function start() {
         }
     } else console.warn('MONGODB_URI is missing. Database endpoints will return 503 until configured.');
     require('./notifications').startNotifications();
+    require('./instagram').startInstagramSync();
     createApp().listen(Number(process.env.PORT) || 5001, () => console.log(`Server running on port ${Number(process.env.PORT) || 5001}`));
 }
 if (require.main === module) start().catch(err => { console.error(err.message); process.exitCode = 1; });

@@ -21,6 +21,7 @@ const pages = {
     '/projects': ['Software Projects | RizQara Tech', 'Explore selected software projects, including mobile apps, websites, web applications and design concepts.'],
     '/case-studies': ['Case Studies', 'Read about our engineering process and project outcomes.'],
     '/careers': ['Careers at RizQara Tech', 'Explore open roles and submit your application.'],
+    '/updates': ['Instagram Updates | RizQara Tech', 'Latest updates and project highlights from RizQara Tech on Instagram.'],
     '/blog': ['RizQara Journal | Software Guides and Project Stories', 'Practical software planning guides, website checklists, and behind-the-scenes stories from RizQara Tech.'],
     '/videos': ['RizQara Tech Videos', 'Project showcases, technology videos and tutorials.'],
     '/academy/responsive-web-sample': ['Build a Responsive Card Grid | RizQara Tech Academy', 'A free Responsive Website Studio sample lesson on CSS Grid and testing layouts at three screen widths.'],

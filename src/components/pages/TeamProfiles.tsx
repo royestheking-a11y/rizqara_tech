@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Linkedin, Mail, MessageSquare, Phone } from 'lucide-react';
+import { ArrowLeft, BriefcaseBusiness, Linkedin, Mail, MessageSquare, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 import roster from '../../data/team-members.json';
@@ -45,7 +45,6 @@ export function TeamSection() {
                     <Link className="rq-team-card" to={`/${member.slug}`}>
                         <div className="rq-team-card-top">
                             <TeamAvatar member={member} />
-                            <ArrowUpRight size={19} aria-hidden="true" />
                         </div>
                         <h3>{member.name}</h3>
                         <span className="rq-team-role">{bn ? member.roleBn : member.role}</span>
@@ -110,7 +109,7 @@ export function TeamProfile({ member }: { member: TeamMember }) {
                     <div className="rq-profile-current"><BriefcaseBusiness size={18} aria-hidden="true" /><div><strong>{role}</strong><p>RizQara Tech</p></div></div>
                     <h2>{bn ? 'কাজের ক্ষেত্র' : 'Areas of focus'}</h2>
                     <ul className="rq-profile-focus">{member.focus.map(item => <li key={item}>{item}</li>)}</ul>
-                    {member.story && <Link to={member.story} className="rq-profile-back">{bn ? 'আরও পড়ুন' : 'Read the founder’s story'} <ArrowUpRight size={16} aria-hidden="true" /></Link>}
+                    {member.story && <Link to={member.story} className="rq-profile-back">{bn ? 'আরও পড়ুন' : 'Read the founder’s story'}</Link>}
                 </div>
                 <aside className="rq-profile-panel rq-profile-contact">
                     <h2>{bn ? 'যোগাযোগ' : 'Contact'}</h2>
@@ -118,7 +117,7 @@ export function TeamProfile({ member }: { member: TeamMember }) {
                         <Mail size={17} aria-hidden="true" /><span>{member.email ? (bn ? 'ইমেইল' : 'Email') : (bn ? 'কোম্পানির ইমেইল' : 'Company email')}<small>{email}</small></span>
                     </a>
                     <a href={`tel:${phone}`}><Phone size={17} aria-hidden="true" /><span>{member.phone ? (bn ? 'ফোন' : 'Phone') : (bn ? 'অফিসে কল করুন' : 'Call the office')}<small>{displayedPhone}</small></span></a>
-                    {member.linkedin && <a href={member.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} aria-hidden="true" />LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>}
+                    {member.linkedin && <a href={member.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} aria-hidden="true" />LinkedIn</a>}
                     {(!member.email || !member.phone) && <p>{bn ? 'কোম্পানির টিম আপনার বার্তা সংশ্লিষ্ট সদস্যের কাছে পৌঁছে দেবে।' : 'The company team can route your inquiry to this member.'}</p>}
                 </aside>
             </div>

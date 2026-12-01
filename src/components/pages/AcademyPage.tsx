@@ -2,7 +2,7 @@ import { officialSocialLinks } from '../../data/social-links';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { createPortal } from 'react-dom';
-import { ArrowRight, ArrowUpRight, BookOpen, Download, Facebook, Instagram, Search, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Download, Facebook, Instagram, Search, X } from 'lucide-react';
 import { useData, type Course } from '../../context/DataContext';
 import { apiRequest } from '../../utils/api';
 import { useDialog } from '../../utils/useDialog';
@@ -69,7 +69,7 @@ function CourseDownload({ course, close, bn }: { course: PublicCourse; close: ()
                         <div className="rq-academy-social">
                             {socialPages.map(({ name, url, Icon }) => (
                                 <a key={name} href={url} target="_blank" rel="noopener noreferrer" onClick={() => setOpened(current => [...new Set([...current, name])])}>
-                                    <Icon size={18} aria-hidden="true" /> {name} <ArrowUpRight size={15} aria-hidden="true" />
+                                    <Icon size={18} aria-hidden="true" /> {name}
                                 </a>
                             ))}
                         </div>

@@ -1,3 +1,4 @@
+import { InstagramAdmin } from './admin/InstagramAdmin';
 import '../styles/admin-dashboard.css';
 import { VisitorAnalytics } from './admin/VisitorAnalytics';
 import serviceCatalog from '../../shared/service-catalog.json';
@@ -522,6 +523,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         { id: 'videos', icon: PlayCircle, label: language === 'bn' ? 'ভিডিও' : 'Videos' },
         { id: 'notice', icon: Bell, label: language === 'bn' ? 'নোটিশ' : 'Notice' },
         { id: 'academy', icon: BookOpen, label: language === 'bn' ? 'একাডেমি' : 'Academy' },
+        { id: 'instagram', icon: Image, label: 'Instagram' },
         { id: 'gallery', icon: Image, label: language === 'bn' ? 'গ্যালারি' : 'Gallery' },
     ];
 
@@ -837,6 +839,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                         </div>
                     ) : <p className="rq-admin-report-state" role="status">{language === 'bn' ? 'কোর্স লোড হচ্ছে…' : 'Loading courses…'}</p>)}
 
+                    {activeTab === 'instagram' && <InstagramAdmin />}
                     {activeTab === 'gallery' && renderList(galleryItems, 'galleryItem', (item) => (
                         <div className="rq-admin-gallery-entry">
                             {item.image ? (

@@ -1,6 +1,6 @@
 import { trackGrowth } from '../../utils/growthAnalytics';
 import { useDialog } from '../../utils/useDialog';
-import { AssistantCharacter, StudioProcess, ContactDetails } from '../studio/StudioDetails';
+import { AssistantCharacter, StudioProcess } from '../studio/StudioDetails';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { TeamAvatar, teamMembers } from '../pages/TeamProfiles';
@@ -1294,7 +1294,7 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] ease-out"
                                 style={{
                                     transform: isActive ? "scale(1.05)" : "scale(1)",
-                                    filter: isActive ? "brightness(0.9) grayscale(0%)" : "brightness(0.5) grayscale(60%)",
+                                    filter: isActive ? "brightness(0.95)" : "brightness(0.55)",
                                     transition: "all 0.8s cubic-bezier(0.22, 1, 0.36, 1)",
                                 }}
                             />
@@ -1700,82 +1700,13 @@ export const ContactFormWithMap = () => {
     };
 
     return (
-        <div className="rq-contact rq-contact-premium max-w-7xl mx-auto px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32 items-center">
-
-                {/* Contact introduction */}
-                <div className="lg:pr-8">
-                    <div className="mb-10"><span className="rq-contact-eyebrow">RIZQARA / START A CONVERSATION</span>
-                        <h2 className="text-3xl md:text-4xl font-black text-[#500000] mb-6 tracking-tighter leading-[1.1]">
-                            {language === 'bn' ? 'আসুন একটি' : "Let's start a"} <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-600">{language === 'bn' ? 'কথোপকথন শুরু করি।' : 'conversation.'}</span>
-                        </h2>
-                        <p className="text-xl text-gray-500 font-light leading-relaxed max-w-md">
-                            {language === 'bn' ? 'আপনার ডিজিটাল উপস্থিতি রূপান্তর করতে প্রস্তুত? আমরা আপনাকে স্কেলেবল, প্রিমিয়াম সফটওয়্যার সমাধান তৈরি করতে সাহায্য করতে এখানে আছি।' : "Ready to transform your digital presence? We're here to help you build scalable, premium software solutions."}
-                        </p>
-                    </div>
-
-                    <ContactDetails /><div className="space-y-5">
-                        {/* Interactive Contact Cards */}
-                        <a href="https://www.google.com/maps/search/?api=1&query=Dhaka+Bangladesh" target="_blank" rel="noopener noreferrer" className="flex items-center gap-6 p-5 rounded-2xl bg-gray-50/80 border border-gray-100 hover:border-[#500000]/30 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all group duration-300">
-                            <div className="w-14 h-14 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400 shadow-sm group-hover:bg-[#500000] group-hover:text-white group-hover:border-[#500000] transition-all duration-300">
-                                <MapPin size={24} />
-                            </div>
-                            <div>
-                                <h5 className="font-bold text-gray-900 text-xs uppercase tracking-widest mb-1 opacity-60 group-hover:opacity-100 transition-opacity">{language === 'bn' ? 'সদর দপ্তর' : 'Headquarters'}</h5>
-                                <p className="text-lg font-medium text-gray-800 group-hover:text-[#500000] transition-colors">{language === 'bn' ? 'ঢাকা, বাংলাদেশ' : 'Dhaka, Bangladesh'}</p>
-
-                                <h5 className="font-bold text-gray-900 text-xs uppercase tracking-widest mb-1 mt-4 opacity-60 group-hover:opacity-100 transition-opacity">{language === 'bn' ? 'সাব-ব্রাঞ্চ' : 'Subbranch'}</h5>
-                                <p className="text-lg font-medium text-gray-800 group-hover:text-[#500000] transition-colors">{language === 'bn' ? 'বরিশাল, বাংলাদেশ' : 'Barisal, Bangladesh'}</p>
-                            </div>
-                        </a>
-
-                        <a href="https://wa.me/message/CSYKXUISDAIVI1" target="_blank" rel="noopener noreferrer" className="flex items-center gap-6 p-5 rounded-2xl bg-gray-50/80 border border-gray-100 hover:border-[#25D366]/30 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all group duration-300">
-                            <div className="w-14 h-14 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400 shadow-sm group-hover:bg-[#25D366] group-hover:text-white group-hover:border-[#25D366] transition-all duration-300">
-                                <WhatsAppLogo size={24} />
-                            </div>
-                            <div>
-                                <h5 className="font-bold text-gray-900 text-xs uppercase tracking-widest mb-1 opacity-60 group-hover:opacity-100 transition-opacity">{language === 'bn' ? 'হোয়াটসঅ্যাপ' : 'WhatsApp'}</h5>
-                                <p className="text-lg font-medium text-gray-800 group-hover:text-[#25D366] transition-colors">{language === 'bn' ? 'সরাসরি চ্যাট করুন' : 'Chat with us live'}</p>
-                            </div>
-                        </a>
-
-                        <div className="rq-contact-card flex items-start gap-6 p-5 rounded-2xl bg-gray-50/80 border border-gray-100 hover:border-[#500000]/30 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all group duration-300">
-                            <div className="w-14 h-14 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400 shadow-sm group-hover:bg-[#500000] group-hover:text-white group-hover:border-[#500000] transition-all duration-300 shrink-0">
-                                <Mail size={24} />
-                            </div>
-                            <div className="space-y-1 flex-1 min-w-0">
-                                <h5 className="font-bold text-gray-900 text-xs uppercase tracking-widest mb-1 opacity-60 group-hover:opacity-100 transition-opacity">{language === 'bn' ? 'অফিসিয়াল ইমেইলসমূহ' : 'Official Emails'}</h5>
-                                <div className="space-y-0.5">
-                                    <a href="mailto:rizqaratech@gmail.com" className="block text-[11px] font-medium text-gray-800 hover:text-[#500000] transition-colors truncate">
-                                        rizqaratech@gmail.com
-                                    </a>
-                                    <a href="mailto:rizqarateam@gmail.com" className="block text-[11px] font-medium text-gray-800 hover:text-[#500000] transition-colors truncate">
-                                        rizqarateam@gmail.com
-                                    </a>
-                                    <a href="mailto:info.rizqaratech@gmail.com" className="block text-[11px] font-medium text-gray-800 hover:text-[#500000] transition-colors truncate">
-                                        info.rizqaratech@gmail.com
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <a href="tel:+8801343042761" className="flex items-center gap-6 p-5 rounded-2xl bg-gray-50/80 border border-gray-100 hover:border-[#500000]/30 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all group duration-300">
-                            <div className="w-14 h-14 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-400 shadow-sm group-hover:bg-[#500000] group-hover:text-white group-hover:border-[#500000] transition-all duration-300">
-                                <Phone size={24} />
-                            </div>
-                            <div>
-                                <h5 className="font-bold text-gray-900 text-xs uppercase tracking-widest mb-1 opacity-60 group-hover:opacity-100 transition-opacity">{language === 'bn' ? 'ফোন' : 'Phone'}</h5>
-                                <p className="text-lg font-medium text-gray-800 group-hover:text-[#500000] transition-colors">+880 (1343-042761)</p>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-
-                {/* Right Side: Form */}
-                <div className="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-2xl border border-gray-100 relative overflow-hidden self-start h-fit">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-[#500000] opacity-5 rounded-bl-[100px] pointer-events-none" />
-
+        <div className="rq-contact rq-contact-layout">
+            <header className="rq-contact-intro">
+                <h2>{language === 'bn' ? 'আপনার প্রকল্প নিয়ে কথা বলি' : 'Let’s talk about your project'}</h2>
+                <p>{language === 'bn' ? 'কী তৈরি করতে চান এবং কবে শুরু করতে চান, আমাদের জানান।' : 'Tell us what you’d like to build and when you’d like to start.'}</p>
+            </header>
+            <div className="rq-contact-main">
+                <div className="rq-contact-form">
                     <h3 id="contact-inquiry" ref={inquiryTitle} tabIndex={-1} className="text-2xl font-black text-gray-900 mb-4 scroll-mt-32">
                         {restaurantInquiry ? restaurantSubject : (language === 'bn' ? 'বার্তা পাঠান' : 'Send a Message')}
                     </h3>
@@ -1783,13 +1714,13 @@ export const ContactFormWithMap = () => {
                         ? 'রেস্তোরাঁর নাম, অবস্থান, বর্তমান বুকিং পদ্ধতি এবং কাঙ্ক্ষিত লঞ্চের সময় লিখুন।'
                         : 'Include your restaurant name, location, current booking process, and preferred launch date.'}</p>}
 
-                    <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
-                        <div className="space-y-2">
-                            <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">{language === 'bn' ? 'আপনার নাম' : 'Your Name'}</label>
+                    <form onSubmit={handleSubmit} className="rq-contact-fields">
+                        <div className="rq-contact-field">
+                            <label htmlFor="contact-name" className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">{language === 'bn' ? 'আপনার নাম' : 'Your Name'}</label>
                             <div className="relative group">
                                 <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 group-hover:text-[#500000] transition-colors" size={18} />
-                                <input aria-label="name"
-                                    name="name"
+                                <input id="contact-name"
+                                    name="name" autoComplete="name"
                                     type="text"
                                     required
                                     className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-4 pl-12 focus:outline-none focus:border-[#500000] focus:ring-1 focus:ring-[#500000] transition-all placeholder:text-gray-300 font-medium"
@@ -1798,12 +1729,12 @@ export const ContactFormWithMap = () => {
                             </div>
                         </div>
 
-                        <div className="space-y-2">
-                            <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">{language === 'bn' ? 'ইমেইল ঠিকানা' : 'Email Address'}</label>
+                        <div className="rq-contact-field">
+                            <label htmlFor="contact-email" className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">{language === 'bn' ? 'ইমেইল ঠিকানা' : 'Email Address'}</label>
                             <div className="relative group">
                                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 group-hover:text-[#500000] transition-colors" size={18} />
-                                <input aria-label="email"
-                                    name="email"
+                                <input id="contact-email"
+                                    name="email" autoComplete="email"
                                     type="email"
                                     required
                                     className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-4 pl-12 focus:outline-none focus:border-[#500000] focus:ring-1 focus:ring-[#500000] transition-all placeholder:text-gray-300 font-medium"
@@ -1812,11 +1743,11 @@ export const ContactFormWithMap = () => {
                             </div>
                         </div>
 
-                        <div className="space-y-2">
-                            <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">{language === 'bn' ? 'বিষয়' : 'Subject'}</label>
+                        <div className="rq-contact-field">
+                            <label htmlFor="contact-subject" className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">{language === 'bn' ? 'বিষয়' : 'Subject'}</label>
                             <div className="relative group">
                                 <MessageSquare className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 group-hover:text-[#500000] transition-colors" size={18} />
-                                <input aria-label="subject"
+                                <input id="contact-subject"
                                     name="subject"
                                     type="text"
                                     required
@@ -1828,9 +1759,9 @@ export const ContactFormWithMap = () => {
                             </div>
                         </div>
 
-                        <div className="space-y-2">
-                            <label className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">{language === 'bn' ? 'বার্তা' : 'Message'}</label>
-                            <textarea aria-label="message"
+                        <div className="rq-contact-field">
+                            <label htmlFor="contact-message" className="text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">{language === 'bn' ? 'বার্তা' : 'Message'}</label>
+                            <textarea id="contact-message"
                                 name="message"
                                 rows={4}
                                 required
@@ -1844,12 +1775,12 @@ export const ContactFormWithMap = () => {
                         <button
                             type="submit"
                             disabled={status === 'sending'}
-                            className="w-full bg-[#500000] text-white font-bold py-4 rounded-xl hover:bg-[#3a0000] transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed"
+                            className="rq-contact-submit"
                         >
                             {status === 'sending' ? (
                                 <><Loader className="animate-spin" /> {language === 'bn' ? 'পাঠানো হচ্ছে...' : 'Sending...'}</>
                             ) : (
-                                <>{language === 'bn' ? 'বার্তা পাঠান' : 'Send Message'} <Send size={18} className="group-hover:translate-x-1 transition-transform" /></>
+                                <>{language === 'bn' ? 'বার্তা পাঠান' : 'Send Message'}</>
                             )}
                         </button>
 
@@ -1864,36 +1795,45 @@ export const ContactFormWithMap = () => {
                                     <span>{language === 'bn' ? '১০০% গোপনীয়' : '100% Confidential'}</span>
                                 </span>
                             </div>
-                            <p className="rq-form-guarantee-note">
-                                <strong>{language === 'bn' ? 'নোট: ' : 'Note: '}</strong>
-                                {language === 'bn' 
-                                    ? '২–৪ ঘণ্টার মধ্যে আপনি উত্তর পাবেন অথবা আমাদের টিম সরাসরি আপনার সাথে যোগাযোগ করবে।' 
-                                    : 'Within 2–4 hours you will receive a reply or our team will contact you directly.'}
-                            </p>
                         </div>
                     </form>
                 </div>
-            </div>
-
-            {/* Google Map Embed */}
-            <div className="mt-16 md:mt-24 mb-16 md:mb-20 rounded-3xl overflow-hidden shadow-xl border border-gray-200 h-[400px] md:h-[500px] relative grayscale hover:grayscale-0 transition-all duration-700">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d456.196619620925!2d90.41513833191516!3d23.83377999382946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1767719304428!5m2!1sen!2sbd"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Rizqara Tech Location"
-                ></iframe>
-                <div className="absolute bottom-6 left-6 bg-white p-4 rounded-xl shadow-lg flex items-center gap-3">
-                    <div className="w-10 h-10 bg-[#500000] rounded-full flex items-center justify-center text-white">
-                        <MapPin size={20} />
+                <div className="rq-contact-sidebar">
+                    <div className="rq-contact-channels">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Dhaka+Bangladesh" target="_blank" rel="noopener noreferrer">
+                            <MapPin size={19} aria-hidden="true" />
+                            <strong>{language === 'bn' ? 'অফিস' : 'Offices'}</strong>
+                            <span>{language === 'bn' ? 'ঢাকা ও বরিশাল, বাংলাদেশ' : 'Dhaka and Barisal, Bangladesh'}</span>
+                        </a>
+                        <a href="https://wa.me/message/CSYKXUISDAIVI1" target="_blank" rel="noopener noreferrer">
+                            <WhatsAppLogo size={19} />
+                            <strong>WhatsApp</strong>
+                            <span>{language === 'bn' ? 'চ্যাট করুন' : 'Start a chat'}</span>
+                        </a>
+                        <div>
+                            <Mail size={19} aria-hidden="true" />
+                            <strong>{language === 'bn' ? 'ইমেইল' : 'Email'}</strong>
+                            {['rizqaratech@gmail.com', 'rizqarateam@gmail.com', 'info.rizqaratech@gmail.com'].map(email => (
+                                <a key={email} href={`mailto:${email}`}>{email}</a>
+                            ))}
+                        </div>
+                        <a href="tel:+8801343042761">
+                            <Phone size={19} aria-hidden="true" />
+                            <strong>{language === 'bn' ? 'ফোন' : 'Phone'}</strong>
+                            <span>+880 1343-042761</span>
+                        </a>
                     </div>
-                    <div>
-                        <div className="text-xs font-bold text-gray-500 uppercase">Our Location</div>
-                        <div className="font-bold text-gray-900">Dhaka, Bangladesh</div>
+                    <div className="rq-contact-map">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d456.196619620925!2d90.41513833191516!3d23.83377999382946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1767719304428!5m2!1sen!2sbd"
+                            width="100%"
+                            height="100%"
+                            style={{ border: 0 }}
+                            allowFullScreen
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            title={language === 'bn' ? 'ঢাকার মানচিত্র' : 'Map of Dhaka'}
+                        ></iframe>
                     </div>
                 </div>
             </div>
@@ -2029,7 +1969,7 @@ export const RizqAIBot = () => {
                             </button>
                         </div>
 
-                        <div className="rq-assistant-shortcuts"><p>Explore ideas. Find the right next step.</p>{['Services', 'Portfolio', 'WhatsApp'].map(prompt => <button key={prompt} disabled={isTyping || chatState !== 'idle'} onClick={() => { setMessages(prev => [...prev, {id: Date.now(),text:prompt,sender:'user'}]); simulateAIResponse(prompt); }}>{prompt} ↗</button>)}<button disabled={isTyping} onClick={() => {setMessages([{id:Date.now(),text:"Let’s start fresh. What would you like to explore?",sender:'bot'}]);setChatState('idle');setLeadData({name:'',email:'',phone:'',requirements:''});}}>New chat</button></div>
+                        <div className="rq-assistant-shortcuts"><p>Explore ideas. Find the right next step.</p>{['Services', 'Portfolio', 'WhatsApp'].map(prompt => <button key={prompt} disabled={isTyping || chatState !== 'idle'} onClick={() => { setMessages(prev => [...prev, {id: Date.now(),text:prompt,sender:'user'}]); simulateAIResponse(prompt); }}>{prompt}</button>)}<button disabled={isTyping} onClick={() => {setMessages([{id:Date.now(),text:"Let’s start fresh. What would you like to explore?",sender:'bot'}]);setChatState('idle');setLeadData({name:'',email:'',phone:'',requirements:''});}}>New chat</button></div>
                         {/* Chat Area */}
                         <div aria-live="polite" aria-label="Conversation" className="rq-assistant-messages h-[400px] bg-slate-50 p-5 overflow-y-auto flex flex-col gap-4 scrollbar-thin scrollbar-thumb-gray-200">
                             {messages.map(msg => (

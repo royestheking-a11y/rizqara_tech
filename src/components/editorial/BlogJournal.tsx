@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Search } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useData, type BlogPost } from '../../context/DataContext';
 import { getSlug } from '../../utils/content';
@@ -54,7 +54,7 @@ export function BlogJournal({ preview = false }: { preview?: boolean }) {
                     <Heading>{bn ? 'রিজকারা জার্নাল' : 'RizQara Journal'}</Heading>
                     <p>{bn ? 'সফটওয়্যার পরিকল্পনা, ওয়েব ডিজাইন ও আমাদের কাজের গল্প।' : 'Practical guides for planning software, improving websites, and learning from projects we’ve documented.'}</p>
                 </div>
-                {preview && <Link to="/blog">{bn ? 'সব নিবন্ধ' : 'All articles'} <ArrowUpRight size={18} aria-hidden="true" /></Link>}
+                {preview && <Link to="/blog">{bn ? 'সব নিবন্ধ' : 'All articles'}</Link>}
             </header>
             {!preview && (
                 <div className="rq-journal-tools">

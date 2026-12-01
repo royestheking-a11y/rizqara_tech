@@ -67,7 +67,7 @@ export const FAQSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="p-8 bg-[#500000] text-white rounded-3xl shadow-xl relative overflow-hidden group"
+                className="rq-faq-support p-8 text-white rounded-3xl shadow-xl relative overflow-hidden group"
             >
                 <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform duration-500">
                     <MessageCircle size={120} />

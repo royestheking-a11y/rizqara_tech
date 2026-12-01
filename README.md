@@ -88,3 +88,9 @@ Backup files are private, ignored by Git, and contain the full database. Restore
 Media deletion is deliberately separated from record deletion to preserve shared assets and survive database write failures. The media inventory command is read-only; review ownership, references and personal-data retention requirements before deleting old images or CV files. Legacy externally hosted CV URLs require a controlled migration into private storage; inline legacy PDF CVs remain available through the protected download endpoint.
 
 See [the original audit](docs/PROJECT_AUDIT.md) and [the fix-by-fix status](docs/FIX_STATUS.md) for the findings, verification and remaining deployment requirements.
+
+### Instagram Updates
+
+The public feed displays recent photos, carousel covers, and video thumbnails from the RizQara Tech professional account. Configure the Render backend's private environment with `INSTAGRAM_ACCESS_TOKEN` (a long-lived Instagram user access token for `@rizqaratech` with `instagram_business_basic`) and `INSTAGRAM_API_VERSION` (a supported version selected in the Meta app dashboard, such as `v27.0` when available for the app). Keep the token out of Vite variables, Git, and chat. Replace the token before it expires.
+
+The server syncs on startup and every 15 minutes while running. The Instagram admin tab can trigger a sync and hide posts independently of Instagram. Failed refreshes keep the last successful snapshot.

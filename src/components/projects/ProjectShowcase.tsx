@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import concepts from '../../data/project-concepts.json';
 import { selectedConcepts } from '../../data/selected-concepts';
@@ -71,7 +71,7 @@ export function ProjectShowcase({ preview = false }: { preview?: boolean }) {
             : 'Explore the interfaces and workflows behind mobile apps, websites, and software for everyday operations.'}</p>
         </div>
         <Link className="rq-work-button" to={preview ? '/projects' : '/case-studies'}>
-          {preview ? (bn ? 'সব প্রজেক্ট' : 'All projects') : (bn ? 'কেস স্টাডি' : 'Case studies')} <ArrowUpRight size={18} aria-hidden="true" />
+          {preview ? (bn ? 'সব প্রজেক্ট' : 'All projects') : (bn ? 'কেস স্টাডি' : 'Case studies')}
         </Link>
       </header>
       <DocumentedWork />
@@ -121,7 +121,7 @@ export function ProjectShowcase({ preview = false }: { preview?: boolean }) {
                 <h3>{title}</h3>
                 <p>{summary}</p>
                 <span className="rq-portfolio-link">
-                  {bn ? 'প্রজেক্ট দেখুন' : 'View project'} <ArrowUpRight size={16} aria-hidden="true" />
+                  {bn ? 'প্রজেক্ট দেখুন' : 'View project'}
                 </span>
               </div>
             </Link>

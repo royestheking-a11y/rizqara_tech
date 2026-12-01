@@ -1,4 +1,5 @@
 import { HotPlateWalkthrough } from './components/case-studies/HotPlateWalkthrough';
+import { InstagramUpdates } from './components/editorial/InstagramUpdates';
 import restaurant from '../shared/restaurant-service.json';
 import { RestaurantWebsiteService } from './components/services/RestaurantWebsiteService';
 import { officialSocialLinks } from './data/social-links';
@@ -820,7 +821,6 @@ const ProjectDetail = () => {
 // --- Navbar ---
 
 const Navbar = () => {
-    const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const mobileDialog = useDialog(mobileMenuOpen, () => setMobileMenuOpen(false));
     useEffect(() => {
@@ -835,12 +835,6 @@ const Navbar = () => {
     useEffect(() => { setMobileMenuOpen(false); }, [location.pathname]);
     const { t, language } = useData();
 
-    useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 20);
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
     const links = [
         { name: t('home'), path: '/' },
         { name: t('about'), path: '/about' },
@@ -852,26 +846,24 @@ const Navbar = () => {
         { name: t('contact'), path: '/contact' }
     ];
 
-    const isActive = (path: string) => {
-        if (path === '/' && location.pathname !== '/') return false;
-        return location.pathname.startsWith(path);
-    };
+    const isActive = (path: string) =>
+        location.pathname === path || (path !== '/' && location.pathname.startsWith(path + '/'));
 
     return (
         <>
-            <nav data-scrolled={scrolled} className={`rq-navigation fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 ${scrolled ? 'bg-white/90 backdrop-blur-xl border-b border-gray-100 shadow-sm' : 'bg-white/80 backdrop-blur-md border-b border-gray-50'}`}>
+            <nav aria-label="Main navigation" className="rq-navigation fixed inset-x-0 top-0 z-50">
             <div className="rq-nav-inner container mx-auto px-6 flex justify-between items-center">
                 <Link to="/" className="rq-brand text-2xl font-black tracking-tighter cursor-pointer flex items-center gap-2 text-[#500000]">
                     <span>RIZQARA TECH</span>
                 </Link>
 
-                <div className="rq-nav-links hidden lg:flex items-center rounded-full px-2 py-1 border bg-gray-100/50 border-gray-200">
+                <div className="rq-nav-links hidden lg:flex items-center">
                     {links.map(link => (
                         <Link
-                            key={link.name}
+                            key={link.path}
                             aria-current={isActive(link.path) ? "page" : undefined}
                             to={link.path}
-                            className={`px-6 py-3 rounded-full text-sm font-bold transition-all ${isActive(link.path) ? 'bg-[#500000] text-white shadow-md' : 'text-gray-600 hover:text-[#500000] hover:bg-white'}`}
+                            className="rq-nav-link"
                         >
                             {link.name}
                         </Link>
@@ -881,6 +873,7 @@ const Navbar = () => {
                 <div className="hidden lg:flex items-center gap-4">
                     <button
                         onClick={() => { trackGrowth('booking_clicked'); window.open(bookingUrl, '_blank', 'noopener,noreferrer'); }}
+                        type="button"
                         className="rq-nav-cta px-6 py-3 bg-[#500000] text-white rounded-full font-bold text-sm hover:bg-[#3a0000] transition-colors shadow-[0_5px_15px_rgba(80,0,0,0.3)] flex items-center gap-2"
                     >
                         {t('freeAudit')}
@@ -899,10 +892,10 @@ const Navbar = () => {
                 {mobileMenuOpen && <motion.div className="rq-mobile-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={() => setMobileMenuOpen(false)}>
                     <motion.div ref={mobileDialog} role="dialog" aria-modal="true" aria-label="Navigation menu" id="rq-mobile-navigation" className="rq-mobile-panel" initial={{opacity:0,y:-12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.2}} onClick={e=>e.stopPropagation()}>
                         <header><Link to="/" onClick={()=>setMobileMenuOpen(false)}>RIZQARA TECH</Link><button className="rq-menu-close" aria-label="Close navigation" onClick={()=>setMobileMenuOpen(false)}><X size={20}/></button></header>
-                        <div className="rq-mobile-menu-body"><div className="rq-mobile-caption"><span>{language==='bn'?'এক্সপ্লোর করুন':'EXPLORE RIZQARA'}</span><span>01 — 07</span></div>
-                        <nav aria-label="Mobile navigation">{links.map((link,i)=><Link key={link.path} to={link.path} aria-current={isActive(link.path)?'page':undefined} onClick={()=>setMobileMenuOpen(false)}><span className="rq-mobile-index">0{i+1}</span><span>{link.name}</span><span className="rq-mobile-arrow"><ArrowRight size={17}/></span></Link>)}</nav>
-                        <div className="rq-mobile-contact"><span>{language==='bn'?'নতুন কিছু তৈরি করি':'LET’S MAKE SOMETHING GREAT'}</span><a href={bookingUrl} target="_blank" rel="noopener noreferrer" onClick={()=>{trackGrowth('booking_clicked');setMobileMenuOpen(false);}}>{t('freeAudit')}<ArrowRight size={18}/></a><a className="rq-mobile-email" href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a></div>
-                        </div><footer><span>Dhaka · Barisal</span><span>Ideas beyond borders ↗</span></footer>
+                        <div className="rq-mobile-menu-body">
+                        <nav aria-label="Mobile navigation">{links.map(link=><Link key={link.path} to={link.path} aria-current={isActive(link.path)?'page':undefined} onClick={()=>setMobileMenuOpen(false)}>{link.name}</Link>)}</nav>
+                        <div className="rq-mobile-contact"><span>{language==='bn'?'নতুন কিছু তৈরি করি':'LET’S MAKE SOMETHING GREAT'}</span><a href={bookingUrl} target="_blank" rel="noopener noreferrer" onClick={()=>{trackGrowth('booking_clicked');setMobileMenuOpen(false);}}>{t('freeAudit')}</a><a className="rq-mobile-email" href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a></div>
+                        </div><footer><span>Dhaka · Barisal</span><span>Ideas beyond borders</span></footer>
                     </motion.div>
                 </motion.div>}
             </AnimatePresence>
@@ -925,7 +918,7 @@ const Footer = () => {
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#500000] via-red-600 to-[#500000]"></div>
 
             <div className="container mx-auto px-6">
-                <div className="rq-footer-intro"><span>RIZQARA TECH / {language === 'bn' ? 'পরবর্তী অধ্যায়' : 'YOUR NEXT CHAPTER'}</span><a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com ↗</a></div>
+                <div className="rq-footer-intro"><span>RIZQARA TECH / {language === 'bn' ? 'পরবর্তী অধ্যায়' : 'YOUR NEXT CHAPTER'}</span><a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a></div>
                 {/* CTA Banner */}
                 <div className="mb-16">
                     <div className="rq-footer-cta bg-gradient-to-r from-[#500000] to-[#3a0000] rounded-2xl p-8 md:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
@@ -1040,6 +1033,7 @@ const Footer = () => {
                                 { key: 'about', path: '/about' },
                                 { key: 'careers', path: '/careers' },
                                 { key: 'contact', path: '/contact' },
+                                { key: language === 'bn' ? 'ইনস্টাগ্রাম আপডেট' : 'Instagram updates', path: '/updates' },
                                 { key: 'Top 20 IT Firms', path: '/blog/top-software-companies-in-bangladesh' }
                             ].map(item => (
                                 <li key={item.key}>
@@ -1055,10 +1049,10 @@ const Footer = () => {
                         </ul>
                         <div className="rq-footer-extra">
                             <h4>{language === 'bn' ? 'যোগাযোগ করুন' : 'Direct contact'}</h4>
-                            <a href="tel:+8801343042761">+880 1343-042761 <span>↗</span></a>
-                            <a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com <span>↗</span></a>
-                            <a href="mailto:rizqarateam@gmail.com">rizqarateam@gmail.com <span>↗</span></a>
-                            <a href="mailto:info.rizqaratech@gmail.com">info.rizqaratech@gmail.com <span>↗</span></a>
+                            <a href="tel:+8801343042761">+880 1343-042761</a>
+                            <a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a>
+                            <a href="mailto:rizqarateam@gmail.com">rizqarateam@gmail.com</a>
+                            <a href="mailto:info.rizqaratech@gmail.com">info.rizqaratech@gmail.com</a>
                             <div className="rq-footer-location"><span>{language === 'bn' ? 'আমাদের অবস্থান' : 'OUR LOCATIONS'}</span><p>{language === 'bn' ? 'ঢাকা ও বরিশাল, বাংলাদেশ' : 'Dhaka & Barisal, Bangladesh'}</p></div>
                         </div>
                     </div>
@@ -1094,14 +1088,14 @@ const Footer = () => {
                                 ['uiux-creative-design', 'UI/UX & Branding', 'UI/UX ও ব্র্যান্ডিং'],
                                 ['digital-marketing-growth', 'Marketing & Growth', 'মার্কেটিং ও প্রবৃদ্ধি'],
                                 ['enterprise-custom-solutions', 'Enterprise solutions', 'এন্টারপ্রাইজ সমাধান']
-                            ].map(([id,en,bn]) => <Link key={id} to={`/services#${id}`}>{language === 'bn' ? bn : en}<span>↗</span></Link>)}
+                            ].map(([id,en,bn]) => <Link key={id} to={`/services#${id}`}>{language === 'bn' ? bn : en}</Link>)}
                         </div>
 
 
                     </div>
 
                     <div className="lg:col-span-1 rq-newsletter-card">
-                        <div className="rq-newsletter-emblem" aria-hidden="true">✉<span>↗</span></div>
+                        <div className="rq-newsletter-emblem" aria-hidden="true">✉</div>
                         <h3 className="text-gray-900 font-bold mb-6 text-base uppercase tracking-wider">{t('newsletter')}</h3>
                         <h4 className="rq-newsletter-title">{language === 'bn' ? 'আগামীর খবর, আপনার ইনবক্সে।' : <>A little insight.<br/>A lot of possibility.</>}</h4>
                         <p className="text-sm text-gray-600 mb-4">{language === 'bn' ? "সর্বশেষ আপডেট এবং অফারের জন্য সাবস্ক্রাইব করুন।" : "Subscribe for latest updates and offers."}</p>
@@ -1184,7 +1178,7 @@ const Home = () => {
 
 
     return (
-        <div className="rq-home space-y-32 pb-0 overflow-x-hidden">
+        <div className="rq-home">
 
             {/* 1. HERO CAROUSEL */}
             <SEO
@@ -1220,13 +1214,13 @@ const Home = () => {
 
 
             {/* NEW: 3.7. OUR PROCESS */}
-            <section data-rq-reveal className="w-full py-24 bg-white mt-16">
+            <section data-rq-reveal className="rq-home-process">
                 <div className="container mx-auto px-6">
-                    <div className="text-center max-w-3xl mx-auto mb-16">
+                    <div className="rq-home-heading text-center max-w-3xl mx-auto">
                         <SectionTitle title={t('ourProcess')} subtitle={t('processSubtitle')} center />
                     </div>
                     <EngineeringExperience />
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                    <div className="rq-home-card-grid">
                         {[
                             { 
                                 step: '01', 
@@ -1255,15 +1249,15 @@ const Home = () => {
                             </div>
                         ))}
                         
-                        {/* Bottom CTA Bar */}
-                        <div className="col-span-1 md:col-span-3 mt-4 border-2 border-[#500000]/10 bg-white rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between shadow-sm hover:shadow-md transition-shadow gap-4">
-                            <p className="text-[#500000] text-lg font-bold flex-1 text-center md:text-left">
-                                {language === 'bn' ? 'বিশেষজ্ঞ কোড দিয়ে নির্ভরযোগ্য, ব্যবহারকারী-কেন্দ্রিক পণ্য তৈরি করুন।' : 'Build reliable, user-focused products with expert code.'}
-                            </p>
-                            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGrowth('booking_clicked')} className="bg-[#500000] text-white px-8 py-3 rounded-full font-bold hover:bg-[#6a0000] transition-colors shadow-lg shrink-0 text-center w-full md:w-auto break-words">
-                                {language === 'bn' ? 'কল বুক করুন' : 'Book a call'}
-                            </a>
-                        </div>
+                    </div>
+
+                    <div className="rq-process-booking">
+                        <p>
+                            {language === 'bn' ? 'বিশেষজ্ঞ কোড দিয়ে নির্ভরযোগ্য, ব্যবহারকারী-কেন্দ্রিক পণ্য তৈরি করুন।' : 'Build reliable, user-focused products with expert code.'}
+                        </p>
+                        <a href={bookingUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGrowth('booking_clicked')}>
+                            {language === 'bn' ? 'কল বুক করুন' : 'Book a call'}
+                        </a>
                     </div>
                 </div>
             </section>
@@ -1276,11 +1270,11 @@ const Home = () => {
             <CaseStudyShowcase />
 
             {/* NEW: 3.6. TRUST & GUARANTEE */}
-            <section data-rq-reveal className="container mx-auto px-6 mt-32">
-                <div className="text-center max-w-3xl mx-auto mb-16">
+            <section data-rq-reveal className="container mx-auto px-6">
+                <div className="rq-home-heading text-center max-w-3xl mx-auto">
                     <SectionTitle title={t('trustGuarantee')} subtitle={t('trustSubtitle')} center />
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="rq-home-card-grid">
                     <div data-rq-tilt className="rq-guarantee-card bg-white border border-gray-100 rounded-3xl p-8 hover:shadow-2xl transition-all duration-300 group hover:-translate-y-2">
                         <div className="w-16 h-16 bg-red-50 text-[#500000] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                             <FileSignature size={32} />
@@ -1316,9 +1310,10 @@ const Home = () => {
 
             <EditorialSection kind="videos" />
             <EditorialSection kind="blogs" />
+            <InstagramUpdates preview />
 
             {/* 11. IMPACT (Stats) - Separated */}
-            <section data-rq-reveal className="bg-gradient-to-br from-white to-gray-50 py-24 relative overflow-hidden border-t border-gray-200">
+            <section data-rq-reveal className="rq-home-impact bg-gradient-to-br from-white to-gray-50 relative overflow-hidden border border-gray-200 rounded-3xl">
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] invert"></div>
                 <div className="container mx-auto px-6 relative z-10">
                     <div className="text-center mb-16">
@@ -1358,8 +1353,7 @@ const Home = () => {
             <FAQSection />
 
             {/* 15. CONTACT + MAP (Real Map) */}
-            <section data-rq-reveal className="container mx-auto px-6 mb-32" id="contact-section">
-                <SectionTitle title={t('contact')} />
+            <section data-rq-reveal className="container mx-auto px-6" id="contact-section">
                 <ContactFormWithMap />
             </section>
 
@@ -1608,10 +1602,7 @@ const MainContent = () => {
                             {loading ? (
                                 <ContactSkeleton />
                             ) : (
-                                <>
-                                    <SectionTitle title={t('contact')} center />
-                                    <ContactFormWithMap />
-                                </>
+                                <ContactFormWithMap />
                             )}
                         </div>
                     } />
@@ -1653,6 +1644,7 @@ const MainContent = () => {
                     <Route path="/academy" element={<AcademyPage />} />
                     <Route path="/academy/responsive-web-sample" element={<AcademySample />} />
                     {teamMembers.map(member => <Route key={member.slug} path={`/${member.slug}`} element={<TeamProfile member={member} />} />)}
+                    <Route path="/updates" element={<InstagramUpdates />} />
                     <Route path="/blog" element={<BlogPage />} />
                     <Route path="/blog/:id" element={<BlogDetail />} />
                     <Route path="/blog/top-software-companies-in-bangladesh" element={<TopCompaniesSEOPage />} />
