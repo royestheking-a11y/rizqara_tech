@@ -1762,3 +1762,16 @@ button.rq-cookie-accent:hover { background-color: #63243c; }
   outline: 2px solid #9b5575;
   outline-offset: 2px;
 }
+
+.rq-language-status {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-end: 0;
+  width: max-content;
+  max-width: min(260px, 80vw);
+  padding: 8px 12px;
+  border: 1px solid #e7d1dd;
+  border-radius: 8px;
+  background: #fff;
+  color: #39232d;
+}
