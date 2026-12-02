@@ -1229,6 +1229,13 @@ const Home = () => {
 
 
 
+            <ServiceCategoryPreview />
+
+            <ProjectShowcase preview />
+
+            {/* 7. CASE STUDIES SHOWCASE */}
+            <CaseStudyShowcase />
+
             {/* NEW: 3.7. OUR PROCESS */}
             <section data-rq-reveal className="rq-home-process">
                 <div className="container mx-auto px-6">
@@ -1277,13 +1284,6 @@ const Home = () => {
                     </div>
                 </div>
             </section>
-
-            <ServiceCategoryPreview />
-
-            <ProjectShowcase preview />
-
-            {/* 7. CASE STUDIES SHOWCASE */}
-            <CaseStudyShowcase />
 
             {/* NEW: 3.6. TRUST & GUARANTEE */}
             <section data-rq-reveal className="container mx-auto px-6">
