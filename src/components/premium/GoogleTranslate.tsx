@@ -57,7 +57,7 @@ export const GoogleTranslate = () => {
     const controller = new AbortController();
     request.current = controller;
     setTarget(next);
-    setStatus('Preparing translation…');
+    setStatus('Loading language…');
     const fallback = () => {
       controller.abort();
       restore.current?.();
@@ -68,8 +68,8 @@ export const GoogleTranslate = () => {
     try {
       const session = await translator.create({ sourceLanguage: language, targetLanguage: next, signal: controller.signal });
       if (controller.signal.aborted) { session.destroy(); return; }
-      restore.current = translatePublicPage(session, next, controller.signal, fallback);
-      setStatus('');
+      setStatus('Translating…');
+      restore.current = translatePublicPage(session, language, next, controller.signal, fallback, () => setStatus(''));
     } catch {
       if (!controller.signal.aborted) fallback();
     }

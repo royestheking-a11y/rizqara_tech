@@ -1165,7 +1165,7 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                             key={slide.id || idx}
                             onMouseEnter={() => setHoveredIndex(idx)}
                             onMouseLeave={() => setHoveredIndex(0)}
-                            className="rq-hero-panel relative overflow-hidden rounded-xl cursor-pointer group flex-shrink-0 bg-gray-900 border border-gray-200 shadow-2xl"
+                            className="rq-hero-panel relative overflow-hidden cursor-pointer group flex-shrink-0 bg-gray-900 border border-gray-200 shadow-2xl"
                             style={{
                                 flex: isActive ? "8 1 0%" : "1 1 0%",
                                 transition: "flex 0.8s cubic-bezier(0.22, 1, 0.36, 1)",
@@ -1231,7 +1231,7 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                                         e.stopPropagation();
                                         handleCtaClick(slide.cta || 'Contact Now');
                                     }}
-                                    className="bg-[#500000] text-white px-6 py-3 md:px-8 md:py-4 rounded-full font-bold text-sm md:text-base hover:bg-[#3a0000] transition-all flex items-center justify-center gap-2 shadow-[0_10px_20px_rgba(80,0,0,0.4)] hover:-translate-y-1 active:translate-y-0 border border-white/10 w-max pointer-events-auto"
+                                    className="rq-hero-cta"
                                 >
                                     {cta}
                                 </button>

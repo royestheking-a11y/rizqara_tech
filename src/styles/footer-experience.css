@@ -100,3 +100,8 @@
 @media (max-width: 560px) {
   .rq-footer-premium .rq-footer-recognition { grid-template-columns: 1fr; }
 }
+
+
+.rq-premium > main:has(.rq-home, .rq-contact-page) ~ .rq-footer.rq-footer-premium {
+  margin-top: clamp(24px, 4vw, 48px);
+}

@@ -1619,7 +1619,7 @@ const MainContent = () => {
 
                     <Route path="/packages" element={<div className="container mx-auto px-6 pt-32 pb-32"><SectionTitle title={language === 'bn' ? "প্যাকেজসমূহ" : "Packages"} /><PricingDetailed onNavigate={onNavigate} /></div>} />
                     <Route path="/contact" element={
-                        <div className="pt-20 pb-32 container mx-auto px-6">
+                        <div className="rq-contact-page pt-20 container mx-auto px-6">
                             <h1 className="sr-only">Contact RizQara Tech</h1>
                         <SEO
                                 title="Contact Us | RizQara Tech - Software & AI Solutions"
