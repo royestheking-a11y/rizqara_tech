@@ -1,0 +1,47 @@
+[
+  {
+    "path": "/international/usa",
+    "locale": "en-US",
+    "market": "United States",
+    "title": "Custom Software Development for US Businesses",
+    "description": "Work with RizQara Tech’s Bangladesh-based team to build booking websites, inventory systems, and workflow automation for US businesses.",
+    "planningTitle": "How we work with US teams",
+    "planning": [
+      "Share your time zone, existing tools, budget range, and target launch date. We’ll use that to agree on a first release.",
+      "Choose a review window in your local time. Use written updates or recorded demos when schedules don’t overlap.",
+      "Confirm reporting and integration requirements, acceptance checks, and who will manage accounts and source code after launch."
+    ],
+    "contact": "Discuss your US project",
+    "work": "View case studies"
+  },
+  {
+    "path": "/international/uae",
+    "locale": "en-AE",
+    "market": "United Arab Emirates",
+    "title": "Custom Software Development for UAE Businesses",
+    "description": "Work with RizQara Tech’s Bangladesh-based team on booking websites, inventory systems, and workflow automation for UAE businesses.",
+    "planningTitle": "How we work with UAE teams",
+    "planning": [
+      "Tell us which teams and customers will use the software. Flag Arabic and English content, right-to-left layouts, and AED display requirements early.",
+      "Agree on business-hour overlap for live demos and how your team will collect and approve feedback.",
+      "Before launch, confirm bilingual screen checks, hosting and account ownership, and the scope of ongoing support."
+    ],
+    "contact": "Discuss your UAE project",
+    "work": "View case studies"
+  },
+  {
+    "path": "/ar/international/uae",
+    "locale": "ar-AE",
+    "market": "الإمارات العربية المتحدة",
+    "title": "تطوير برمجيات مخصصة للشركات في الإمارات",
+    "description": "يعمل فريق RizQara Tech من بنغلاديش على تطوير مواقع الحجز وأنظمة المخزون وحلول أتمتة سير العمل للشركات في الإمارات.",
+    "planningTitle": "كيف نتعاون مع فرق العمل في الإمارات",
+    "planning": [
+      "أخبرنا بمن سيستخدم البرنامج داخل فريقك ومن عملائك. حدّد مبكرًا متطلبات المحتوى بالعربية والإنجليزية والتصميم من اليمين إلى اليسار وعرض الأسعار بالدرهم الإماراتي.",
+      "نتفق على أوقات مشتركة خلال ساعات العمل لتقديم العروض المباشرة، وعلى طريقة جمع الملاحظات واعتمادها.",
+      "قبل الإطلاق، نراجع الواجهات باللغتين ونتفق على ملكية حسابات الاستضافة ونطاق الدعم المستمر."
+    ],
+    "contact": "ناقش مشروعك في الإمارات",
+    "work": "اطّلع على دراسات الحالة"
+  }
+]

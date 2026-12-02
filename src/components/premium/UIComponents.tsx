@@ -1,3 +1,4 @@
+import { SEO } from '../SEO';
 import { trackGrowth } from '../../utils/growthAnalytics';
 import { useDialog } from '../../utils/useDialog';
 import { AssistantCharacter, StudioProcess } from '../studio/StudioDetails';
@@ -12,7 +13,7 @@ import {
     Rocket, Star, Crown,
     Layout, Monitor, Clock, ShieldCheck,
     Settings, Sliders, Play, User, Send, MapPin, Phone, Mail,
-    Loader, Activity, PlayCircle, MessageSquare,
+    Loader, PlayCircle, MessageSquare,
     Music, Pause, Volume2
 } from 'lucide-react';
 import { useData } from '../../context/DataContext';
@@ -341,7 +342,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="inline-block px-6 py-2 rounded-full border border-[#500000]/20 text-[#500000] uppercase tracking-wider mb-6"
+                    className="inline-block px-6 py-2 rounded-full border border-[#350b1d]/20 text-[#350b1d] uppercase tracking-wider mb-6"
                 >
                     {language === 'bn' ? 'আমাদের যাত্রা' : 'Our Journey'}
                 </motion.div>
@@ -349,7 +350,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
-                    className="text-3xl md:text-4xl font-black text-[#500000] mb-6 leading-tight"
+                    className="text-3xl md:text-4xl font-black text-[#350b1d] mb-6 leading-tight"
                 >
                     {language === 'bn' ? 'প্রবৃদ্ধির রোডম্যাপ' : 'Growth Roadmap'}
                 </motion.h1>
@@ -395,7 +396,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                             <motion.path
                                 key={`line-${i}`}
                                 d={`M ${x1} ${y1} Q ${midX} ${midY}, ${x2} ${y2}`}
-                                stroke="#500000"
+                                stroke="#350b1d"
                                 strokeWidth="0.5"
                                 fill="none"
                                 strokeDasharray="1 0.5"
@@ -436,7 +437,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                             <motion.path
                                 key={`line-${i}`}
                                 d={`M ${x1} ${y1} Q ${midX} ${midY}, ${x2} ${y2}`}
-                                stroke="#500000"
+                                stroke="#350b1d"
                                 strokeWidth="0.5"
                                 fill="none"
                                 strokeDasharray="1 0.5"
@@ -467,7 +468,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                 y1={y1}
                                 x2={x}
                                 y2={y2}
-                                stroke="#500000"
+                                stroke="#350b1d"
                                 strokeWidth="0.5"
                                 strokeDasharray="1 0.5"
                                 opacity="0.2"
@@ -492,22 +493,22 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                 viewport={{ once: true, margin: "-100px" }}
                                 transition={{ duration: 0.5, delay: i * 0.1 }}
                                 onClick={() => setActiveIdx(i)}
-                                className={`p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition-all duration-500 cursor-pointer group border relative ${isMaroon ? 'bg-gradient-to-br from-[#500000] to-[#3a0000] border-[#500000] ring-2 ring-[#500000]/20' : 'bg-white border-gray-200 hover:border-[#500000]/30 hover:shadow-2xl'}`}
+                                className={`p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition-all duration-500 cursor-pointer group border relative ${isMaroon ? 'rq-roadmap-dark border-[#350b1d]' : 'bg-white border-[#ead7e1] hover:border-[#a46681] hover:shadow-2xl'}`}
                             >
                                 {/* Year Badge */}
-                                <div className={`inline-block px-4 py-2 rounded-full mb-6 text-sm font-bold ${isMaroon ? 'bg-white/20 text-white' : 'bg-[#500000] text-white'}`}>
+                                <div className={`inline-block px-4 py-2 rounded-full mb-6 text-sm font-bold ${isMaroon ? 'bg-white/20 text-white' : 'bg-[#350b1d] text-white'}`}>
                                     {m.year}
                                 </div>
 
                                 {/* Icon */}
-                                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 ${isMaroon ? 'bg-white/10 text-white' : 'bg-gray-50 text-[#500000]'}`}>
+                                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 ${isMaroon ? 'bg-white/10 text-white' : 'bg-[#f8edf2] text-[#350b1d]'}`}>
                                     <m.icon size={32} />
                                 </div>
 
                                 {/* Stats */}
                                 {m.stat && (
                                     <div className="mb-6">
-                                        <div className={`text-5xl font-black mb-1 ${isMaroon ? 'text-white' : 'text-[#500000]'}`}>
+                                        <div className={`text-5xl font-black mb-1 ${isMaroon ? 'text-white' : 'text-[#350b1d]'}`}>
                                             {m.stat}
                                         </div>
                                         <div className={`text-sm uppercase tracking-wider ${isMaroon ? 'text-white/80' : 'text-gray-500'}`}>
@@ -539,7 +540,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                 )}
 
                                 {/* Hover Cue */}
-                                <div className={`flex items-center gap-2 mt-6 opacity-0 group-hover:opacity-100 transition-opacity text-sm ${isMaroon ? 'text-white' : 'text-[#500000]'}`}>
+                                <div className={`flex items-center gap-2 mt-6 opacity-0 group-hover:opacity-100 transition-opacity text-sm ${isMaroon ? 'text-white' : 'text-[#350b1d]'}`}>
                                     {language === 'bn' ? 'আরও পড়তে ক্লিক করুন' : 'Click to Read More'}
                                 </div>
                             </motion.div>
@@ -568,15 +569,17 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                             className="relative w-full max-w-4xl bg-white rounded-3xl md:rounded-[2.5rem] overflow-hidden shadow-2xl z-10 flex flex-col md:flex-row max-h-[90vh] md:max-h-[85vh]"
                         >
                             {/* Close Button */}
-                            <button aria-label="Close"
+                            <button
+                                type="button"
+                                aria-label={language === 'bn' ? 'বন্ধ করুন' : 'Close roadmap details'}
                                 onClick={() => setActiveIdx(null)}
-                                className="absolute top-4 right-4 md:top-6 md:right-6 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/90 backdrop-blur text-gray-900 md:text-white md:bg-white/20 flex items-center justify-center hover:bg-white hover:text-[#500000] transition-all shadow-lg"
+                                className="rq-roadmap-close"
                             >
                                 <X size={20} />
                             </button>
 
                             {/* Left: Visual Context */}
-                            <div className="w-full md:w-2/5 bg-gradient-to-br from-[#500000] to-[#3a0000] p-8 md:p-10 flex flex-col justify-between text-white relative overflow-hidden">
+                            <div className="w-full md:w-2/5 rq-roadmap-dark p-8 md:p-10 flex flex-col justify-between text-white relative overflow-hidden">
                                 <div className="absolute -bottom-20 -left-20 text-white/5">
                                     {React.createElement(milestones[activeIdx].icon, { size: 300 })}
                                 </div>
@@ -597,13 +600,13 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                     <div className="flex gap-3">
                                         <button aria-label="Previous"
                                             onClick={(e) => { e.stopPropagation(); setActiveIdx((prev) => prev !== null && prev > 0 ? prev - 1 : milestones.length - 1) }}
-                                            className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-[#500000] transition-all"
+                                            className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-[#350b1d] transition-all"
                                         >
                                             <ChevronLeft size={20} />
                                         </button>
                                         <button aria-label="Next"
                                             onClick={(e) => { e.stopPropagation(); setActiveIdx((prev) => prev !== null && prev < milestones.length - 1 ? prev + 1 : 0) }}
-                                            className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-[#500000] transition-all"
+                                            className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-[#350b1d] transition-all"
                                         >
                                             <ChevronRight size={20} />
                                         </button>
@@ -620,7 +623,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                     </p>
 
                                     <div className="mt-8 md:mt-12 pt-6 md:pt-8 border-t border-gray-100 flex items-center gap-4">
-                                        <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-50 flex items-center justify-center text-[#500000] shrink-0">
+                                        <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-50 flex items-center justify-center text-[#350b1d] shrink-0">
                                             <Users size={20} />
                                         </div>
                                         <div>
@@ -782,7 +785,7 @@ export const VideoModal = ({ video, onClose }: { video: any, onClose: () => void
             <div className="bg-white w-full max-w-6xl rounded-2xl md:rounded-3xl border border-gray-200 overflow-hidden flex flex-col md:flex-row h-[85vh] md:h-[80vh] shadow-2xl relative">
 
                 {/* Close Button (Universal) */}
-                <button aria-label="Close"
+                <button
                     onClick={onClose}
                     className="absolute top-3 right-3 z-[100] p-2 bg-white rounded-full text-gray-900 hover:bg-gray-100 hover:text-[#500000] transition-colors shadow-lg border border-gray-100"
                 >
@@ -994,213 +997,98 @@ export const TestimonialSlider = () => {
 };
 
 // --- 10. PREMIUM COMPARISON ---
-export const PremiumComparison = ({ onNavigate }: { onNavigate: (page: string, id?: string) => void }) => {
+const features = [
+    {
+        id: 'end-to-end', icon: Briefcase,
+        title: ['From idea to launch', 'ধারণা থেকে লঞ্চ'],
+        summary: ['Plan, design, and build your website or app with one team.', 'একটি দলের সঙ্গে ওয়েবসাইট বা অ্যাপের পরিকল্পনা, ডিজাইন ও নির্মাণ করুন।'],
+        points: [
+            ['Define the first release around your users, budget, and timeline.', 'ব্যবহারকারী, বাজেট ও সময় অনুযায়ী প্রথম সংস্করণের পরিধি ঠিক করুন।'],
+            ['Review the main screens and workflows before development.', 'উন্নয়নের আগে প্রধান স্ক্রিন ও কর্মপ্রবাহ পর্যালোচনা করুন।'],
+            ['Agree on what will be tested and handed over at launch.', 'লঞ্চের সময় কী পরীক্ষা ও হস্তান্তর করা হবে তা ঠিক করুন।'],
+        ],
+    },
+    {
+        id: 'performance', icon: Rocket,
+        title: ['Performance and security', 'পারফরম্যান্স ও নিরাপত্তা'],
+        summary: ['Set practical targets for speed, access, and reliability before launch.', 'লঞ্চের আগে গতি, প্রবেশাধিকার ও নির্ভরযোগ্যতার লক্ষ্য ঠিক করুন।'],
+        points: [
+            ['Identify pages and workflows where speed matters most.', 'যেসব পেজ ও কর্মপ্রবাহে গতি সবচেয়ে গুরুত্বপূর্ণ তা চিহ্নিত করুন।'],
+            ['Define user roles and who can access sensitive actions or records.', 'ব্যবহারকারীর ভূমিকা ও সংবেদনশীল তথ্যের প্রবেশাধিকার ঠিক করুন।'],
+            ['Include monitoring, backups, and recovery in the hosting plan where needed.', 'প্রয়োজন অনুযায়ী হোস্টিং পরিকল্পনায় পর্যবেক্ষণ, ব্যাকআপ ও পুনরুদ্ধার রাখুন।'],
+        ],
+    },
+    {
+        id: 'transparency', icon: Users,
+        title: ['Clear project communication', 'পরিষ্কার প্রকল্প যোগাযোগ'],
+        summary: ['Know what’s ready to review, what’s next, and who makes decisions.', 'কী পর্যালোচনার জন্য প্রস্তুত, পরের ধাপ কী এবং কে সিদ্ধান্ত নেবেন তা জানুন।'],
+        points: [
+            ['Choose a point of contact and agree on a review schedule.', 'যোগাযোগের দায়িত্বপ্রাপ্ত ব্যক্তি ও পর্যালোচনার সময়সূচি ঠিক করুন।'],
+            ['Review demos at milestones and keep feedback in one place.', 'মাইলফলকে ডেমো দেখুন এবং মতামত এক জায়গায় রাখুন।'],
+            ['Discuss changes to budget or timing before expanding the scope.', 'কাজের পরিধি বাড়ানোর আগে বাজেট বা সময়ের পরিবর্তন আলোচনা করুন।'],
+        ],
+    },
+    {
+        id: 'partnership', icon: Clock,
+        title: ['Support after launch', 'লঞ্চের পর সহায়তা'],
+        summary: ['Plan the handover and agree on the maintenance your software needs.', 'হস্তান্তরের পরিকল্পনা করুন এবং সফটওয়্যারের রক্ষণাবেক্ষণের প্রয়োজন ঠিক করুন।'],
+        points: [
+            ['Agree on access, documentation, and ownership before handover.', 'হস্তান্তরের আগে প্রবেশাধিকার, নথি ও মালিকানা ঠিক করুন।'],
+            ['Define how to report issues and what launch support includes.', 'সমস্যা জানানোর পদ্ধতি ও লঞ্চ সহায়তার পরিধি ঠিক করুন।'],
+            ['Prioritize future updates based on user feedback and business needs.', 'ব্যবহারকারীর মতামত ও ব্যবসার চাহিদা অনুযায়ী পরবর্তী আপডেট বাছাই করুন।'],
+        ],
+    },
+];
+
+export const PremiumComparison = () => {
     const { language } = useData();
-    const features = [
-        {
-            id: "end-to-end",
-            icon: Briefcase,
-            title: language === 'bn' ? 'এন্ড-টু-এন্ড ডিজিটাল পার্টনার' : "End-to-End Digital Partner",
-            desc: language === 'bn' ? 'শুধু ডেভেলপার নয় — একটি সম্পূর্ণ সমাধান দল। আমরা এক ছাদের নিচে সব কিছু পরিচালনা করি।' : "Not just developers — a full solution team. We handle everything under one roof.",
-            color: "from-blue-50 to-blue-100",
-            border: "group-hover:border-blue-200"
-        },
-        {
-            id: "performance",
-            icon: Rocket,
-            title: language === 'bn' ? 'পারফরম্যান্স, স্কেল এবং নিরাপত্তার জন্য তৈরি' : "Built for Performance, Scale & Security",
-            desc: language === 'bn' ? 'সিস্টেম যা আপনার ব্যবসার সাথে বাড়ে। দীর্ঘমেয়াদী রক্ষণাবেক্ষণের জন্য ইঞ্জিন করা।' : "Systems that grow with your business. Engineered for long-term maintainability.",
-            color: "from-amber-50 to-amber-100",
-            border: "group-hover:border-amber-200"
-        },
-        {
-            id: "transparency",
-            icon: Users,
-            title: language === 'bn' ? 'স্বচ্ছ প্রক্রিয়া এবং ডেডিকেটেড টিম' : "Transparent Process & Dedicated Team",
-            desc: language === 'bn' ? 'আপনি সবসময় জানেন কি হচ্ছে। পরিষ্কার টাইমলাইন, দৃশ্যমান অগ্রগতি, কোন চমক নেই।' : "You always know what’s happening. Clear timelines, visible progress, no surprises.",
-            color: "from-green-50 to-green-100",
-            border: "group-hover:border-green-200"
-        },
-        {
-            id: "partnership",
-            icon: Clock,
-            title: language === 'bn' ? 'দীর্ঘমেয়াদী অংশীদারিত্ব' : "Long-Term Partnership",
-            desc: language === 'bn' ? 'লঞ্চের পরেও আমরা থাকি। রক্ষণাবেক্ষণ, উন্নতি এবং প্রবৃদ্ধি সহায়তা।' : "We stay after launch. Maintenance, improvements, and growth support.",
-            color: "from-red-50 to-red-100",
-            border: "group-hover:border-red-200"
-        }
-    ];
+    const locale = language === 'bn' ? 1 : 0;
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
-            {/* Decorative Background Blur */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[#500000] opacity-[0.03] blur-[100px] -z-10 rounded-full pointer-events-none" />
-
-            {features.map((f) => (
-                <div role="button" tabIndex={0} onKeyDown={event => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.click(); } }}
-                    key={f.id}
-                    onClick={() => onNavigate('FeatureDetail', f.id)}
-                    data-rq-tilt className={`rq-feature-card group relative p-8 rounded-3xl bg-white border border-gray-200 overflow-hidden transition-all duration-500 hover:transform hover:-translate-y-2 hover:shadow-xl ${f.border} cursor-pointer shadow-sm`}
-                >
-
-                    {/* Hover Gradient Background */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${f.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-
-                    <div className="relative z-10">
-                        <div className="w-16 h-16 bg-white rounded-2xl border border-gray-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 shadow-sm">
-                            <f.icon size={32} className="text-[#500000]" />
-                        </div>
-
-                        <h3 className="text-2xl font-bold text-gray-900 mb-3 tracking-tight">{f.title}</h3>
-                        <p className="text-gray-500 leading-relaxed group-hover:text-gray-700 transition-colors">
-                            {f.desc}
-                        </p>
-                    </div>
-
-                    {/* Corner Accent */}
-                    <div className="absolute top-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-x-4 group-hover:translate-x-0">
-                    </div>
-                </div>
+        <div className="rq-feature-grid">
+            {features.map(feature => (
+                <Link key={feature.id} to={`/feature/${feature.id}`} className="rq-feature-link">
+                    <span className="rq-feature-icon"><feature.icon size={22} aria-hidden="true" /></span>
+                    <h3>{feature.title[locale]}</h3>
+                    <p>{feature.summary[locale]}</p>
+                    <span className="rq-feature-action">{locale ? 'বিস্তারিত দেখুন' : 'View details'}</span>
+                </Link>
             ))}
         </div>
     );
 };
 
-// --- 11. FEATURE DETAIL PAGE ---
-export const FeatureDetail = ({ id, onBack }: { id: string, onBack: () => void }) => {
+export const FeatureDetail = ({ id }: { id: string }) => {
     const { language } = useData();
-    const details: Record<string, any> = {
-        "end-to-end": {
-            title: language === 'bn' ? 'এন্ড-টু-এন্ড ডিজিটাল পার্টনার' : "End-to-End Digital Partner",
-            subtitle: language === 'bn' ? 'শুধুমাত্র ডেভেলপার নয় — একটি সম্পূর্ণ সমাধান দল।' : "Not just developers — a full solution team.",
-            description: language === 'bn' ? 'আমরা এক ছাদের নিচে সব কিছু পরিচালনা করি: UI/UX ডিজাইন, ওয়েবসাইট, ওয়েব অ্যাপস, PWA, সফটওয়্যার ডেভেলপমেন্ট, মোবাইল-রেসপন্সিভ সিস্টেম, ব্র্যান্ডিং, গ্রাফিক্স, SEO এবং ডিজিটাল মার্কেটিং। ক্লায়েন্টরা ভেন্ডরদের নিয়ে জাগল করে না — আমরা ধারণা থেকে লঞ্চ পর্যন্ত সম্পূর্ণ মালিকানা নিই।' : "We handle everything under one roof: UI/UX design, websites, web apps, PWA, software development, mobile-responsive systems, branding, graphics, SEO, and digital marketing. Clients don’t juggle vendors — we take full ownership from idea to launch.",
-            stats: [
-                { label: language === 'bn' ? 'সেবা' : "Services", value: language === 'bn' ? 'অল-ইন-ওয়ান' : "All-in-One" },
-                { label: language === 'bn' ? 'ভেন্ডর' : "Vendors", value: "1 (Us)" },
-                { label: language === 'bn' ? 'মালিকানা' : "Ownership", value: "100%" },
-                { label: language === 'bn' ? 'সাপোর্ট' : "Support", value: "24/7" }
-            ],
-            capabilities: [
-                "UI/UX Design & Branding",
-                "Web & Mobile Development",
-                "SEO & Digital Marketing",
-                "Cloud Infrastructure"
-            ],
-            image: "/End to end .jpg"
-        },
-        "performance": {
-            title: language === 'bn' ? 'পারফরম্যান্স, স্কেল এবং নিরাপত্তার জন্য তৈরি' : "Built for Performance, Scale & Security",
-            subtitle: language === 'bn' ? 'সিস্টেম যা আপনার ব্যবসার সাথে বাড়ে।' : "Systems that grow with your business.",
-            description: language === 'bn' ? 'প্রতিটি প্রকল্প আধুনিক, প্রমাণিত প্রযুক্তি এবং পরিষ্কার আর্কিটেকচার ব্যবহার করে ইঞ্জিন করা হয়। আমরা পারফরম্যান্স, স্কেলেবিলিটি, নিরাপত্তা এবং দীর্ঘমেয়াদী রক্ষণাবেক্ষণের উপর ফোকাস করি, যাতে আপনার ব্যবসা বাড়লে আপনার পণ্যটি ভেঙে না যায়।' : "Every project is engineered using modern, proven technologies and clean architecture. We focus on performance, scalability, security, and long-term maintainability, so your product doesn’t break when your business grows.",
-            stats: [
-                { label: "Uptime", value: "99.9%" },
-                { label: language === 'bn' ? 'নিরাপত্তা' : "Security", value: language === 'bn' ? 'এন্টারপ্রাইজ' : "Enterprise" },
-                { label: language === 'bn' ? 'স্কেলেবিলিটি' : "Scalability", value: language === 'bn' ? 'অসীম' : "Infinite" },
-                { label: "Tech Stack", value: "Modern" }
-            ],
-            capabilities: [
-                "Clean Architecture",
-                "Auto-Scaling Infrastructure",
-                "Advanced Security Protocols",
-                "Performance Optimization"
-            ],
-            image: "/build for performance.jpg"
-        },
-        "transparency": {
-            title: language === 'bn' ? 'স্বচ্ছ প্রক্রিয়া এবং ডেডিকেটেড টিম' : "Transparent Process & Dedicated Team",
-            subtitle: language === 'bn' ? 'আপনি সবসময় জানেন কি হচ্ছে।' : "You always know what’s happening.",
-            description: language === 'bn' ? 'ক্লায়েন্টরা ডিজাইনার, ডেভেলপার এবং প্রজেক্ট ম্যানেজারদের একটি ডেডিকেটেড টিমের সাথে কাজ করে। পরিষ্কার টাইমলাইন, দৃশ্যমান অগ্রগতি, সৎ যোগাযোগ এবং কাঠামোগত কর্মপ্রবাহ — কোন অনুমান নেই, কোন বিশৃঙ্খলা নেই, কোন চমক নেই।' : "Clients work with a dedicated team of designers, developers, and project managers. Clear timelines, visible progress, honest communication, and structured workflows — no guessing, no chaos, no surprises.",
-            stats: [
-                { label: language === 'bn' ? 'আপডেট' : "Updates", value: language === 'bn' ? 'সাপ্তাহিক' : "Weekly" },
-                { label: language === 'bn' ? 'যোগাযোগ' : "Communication", value: language === 'bn' ? 'সরাসরি' : "Direct" },
-                { label: "Project Mgmt", value: "Agile" },
-                { label: language === 'bn' ? 'দল' : "Team", value: language === 'bn' ? 'ডেডিকেটেড' : "Dedicated" }
-            ],
-            capabilities: [
-                "Regular Progress Reports",
-                "Direct Access to Team",
-                "Clear Timelines",
-                "No Hidden Costs"
-            ],
-            image: "https://res.cloudinary.com/dhutfywg2/image/upload/v1775457374/rizqara/why_choose_us/transparency_v2.png"
-        },
-        "partnership": {
-            title: language === 'bn' ? 'দীর্ঘমেয়াদী অংশীদারিত্ব, শুধুমাত্র ডেলিভারি নয়' : "Long-Term Partnership, Not Just Delivery",
-            subtitle: language === 'bn' ? 'লঞ্চের পরেও আমরা থাকি।' : "We stay after launch.",
-            description: language === 'bn' ? 'রিজকারা টেক রক্ষণাবেক্ষণ, উন্নতি, অপ্টিমাইজেশন এবং প্রবৃদ্ধি সহায়তার মাধ্যমে ডেলিভারির বাইরেও ক্লায়েন্টদের সমর্থন করে। আমরা সৎ পরামর্শ দিই, ব্যবসায়িক লক্ষ্যগুলিতে ফোকাস করি এবং এমন সম্পর্ক গড়ে তুলি যা স্থায়ী হয় — এককালীন প্রকল্প নয়।' : "RizQara Tech supports clients beyond delivery with maintenance, improvements, optimization, and growth support. We give honest advice, focus on business goals, and build relationships that last — not one-time projects.",
-            stats: [
-                { label: language === 'bn' ? 'সাপোর্ট' : "Support", value: language === 'bn' ? 'চলমান' : "Ongoing" },
-                { label: language === 'bn' ? 'পরামর্শ' : "Advice", value: language === 'bn' ? 'কৌশলগত' : "Strategic" },
-                { label: language === 'bn' ? 'লক্ষ্য ফোকাস' : "Goal Focus", value: language === 'bn' ? 'ব্যবসা' : "Business" },
-                { label: language === 'bn' ? 'সম্পর্ক' : "Relationship", value: language === 'bn' ? 'দীর্ঘমেয়াদী' : "Long-term" }
-            ],
-            capabilities: [
-                "Post-Launch Maintenance",
-                "Growth Strategy",
-                "Feature Enhancements",
-                "Business Consultation"
-            ],
-            image: "/longterm partner.jpg"
-        }
-    };
+    const locale = language === 'bn' ? 1 : 0;
+    const feature = features.find(item => item.id === id);
 
-    const data = details[id] || details["end-to-end"];
+    if (!feature) {
+        return <article className="rq-feature-detail">
+            <SEO title="Feature not found" description="This feature page could not be found." noIndex />
+            <h1>{locale ? 'পৃষ্ঠাটি পাওয়া যায়নি' : 'Feature not found'}</h1>
+            <Link to="/#why-choose-us">{locale ? 'ওভারভিউতে ফিরুন' : 'Back to overview'}</Link>
+        </article>;
+    }
 
     return (
-        <div className="container mx-auto px-6 py-24 min-h-screen">
-            <button onClick={onBack} className="flex items-center text-gray-500 hover:text-[#500000] mb-12 transition-colors group">
-                <div className="p-2 rounded-full bg-gray-100 group-hover:bg-gray-200 mr-4 transition-colors">
-                    <ArrowRight className="rotate-180" size={20} />
+        <article className="rq-feature-detail">
+            <SEO title={feature.title[0]} description={feature.summary[0]} canonical={`https://www.rizqara.tech/feature/${feature.id}`} />
+            <Link className="rq-feature-action" to="/#why-choose-us">{locale ? 'ওভারভিউতে ফিরুন' : 'Back to overview'}</Link>
+            <header>
+                <span className="rq-feature-icon"><feature.icon size={24} aria-hidden="true" /></span>
+                <h1>{feature.title[locale]}</h1>
+                <p>{feature.summary[locale]}</p>
+            </header>
+            <section aria-labelledby="feature-expectations">
+                <h2 id="feature-expectations">{locale ? 'কী নিয়ে আলোচনা হবে' : 'What we’ll plan with you'}</h2>
+                <ul>{feature.points.map(point => <li key={point[0]}>{point[locale]}</li>)}</ul>
+                <div className="rq-feature-detail-actions">
+                    <Link to="/contact">{locale ? 'প্রকল্প নিয়ে কথা বলুন' : 'Discuss your project'}</Link>
+                    <Link to="/case-studies">{locale ? 'কেস স্টাডি দেখুন' : 'View case studies'}</Link>
                 </div>
-                <span className="text-sm uppercase tracking-widest font-bold">{language === 'bn' ? 'ওভারভিউতে ফিরে যান' : 'Back to Overview'}</span>
-            </button>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
-                    <div className="inline-block px-4 py-1 rounded-full bg-[#500000]/10 border border-[#500000]/20 text-sm font-bold text-[#500000] mb-6 uppercase tracking-wider">
-                        {language === 'bn' ? 'প্রিমিয়াম সক্ষমতা' : 'Premium Capability'}
-                    </div>
-                    <h1 className="text-5xl md:text-7xl font-black text-gray-900 mb-6 leading-tight">{data.title}</h1>
-                    <h2 className="text-2xl text-gray-500 mb-8 font-light">{data.subtitle}</h2>
-                    <p className="text-lg text-gray-600 leading-relaxed mb-12 border-l-2 border-[#500000] pl-6">
-                        {data.description}
-                    </p>
-
-                    <div className="grid grid-cols-2 gap-6 mb-12">
-                        {data.stats.map((stat: any, i: number) => (
-                            <div key={i} className="p-4 bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
-                                <div className="text-3xl font-bold text-[#500000] mb-1">{stat.value}</div>
-                                <div className="text-xs text-gray-500 uppercase tracking-wider">{stat.label}</div>
-                            </div>
-                        ))}
-                    </div>
-
-                    <h3 className="text-xl font-bold text-gray-900 mb-6">{language === 'bn' ? 'মূল সক্ষমতা' : 'Core Capabilities'}</h3>
-                    <div className="space-y-4">
-                        {data.capabilities.map((cap: string, i: number) => (
-                            <div key={i} className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-100 hover:bg-white hover:shadow-sm transition-all cursor-default">
-                                <Check className="text-white bg-[#500000] rounded-full p-0.5" size={20} />
-                                <span className="text-gray-700 font-medium">{cap}</span>
-                            </div>
-                        ))}
-                    </div>
-                </motion.div>
-
-                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="relative h-full min-h-[600px] rounded-[3rem] overflow-hidden border border-gray-200 shadow-2xl group">
-                    <img src={data.image} alt={data.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-                    <div className="absolute bottom-0 left-0 p-12">
-                        <div className="w-20 h-20 bg-white/20 backdrop-blur-md rounded-2xl border border-white/30 flex items-center justify-center mb-6 shadow-lg">
-                            <Activity size={40} className="text-white" />
-                        </div>
-                        <p className="text-white/90 text-sm max-w-xs font-medium drop-shadow-md">
-                            {language === 'bn' ? `রিজকারা টেকের এন্টারপ্রাইজ সমাধানের সাথে ${data.title} এর পার্থক্য অনুভব করুন।` : `Experience the difference of ${data.title} with Rizqara Tech's enterprise solutions.`}
-                        </p>
-                    </div>
-                </motion.div>
-            </div>
-        </div>
+            </section>
+        </article>
     );
 };
 
@@ -1961,7 +1849,7 @@ export const RizqAIBot = () => {
                                     </span>
                                 </div>
                             </div>
-                            <button aria-label="Close"
+                            <button
                                 onClick={() => setIsOpen(false)}
                                 className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-400 hover:text-gray-900"
                             >
@@ -2400,7 +2288,7 @@ export const AboutHero = () => {
                         className="relative"
                     >
                         <div className="rq-about-brand" aria-label="RizQara Tech official brand">
-                            <img src="/images/brand/rizqara-official.png" alt="RizQara Tech official logo" width="1254" height="1254" />
+                            <img src="/images/brand/rizqara-about-burgundy.png" alt="RizQara Tech official logo" width="1254" height="1254" />
                             <div className="rq-about-brand-name">RIZQARA TECH<sup>™</sup></div>
                             <p>{language === 'bn' ? 'ভাবনা থেকে বাস্তবায়ন।' : 'From vision to possibility.'}</p>
                         </div>

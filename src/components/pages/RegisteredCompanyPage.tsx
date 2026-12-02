@@ -1,176 +1,114 @@
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { ShieldCheck, MapPin, Building2, Globe, FileText, CheckCircle2, Clock } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Globe, MapPin } from 'lucide-react';
 import { useData } from '../../context/DataContext';
+import { SEO } from '../SEO';
+import internationalPages from '../../../shared/international-pages.json';
+import '../../styles/company-information.css';
+
+const title = 'Company Information & International Delivery';
+const description = 'Meet RizQara Tech, a Bangladesh-based software team. Find our contact details and learn how we plan, build, and hand over software for local and international clients.';
+
+const markets = [
+    { code: 'GB', name: 'United Kingdom', nameBn: 'যুক্তরাজ্য', detail: 'Plan demos during UK mornings and confirm the recurring meeting time when UK clocks change.', detailBn: 'যুক্তরাজ্যের সকাল অনুযায়ী ডেমোর সময় ঠিক করুন এবং ঘড়ির সময় বদলালে নিয়মিত সভার সময় নিশ্চিত করুন।' },
+    { code: 'AU', name: 'Australia', nameBn: 'অস্ট্রেলিয়া', detail: 'Share your city and time zone so we can aim for your afternoon and schedule feedback before the next development cycle.', detailBn: 'আপনার শহর ও সময় অঞ্চল জানান, যাতে আপনার বিকেলে ডেমো এবং পরবর্তী উন্নয়ন ধাপের আগে মতামত নেওয়ার সময় ঠিক করা যায়।' },
+    { code: 'CA', name: 'Canada', nameBn: 'কানাডা', detail: 'Agree on a review slot in your local time and use written updates to track decisions between meetings.', detailBn: 'স্থানীয় সময়ে পর্যালোচনার একটি সময় ঠিক করুন এবং সভার মাঝে লিখিত আপডেটে সিদ্ধান্তগুলো রাখুন।' },
+    { code: 'AE', name: 'United Arab Emirates', nameBn: 'সংযুক্ত আরব আমিরাত', detail: 'Use the daytime overlap with Bangladesh for live reviews. Flag Arabic content or right-to-left layout requirements at kickoff.', detailBn: 'বাংলাদেশের সঙ্গে দিনের মিল থাকা সময়ে সরাসরি পর্যালোচনা করুন। আরবি কনটেন্ট বা ডান থেকে বামে লেআউটের প্রয়োজন শুরুতেই জানান।' },
+    { code: 'US', name: 'United States', nameBn: 'যুক্তরাষ্ট্র', detail: 'Share your time zone and preferred meeting window. Use written updates and recorded demos when live meetings are hard to schedule.', detailBn: 'আপনার সময় অঞ্চল ও পছন্দের সভার সময় জানান। সরাসরি সভার সময় মেলানো কঠিন হলে লিখিত আপডেট ও রেকর্ড করা ডেমো ব্যবহার করুন।' },
+];
+
+const deliverySteps = [
+    { title: 'Scope and kickoff', titleBn: 'কাজের পরিধি ও সূচনা', detail: 'Share your goals, current tools, target launch date, and budget range. Agree on deliverables, milestones, and who approves the work.', detailBn: 'লক্ষ্য, বর্তমান টুল, প্রকাশের সম্ভাব্য তারিখ এবং বাজেট জানান। কাজের ফলাফল, মাইলফলক এবং অনুমোদনের দায়িত্ব ঠিক করুন।' },
+    { title: 'Reviews and communication', titleBn: 'পর্যালোচনা ও যোগাযোগ', detail: 'Choose a regular demo time, a feedback channel, and a point of contact. Confirm how changes to scope and timing will be approved.', detailBn: 'ডেমোর নিয়মিত সময়, মতামতের মাধ্যম এবং যোগাযোগের দায়িত্বপ্রাপ্ত ব্যক্তি ঠিক করুন। কাজের পরিধি বা সময়ের পরিবর্তন কীভাবে অনুমোদন হবে তা নিশ্চিত করুন।' },
+    { title: 'Launch and handover', titleBn: 'প্রকাশ ও হস্তান্তর', detail: 'Agree on acceptance checks, account and source-code handover, documentation, and any post-launch support included in the project.', detailBn: 'গ্রহণযোগ্যতার পরীক্ষা, অ্যাকাউন্ট ও সোর্স কোড হস্তান্তর, ডকুমেন্টেশন এবং প্রকাশের পর অন্তর্ভুক্ত সহায়তা ঠিক করুন।' },
+];
 
 export const RegisteredCompanyPage = () => {
     const { language } = useData();
+    const bn = language === 'bn';
 
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
 
-    const registrations = [
-        {
-            country: 'Bangladesh',
-            country_bn: 'বাংলাদেশ',
-            status: 'Verified',
-            status_bn: 'যাচাইকৃত',
-            icon: <MapPin className="text-[#500000]" size={24} />,
-            color: 'bg-green-50 border-green-200 text-green-700',
-            shield: <ShieldCheck size={20} className="text-green-600" />,
-            details: 'Primary Headquarters & Operations Center',
-            details_bn: 'প্রধান সদর দপ্তর এবং অপারেশন কেন্দ্র'
-        },
-        {
-            country: 'United Kingdom',
-            country_bn: 'যুক্তরাজ্য',
-            status: 'Verified',
-            status_bn: 'যাচাইকৃত',
-            icon: <Building2 className="text-[#500000]" size={24} />,
-            color: 'bg-green-50 border-green-200 text-green-700',
-            shield: <ShieldCheck size={20} className="text-green-600" />,
-            details: 'European Regional Office & Registration',
-            details_bn: 'ইউরোপীয় আঞ্চলিক অফিস এবং নিবন্ধন'
-        },
-        {
-            country: 'Australia',
-            country_bn: 'অস্ট্রেলিয়া',
-            status: 'Verified',
-            status_bn: 'যাচাইকৃত',
-            icon: <Globe className="text-[#500000]" size={24} />,
-            color: 'bg-green-50 border-green-200 text-green-700',
-            shield: <ShieldCheck size={20} className="text-green-600" />,
-            details: 'Oceania Regional Operations',
-            details_bn: 'ওশেনিয়া আঞ্চলিক অপারেশন'
-        },
-        {
-            country: 'Canada',
-            country_bn: 'কানাডা',
-            status: 'Verified',
-            status_bn: 'যাচাইকৃত',
-            icon: <FileText className="text-[#500000]" size={24} />,
-            color: 'bg-green-50 border-green-200 text-green-700',
-            shield: <ShieldCheck size={20} className="text-green-600" />,
-            details: 'North American Regional Registration',
-            details_bn: 'উত্তর আমেরিকান আঞ্চলিক নিবন্ধন'
-        }
-    ];
-
     return (
-        <div className="min-h-screen bg-slate-50 pt-32 pb-24">
-            <div className="container mx-auto px-6 max-w-5xl">
-                
-                {/* Header */}
-                <div className="text-center mb-16">
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="inline-flex items-center gap-2 bg-[#500000]/10 text-[#500000] px-4 py-2 rounded-full font-bold text-sm mb-6 border border-[#500000]/20"
-                    >
-                        <ShieldCheck size={18} />
-                        {language === 'bn' ? 'অফিসিয়ালি যাচাইকৃত' : 'Officially Verified'}
-                    </motion.div>
-                    
-                    <motion.h1 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.1 }}
-                        className="text-4xl md:text-5xl font-black text-gray-900 mb-6 tracking-tight"
-                    >
-                        {language === 'bn' ? 'Rizqara Tech ' : 'Rizqara Tech '}
-                        <span className="text-[#500000]">
-                            {language === 'bn' ? 'নিবন্ধিত কোম্পানি' : 'Registered Company'}
-                        </span>
-                    </motion.h1>
-                    
-                    <motion.p 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed"
-                    >
-                        {language === 'bn' 
-                            ? 'আমরা একটি বিশ্বব্যাপী স্বীকৃত এবং আইনগতভাবে নিবন্ধিত সফটওয়্যার ডেভেলপমেন্ট কোম্পানি। আমরা কঠোর আন্তর্জাতিক কমপ্লায়েন্স এবং মান বজায় রেখে বিশ্বের বিভিন্ন দেশে আইনিভাবে কাজ করে থাকি।' 
-                            : 'We are a globally recognized and legally registered software development agency. We operate legally across multiple jurisdictions worldwide, ensuring strict compliance, security, and trust for our enterprise clients.'}
-                    </motion.p>
+        <article className="rq-company-info">
+            <SEO title={title} description={description} canonical="https://www.rizqara.tech/registered-company" />
+            <header className="rq-company-hero">
+                <div>
+                    <p className="rq-company-label">{bn ? 'কোম্পানির তথ্য' : 'Company information'}</p>
+                    <h1>{bn ? 'RizQara Tech সম্পর্কে' : 'About RizQara Tech'}</h1>
+                    <p>{bn
+                        ? 'আমরা বাংলাদেশ থেকে স্থানীয় ও আন্তর্জাতিক ব্যবসার জন্য ওয়েবসাইট, মোবাইল অ্যাপ এবং কাস্টম সফটওয়্যার তৈরি করি।'
+                        : 'We build websites, mobile apps, and custom business software from Bangladesh for local and international teams.'}</p>
+                    <Link className="rq-company-button" to="/contact">{bn ? 'প্রকল্প নিয়ে কথা বলুন' : 'Discuss your project'}</Link>
                 </div>
+                <aside className="rq-company-facts">
+                    <MapPin size={24} aria-hidden="true" />
+                    <h2>{bn ? 'বাংলাদেশ' : 'Based in Bangladesh'}</h2>
+                    <p>{bn ? 'ঢাকা ও বরিশাল · বাংলাদেশ সময় (UTC+6)' : 'Dhaka and Barisal · Bangladesh time (UTC+6)'}</p>
+                    <a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a>
+                    <a href="tel:+8801343042761">+880 1343-042761</a>
+                </aside>
+            </header>
 
-                {/* Registration Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-                    {registrations.map((reg, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.3 + (index * 0.1) }}
-                            className="bg-white rounded-3xl p-8 shadow-xl shadow-black/5 border border-gray-100 flex items-start gap-6 hover:-translate-y-1 transition-transform"
-                        >
-                            <div className="w-16 h-16 rounded-2xl bg-slate-50 border border-gray-100 flex items-center justify-center shrink-0">
-                                {reg.icon}
-                            </div>
-                            <div className="flex-1">
-                                <div className="flex items-center justify-between mb-2">
-                                    <h3 className="text-xl font-bold text-gray-900">
-                                        {language === 'bn' ? reg.country_bn : reg.country}
-                                    </h3>
-                                    <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-bold uppercase tracking-wider ${reg.color}`}>
-                                        {reg.shield}
-                                        {language === 'bn' ? reg.status_bn : reg.status}
-                                    </div>
-                                </div>
-                                <p className="text-gray-500 text-sm">
-                                    {language === 'bn' ? reg.details_bn : reg.details}
-                                </p>
-                                
-                                <div className="mt-4 pt-4 border-t border-gray-50 flex items-center gap-2 text-xs text-gray-400 font-medium">
-                                    <CheckCircle2 size={14} className="text-green-500" />
-                                    {language === 'bn' ? 'আইনগতভাবে সক্রিয়' : 'Legally Active & Compliant'}
-                                </div>
-                            </div>
-                        </motion.div>
+            <section className="rq-company-section" aria-labelledby="company-markets">
+                <h2 id="company-markets">{bn ? 'আন্তর্জাতিক প্রকল্পে সহযোগিতা' : 'Working together across time zones'}</h2>
+                <p>{bn ? 'দূরবর্তী প্রকল্পে কাজের পরিধি, ডেমোর সময় এবং হস্তান্তরের পরিকল্পনা শুরুতেই ঠিক করুন।' : 'For remote projects, we agree on scope, review times, and handover requirements before work begins.'}</p>
+                <div className="rq-company-markets">
+                    {markets.map(market => (
+                        <article key={market.code}>
+                            <Globe size={20} aria-hidden="true" />
+                            <h3>{bn ? market.nameBn : market.name}</h3>
+                            <p>{bn ? market.detailBn : market.detail}</p>
+                            {internationalPages.filter(page => page.locale === (market.code === 'US' ? 'en-US' : market.code === 'AE' ? 'en-AE' : '')).map(page => (
+                                <Link className="rq-feature-action" key={page.path} to={page.path}>
+                                    {bn ? 'প্রকল্পের পরিকল্পনা দেখুন' : 'View regional project guide'}
+                                </Link>
+                            ))}
+                        </article>
                     ))}
                 </div>
+            </section>
 
-                {/* Processing Section */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.7 }}
-                    className="bg-gradient-to-br from-gray-900 to-black rounded-3xl p-8 md:p-10 relative overflow-hidden shadow-2xl"
-                >
-                    <div className="absolute top-0 right-0 p-32 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-                    
-                    <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
-                        <div className="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center shrink-0 backdrop-blur-md border border-white/20">
-                            <Clock size={32} className="text-white" />
-                        </div>
-                        
-                        <div className="flex-1">
-                            <h3 className="text-2xl font-bold text-white mb-2">
-                                {language === 'bn' ? 'বিশ্বব্যাপী প্রক্রিয়াকরণ চলমান' : 'Global Expansion Processing'}
-                            </h3>
-                            <p className="text-white/70 text-lg">
-                                {language === 'bn' 
-                                    ? 'আমরা অন্যান্য দেশেও আমাদের আইনি সত্তা নিবন্ধনের প্রক্রিয়ায় আছি যাতে বিশ্বব্যাপী আমাদের গ্রাহকদের আরও ভালোভাবে সেবা দিতে পারি।' 
-                                    : 'We are actively in the processing stages for official registration in several other countries worldwide to better serve our global clientele.'}
-                            </p>
-                        </div>
-                    </div>
-                </motion.div>
+            <section className="rq-company-section" aria-labelledby="company-delivery">
+                <h2 id="company-delivery">{bn ? 'প্রকল্প কীভাবে এগোয়' : 'How we deliver a remote project'}</h2>
+                <ol className="rq-company-delivery">
+                    {deliverySteps.map(step => (
+                        <li key={step.title}>
+                            <h3>{bn ? step.titleBn : step.title}</h3>
+                            <p>{bn ? step.detailBn : step.detail}</p>
+                        </li>
+                    ))}
+                </ol>
+            </section>
 
-                {/* Trust Footer */}
-                <motion.div 
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.9 }}
-                    className="mt-16 text-center text-gray-400 text-sm flex items-center justify-center gap-2"
-                >
-                    <ShieldCheck size={16} />
-                    {language === 'bn' ? 'আপনার ডিজিটাল অংশীদার, যাচাইকৃত এবং বিশ্বস্ত।' : 'Your digital partner, verified and trusted globally.'}
-                </motion.div>
+            <section className="rq-company-letter" aria-labelledby="company-letter-title">
+                <div>
+                    <p className="rq-company-label">{bn ? 'প্রকাশক: RizQara Tech' : 'Issued by RizQara Tech'}</p>
+                    <h2 id="company-letter-title">{bn ? 'কোম্পানি পরিচয়পত্র' : 'Company Identity Letter'}</h2>
+                    <p>{bn ? 'সংশ্লিষ্ট সকলের অবগতির জন্য,' : 'To whom it may concern,'}</p>
+                    <p>{bn
+                        ? 'RizQara Tech বাংলাদেশভিত্তিক একটি সফটওয়্যার দল। আমরা স্থানীয় ও আন্তর্জাতিক প্রতিষ্ঠানের জন্য ওয়েবসাইট, মোবাইল অ্যাপ এবং কাস্টম সফটওয়্যার তৈরি করি।'
+                        : 'RizQara Tech confirms that it operates as a Bangladesh-based software team providing website development, mobile applications, and custom business software for local and international clients.'}</p>
+                    <p>{bn
+                        ? 'কোম্পানির পরিচয় যাচাই বা নিবন্ধন নথির অনুরোধের জন্য আমাদের সঙ্গে যোগাযোগ করুন।'
+                        : 'For independent verification or supplier onboarding, contact us to request the applicable registration documents.'}</p>
+                    <p className="rq-company-letter-signoff">{bn ? 'RizQara Tech-এর পক্ষ থেকে' : 'For RizQara Tech'}</p>
+                </div>
+                <img src="/images/brand/rizqara-company-seal.png" width={1254} height={1254} loading="lazy" alt={bn ? 'RizQara Tech-এর কোম্পানি সিল' : 'RizQara Tech company seal'} />
+            </section>
 
-            </div>
-        </div>
+            <section className="rq-company-verification" aria-labelledby="company-documents">
+                <div>
+                    <h2 id="company-documents">{bn ? 'কোম্পানির নথি ও সরবরাহকারী যাচাই' : 'Company documents and vendor checks'}</h2>
+                    <p>{bn ? 'চুক্তি বা সরবরাহকারী যাচাইয়ের জন্য প্রয়োজনীয় নথির তালিকা আমাদের পাঠান।' : 'Send us the list of documents your procurement team needs for contracting or supplier onboarding.'}</p>
+                </div>
+                <div>
+                    <Link to="/contact">{bn ? 'নথি সম্পর্কে জিজ্ঞাসা করুন' : 'Ask about company documents'}</Link>
+                    <Link to="/case-studies">{bn ? 'কেস স্টাডি দেখুন' : 'View case studies'}</Link>
+                </div>
+            </section>
+        </article>
     );
 };

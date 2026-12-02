@@ -487,7 +487,11 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [promotion, setPromotion] = useState<Promotion>(INITIAL_PROMOTION);
   const [notices, setNotices] = useState<Notice[]>(INITIAL_NOTICES);
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>(() => {
+    const savedLanguage = window.localStorage.getItem('rizqara_language');
+    if (savedLanguage === 'en' || savedLanguage === 'bn') return savedLanguage;
+    return navigator.language.toLowerCase().split('-')[0] === 'bn' ? 'bn' : 'en';
+  });
   const [loading, setLoading] = useState(true);
 
   const [secondaryLoading, setSecondaryLoading] = useState(false);
@@ -555,10 +559,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
   const commit = (key: string, items: any[]) => { snapshots.current[key] = items; setters[key]?.(items); };
   const retryLoad = () => setLoadAttempt(value => value + 1);
-  useEffect(() => {
-    const storedLang = localStorage.getItem('rizqara_language');
-    if (storedLang === 'bn' || storedLang === 'en') setLanguage(storedLang);
-  }, []);
   useEffect(() => {
     localStorage.setItem('rizqara_language', language);
     document.documentElement.lang = language;

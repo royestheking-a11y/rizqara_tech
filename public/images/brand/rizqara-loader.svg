@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 135 805 900">
+  <style>
+    .outer { animation: outer-in 550ms cubic-bezier(.2,.7,.2,1) both; }
+    .inner { animation: inner-in 520ms 130ms cubic-bezier(.2,.7,.2,1) both; }
+    .pixel { transform-box: fill-box; transform-origin: center; animation: pixel-in 270ms cubic-bezier(.2,.7,.2,1) both; }
+    .one { animation-delay: 490ms; }
+    .two { animation-delay: 570ms; }
+    .three { animation-delay: 650ms; }
+    @keyframes outer-in {
+      from { opacity: 0; transform: translate(-155px, 70px); }
+      to { opacity: 1; transform: translate(0); }
+    }
+    @keyframes inner-in {
+      from { opacity: 0; transform: translate(155px, -70px); }
+      to { opacity: 1; transform: translate(0); }
+    }
+    @keyframes pixel-in {
+      from { opacity: 0; transform: scale(.35); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .outer, .inner, .pixel { animation: none; }
+    }
+  </style>
+  <g fill="#fff">
+    <path class="outer" d="M249 359 573 164 801 299V421L574 292 359 423V691L732 915 625 979 249 756Z"/>
+    <path class="inner" fill-rule="evenodd" d="M505 506 692 393 993 575V775L890 836 990 897V1008H950L505 732ZM615 564V668L801 782 886 732V636L691 518Z"/>
+    <path class="pixel one" d="M868 334H913V382H868Z"/>
+    <path class="pixel two" d="M932 254H993V317H932Z"/>
+    <path class="pixel three" d="M932 390H993V453H932Z"/>
+  </g>
+</svg>

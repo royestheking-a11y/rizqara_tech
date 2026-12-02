@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
@@ -39,7 +40,7 @@ const projectCardCopy = new Map([
   }],
 ]);
 
-export function ProjectShowcase({ preview = false }: { preview?: boolean }) {
+export function ProjectShowcase({ preview = false, intro }: { preview?: boolean; intro?: ReactNode }) {
   const { projects, language } = useData();
   const bn = language === 'bn';
   const [params] = useSearchParams();
@@ -63,6 +64,7 @@ export function ProjectShowcase({ preview = false }: { preview?: boolean }) {
 
   return (
     <section className={`rq-work rq-portfolio ${preview ? 'rq-work-preview' : 'rq-work-page'} container mx-auto px-6`}>
+      {intro && <div className="rq-work-intro">{intro}</div>}
       <header className="rq-work-heading">
         <div>
           <Heading>{bn ? 'নির্বাচিত প্রজেক্ট' : 'Selected projects'}</Heading>
@@ -90,7 +92,7 @@ export function ProjectShowcase({ preview = false }: { preview?: boolean }) {
           </div>
           <label className="rq-work-search">
             <Search size={17} aria-hidden="true" />
-            <input aria-label={bn ? 'প্রজেক্ট খুঁজুন' : 'Search projects'} placeholder={bn ? 'প্রজেক্ট খুঁজুন' : 'Search projects'}
+            <input type="search" aria-label={bn ? 'প্রজেক্ট খুঁজুন' : 'Search projects'} placeholder={bn ? 'প্রজেক্ট খুঁজুন' : 'Search projects'}
               value={query} onChange={event => { setQuery(event.target.value); setLimit(12); }} />
           </label>
         </div>

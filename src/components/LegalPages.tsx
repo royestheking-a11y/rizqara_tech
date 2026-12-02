@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useData } from '../context/DataContext';
 import { SEO } from './SEO';
 import { Download } from 'lucide-react';
+import '../styles/legal-pages.css';
 
 export const PrivacyPolicy = () => {
   const { language } = useData();
@@ -11,14 +12,14 @@ export const PrivacyPolicy = () => {
   }, []);
 
   return (
-    <div className="pt-32 pb-24 min-h-screen bg-gray-50">
+    <div className="rq-legal-page">
       <SEO 
         title={language === 'bn' ? 'গোপনীয়তা নীতি | RizQara Tech - সফটওয়্যার কোম্পানি' : 'Privacy Policy | RizQara Tech - Premium Software Company'}
         description={language === 'bn' ? 'রিজকারা টেকের গোপনীয়তা নীতি। আমরা কীভাবে আপনার ডেটা রক্ষা করি এবং আমাদের সফটওয়্যার পরিষেবাগুলিতে আপনার গোপনীয়তা নিশ্চিত করি তা জানুন।' : 'Privacy Policy of Rizqara Tech. Learn how we protect your data and ensure privacy across our custom software and AI development services.'}
         canonical="https://www.rizqara.tech/privacy-policy"
       />
-      <div className="container mx-auto px-6 max-w-4xl">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+      <div className="rq-legal-inner">
+        <div className="rq-legal-header">
           <div>
             <h1 className="text-4xl font-black text-[#500000] mb-4">{language === 'bn' ? 'গোপনীয়তা নীতি' : 'Privacy Policy'}</h1>
             <p className="text-gray-500">{language === 'bn' ? 'সর্বশেষ আপডেট: ৪ জানুয়ারী, ২০২৬' : 'Last Updated: January 4, 2026'}</p>
@@ -26,14 +27,14 @@ export const PrivacyPolicy = () => {
           <a 
             href="/rizqara_privacy_policy.pdf" 
             download 
-            className="flex items-center gap-2 bg-white border border-gray-200 px-6 py-3 rounded-2xl text-[#500000] font-bold hover:bg-gray-50 transition-all shadow-sm group"
+            className="rq-legal-download"
           >
             <Download size={18} className="group-hover:scale-110 transition-transform" />
             {language === 'bn' ? 'পিডিএফ ডাউনলোড করুন' : 'Download PDF'}
           </a>
         </div>
 
-        <div className="bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100 space-y-8">
+        <div className="rq-legal-body">
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-4">{language === 'bn' ? '১. ভূমিকা' : '1. Introduction'}</h2>
             <p className="text-gray-600 leading-relaxed">
@@ -122,14 +123,14 @@ export const TermsOfService = () => {
   }, []);
 
   return (
-    <div className="pt-32 pb-24 min-h-screen bg-gray-50">
+    <div className="rq-legal-page">
       <SEO 
         title={language === 'bn' ? 'সেবার শর্তাবলী | RizQara Tech - সেরা সফটওয়্যার কোম্পানি' : 'Terms of Service | RizQara Tech - Best Software Company'}
         description={language === 'bn' ? 'রিজকারা টেকের সেবার শর্তাবলী। আমাদের পেশাদার সফটওয়্যার ডেভেলপমেন্ট এবং এআই সমাধান ব্যবহারের নিয়মাবলী জানুন।' : 'Terms of Service for Rizqara Tech. Guidelines for using our professional software development, AI solutions, and digital consulting services.'}
         canonical="https://www.rizqara.tech/terms-of-service"
       />
-      <div className="container mx-auto px-6 max-w-4xl">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+      <div className="rq-legal-inner">
+        <div className="rq-legal-header">
           <div>
             <h1 className="text-4xl font-black text-[#500000] mb-4">{language === 'bn' ? 'সেবার শর্তাবলী' : 'Terms of Service'}</h1>
             <p className="text-gray-500">{language === 'bn' ? 'সর্বশেষ আপডেট: ৪ জানুয়ারী, ২০২৬' : 'Last Updated: January 4, 2026'}</p>
@@ -137,14 +138,14 @@ export const TermsOfService = () => {
           <a 
             href="/rizqara_terms_of_service.pdf" 
             download 
-            className="flex items-center gap-2 bg-white border border-gray-200 px-6 py-3 rounded-2xl text-[#500000] font-bold hover:bg-gray-50 transition-all shadow-sm group"
+            className="rq-legal-download"
           >
             <Download size={18} className="group-hover:scale-110 transition-transform" />
             {language === 'bn' ? 'পিডিএফ ডাউনলোড করুন' : 'Download PDF'}
           </a>
         </div>
 
-        <div className="bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100 space-y-8">
+        <div className="rq-legal-body">
           <section>
             <h2 className="text-xl font-bold text-gray-900 mb-4">{language === 'bn' ? '১. শর্তাবলী গ্রহণ' : '1. Acceptance of Terms'}</h2>
             <p className="text-gray-600 leading-relaxed">
@@ -210,7 +211,7 @@ export const TermsOfService = () => {
               <a 
                 href="/rizqara_refund_policy.pdf" 
                 download 
-                className="flex items-center gap-2 bg-[#500000]/5 px-4 py-2 rounded-xl text-[#500000] font-bold hover:bg-[#500000]/10 transition-all text-sm group"
+                className="rq-legal-download"
               >
                 <Download size={16} className="group-hover:scale-110 transition-transform" />
                 {language === 'bn' ? 'ফেরত নীতি ডাউনলোড করুন' : 'Download Refund Policy'}

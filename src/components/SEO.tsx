@@ -11,6 +11,7 @@ type SEOProps = {
     type?: string;
     schema?: object;
     noIndex?: boolean;
+    alternates?: { lang: string; href: string }[];
 };
 
 export const SEO: React.FC<SEOProps> = ({
@@ -21,7 +22,8 @@ export const SEO: React.FC<SEOProps> = ({
     image = 'https://www.rizqara.tech/og-image.png',
     type = 'website',
     schema,
-    noIndex = false
+    noIndex = false,
+    alternates = []
 }) => {
     const fullTitle = title.includes('|') ? title : `${title} | RizQara Tech`; // Auto-append brand if missing
     
@@ -50,6 +52,8 @@ export const SEO: React.FC<SEOProps> = ({
             <meta name="description" content={description} />
             {keywords && <meta name="keywords" content={keywords} />}
             {canonical && <link rel="canonical" href={canonical} />}
+
+            {alternates.map(({ lang, href }) => <link key={lang} rel="alternate" hrefLang={lang} href={href} />)}
 
             {/* Open Graph / Facebook */}
             <meta property="og:type" content={type} />

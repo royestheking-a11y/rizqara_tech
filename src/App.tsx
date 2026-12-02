@@ -1,3 +1,5 @@
+import internationalPages from '../shared/international-pages.json';
+import { InternationalPage } from './components/pages/InternationalPage';
 import { HotPlateWalkthrough } from './components/case-studies/HotPlateWalkthrough';
 import { InstagramUpdates } from './components/editorial/InstagramUpdates';
 import restaurant from '../shared/restaurant-service.json';
@@ -76,15 +78,15 @@ import { getSlug, matchesContent } from './utils/content';
 export { getSlug } from './utils/content';
 
 const paymentMethods = [
-    { name: 'Visa', src: 'https://res.cloudinary.com/dhutfywg2/image/upload/v1773642634/rizqaratech/payment_methods/Visa-Logo.png', className: 'p-1' },
-    { name: 'Mastercard', src: 'https://res.cloudinary.com/dhutfywg2/image/upload/v1773642636/rizqaratech/payment_methods/mastercard-featured-image-1080x628.jpg', className: 'p-1' },
-    { name: 'Amex', src: 'https://res.cloudinary.com/dhutfywg2/image/upload/v1773642635/rizqaratech/payment_methods/amex.jpg', className: 'p-1' },
-    { name: 'Payoneer', src: 'https://res.cloudinary.com/dhutfywg2/image/upload/v1773642638/rizqaratech/payment_methods/payoneer-logo-payoneer-icon-transparent-free-png.webp', className: 'p-1' },
-    { name: 'Google Pay', src: 'https://res.cloudinary.com/dhutfywg2/image/upload/v1773642631/rizqaratech/payment_methods/GooglePayLogo.width-500.format-webp.webp', className: 'p-1' },
-    { name: 'Redot Pay', src: 'https://res.cloudinary.com/dhutfywg2/image/upload/v1773642639/rizqaratech/payment_methods/redot_pay.png', className: 'p-1' },
-    { name: 'Bkash', src: 'https://res.cloudinary.com/dhutfywg2/image/upload/v1773642630/rizqaratech/payment_methods/Bkash.jpg', className: 'p-1.5 object-contain' },
-    { name: 'Nagad', src: 'https://res.cloudinary.com/dhutfywg2/image/upload/v1773642632/rizqaratech/payment_methods/Nagad.jpg', className: 'p-3 object-contain' },
-    { name: 'Rocket', src: 'https://res.cloudinary.com/dhutfywg2/image/upload/v1773642633/rizqaratech/payment_methods/Rocket.png', className: 'object-cover w-full h-full' },
+    { name: 'Visa', logo: 'visa.webp' },
+    { name: 'Mastercard', logo: 'mastercard.svg' },
+    { name: 'American Express', logo: 'amex.svg' },
+    { name: 'Payoneer', logo: 'payoneer.svg' },
+    { name: 'Google Pay', logo: 'google-pay.webp' },
+    { name: 'RedotPay', logo: 'redotpay.svg' },
+    { name: 'bKash', logo: 'bkash.webp' },
+    { name: 'Nagad', logo: 'nagad.webp' },
+    { name: 'Rocket', logo: 'rocket.webp' },
 ];
 
 // --- Premium UI Components (Internal) ---
@@ -851,7 +853,18 @@ const Navbar = () => {
 
     return (
         <>
-            <nav aria-label="Main navigation" className="rq-navigation fixed inset-x-0 top-0 z-50">
+            <header className="rq-site-header">
+                <div className="rq-announcement">
+                    <div className="rq-announcement-inner">
+                        {Date.now() < Date.parse('2026-12-13T00:00:00+06:00') && (
+                            <Link to="/contact" className="rq-announcement-offer">
+                                <span>12:12</span> {language === 'bn' ? '১২ ডিসেম্বর ১০% ছাড়' : '10% off on December 12'}
+                            </Link>
+                        )}
+                        <GoogleTranslate />
+                    </div>
+                </div>
+            <nav aria-label="Main navigation" className="rq-navigation">
             <div className="rq-nav-inner container mx-auto px-6 flex justify-between items-center">
                 <Link to="/" className="rq-brand text-2xl font-black tracking-tighter cursor-pointer flex items-center gap-2 text-[#500000]">
                     <span>RIZQARA TECH</span>
@@ -887,6 +900,7 @@ const Navbar = () => {
                 </div>
             </div>
             </nav>
+            </header>
 
             <AnimatePresence>
                 {mobileMenuOpen && <motion.div className="rq-mobile-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={() => setMobileMenuOpen(false)}>
@@ -997,30 +1011,13 @@ const Footer = () => {
                                 <Shield size={14} />
                                 {language === 'bn' ? "নিরাপদ পেমেন্ট পদ্ধতি" : "Secure Payment Methods"}
                             </h4>
-                            <div className="flex flex-wrap gap-3 max-w-xs">
-                                {paymentMethods.map((method: any, i) => (
-                                    <div
-                                        key={i}
-                                        className="h-10 w-16 bg-white border border-gray-200 rounded-lg flex items-center justify-center hover:border-[#500000]/40 hover:shadow-md transition-all shadow-sm overflow-hidden p-1.5"
-                                    >
-                                        <img
-                                            src={method.src}
-                                            alt={method.name}
-                                            className={`max-h-full max-w-full ${method.className || 'object-contain'}`}
-                                        />
-                                    </div>
+                            <ul className="rq-payment-marks" role="list">
+                                {paymentMethods.map(({ name, logo }) => (
+                                    <li key={logo}>
+                                        <img src={`/images/payments/${logo}`} alt={name} loading="lazy" decoding="async" />
+                                    </li>
                                 ))}
-                            </div>
-
-                            <div className="mt-6">
-                                <h4 className="text-xs font-black text-[#500000] uppercase tracking-widest mb-2 flex items-center gap-2">
-                                    <Globe size={14} />
-                                    {language === 'bn' ? "ভাষা নির্বাচন করুন" : "Select Language"}
-                                </h4>
-                                <div className="inline-flex">
-                                    <GoogleTranslate />
-                                </div>
-                            </div>
+                            </ul>
                         </div>
                     </div>
 
@@ -1124,10 +1121,22 @@ const Footer = () => {
                     </div>
                 </div>
 
-                        <div className="rq-footer-recognition flex flex-wrap gap-4">
-                            <Link to="/registered-company" className="underline">{language === 'bn' ? 'কোম্পানির তথ্য' : 'Company information'}</Link>
-                            <a href="https://clutch.co/profile/rizqara-tech" target="_blank" rel="noopener noreferrer" className="underline">Clutch profile</a>
-                        </div>
+                <div className="rq-footer-recognition">
+                    <Link to="/registered-company" className="rq-footer-profile-card">
+                        <span className="rq-footer-profile-mark"><Building2 size={22} aria-hidden="true" /></span>
+                        <span>
+                            <strong>{language === 'bn' ? 'কোম্পানির তথ্য' : 'Company information'}</strong>
+                            <small>{language === 'bn' ? 'নিবন্ধনের বিবরণ' : 'Registration details'}</small>
+                        </span>
+                    </Link>
+                    <a href="https://clutch.co/profile/rizqara-tech" target="_blank" rel="noopener noreferrer" className="rq-footer-profile-card">
+                        <span className="rq-footer-profile-mark"><img src="/clutch.png" width="900" height="500" alt="" loading="lazy" /></span>
+                        <span>
+                            <strong>{language === 'bn' ? 'Clutch প্রোফাইল' : 'Clutch profile'}</strong>
+                            <small>{language === 'bn' ? 'Clutch-এ RizQara Tech দেখুন' : 'View RizQara Tech on Clutch'}</small>
+                        </span>
+                    </a>
+                </div>
                 <div className="rq-footer-capabilities" aria-label="Our expertise">
                     <span>{language === 'bn' ? 'আমাদের দক্ষতা' : 'OUR EXPERTISE'}</span>
                     <div>
@@ -1154,6 +1163,13 @@ const Footer = () => {
 const Home = () => {
     const navigate = useNavigate();
     const { projects, loading, language, t } = useData();
+    const { hash } = useLocation();
+
+    useEffect(() => {
+        if (!loading && hash === '#why-choose-us') {
+            document.getElementById('why-choose-us')?.scrollIntoView();
+        }
+    }, [hash, loading]);
 
     if (loading) {
         return <HomeSkeleton />;
@@ -1300,12 +1316,12 @@ const Home = () => {
             </section>
 
             {/* 7. WHY RIZQARA (Redesigned) */}
-            <section data-rq-reveal className="container mx-auto px-6">
+            <section id="why-choose-us" data-rq-reveal className="container mx-auto px-6">
                 <SectionTitle
                     title={language === 'bn' ? "কেন আমাদের নির্বাচন করবেন" : "Why Choose Us"}
-                    subtitle={language === 'bn' ? "আমরা আপনার ব্যবসার জন্য সর্বোত্তম সমাধান প্রদান করি।" : "We deliver tailored excellence to drive your business forward."}
+                    subtitle={language === 'bn' ? "আমরা আপনার ব্যবসার জন্য সর্বোত্তম সমাধান প্রদান করি।" : "See how we plan, build, and support your software."}
                 />
-                <PremiumComparison onNavigate={onNavigate} />
+                <PremiumComparison />
             </section>
 
             <EditorialSection kind="videos" />
@@ -1469,7 +1485,7 @@ const AdminLogin = ({ setIsAuthenticated, sessionEnded }: { setIsAuthenticated: 
 
 const ServicesPage = ServiceCatalogPage;
 
-const ProjectsPage = () => <ProjectShowcase />;
+const ProjectsPage = () => <ProjectShowcase intro={<ClientDelivery bookingUrl={bookingUrl} />} />;
 
 const AmbientBackground = () => (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-white">
@@ -1562,12 +1578,23 @@ const MainContent = () => {
             {showNavbar && <Navbar />}
 
             {location.pathname.startsWith('/admin') && <SEO title="Administrator sign in" description="Private administration area." noIndex />}
-            {loading && <div className="rq-brand-loader" role="status" aria-label="Loading website"><div className="rq-loader-symbol"><img src="/images/brand/rizqara-official.png" alt="" width="104" height="104"/><i/><i/><i/></div></div>}
+            {showNavbar && loading && (
+                <div className="rq-brand-loader" role="status">
+                    <div className="rq-loader-signature">
+                        <div className="rq-loader-art" aria-hidden="true">
+                            <img src="/images/brand/rizqara-loader.svg" alt="" width={144} height={161} />
+                        </div>
+                        <strong>RizQara Tech</strong>
+                        <span className="rq-loader-status">{language === 'bn' ? 'ওয়েবসাইট লোড হচ্ছে' : 'Loading website'}</span>
+                    </div>
+                </div>
+            )}
             <main id="rq-main-content" tabIndex={-1} className={`relative z-10 ${location.pathname === '/' || location.pathname === '/admin' ? 'pt-0' : 'pt-24'}`}>
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/vision-2030" element={<Vision2030Page />} />
                     <Route path="/registered-company" element={<RegisteredCompanyPage />} />
+                    {internationalPages.map(page => <Route key={page.path} path={page.path} element={<InternationalPage page={page} />} />)}
 
                     <Route path="/services" element={<>
                         <SEO
@@ -1619,13 +1646,11 @@ const MainContent = () => {
                             ) : (
                                 <div className="">
                                      <AboutHero />
-                                     <ClientDelivery bookingUrl={bookingUrl} />
-                                     
                                      {/* Founder Link Banner */}
                                      <div className="container mx-auto px-6 pt-32 pb-16 text-center max-w-4xl mb-16">
                                          <h3 className="text-3xl md:text-4xl font-black text-gray-900 mb-6 tracking-tight">Built by a Visionary</h3>
                                          <p className="text-xl text-gray-500 font-light mb-8 leading-relaxed">RizQara Tech wasn't just built on code; it was built on a singular vision to change a million lives. Discover the story, the struggle, and the relentless drive behind our founder.</p>
-                                         <Link to="/founder" className="inline-flex items-center gap-3 px-8 py-4 bg-[#500000] text-white font-black rounded-full hover:bg-red-900 transition-colors shadow-xl shadow-red-900/20 text-sm tracking-widest uppercase">
+                                         <Link to="/founder" className="rq-about-founder-link">
                                              {language === 'bn' ? 'মোঃ মিজানুর রহমানের পরিচয়' : 'Meet Md Mizanur Rahman'} <span className="font-bold text-lg leading-none">&rarr;</span>
                                          </Link>
                                      </div>
@@ -1714,9 +1739,8 @@ const MainContent = () => {
 // Wrapper for FeatureDetail to use params
 const FeatureDetailWrapper = () => {
     const { id } = useParams();
-    const navigate = useNavigate();
     if (!id) return <Navigate to="/" />;
-    return <FeatureDetail id={id} onBack={() => navigate('/')} />;
+    return <FeatureDetail id={id} />;
 };
 
 const App = () => {

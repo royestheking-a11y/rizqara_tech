@@ -1,3 +1,4 @@
+const internationalPages = require('../shared/international-pages.json');
 const restaurant = require('../shared/restaurant-service.json');
 const fs = require('node:fs/promises');
 const { Service, Project, Blog, CaseStudy, Video } = require('./models/Schemas');
@@ -30,7 +31,7 @@ const pages = {
     '/gallery': ['Gallery', 'Team activities and events at RizQara Tech.'],
     '/founder': ['Md Mizanur Rahman | Founder of RizQara Tech', 'Learn about Md Mizanur Rahman and his role as founder of RizQara Tech.'],
     '/vision-2030': ['Vision 2030', 'Explore the future vision of RizQara Tech.'],
-    '/registered-company': ['Company Information', 'Company information for RizQara Tech.'],
+    '/registered-company': ['Company Information & International Delivery | RizQara Tech', 'Meet RizQara Tech, a Bangladesh-based software team. Find our contact details and learn how we plan, build, and hand over software for local and international clients.'],
     '/estimate': ['Software Project Estimator', 'Get a planning range and suggested first-release scope for a website, app, or business software project.'],
     '/build': ['Plan Your Project', 'Configure your project and contact our team for a quote.'],
     '/packages': ['Software Packages', 'Compare software development packages.'],
@@ -43,7 +44,8 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({ '&
 const slug = title => title.toLowerCase().normalize('NFKC').trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'item';
 async function renderPage(file, pathname, ready) {
     let detail = null;
-    let page = pages[pathname], status = 200, canonicalPath = pathname, image = `${SITE_URL}/og-image.png`;
+    const regionalPage = internationalPages.find(item => item.path === pathname);
+    let page = regionalPage ? [regionalPage.title + ' | RizQara Tech', regionalPage.description] : pages[pathname], status = 200, canonicalPath = pathname, image = `${SITE_URL}/og-image.png`;
     const member = teamMembers.find(item => pathname === '/' + item.slug);
     if (member && !page) {
         page = [member.name + ' — ' + member.role + ' | RizQara Tech', member.bio];
@@ -81,6 +83,11 @@ async function renderPage(file, pathname, ready) {
     const canonical = `${SITE_URL}${canonicalPath}`;
     const tags = `<title>${escapeHTML(title)}</title>\n<meta data-rh="true" name="description" content="${escapeHTML(description)}">\n<link data-rh="true" rel="canonical" href="${escapeHTML(canonical)}">\n<meta data-rh="true" property="og:title" content="${escapeHTML(title)}">\n<meta data-rh="true" property="og:description" content="${escapeHTML(description)}">\n<meta data-rh="true" property="og:url" content="${escapeHTML(canonical)}">\n<meta data-rh="true" property="og:image" content="${escapeHTML(image)}">\n<meta data-rh="true" name="twitter:card" content="summary_large_image">\n${pathname === '/admin' || status !== 200 ? '<meta data-rh="true" name="robots" content="noindex">' : ''}`;
     let html = await fs.readFile(file, 'utf8');
+    if (regionalPage) {
+        const alternatives = regionalPage.locale.endsWith('-AE') ? internationalPages.filter(item => item.locale.endsWith('-AE')) : [];
+        const links = alternatives.map(item => `<link data-rh="true" rel="alternate" hreflang="${item.locale}" href="${SITE_URL}${item.path}">`).join('\n');
+        html = html.replace('</head>', () => links + '</head>');
+    }
     html = html.replace(/<title>[\s\S]*?<\/title>/, tags);
     const navigation = Object.entries(pages).filter(([url]) => !['/admin','/build','/packages'].includes(url)).map(([url, info]) => `<a href="${url}">${escapeHTML(info[0])}</a>`).join(' · ');
     const serviceContent = ['/', '/services'].includes(pathname) ? `<section><h2>Software, mobile applications and digital services</h2>${catalog.categories.map(category => `<article><h3><a href="/services#${category.id}">${escapeHTML(category.title || category.name)}</a></h3><p>${escapeHTML(category.description || category.summary || '')}</p></article>`).join('')}</section>` : '';
@@ -123,8 +130,13 @@ async function renderPage(file, pathname, ready) {
         const entries = entriesById.size ? [...entriesById.values()].filter(item => !item.archived) : (editorialFallback[collection] || []);
         directory = `<section><h2>Explore ${escapeHTML(pathname.slice(1))}</h2><ul>${entries.map(item=>`<li><a href="${pathname}/${escapeHTML(item.slug || `${slug(item.title)}-${item.id.slice(0,8)}`)}">${escapeHTML(item.title)}</a><p>${escapeHTML(item.description || item.excerpt || '')}</p></li>`).join('')}</ul></section>`;
     }
-    const brandLoader = `<div class="rq-brand-loader" role="status" aria-label="Loading website"><div class="rq-loader-symbol"><img src="/images/brand/rizqara-official.png" alt="" width="104" height="104"/><i></i><i></i><i></i></div></div>`;
-    const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(title)}</h1><p>${escapeHTML(description)}</p>${serviceContent}${restaurantContent}${detailContent}${articleBody}${directory}<nav aria-label="Site navigation">${navigation}</nav></main>`;
+    const regionalContent = regionalPage
+        ? `<section lang="${regionalPage.locale}" dir="${regionalPage.locale === 'ar-AE' ? 'rtl' : 'ltr'}"><h2>${escapeHTML(regionalPage.planningTitle)}</h2><ol>${regionalPage.planning.map(step => `<li>${escapeHTML(step)}</li>`).join('')}</ol><a href="/contact">${escapeHTML(regionalPage.contact)}</a> · <a href="/case-studies">${escapeHTML(regionalPage.work)}</a></section>`
+        : pathname === '/registered-company'
+            ? `<section><h2>Regional project guides</h2><ul>${internationalPages.map(item => `<li><a href="${item.path}" lang="${item.locale}">${escapeHTML(item.title)}</a></li>`).join('')}</ul></section>`
+            : '';
+
+    const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(title)}</h1><p>${escapeHTML(description)}</p>${serviceContent}${restaurantContent}${detailContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;
     const adminBoot = `<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0e0407;color:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased">
         <div style="width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#500000,#7e1735);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(80,0,0,0.55);margin-bottom:20px;border:1px solid rgba(255,255,255,0.12)">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fce4ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -136,8 +148,10 @@ async function renderPage(file, pathname, ready) {
         </div>
         <style>@keyframes rq-admin-boot{0%{transform:translateX(-60%)}100%{transform:translateX(180%)}}</style>
     </div>`;
-    const appRootContent = pathname === '/admin' ? adminBoot : `${brandLoader}${fallback}`;
-    html = html.replace(/<!--app-root-start-->[\s\S]*?<!--app-root-end-->/, `<div id="root">${appRootContent}</div>`);
+    html = html.replace(
+        /<!--app-root-start--><div id="root">([\s\S]*?)<\/div>\s*<!--app-root-end-->/,
+        (_, loader) => `<div id="root">${pathname === '/admin' ? adminBoot : loader + fallback}</div>`
+    );
 
     return { html, status };
 }

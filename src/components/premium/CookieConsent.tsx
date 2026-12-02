@@ -65,7 +65,7 @@ export const CookieConsent = () => {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className={`fixed ${showDetails
+            className={`rq-cookie-consent fixed ${showDetails
               ? 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-2xl rounded-3xl shadow-2xl'
               : 'bottom-0 left-0 right-0 w-full border-t border-gray-200 shadow-[0_-10px_40px_rgba(0,0,0,0.1)]'
               } bg-white/95 backdrop-blur-xl z-[100] overflow-hidden`}
@@ -73,7 +73,7 @@ export const CookieConsent = () => {
             {showDetails ? (
               // --- DETAIL / CUSTOMIZE VIEW (MODAL) ---
               <>
-                <div className="bg-[#500000] p-6 text-white relative overflow-hidden">
+                <div className="rq-cookie-accent p-6 text-white relative overflow-hidden">
                   <div className="absolute top-0 right-0 p-8 opacity-10">
                     <Cookie size={100} />
                   </div>
@@ -102,18 +102,18 @@ export const CookieConsent = () => {
                     {/* Option 1: Essential */}
                     <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl border border-gray-100 opacity-70">
                       <div className="mt-1">
-                        <Shield size={20} className="text-[#500000]" />
+                        <Shield size={20} className="rq-cookie-ink" />
                       </div>
                       <div className="flex-1">
                         <div className="flex justify-between items-center mb-1">
                           <h4 className="font-bold text-gray-800 text-sm">{language === 'bn' ? 'প্রয়োজনীয় কুকি' : 'Essential Cookies'}</h4>
-                          <span className="text-xs font-bold text-[#500000] bg-red-50 px-2 py-0.5 rounded border border-red-100">{language === 'bn' ? 'প্রয়োজনীয়' : 'Required'}</span>
+                          <span className="text-xs font-bold rq-cookie-ink rq-cookie-tint px-2 py-0.5 rounded border rq-cookie-border">{language === 'bn' ? 'প্রয়োজনীয়' : 'Required'}</span>
                         </div>
                         <p className="text-xs text-gray-500">{language === 'bn' ? 'বেসিক ওয়েবসাইট কার্যকারিতা এবং নিরাপত্তার জন্য প্রয়োজনীয়।' : 'Necessary for basic website functionality and security.'}</p>
                       </div>
                       <div className="relative">
                         <input aria-label="Essential cookies" type="checkbox" checked disabled className="peer sr-only" />
-                        <div className="w-9 h-5 bg-gray-300 rounded-full peer-checked:bg-[#500000] opacity-50 cursor-not-allowed"></div>
+                        <div className="w-9 h-5 bg-gray-300 rounded-full rq-cookie-track opacity-50 cursor-not-allowed"></div>
                         <div className="absolute top-1 left-1 bg-white w-3 h-3 rounded-full translate-x-4"></div>
                       </div>
                     </div>
@@ -121,7 +121,7 @@ export const CookieConsent = () => {
                     {/* Option 2: Analytics */}
                     <div className="flex items-start gap-4 p-4 bg-white rounded-xl border border-gray-200 hover:border-[#500000]/30 transition-colors">
                       <div className="mt-1">
-                        <div className="p-1 bg-blue-100 rounded text-blue-600"><Settings size={14} /></div>
+                        <div className="p-1 rq-cookie-tint rounded rq-cookie-ink"><Settings size={14} /></div>
                       </div>
                       <div className="flex-1">
                         <div className="flex justify-between items-center mb-1">
@@ -136,7 +136,7 @@ export const CookieConsent = () => {
                           onChange={(e) => setPreferences({ ...preferences, analytics: e.target.checked })}
                           className="peer sr-only"
                         />
-                        <div className="w-9 h-5 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-red-300 peer-checked:bg-[#500000] transition-colors"></div>
+                        <div className="w-9 h-5 bg-gray-200 rounded-full peer peer-focus:ring-2  rq-cookie-track transition-colors"></div>
                         <div className="absolute top-1 left-1 bg-white w-3 h-3 rounded-full peer-checked:translate-x-4 transition-transform"></div>
                       </label>
                     </div>
@@ -144,7 +144,7 @@ export const CookieConsent = () => {
                     {/* Option 3: Marketing */}
                     <div className="flex items-start gap-4 p-4 bg-white rounded-xl border border-gray-200 hover:border-[#500000]/30 transition-colors">
                       <div className="mt-1">
-                        <div className="p-1 bg-purple-100 rounded text-purple-600"><Info size={14} /></div>
+                        <div className="p-1 rq-cookie-tint rounded rq-cookie-ink"><Info size={14} /></div>
                       </div>
                       <div className="flex-1">
                         <div className="flex justify-between items-center mb-1">
@@ -159,7 +159,7 @@ export const CookieConsent = () => {
                           onChange={(e) => setPreferences({ ...preferences, marketing: e.target.checked })}
                           className="peer sr-only"
                         />
-                        <div className="w-9 h-5 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-red-300 peer-checked:bg-[#500000] transition-colors"></div>
+                        <div className="w-9 h-5 bg-gray-200 rounded-full peer peer-focus:ring-2  rq-cookie-track transition-colors"></div>
                         <div className="absolute top-1 left-1 bg-white w-3 h-3 rounded-full peer-checked:translate-x-4 transition-transform"></div>
                       </label>
                     </div>
@@ -169,7 +169,7 @@ export const CookieConsent = () => {
                     <button
                       type="button"
                       onClick={handleSavePreferences}
-                      className="flex-1 py-3 bg-[#500000] text-white rounded-xl font-bold text-sm hover:bg-[#3a0000] transition-colors shadow-lg shadow-red-900/20"
+                      className="flex-1 py-3 rq-cookie-accent text-white rounded-xl font-bold text-sm transition-colors shadow-lg "
                     >
                       {language === 'bn' ? 'পছন্দ সংরক্ষণ করুন' : 'Save Preferences'}
                     </button>
@@ -187,17 +187,17 @@ export const CookieConsent = () => {
               // --- BANNER VIEW (BOTTOM BAR) ---
               <div className="flex flex-col lg:flex-row items-center justify-between p-6 gap-6 max-w-7xl mx-auto w-full">
                 <div className="flex items-start gap-4 flex-1">
-                  <div className="p-3 bg-[#500000]/10 rounded-full text-[#500000] hidden md:block shrink-0 mt-1">
+                  <div className="p-3 rq-cookie-tint rounded-full rq-cookie-ink hidden md:block shrink-0 mt-1">
                     <Cookie size={24} />
                   </div>
                   <div>
                     <h3 className="font-bold text-gray-900 text-lg mb-1 flex items-center gap-2">
                       {language === 'bn' ? 'আমরা আপনার গোপনীয়তাকে মূল্য দিই' : 'We value your privacy'}
-                      <span className="md:hidden text-[#500000]"><Cookie size={18} /></span>
+                      <span className="md:hidden rq-cookie-ink"><Cookie size={18} /></span>
                     </h3>
                     <p className="text-gray-600 text-sm leading-relaxed max-w-3xl">
                       {language === 'bn' ? 'আমরা আপনার ব্রাউজিং অভিজ্ঞতা উন্নত করতে, ব্যক্তিগতকৃত বিজ্ঞাপন বা বিষয়বস্তু পরিবেশন করতে এবং আমাদের ট্র্যাফিক বিশ্লেষণ করতে কুকি ব্যবহার করি। "সব গ্রহণ করুন" এ ক্লিক করে, আপনি আমাদের কুকি ব্যবহারে সম্মতি দেন।' : 'We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking "Accept All", you consent to our use of cookies.'}
-                      <button type="button" onClick={() => navigate('/privacy-policy')} className="ml-2 text-[#500000] underline hover:no-underline font-medium cursor-pointer bg-transparent border-0 p-0 inline">{language === 'bn' ? 'নীতি পড়ুন' : 'Read Policy'}</button>
+                      <button type="button" onClick={() => navigate('/privacy-policy')} className="ml-2 rq-cookie-ink underline hover:no-underline font-medium cursor-pointer bg-transparent border-0 p-0 inline">{language === 'bn' ? 'নীতি পড়ুন' : 'Read Policy'}</button>
                     </p>
                   </div>
                 </div>
@@ -219,7 +219,7 @@ export const CookieConsent = () => {
                   <button
                     type="button"
                     onClick={handleAcceptAll}
-                    className="flex-1 lg:flex-none py-3 px-8 bg-[#500000] text-white rounded-xl font-bold text-sm hover:bg-[#3a0000] transition-colors shadow-lg shadow-red-900/20"
+                    className="flex-1 lg:flex-none py-3 px-8 rq-cookie-accent text-white rounded-xl font-bold text-sm transition-colors shadow-lg "
                   >
                     {language === 'bn' ? 'সব গ্রহণ করুন' : 'Accept All'}
                   </button>
