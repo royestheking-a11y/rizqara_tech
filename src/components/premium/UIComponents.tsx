@@ -184,6 +184,7 @@ export const LiveStatusWidget = ({ projectsCount }: { projectsCount: number }) =
 export const JourneyRoadmap = () => {
     const [activeIdx, setActiveIdx] = useState<number | null>(null);
     const { language } = useData();
+    const reduceMotion = useReducedMotion();
 
     const milestones = [
         {
@@ -401,10 +402,10 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                 fill="none"
                                 strokeDasharray="1 0.5"
                                 opacity="0.2"
-                                initial={{ pathLength: 0, opacity: 0 }}
+                                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
                                 whileInView={{ pathLength: 1, opacity: 0.2 }}
                                 viewport={{ once: true }}
-                                transition={{ duration: 0.8, delay: i * 0.2, ease: "easeInOut" }}
+                                transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : (i % 3) * 0.08, ease: "easeOut" }}
                             />
                         );
                     })}
@@ -442,10 +443,10 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                 fill="none"
                                 strokeDasharray="1 0.5"
                                 opacity="0.2"
-                                initial={{ pathLength: 0, opacity: 0 }}
+                                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
                                 whileInView={{ pathLength: 1, opacity: 0.2 }}
                                 viewport={{ once: true }}
-                                transition={{ duration: 0.8, delay: i * 0.2, ease: "easeInOut" }}
+                                transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : (i % 3) * 0.08, ease: "easeOut" }}
                             />
                         );
                     })}
@@ -472,10 +473,10 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                 strokeWidth="0.5"
                                 strokeDasharray="1 0.5"
                                 opacity="0.2"
-                                initial={{ pathLength: 0, opacity: 0 }}
+                                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
                                 whileInView={{ pathLength: 1, opacity: 0.2 }}
                                 viewport={{ once: true }}
-                                transition={{ duration: 0.6, delay: i * 0.15, ease: "easeInOut" }}
+                                transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : (i % 3) * 0.08, ease: "easeOut" }}
                             />
                         );
                     })}
@@ -487,13 +488,12 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
 
                         return (
                             <motion.div
-                                key={i}
-                                initial={{ opacity: 0, y: 20 }}
+                                key={m.year}
+                                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                                 whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, margin: "-100px" }}
-                                transition={{ duration: 0.5, delay: i * 0.1 }}
-                                onClick={() => setActiveIdx(i)}
-                                className={`p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition-all duration-500 cursor-pointer group border relative ${isMaroon ? 'rq-roadmap-dark border-[#350b1d]' : 'bg-white border-[#ead7e1] hover:border-[#a46681] hover:shadow-2xl'}`}
+                                viewport={{ once: true, amount: 0.12 }}
+                                transition={{ duration: reduceMotion ? 0 : 0.42, delay: reduceMotion ? 0 : (i % 3) * 0.055, ease: [0.22, 1, 0.36, 1] }}
+                                className={`rq-roadmap-card p-8 rounded-3xl shadow-xl group border relative ${isMaroon ? 'rq-roadmap-dark border-[#350b1d]' : 'bg-white border-[#ead7e1] hover:border-[#a46681] hover:shadow-2xl'}`}
                             >
                                 {/* Year Badge */}
                                 <div className={`inline-block px-4 py-2 rounded-full mb-6 text-sm font-bold ${isMaroon ? 'bg-white/20 text-white' : 'bg-[#350b1d] text-white'}`}>
@@ -501,7 +501,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                 </div>
 
                                 {/* Icon */}
-                                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500 ${isMaroon ? 'bg-white/10 text-white' : 'bg-[#f8edf2] text-[#350b1d]'}`}>
+                                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 rq-roadmap-icon ${isMaroon ? 'bg-white/10 text-white' : 'bg-[#f8edf2] text-[#350b1d]'}`}>
                                     <m.icon size={32} />
                                 </div>
 
@@ -540,9 +540,9 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                 )}
 
                                 {/* Hover Cue */}
-                                <div className={`flex items-center gap-2 mt-6 opacity-0 group-hover:opacity-100 transition-opacity text-sm ${isMaroon ? 'text-white' : 'text-[#350b1d]'}`}>
-                                    {language === 'bn' ? 'আরও পড়তে ক্লিক করুন' : 'Click to Read More'}
-                                </div>
+                                <button type="button" className="rq-roadmap-card-action" aria-haspopup="dialog" onClick={() => setActiveIdx(i)}>
+                                    {language === 'bn' ? 'বিস্তারিত পড়ুন' : 'Read milestone'}
+                                </button>
                             </motion.div>
                         );
                     })}
@@ -562,10 +562,13 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                         />
 
                         <motion.div
-                            layoutId={`card-${activeIdx}`}
-                            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label={milestones[activeIdx].title}
+                            initial={reduceMotion ? false : { opacity: 0, scale: 0.98, y: 10 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: 6 }}
+                            transition={{ duration: reduceMotion ? 0 : 0.23, ease: "easeOut" }}
                             className="relative w-full max-w-4xl bg-white rounded-3xl md:rounded-[2.5rem] overflow-hidden shadow-2xl z-10 flex flex-col md:flex-row max-h-[90vh] md:max-h-[85vh]"
                         >
                             {/* Close Button */}
