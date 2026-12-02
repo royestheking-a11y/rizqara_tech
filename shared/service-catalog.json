@@ -124,7 +124,7 @@
         }
       ],
       "order": 1,
-      "image": "/images/services/premium/software-web-v1.webp",
+      "image": "/images/services/premium/software-web-v1.webp?v=2",
       "imageAlt": "Computer monitor showing a website in a blue-gray workspace"
     },
     {
@@ -230,7 +230,7 @@
         }
       ],
       "order": 2,
-      "image": "/images/services/premium/business-management-v1.webp",
+      "image": "/images/services/premium/business-management-v1.webp?v=2",
       "imageAlt": "Point-of-sale tablet and receipt printer on a retail counter"
     },
     {
@@ -336,7 +336,7 @@
         }
       ],
       "order": 3,
-      "image": "/images/services/premium/ai-automation-v1.webp",
+      "image": "/images/services/premium/ai-automation-v1.webp?v=2",
       "imageAlt": "Workflow diagram on a monitor in a graphite workspace"
     },
     {
@@ -403,7 +403,7 @@
         }
       ],
       "order": 4,
-      "image": "/images/services/premium/mobile-applications-v1.webp",
+      "image": "/images/services/premium/mobile-applications-v1.webp?v=2",
       "imageAlt": "Smartphones on a mobile app testing desk"
     },
     {
@@ -496,7 +496,7 @@
         }
       ],
       "order": 5,
-      "image": "/images/services/premium/uiux-creative-v1.webp",
+      "image": "/images/services/premium/uiux-creative-v1.webp?v=2",
       "imageAlt": "Wireframes and color swatches on a design studio desk"
     },
     {
@@ -589,7 +589,7 @@
         }
       ],
       "order": 6,
-      "image": "/images/services/premium/marketing-growth-v1.webp",
+      "image": "/images/services/premium/marketing-growth-v1.webp?v=2",
       "imageAlt": "Campaign analytics on a screen in a marketing workspace"
     },
     {
@@ -695,7 +695,7 @@
         }
       ],
       "order": 7,
-      "image": "/images/services/premium/enterprise-custom-v1.webp",
+      "image": "/images/services/premium/enterprise-custom-v1.webp?v=2",
       "imageAlt": "Workstations in an enterprise operations room"
     }
   ]

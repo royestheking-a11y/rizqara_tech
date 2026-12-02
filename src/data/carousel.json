@@ -6,6 +6,7 @@
     "subtitle": "Websites, mobile apps and SaaS — built around your next big idea.",
     "subtitle_bn": "ওয়েবসাইট, মোবাইল অ্যাপ ও সাস — আপনার পরবর্তী বড় ধারণার জন্য।",
     "image": "/images/carousel/product-launch.webp",
+    "previousImage": "/firstcover.png",
     "cta": "View Projects",
     "cta_bn": "প্রকল্প দেখুন"
   },
@@ -16,6 +17,7 @@
     "subtitle": "Connect your tools. Automate the repetitive work. Make room for what matters.",
     "subtitle_bn": "আপনার টুলগুলো সংযুক্ত করুন। সময় বাঁচান, গুরুত্বপূর্ণ কাজে মন দিন।",
     "image": "/images/carousel/workflow-automation.webp",
+    "previousImage": "/secondcover.png",
     "cta": "View Services",
     "cta_bn": "সেবাসমূহ দেখুন"
   },
@@ -26,6 +28,7 @@
     "subtitle": "Distinctive design, thoughtful websites and digital marketing with a clear direction.",
     "subtitle_bn": "স্বতন্ত্র ডিজাইন, সুপরিকল্পিত ওয়েবসাইট ও লক্ষ্যভিত্তিক ডিজিটাল মার্কেটিং।",
     "image": "/images/carousel/brand-design.webp",
+    "previousImage": "/thirdcover.png",
     "cta": "Contact Now",
     "cta_bn": "কথা বলুন"
   }

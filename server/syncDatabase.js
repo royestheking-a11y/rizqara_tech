@@ -74,6 +74,9 @@ async function syncDatabase() {
             {
               $set: {
                 ...data,
+                ...(existing.image && existing.image !== category.image.split('?')[0] && existing.image !== category.image
+                  ? { image: existing.image, imageAlt: existing.imageAlt }
+                  : {}),
                 catalogRevision: revision,
                 slug: existing.slug || `${oldSlug}-${existing.id.slice(0, 8)}`,
                 previousSlugs: [...new Set([...(existing.previousSlugs || []), oldSlug, `${oldSlug}-${existing.id}`])]
@@ -137,17 +140,22 @@ async function syncDatabase() {
   if (fs.existsSync(carouselPath)) {
     const slides = JSON.parse(fs.readFileSync(carouselPath, 'utf8'));
     let carouselChanges = 0;
-    const slideIds = slides.map(s => s.id);
-    await Carousel.deleteMany({ id: { $nin: slideIds } });
-    for (const slide of slides) {
-      const existing = await Carousel.findOne({ id: slide.id }).lean();
-      if (!existing) {
-        await Carousel.create(slide);
+    for (const { previousImage, ...slide } of slides) {
+      const inserted = await Carousel.updateOne(
+        { id: slide.id },
+        { $setOnInsert: slide },
+        { upsert: true, timestamps: false }
+      );
+      if (inserted.upsertedCount) {
         carouselChanges++;
-      } else if (existing.title !== slide.title || existing.image !== slide.image) {
-        await Carousel.updateOne({ id: slide.id }, { $set: slide });
-        carouselChanges++;
+        continue;
       }
+
+      const updated = await Carousel.updateOne(
+        { id: slide.id, image: previousImage },
+        { $set: { image: slide.image } }
+      );
+      carouselChanges += updated.modifiedCount;
     }
     summary.carousel = { total: (await Carousel.countDocuments()), updated: carouselChanges };
   }
