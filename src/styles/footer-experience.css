@@ -50,11 +50,6 @@
   color: #39232d;
 }
 
-.rq-language-picker > a {
-  color: #69213c;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 
 .rq-footer-premium .rq-footer-recognition {
   display: grid;
