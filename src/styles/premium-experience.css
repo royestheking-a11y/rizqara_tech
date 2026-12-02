@@ -295,21 +295,6 @@
 .rq-title-accent[data-center="true"] {
   margin-inline: auto;
 }
-.rq-section-title > h2:after {
-  content: "";
-  position: absolute;
-  left: -15px;
-  top: 5px;
-  width: 3px;
-  height: 20px;
-  background: linear-gradient(#500000, #c98d9e);
-  border-radius: 2px;
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-.rq-section-title:hover > h2:after {
-  opacity: 1;
-}
 .rq-premium [data-rq-reveal] {
   position: relative;
 }
@@ -1773,15 +1758,30 @@ button.rq-cookie-accent:hover { background-color: #63243c; }
   outline-offset: 2px;
 }
 
-.rq-language-status {
-  position: absolute;
-  inset-block-start: calc(100% + 6px);
-  inset-inline-end: 0;
-  width: max-content;
-  max-width: min(260px, 80vw);
-  padding: 8px 12px;
-  border: 1px solid #e7d1dd;
-  border-radius: 8px;
-  background: #fff;
-  color: #39232d;
+.rq-language-widget .goog-te-gadget {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  font-size: 10px;
+}
+.rq-language-widget .goog-te-combo { margin: 0; }
+
+/* Keep the embedded translation controls inside the announcement bar. */
+.rq-language-widget .goog-te-gadget {
+  color: transparent;
+  font-size: 0;
+  gap: 0;
+}
+
+.rq-language-widget .goog-te-gadget > span {
+  display: none;
+}
+
+body:has(.rq-language-widget .goog-te-combo) {
+  top: 0 !important;
+}
+
+body:has(.rq-language-widget .goog-te-combo) iframe:is(.goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd) {
+  display: none !important;
 }

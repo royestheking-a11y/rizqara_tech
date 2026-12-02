@@ -1566,7 +1566,7 @@ const MainContent = () => {
     const showNavbar = !location.pathname.startsWith('/admin');
 
     return (
-        <div className={`${showNavbar ? 'rq-premium' : ''} min-h-screen bg-white text-gray-900 font-sans selection:bg-[#500000] selection:text-white overflow-x-hidden relative scroll-smooth`}>
+        <div translate={showNavbar ? undefined : 'no'} className={`${showNavbar ? 'rq-premium' : 'notranslate'} min-h-screen bg-white text-gray-900 font-sans selection:bg-[#500000] selection:text-white overflow-x-hidden relative scroll-smooth`}>
             <VisitorTracker />
             <AmbientBackground />
             {showNavbar && <PremiumExperience />}

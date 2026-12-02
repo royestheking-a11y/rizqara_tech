@@ -363,17 +363,17 @@ export const GalleryPage = () => {
                 {/* ── 4. BOTTOM INVITATION BANNER ── */}
                 <div 
                     className="mt-32 rounded-3xl p-8 md:p-14 text-white shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8"
-                    style={{ backgroundColor: '#500000' }}
+                    style={{ background: 'var(--rq-cta-plum, #380716)' }}
                 >
                     <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-white/5 pointer-events-none" />
                     <div className="relative z-10 max-w-xl">
-                        <span className="text-red-200 text-xs font-black uppercase tracking-widest block mb-2">
+                        <span className="text-white/80 text-xs font-black uppercase tracking-widest block mb-2">
                             {language === 'bn' ? 'আমাদের পরবর্তী কার্যক্রমে যুক্ত হোন' : 'JOIN OUR NEXT JOURNEY'}
                         </span>
                         <h3 className="text-2xl md:text-3xl font-black mb-3 text-white">
                             {language === 'bn' ? 'রিজকারা পরিবারের অংশ হতে চান?' : 'Want to be part of our next big memory?'}
                         </h3>
-                        <p className="text-red-100/80 text-sm leading-relaxed font-normal">
+                        <p className="text-white/90 text-sm leading-relaxed font-normal">
                             {language === 'bn' 
                                 ? 'আমরা সর্বদা উচ্চাভিলাষী ডেভেলপার, ডিজাইনার ও স্বপ্নদর্শীদের সাথে কাজ করতে আগ্রহী। ক্যারিয়ার পেইজে আমাদের উন্মুক্ত সুযোগগুলো দেখুন।'
                                 : 'We are always looking for passionate engineers, designers, and innovators to build the next generation of digital products with us.'}
@@ -383,7 +383,8 @@ export const GalleryPage = () => {
                     <div className="relative z-10 flex flex-wrap gap-4 shrink-0">
                         <a
                             href="/careers"
-                            className="px-8 py-4 bg-white text-[#500000] rounded-xl font-black text-sm hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0"
+                            className="px-8 py-4 rounded-xl font-black text-sm transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0"
+                            style={{ backgroundColor: '#fff', color: 'var(--rq-plum-base, #380716)' }}
                         >
                             {language === 'bn' ? 'ক্যারিয়ার সুযোগ দেখুন' : 'View Open Roles'}
                         </a>

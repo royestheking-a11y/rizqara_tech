@@ -2259,13 +2259,13 @@ export const ContactSkeleton = () => (
 export const AboutHero = () => {
     const { t, language } = useData();
     return (
-        <section className="rq-about-hero relative pt-32 pb-20 overflow-hidden bg-white">
+        <section className="rq-about-hero relative overflow-hidden bg-white">
             {/* Background Accents */}
             <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-gray-50 to-transparent -z-10" />
             <div className="absolute top-1/4 -right-20 w-80 h-80 bg-[#500000]/5 blur-[100px] rounded-full -z-10" />
 
             <div className="container mx-auto px-6">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-2 rq-about-hero-grid items-center">
                     <motion.div 
                         initial={{ opacity: 0, x: -30 }}
                         whileInView={{ opacity: 1, x: 0 }}

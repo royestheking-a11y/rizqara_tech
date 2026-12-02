@@ -20,7 +20,6 @@ export function ConceptDetail({project}:{project:Project}) {
        </header>
        <figure>
          <img className="rq-concept-cover" src={project.image} alt={project.image === selected.image ? selected.imageAlt : project.title} width="1200" height="800" />
-         <figcaption className="rq-portfolio-type mt-3">Illustrative interface mockup with sample data</figcaption>
        </figure>
        <section className="rq-concept-brief">
          <h2>The challenge</h2>

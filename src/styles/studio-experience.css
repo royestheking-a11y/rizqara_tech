@@ -45,6 +45,14 @@
   outline-offset: 3px;
 }
 
+.rq-about-hero {
+  padding-block: clamp(20px, 4vw, 52px) clamp(30px, 5vw, 64px);
+}
+
+.rq-about-hero-grid { gap: clamp(20px, 4vw, 56px); }
+.rq-about-hero .rq-about-brand { padding-block: 0; }
+.rq-about-hero .rq-about-brand img { width: min(100%, 320px); }
+
 .rq-roadmap-card {
   transition: border-color .24s ease, box-shadow .24s ease;
 }
