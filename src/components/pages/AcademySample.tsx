@@ -37,6 +37,13 @@ export function AcademySample() {
                     <li>{bn ? '৭৬৮ ও ১২৮০ পিক্সেলে কার্ডগুলো কেমন সাজে দেখুন। দীর্ঘ একটি শিরোনাম দিয়ে আবার পরীক্ষা করুন।' : 'At 768 and 1280 px, check the layout again with a long heading in one card.'}</li>
                     <li>{bn ? 'কার্ডে লিংক থাকলে Tab দিয়ে দেখুন ফোকাস স্পষ্ট কি না।' : 'If a card includes a link, use Tab to check that the focus outline is visible.'}</li>
                 </ol>
+                <h2>{bn ? 'পোর্টফোলিও অনুশীলন' : 'Portfolio exercise'}</h2>
+                <p>{bn ? 'কার্ড গ্রিডটি একটি ছোট ব্যবসার সার্ভিস পেজে ব্যবহার করুন। একটি পরিচিতি, সার্ভিসের বিবরণ ও যোগাযোগের লিংক দিন।' : 'Turn the card grid into a landing page for a small business. Add an introduction, describe three services, and include a contact link.'}</p>
+                <ol>
+                    <li>{bn ? 'header, main ও footer দিয়ে পেজের কাঠামো তৈরি করুন।' : 'Structure the page with header, main, and footer elements.'}</li>
+                    <li>{bn ? 'আগের তিনটি প্রস্থে পেজ পরীক্ষা করুন এবং Tab দিয়ে সব লিংকে যান।' : 'Repeat the three width checks and use Tab to reach each link in reading order.'}</li>
+                    <li>{bn ? 'মোবাইল ও ডেস্কটপের স্ক্রিনশট নিন এবং একটি ডিজাইন সিদ্ধান্ত লিখুন।' : 'Save mobile and desktop screenshots and describe one design decision in your portfolio.'}</li>
+                </ol>
                 <Link className="rq-academy-button" to="/academy?course=responsive-website-studio#academy-catalog-title"
                     onClick={() => trackGrowth('academy_sample_click')}>
                     {bn ? 'সম্পূর্ণ কোর্স দেখুন' : 'Find the full course'} <ArrowRight size={17} aria-hidden="true" />

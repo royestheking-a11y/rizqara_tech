@@ -42,3 +42,35 @@
 .rq-academy-lesson ol { list-style: decimal; padding-left: 22px; margin: 0 0 18px; }
 .rq-academy .rq-academy-sample-link { margin: 8px 0 12px; }
 .rq-academy-catalog h2 { scroll-margin-top: 100px; }
+
+.rq-academy-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    background: #f9f2f6;
+    border: 1px solid #e7d8df;
+    color: #2e1a24;
+}
+.rq-academy-hero > div:only-child { grid-column: 1 / -1; }
+.rq-academy-hero p { color: #674959; }
+.rq-academy-preview {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid #e7d8df;
+}
+.rq-academy-actions { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; }
+.rq-academy-path {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: center;
+    margin-top: 24px;
+    padding: clamp(18px, 4vw, 36px);
+    border-block-end: 1px solid #e7d8df;
+}
+.rq-academy-path h2 { font-size: clamp(22px, 3vw, 32px); font-weight: 750; margin-bottom: 8px; }
+.rq-academy-path ol { list-style: decimal; padding-inline-start: 1.3em; }
+.rq-academy-path li { padding-block: 6px; }
+.rq-academy-lesson > p { margin-bottom: 12px; }
+@media (max-width: 700px) {
+    .rq-academy-hero, .rq-academy-path { grid-template-columns: minmax(0, 1fr); }
+}

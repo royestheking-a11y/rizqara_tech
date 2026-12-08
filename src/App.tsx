@@ -1667,6 +1667,7 @@ const MainContent = () => {
                     <Route path="/founder" element={<FounderPage />} />
                     <Route path="/team" element={<TeamPage />} />
                     <Route path="/academy" element={<AcademyPage />} />
+                    <Route path="/academy/courses/:courseId" element={<AcademyPage />} />
                     <Route path="/academy/responsive-web-sample" element={<AcademySample />} />
                     {teamMembers.map(member => <Route key={member.slug} path={`/${member.slug}`} element={<TeamProfile member={member} />} />)}
                     <Route path="/updates" element={<InstagramUpdates />} />

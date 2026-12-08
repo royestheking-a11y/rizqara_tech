@@ -1,6 +1,6 @@
 import { officialSocialLinks } from '../../data/social-links';
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { ArrowRight, BookOpen, Download, Facebook, Instagram, Search, X } from 'lucide-react';
 import { useData, type Course } from '../../context/DataContext';
@@ -10,6 +10,10 @@ import { SEO } from '../SEO';
 import '../../styles/academy.css';
 
 type PublicCourse = Omit<Course, 'downloadUrl' | 'published' | '__v'>;
+
+const featuredCourseId = 'academy-starter-responsive-web';
+const samplePath = '/academy/responsive-web-sample';
+const coursePath = (id: string) => '/academy/courses/' + encodeURIComponent(id);
 
 const socialPages = [
     { name: 'Facebook', url: officialSocialLinks.facebook, Icon: Facebook },
@@ -97,6 +101,7 @@ export function AcademyPage() {
     const [error, setError] = useState(false);
     const [attempt, setAttempt] = useState(0);
     const [params] = useSearchParams();
+    const { courseId } = useParams();
     const sampleCourse = params.get('course') === 'responsive-website-studio';
     const [query, setQuery] = useState('');
     const [onlySampleCourse, setOnlySampleCourse] = useState(sampleCourse);
@@ -122,9 +127,50 @@ export function AcademyPage() {
 
     const categories = [...new Set((courses || []).map(course => course.category))];
     const visible = (courses || []).filter(course =>
-        (!onlySampleCourse || course.id === 'academy-starter-responsive-web') &&
+        (!onlySampleCourse || course.id === featuredCourseId) &&
         (!category || course.category === category) &&
         `${course.title} ${course.description} ${course.level} ${course.category}`.toLowerCase().includes(query.trim().toLowerCase()),
+    );
+
+    const course = courses?.find(item => item.id === courseId);
+    const featured = course?.id === featuredCourseId;
+    const projectSteps = bn
+        ? ['সার্ভিস পেজের কাঠামো তৈরি করুন', 'CSS Grid দিয়ে কার্ড সাজান', 'মোবাইল ও কিবোর্ড দিয়ে পরীক্ষা করুন']
+        : ['Structure a service landing page', 'Build the card layout with CSS Grid', 'Test on mobile and with a keyboard'];
+
+    if (courseId) return (
+        <main className="rq-academy">
+            <Link to="/academy" className="rq-academy-card-action">{bn ? 'সব কোর্স' : 'All courses'}</Link>
+            {course ? <>
+                <SEO title={course.title + ' | RizQara Tech Academy'} description={course.description}
+                    canonical={'https://www.rizqara.tech' + coursePath(course.id)} />
+                <header className="rq-academy-hero">
+                    <div>
+                        <p>{course.category} · {course.level}</p>
+                        <h1>{course.title}</h1>
+                        <p>{course.description}</p>
+                    </div>
+                </header>
+                <section className="rq-academy-lesson">
+                    <h2>{bn ? 'কোর্স উপকরণ' : 'Course materials'}</h2>
+                    {featured && <>
+                        <p>{bn ? 'শুরু করার জন্য HTML ও CSS-এর প্রাথমিক ধারণা থাকলে সুবিধা হবে।' : 'Before you start, it helps to know basic HTML and CSS.'}</p>
+                        <ol>{projectSteps.map(step => <li key={step}>{step}</li>)}</ol>
+                    </>}
+                    <div className="rq-academy-actions">
+                        {featured && <Link className="rq-academy-button" to={samplePath}>{bn ? 'উন্মুক্ত পাঠ শুরু করুন' : 'Start a free lesson'}</Link>}
+                        <button className="rq-academy-card-action" type="button" onClick={() => setSelected(course)}>
+                            {bn ? 'কোর্স উপকরণ পান' : 'Get course materials'}
+                        </button>
+                    </div>
+                </section>
+                {selected?.id === course.id && <CourseDownload key={selected.id} course={selected} bn={bn} close={() => setSelected(null)} />}
+            </> : <div className="rq-academy-state" role={error ? 'alert' : 'status'}>
+                {error ? <button type="button" className="rq-academy-button" onClick={() => setAttempt(value => value + 1)}>{bn ? 'আবার চেষ্টা করুন' : 'Retry loading the course'}</button>
+                    : courses ? (bn ? 'কোর্সটি পাওয়া যায়নি।' : 'Course unavailable.')
+                    : (bn ? 'কোর্স লোড হচ্ছে…' : 'Loading course…')}
+            </div>}
+        </main>
     );
 
     return (
@@ -135,13 +181,24 @@ export function AcademyPage() {
             <header className="rq-academy-hero">
                 <div>
                     <h1>RizQara Tech Academy</h1>
-                    <p>{bn ? 'ডিজাইন, সফটওয়্যার ও প্রযুক্তি শেখার কোর্স এবং রিসোর্স।' : 'Courses and downloadable resources for students learning design, software, and technology.'}</p>
+                    <p>{bn ? 'ধাপে ধাপে একটি রেসপনসিভ ওয়েবসাইট তৈরি করুন এবং কাজটি আপনার পোর্টফোলিওতে যোগ করুন।' : 'Build a responsive website step by step and finish with a project you can show in your portfolio.'}</p>
+                    <div className="rq-academy-actions">
+                        <Link className="rq-academy-button" to={samplePath}>{bn ? 'উন্মুক্ত পাঠ শুরু করুন' : 'Start a free lesson'} <ArrowRight size={17} aria-hidden="true" /></Link>
+                        <a className="rq-academy-card-action" href="#academy-catalog-title">{bn ? 'কোর্স দেখুন' : 'Browse courses'}</a>
+                    </div>
                 </div>
-                <BookOpen size={110} strokeWidth={1} aria-hidden="true" />
+                <img className="rq-academy-preview" src="/images/academy/responsive-web-sample.jpg" width="1080" height="1080" alt={bn ? 'রেসপনসিভ ওয়েবসাইটের নমুনা' : 'Preview of the responsive web design lesson'} />
             </header>
-            <Link className="rq-academy-card-action rq-academy-sample-link" to="/academy/responsive-web-sample">
-                {bn ? 'একটি উন্মুক্ত পাঠ পড়ুন' : 'Try a free sample lesson'} <ArrowRight size={17} aria-hidden="true" />
-            </Link>
+            <section className="rq-academy-path" aria-labelledby="academy-path-title">
+                <div>
+                    <h2 id="academy-path-title">{bn ? 'রেসপনসিভ ওয়েব ডেভেলপমেন্ট' : 'Responsive Web Development'}</h2>
+                    <p>{bn ? 'একটি ছোট ব্যবসার জন্য সার্ভিস পেজ তৈরি করুন।' : 'Build a service landing page for a small business.'}</p>
+                    {courses?.some(item => item.id === featuredCourseId) && <Link className="rq-academy-card-action" to={coursePath(featuredCourseId)}>
+                        {bn ? 'কোর্সের বিস্তারিত' : 'View course details'} <ArrowRight size={17} aria-hidden="true" />
+                    </Link>}
+                </div>
+                <ol>{projectSteps.map(step => <li key={step}>{step}</li>)}</ol>
+            </section>
             <section aria-labelledby="academy-catalog-title" className="rq-academy-catalog">
                 <h2 id="academy-catalog-title">{bn ? 'কোর্স ক্যাটালগ' : 'Course catalog'}</h2>
                 {error ? <div className="rq-academy-state" role="alert">
@@ -173,6 +230,9 @@ export function AcademyPage() {
                                             <p className="rq-academy-meta">{course.category} · {course.level}</p>
                                             <h3>{course.title}</h3>
                                             <p>{course.description}</p>
+                                            <Link className="rq-academy-card-action" to={coursePath(course.id)}>
+                                                {bn ? 'কোর্সের বিস্তারিত' : 'View course details'} <ArrowRight size={17} aria-hidden="true" />
+                                            </Link>
                                             <button className="rq-academy-card-action" type="button" onClick={() => setSelected(course)}>
                                                 {bn ? 'কোর্স ডাউনলোড করুন' : 'Get course materials'} <ArrowRight size={17} aria-hidden="true" />
                                             </button>

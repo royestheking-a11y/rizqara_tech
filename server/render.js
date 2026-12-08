@@ -1,7 +1,7 @@
 const internationalPages = require('../shared/international-pages.json');
 const restaurant = require('../shared/restaurant-service.json');
 const fs = require('node:fs/promises');
-const { Service, Project, Blog, CaseStudy, Video } = require('./models/Schemas');
+const { Service, Project, Blog, CaseStudy, Video, Course } = require('./models/Schemas');
 const selectedConcepts = require('../src/data/selected-concepts.json');
 const caseStudies = require('../src/data/case-studies.json');
 const catalog = require('../shared/service-catalog.json');
@@ -58,6 +58,17 @@ async function renderPage(file, pathname, ready) {
     if (pathname === restaurant.path) image = restaurant.cover;
     if (pathname === '/estimate') image = SITE_URL + '/images/projects/selected/pocketstock.webp';
     if (pathname === '/academy/responsive-web-sample') image = SITE_URL + '/images/academy/responsive-web-sample.jpg';
+
+    const courseMatch = pathname.match(/^\/academy\/courses\/([^/]+)$/);
+    if (ready && courseMatch) {
+        let courseId;
+        try { courseId = decodeURIComponent(courseMatch[1]); } catch { /* Invalid course ID. */ }
+        const course = courseId && await Course.findOne({ id: courseId, published: true }).select('title description').lean();
+        if (course) {
+            page = [course.title + ' | RizQara Tech Academy', course.description];
+            canonicalPath = '/academy/courses/' + encodeURIComponent(courseId);
+        }
+    }
 
     if (!page) {
         const [, collection, encoded] = pathname.split('/');

@@ -1,5 +1,5 @@
 const restaurant=require('../shared/restaurant-service.json');
-const {Service,Project,Blog,CaseStudy,Video}=require('./models/Schemas');
+const {Service,Project,Blog,CaseStudy,Video,Course}=require('./models/Schemas');
 const selectedConcepts=require('../src/data/selected-concepts.json');
 const archivedConcepts=new Set(require('../src/data/project-concepts.json').map(item=>item.id));
 const caseStudies=require('../src/data/case-studies.json');
@@ -11,6 +11,8 @@ const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const slug=title=>title.toLowerCase().normalize('NFKC').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'item';
 async function sitemap(){
  const paths=['/','/about','/services','/projects','/case-studies','/blog','/videos','/contact','/team','/gallery','/updates','/careers','/founder','/vision-2030','/registered-company','/privacy-policy','/terms-of-service','/estimate','/academy','/academy/responsive-web-sample'];
+ const courses = await Course.find({ published: true }).select('id').lean();
+ paths.push(...courses.map(course => '/academy/courses/' + encodeURIComponent(course.id)));
  paths.push(restaurant.path, ...require('../shared/international-pages.json').map(page => page.path));
  paths.push(...teamMembers.map(member=>'/'+member.slug));
  paths.push(...caseStudies.map(item=>'/case-studies/'+item.slug));
