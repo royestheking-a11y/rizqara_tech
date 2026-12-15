@@ -608,7 +608,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                         : 'bg-[#500000]/10 text-[#500000]'
                                 }`}>
                                     {item.subject === 'New Newsletter Subscriber' ? <Tag size={12} /> : <Mail size={12} />}
-                                    <span>{item.subject === 'New Newsletter Subscriber' ? 'Newsletter' : 'Inquiry'}</span>
+                                    <span>{item.subject === 'New Newsletter Subscriber' ? 'Newsletter' : item.type === 'Waitlist' ? 'AI Agent Waitlist' : 'Inquiry'}</span>
                                 </span>
                                 <h3 className="font-bold text-[#230711] text-sm">{item.subject}</h3>
                                 {!item.read ? (
