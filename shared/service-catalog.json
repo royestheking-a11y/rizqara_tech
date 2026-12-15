@@ -244,6 +244,20 @@
       "description_bn": "ব্যবহারের উপযোগী AI ও অটোমেশন দিয়ে টুল সংযোগ, গ্রাহক সহায়তা এবং পুনরাবৃত্ত কাজ সহজ করি।",
       "offerings": [
         {
+          "key": "ai-sales-agent",
+          "title": "RizQara Agent: AI sales agent for Messenger, Instagram & WhatsApp",
+          "title_bn": "RizQara Agent: Messenger, Instagram ও WhatsApp-এর AI সেলস এজেন্ট",
+          "summary": "A premium hybrid AI sales agent that answers customers in Bangla, recognises products from photos, takes orders, screens fake COD orders, and hands the hard chats to your team.",
+          "summary_bn": "প্রিমিয়াম হাইব্রিড AI সেলস এজেন্ট: বাংলায় উত্তর দেয়, ছবি দেখে প্রোডাক্ট চেনে, অর্ডার নেয়, ভুয়া COD যাচাই করে, আর কঠিন চ্যাট আপনার টিমের হাতে দেয়।",
+          "deliverables": [
+            "Messenger, Instagram, official WhatsApp and web chat",
+            "Catalog-grounded answers, image and voice understanding",
+            "Order capture, courier updates and COD Shield",
+            "Human handover, unified customer profiles and revenue analytics"
+          ],
+          "order": 0
+        },
+        {
           "key": "ai-agents-chatbots",
           "title": "AI agents and chatbots",
           "title_bn": "AI এজেন্ট ও চ্যাটবট",

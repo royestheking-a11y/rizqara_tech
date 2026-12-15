@@ -44,6 +44,7 @@ import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation,
 import { Toaster, toast } from 'sonner';
 import { DataProvider, useData, Project } from './context/DataContext';
 import { ADMIN_SESSION_ENDED, ApiError, apiRequest } from './utils/api';
+const AgentLandingPage = lazy(() => import('./components/pages/AgentLandingPage').then(module => ({ default: module.AgentLandingPage })));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard').then(module => ({ default: module.AdminDashboard })));
 import { GalleryPage } from './components/pages/GalleryPage';
 
@@ -439,6 +440,7 @@ const ServiceDetail = () => {
     if (loading) return <DetailSkeleton />;
 
     if (!service) return <div className="pt-32 text-center text-gray-900 min-h-screen">Service not found</div>;
+    if (service.catalogKey === 'ai-sales-agent') return <Navigate to="/ai-agent" replace />;
 
     const demoImages = service.gallery && service.gallery.length > 0
         ? [service.image, ...service.gallery]
@@ -1593,6 +1595,7 @@ const MainContent = () => {
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/vision-2030" element={<Vision2030Page />} />
+                    <Route path="/ai-agent" element={<Suspense fallback={<div className="min-h-screen bg-white" />}><AgentLandingPage /></Suspense>} />
                     <Route path="/registered-company" element={<RegisteredCompanyPage />} />
                     {internationalPages.map(page => <Route key={page.path} path={page.path} element={<InternationalPage page={page} />} />)}
 

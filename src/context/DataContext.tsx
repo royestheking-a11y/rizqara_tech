@@ -176,7 +176,7 @@ export type Message = {
   slug?: string;
   previousSlugs?: string[];
   __v?: number;
-  type: 'Contact' | 'Order';
+  type: 'Contact' | 'Build' | 'Chatbot' | 'Newsletter' | 'Order' | 'Waitlist';
   name: string;
   email: string;
   subject: string;
