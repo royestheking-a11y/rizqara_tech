@@ -69,7 +69,7 @@ export const GalleryPage = () => {
             try {
                 await navigator.share({
                     title: language === 'bn' ? item.title_bn || item.title : item.title,
-                    text: `Check out "${item.title}" at Rizqara Tech Activities Gallery!`,
+                    text: `Check out "${item.title}" at RizQara Tech Activities Gallery!`,
                     url: url
                 });
             } catch (err) {

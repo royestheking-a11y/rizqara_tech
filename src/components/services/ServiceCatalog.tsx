@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Search } from 'lucide-react';
 import catalog from '../../../shared/service-catalog.json';
+import { ProductMockup, type MockupVariant } from '../trust/ProductMockup';
 import { useData } from '../../context/DataContext';
 import { getSlug } from '../../utils/content';
 import '../../styles/service-catalog.css';
@@ -11,8 +12,19 @@ export const AGENT_SERVICE_KEY = 'ai-sales-agent';
 const totalOfferings = catalog.categories.reduce((n, c) => n + c.offerings.length, 0);
 const toBnDigits = (n: number) => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]);
 
-function Artwork({ category, small = false }: { category: typeof catalog.categories[number]; small?: boolean }) {
-  return <img src={category.image} srcSet={`${category.image.replace('.webp', '-card.webp')} 640w, ${category.image} 1200w`} sizes={small ? '(max-width: 700px) 100vw, 33vw' : '(max-width: 900px) 100vw, 40vw'} alt={category.imageAlt} width="1200" height="800" loading="lazy" decoding="async" />;
+// Code-drawn interface illustrations replace the AI-generated category photos.
+const categoryVisual: Record<string, MockupVariant> = {
+  'software-web-development': 'website',
+  'business-management-solutions': 'pos',
+  'ai-automation': 'workflow',
+  'mobile-application-development': 'mobile',
+  'uiux-creative-design': 'design',
+  'digital-marketing-growth': 'analytics',
+  'enterprise-custom-solutions': 'enterprise',
+};
+
+function Artwork({ category }: { category: typeof catalog.categories[number]; small?: boolean }) {
+  return <ProductMockup variant={categoryVisual[category.id] || 'dashboard'} label={category.title} />;
 }
 
 export function ServiceCategoryPreview() {

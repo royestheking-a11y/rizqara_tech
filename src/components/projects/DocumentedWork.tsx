@@ -5,7 +5,7 @@ import { getSlug } from '../../utils/content';
 export const ADMIN_CASE = 'rizqara-admin-sign-in';
 export const RESTAURANT_CASE = 'st2usv9cb';
 
-export function DocumentedWork({ ids = [ADMIN_CASE, RESTAURANT_CASE] }: { ids?: string[] }) {
+export function DocumentedWork({ ids = [RESTAURANT_CASE] }: { ids?: string[] }) {
   const { caseStudies, language } = useData();
   const bn = language === 'bn';
   const studies = ids.flatMap(id => caseStudies.filter(study => study.id === id));

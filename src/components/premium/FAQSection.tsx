@@ -13,28 +13,28 @@ export const FAQSection = () => {
 
   const faqs = [
     {
-      question: language === 'bn' ? "রিজকারা টেক কোন সেবায় বিশেষজ্ঞ?" : "What services does Rizqara Tech specialize in?",
-      answer: language === 'bn' ? "আমরা কাস্টম ওয়েব ডেভেলপমেন্ট, মোবাইল অ্যাপ তৈরি, এন্টারপ্রাইজ সফটওয়্যার এবং অটোমেটেড বিল্ড সিস্টেম সহ এন্ড-টু-এন্ড ডিজিটাল সমাধানে বিশেষজ্ঞ। আমাদের দক্ষতা রিয়্যাক্ট, নোড.জেএস, পাইথন এবং ক্লাউড ইনফ্রাস্ট্রাকচার ইন্টিগ্রেশনে বিস্তৃত।" : "We specialize in end-to-end digital solutions including Custom Web Development, Mobile App Creation, Enterprise Software, and Automated Build Systems. Our expertise spans React, Node.js, Python, and cloud infrastructure integration."
+      question: language === 'bn' ? "রিজকারা টেক কী ধরনের কাজ করে?" : "What does RizQara Tech build?",
+      answer: language === 'bn' ? "আমরা ব্যবসার জন্য ওয়েবসাইট, ই-কমার্স স্টোর, মোবাইল অ্যাপ এবং কাস্টম সফটওয়্যার তৈরি করি, যেমন রেস্তোরাঁর পিওএস ও ইনভেন্টরি, স্কুল ও কোচিং সেন্টার ম্যানেজমেন্ট, এবং অফিস ম্যানেজমেন্ট সিস্টেম। আমরা এজেন্সিগুলোর জন্য হোয়াইট-লেবেল ডেভেলপমেন্টও করি।" : "We build websites, e-commerce stores, mobile apps and custom business software, such as restaurant POS and inventory, school and coaching centre management, and office management systems. We also do white-label development for agencies."
     },
     {
-      question: language === 'bn' ? "আপনার 'বিল্ড সিস্টেম' প্রাইসিং কীভাবে কাজ করে?" : "How does your 'Build System' pricing work?",
-      answer: language === 'bn' ? "আমাদের বিল্ড সিস্টেম প্রয়োজনীয় সেটআপের জন্য বেসিক 'ফাউন্ডেশন' প্যাকেজ থেকে শুরু করে বড় আকারের অপারেশনের জন্য 'এন্টারপ্রাইজ' টায়ার পর্যন্ত নমনীয় প্রাইসিং টায়ার অফার করে। প্রতিটি টায়ার আমাদের ড্যাশবোর্ডে সম্পূর্ণরূপে কনফিগারযোগ্য।" : "Our Build System offers flexible pricing tiers starting with the Basic 'Foundation' package for essential setups, up to the 'Enterprise' tier for large-scale operations. Each tier is fully configurable in our dashboard, allowing you to pay only for the features you need."
+      question: language === 'bn' ? "একটি প্রজেক্টের খরচ কীভাবে ঠিক হয়?" : "How do you price a project?",
+      answer: language === 'bn' ? "আপনার কী দরকার তা বুঝে প্রতিটি প্রজেক্টের কোটেশন দেওয়া হয়। আপনার লক্ষ্য ও বাজেট জানান, আমরা সেই অনুযায়ী প্রথম সংস্করণের পরামর্শ দেব। স্টার্টআপদের ক্ষেত্রে আমরা তাদের বাজেটের মধ্যে কাজ করার চেষ্টা করি।" : "Every project is quoted after we understand what you need. Tell us your goals and budget, and we'll suggest a first release that fits. With startups, we work to stay within the budget they have."
     },
     {
-      question: language === 'bn' ? "আপনারা কি পোস্ট-লঞ্চ সাপোর্ট এবং রক্ষণাবেক্ষণ অফার করেন?" : "Do you offer post-launch support and maintenance?",
-      answer: language === 'bn' ? "হ্যাঁ, আমরা ব্যাপক পোস্ট-লঞ্চ সাপোর্ট প্যাকেজ প্রদান করি। এর মধ্যে রয়েছে ২৪/৭ মনিটরিং, নিয়মিত নিরাপত্তা আপডেট, পারফরম্যান্স অপ্টিমাইজেশন এবং অগ্রাধিকার বাগ ফিক্স যাতে আপনার অ্যাপ্লিকেশনটি মসৃণভাবে চলে।" : "Yes, we provide comprehensive post-launch support packages. These include 24/7 monitoring, regular security updates, performance optimization, and priority bug fixes to ensure your application runs smoothly."
+      question: language === 'bn' ? "লঞ্চের পর কি সাপোর্ট দেন?" : "Do you offer support after launch?",
+      answer: language === 'bn' ? "হ্যাঁ। লঞ্চের পর আমরা বাগ ঠিক করি, সফটওয়্যার হালনাগাদ রাখি, আর ব্যবসার প্রয়োজন অনুযায়ী নতুন ফিচার যোগ করি। সাপোর্টের পরিধি প্রজেক্টের শুরুতেই ঠিক করা হয়।" : "Yes. After launch we fix bugs, keep the software up to date, and add new features as your business needs them. We agree on the scope of support at the start of the project."
     },
     {
       question: language === 'bn' ? "একটি কাস্টম প্রকল্পের জন্য সাধারণ সময়সীমা কত?" : "What is the typical timeline for a custom project?",
       answer: language === 'bn' ? "প্রকল্পের সময়সীমা জটিলতার উপর ভিত্তি করে পরিবর্তিত হয়। একটি সাধারণ ব্যবসায়িক ওয়েবসাইট সাধারণত ২-৪ সপ্তাহ নেয়, যখন জটিল ওয়েব অ্যাপ্লিকেশন বা মোবাইল অ্যাপ ৮-১২ সপ্তাহ নিতে পারে। আমরা আমাদের প্রাথমিক পরামর্শের সময় একটি বিস্তারিত রোডম্যাপ প্রদান করি।" : "Project timelines vary based on complexity. A standard business website typically takes 2-4 weeks, while complex web applications or mobile apps may take 8-12 weeks. We provide a detailed roadmap during our initial consultation."
     },
     {
-      question: language === 'bn' ? "আপনি কি নতুন অ্যাপ্লিকেশনের সাথে বিদ্যমান সিস্টেমগুলি সংহত করতে পারেন?" : "Can you integrate existing systems with new applications?",
-      answer: language === 'bn' ? "অবশ্যই। আমাদের এপিআই ডেভেলপমেন্ট এবং সিস্টেম ইন্টিগ্রেশনে ব্যাপক অভিজ্ঞতা রয়েছে। আমরা আপনার নতুন অ্যাপ্লিকেশনকে বিদ্যমান লিগ্যাসি সিস্টেম, সিআরএম বা তৃতীয় পক্ষের টুল যেমন Supabase, Stripe এবং AWS-এর সাথে নির্বিঘ্নে সংযুক্ত করতে পারি।" : "Absolutely. We have extensive experience in API development and system integration. We can seamlessly connect your new application with existing legacy systems, CRMs, or third-party tools like Supabase, Stripe, and AWS."
+      question: language === 'bn' ? "আপনারা কি আমাদের বর্তমান সিস্টেমের সঙ্গে নতুন সফটওয়্যার যুক্ত করতে পারেন?" : "Can you connect new software to the tools we already use?",
+      answer: language === 'bn' ? "হ্যাঁ। আমরা পেমেন্ট গেটওয়ে, কুরিয়ার সার্ভিস, সিআরএম এবং অন্যান্য টুলের সঙ্গে নতুন সফটওয়্যার যুক্ত করি, যাতে কাজ এক জায়গা থেকে চলে।" : "Yes. We connect new software to payment gateways, courier services, CRMs and other tools, so the work runs from one place."
     },
     {
-      question: language === 'bn' ? "রিজকারা টেকের সাথে আমার ডেটা কি নিরাপদ?" : "Is my data secure with Rizqara Tech?",
-      answer: language === 'bn' ? "নিরাপত্তা আমাদের সর্বোচ্চ অগ্রাধিকার। আমরা আপনার সংবেদনশীল ডেটা এবং মেধা সম্পত্তি রক্ষা করার জন্য এন্ড-টু-এন্ড এনক্রিপশন, নিরাপদ প্রমাণীকরণ (Auth0/Supabase) এবং নিয়মিত নিরাপত্তা অডিট সহ শিল্প-মান নিরাপত্তা প্রোটোকল বাস্তবায়ন করি।" : "Security is our top priority. We implement industry-standard security protocols including end-to-end encryption, secure authentication (Auth0/Supabase), and regular security audits to protect your sensitive data and intellectual property."
+      question: language === 'bn' ? "আমাদের ডেটা কি নিরাপদ থাকবে?" : "How do you keep our data safe?",
+      answer: language === 'bn' ? "আমরা নিরাপদ সাইন-ইন, কর্মীদের জন্য ভূমিকা অনুযায়ী প্রবেশাধিকার এবং সব জায়গায় এইচটিটিপিএস ব্যবহার করি। আপনার প্রজেক্টের জন্য ব্যাকআপ ও প্রবেশাধিকারের নিয়ম শুরুতেই আপনার সঙ্গে ঠিক করা হয়।" : "We use secure sign-in, role-based access for staff, and HTTPS throughout. Backups and access rules for your project are agreed with you at the start."
     }
   ];
 

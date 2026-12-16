@@ -5,7 +5,6 @@ import { AssistantCharacter, StudioProcess } from '../studio/StudioDetails';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { TeamAvatar, teamMembers } from '../pages/TeamProfiles';
-import { getProxiedImage } from '../../utils/imageProxy';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import {
     ArrowRight, ChevronLeft, ChevronRight, Check, X,
@@ -20,7 +19,7 @@ import { useData } from '../../context/DataContext';
 import { getSlug } from '../../utils/content';
 import { RizqAIEngine, ChatbotState } from '../../utils/chatbotEngine';
 import defaultCarouselSlides from '../../data/carousel.json';
-import defaultReviews from '../../data/reviews.json';
+import { ProductMockup, type MockupVariant } from '../trust/ProductMockup';
 
 import { toast } from "sonner";
 
@@ -949,53 +948,66 @@ export const LatestBlogs = ({ onNavigate }: any) => {
     );
 };
 
-// --- 9. TESTIMONIAL SLIDER ---
+// --- 9. CLIENT TESTIMONIALS ---
+// Only real, client-approved quotes are shown. A review appears on the site
+// when an admin ticks "published" after the client has approved the wording.
+// With no published reviews the whole section stays hidden.
 export const TestimonialSlider = () => {
     const { reviews, language } = useData();
-    const list = (reviews && reviews.length > 0) ? reviews : (defaultReviews as any[]);
+    const list = (reviews || []).filter(review => review.published === true && review.content && review.name);
     const [index, setIndex] = useState(0);
+    const bn = language === 'bn';
 
-    // Auto-change every 5 seconds
     useEffect(() => {
-        if (list.length === 0) return;
-        const interval = setInterval(() => {
-            setIndex((prevIndex) => (prevIndex + 1) % list.length);
-        }, 5000); // 5 seconds
+        if (list.length < 2) return;
+        const interval = setInterval(() => setIndex(prev => (prev + 1) % list.length), 7000);
         return () => clearInterval(interval);
     }, [list.length]);
 
     if (!list.length) return null;
-    const current = list[index % list.length] || list[0];
+    const current = list[index % list.length];
+    const name = bn ? (current.name_bn || current.name) : current.name;
+    const role = bn ? (current.role_bn || current.role) : current.role;
+    const company = bn ? (current.company_bn || current.company) : current.company;
+    const quote = bn ? (current.content_bn || current.content) : current.content;
+    const safe = (url?: string) => (url && /^https?:\/\//i.test(url) ? url : undefined);
+    const companyUrl = safe(current.companyUrl);
+    const sourceUrl = safe(current.sourceUrl);
+    const photo = current.image && /^https:\/\//i.test(current.image) ? current.image : undefined;
 
     return (
-        <div data-rq-reveal className="rq-testimonial relative bg-white border border-gray-200 rounded-3xl p-12 shadow-xl text-center max-w-4xl mx-auto">
-            <AnimatePresence mode='wait'>
-                <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                >
-                    <div className="mb-8 text-[#500000]">
-                        {[1, 2, 3, 4, 5].map(s => <Star key={s} size={24} className="inline-block fill-current" />)}
+        <section data-rq-reveal className="container mx-auto px-6">
+            <SectionTitle
+                title={bn ? 'ক্লায়েন্টরা যা বলেন' : 'What our clients say'}
+                subtitle={bn ? 'ক্লায়েন্টদের নিজের কথায়, তাদের অনুমতি নিয়ে প্রকাশিত।' : 'In their own words, published with their permission.'}
+                center
+            />
+            <figure className="rq-testimonial-card">
+                <AnimatePresence mode="wait">
+                    <motion.div key={current.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }}>
+                        <blockquote>“{quote}”</blockquote>
+                        <figcaption>
+                            {photo
+                                ? <img src={photo} alt={name} width="64" height="64" loading="lazy" decoding="async" />
+                                : <span className="rq-testimonial-initial" aria-hidden="true">{name.trim().charAt(0)}</span>}
+                            <span>
+                                <strong>{name}</strong>
+                                <span>{role}{company ? <>, {companyUrl
+                                    ? <a href={companyUrl} target="_blank" rel="noopener noreferrer">{company}</a>
+                                    : company}</> : null}</span>
+                                {sourceUrl && <a className="rq-testimonial-source" href={sourceUrl} target="_blank" rel="noopener noreferrer">{bn ? 'মূল রিভিউ দেখুন' : 'View the original review'}</a>}
+                            </span>
+                        </figcaption>
+                    </motion.div>
+                </AnimatePresence>
+                {list.length > 1 && (
+                    <div className="rq-testimonial-nav">
+                        <button aria-label={bn ? 'আগের' : 'Previous'} onClick={() => setIndex((index - 1 + list.length) % list.length)}><ChevronLeft /></button>
+                        <button aria-label={bn ? 'পরের' : 'Next'} onClick={() => setIndex((index + 1) % list.length)}><ChevronRight /></button>
                     </div>
-                    <p className="text-2xl md:text-3xl font-light text-gray-800 italic mb-10 leading-relaxed">"{language === 'bn' ? (current?.content_bn || current?.content) : current?.content}"</p>
-                    <div className="flex flex-col items-center">
-                        {current?.image && (
-                            <div className="w-16 h-16 rounded-full overflow-hidden mb-4 border-2 border-[#500000]/10 shadow-md">
-                                <img src={current.image} alt={current.name} className="w-full h-full object-cover" />
-                            </div>
-                        )}
-                        <h4 className="text-gray-900 font-bold text-lg">{language === 'bn' ? (current?.name_bn || current?.name) : current?.name}</h4>
-                        <p className="text-gray-500 text-sm font-medium">{language === 'bn' ? (current?.role_bn || current?.role) : current?.role}, {current?.company}</p>
-                    </div>
-                </motion.div>
-            </AnimatePresence>
-            <div className="flex justify-center gap-4 mt-8">
-                <button aria-label="Previous" onClick={() => setIndex((index - 1 + list.length) % list.length)} className="p-2 rounded-full bg-gray-100 text-gray-600 hover:bg-[#500000] hover:text-white transition-colors shadow-sm"><ChevronLeft /></button>
-                <button aria-label="Next" onClick={() => setIndex((index + 1) % list.length)} className="p-2 rounded-full bg-gray-100 text-gray-600 hover:bg-[#500000] hover:text-white transition-colors shadow-sm"><ChevronRight /></button>
-            </div>
-        </div>
+                )}
+            </figure>
+        </section>
     );
 };
 
@@ -1099,6 +1111,8 @@ export const FeatureDetail = ({ id }: { id: string }) => {
 
 // --- 8. HERO CAROUSEL ---
 const DEFAULT_SLIDES = defaultCarouselSlides;
+// Code-drawn product visuals in place of the AI-generated hero photos.
+const HERO_VISUALS: MockupVariant[] = ['dashboard', 'workflow', 'design'];
 
 export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
     const { carouselSlides, language, loading } = useData();
@@ -1106,15 +1120,6 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
     const slides = (carouselSlides && carouselSlides.length > 0) ? carouselSlides : DEFAULT_SLIDES;
 
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(0);
-
-    // Preload images for instant transition
-    useEffect(() => {
-        if (loading) return;
-        slides.forEach(slide => {
-            const img = new Image();
-            img.src = getProxiedImage(slide.image);
-        });
-    }, [slides, loading]);
 
     const handleCtaClick = (action: string) => {
         if (action.includes('Project') || action.includes('প্রকল্প')) onNavigate('Projects');
@@ -1178,18 +1183,17 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                                 if (!isActive) setHoveredIndex(idx);
                             }}
                         >
-                            <img
-                                src={getProxiedImage(slide.image)}
-                                alt={title}
-                                loading={idx === 0 ? "eager" : "lazy"}
-                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] ease-out"
+                            <div
+                                className="absolute inset-0"
                                 style={{
-                                    transform: isActive ? "scale(1.05)" : "scale(1)",
-                                    filter: isActive ? "brightness(0.95)" : "brightness(0.55)",
+                                    transform: isActive ? "scale(1.03)" : "scale(1)",
+                                    filter: isActive ? "none" : "brightness(0.7) saturate(0.85)",
                                     transition: "all 0.8s cubic-bezier(0.22, 1, 0.36, 1)",
                                 }}
-                            />
-                            
+                            >
+                                <ProductMockup variant={HERO_VISUALS[idx % HERO_VISUALS.length]} tone="dark" label="rizqara.tech" />
+                            </div>
+
                             {/* Vertical Title (when not hovered/collapsed) */}
                             <div 
                                 className={`absolute inset-0 flex flex-col justify-end p-4 md:p-8 transition-opacity duration-500 ${isActive ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
@@ -1217,7 +1221,7 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                                 
                                 <div className="flex mb-4">
                                     <div className="inline-flex px-4 py-1.5 bg-[#500000]/90 backdrop-blur-md border border-[#500000] rounded-full text-white text-[10px] md:text-xs font-bold uppercase tracking-widest shadow-lg">
-                                        Rizqara Tech
+                                        RizQara Tech
                                     </div>
                                 </div>
 

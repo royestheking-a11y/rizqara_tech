@@ -82,10 +82,15 @@ export type Review = {
   role: string;
   role_bn?: string;
   company: string;
+  company_bn?: string;
+  companyUrl?: string;
+  sourceUrl?: string;
   content: string;
   content_bn?: string;
   image?: string;
-  rating: number;
+  rating?: number;
+  /** Shown on the site only when true: tick it after the client approves the exact wording. */
+  published?: boolean;
 };
 
 export type BlogPost = {
