@@ -5,6 +5,7 @@ const { Service, Project, Blog, CaseStudy, Video, Course } = require('./models/S
 const selectedConcepts = require('../src/data/selected-concepts.json');
 const caseStudies = require('../src/data/case-studies.json');
 const catalog = require('../shared/service-catalog.json');
+const clientStories = require('../src/data/client-stories.json').stories;
 const serviceEntries = catalog.categories.flatMap(category => category.offerings.map(offering => ({
     id: 'svc-' + offering.key, slug: offering.key, title: offering.title, description: offering.summary,
     image: category.image, capabilities: offering.deliverables, process: catalog.process,
@@ -20,7 +21,7 @@ const pages = {
     [restaurant.path]: [restaurant.title + ' | RizQara Tech', restaurant.description],
     '/services': ['Our Services | RizQara Tech', 'Explore 44 core offerings across software, business systems, AI, mobile, design, digital marketing and enterprise solutions.'],
     '/projects': ['Software Projects | RizQara Tech', 'Explore selected software projects, including mobile apps, websites, web applications and design concepts.'],
-    '/case-studies': ['Case Studies', 'Read about our engineering process and project outcomes.'],
+    '/case-studies': ['Client Case Studies | RizQara Tech', 'How RizQara Tech helped businesses: e-commerce order automation, restaurant POS and inventory, school, coaching centre and office management systems.'],
     '/careers': ['Careers at RizQara Tech', 'Explore open roles and submit your application.'],
     '/updates': ['Instagram Updates | RizQara Tech', 'Latest updates and project highlights from RizQara Tech on Instagram.'],
     '/blog': ['RizQara Journal | Software Guides and Project Stories', 'Practical software planning guides, website checklists, and behind-the-scenes stories from RizQara Tech.'],
@@ -38,7 +39,6 @@ const pages = {
     '/privacy-policy': ['Privacy Policy', 'Read our privacy policy.'],
     '/terms-of-service': ['Terms of Service', 'Read our terms of service.'],
     '/admin': ['Administrator Sign In', 'Sign in to manage RizQara Tech.'],
-    '/blog/top-software-companies-in-bangladesh': ['Software Companies in Bangladesh', 'Explore software companies in Bangladesh.'],
 };
 const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 const slug = title => title.toLowerCase().normalize('NFKC').trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'item';
@@ -101,14 +101,13 @@ async function renderPage(file, pathname, ready) {
     }
     html = html.replace(/<title>[\s\S]*?<\/title>/, tags);
     const navigation = Object.entries(pages).filter(([url]) => !['/admin','/build','/packages'].includes(url)).map(([url, info]) => `<a href="${url}">${escapeHTML(info[0])}</a>`).join(' · ');
+    const storiesContent = ['/', '/case-studies'].includes(pathname) ? `<section><h2>Client case studies</h2>${clientStories.map(story => `<article><h3>${escapeHTML(story.title.en)}</h3><p>${escapeHTML(story.problem.en)}</p><p>${escapeHTML(story.built.en)}</p>${story.result ? `<p>${escapeHTML(story.result.en)}</p>` : ''}</article>`).join('')}</section>` : '';
     const serviceContent = ['/', '/services'].includes(pathname) ? `<section><h2>Software, mobile applications and digital services</h2>${catalog.categories.map(category => `<article><h3><a href="/services#${category.id}">${escapeHTML(category.title || category.name)}</a></h3><p>${escapeHTML(category.description || category.summary || '')}</p></article>`).join('')}</section>` : '';
     const restaurantContent = pathname === restaurant.path
         ? `<section><h2>What your restaurant website can include</h2>${restaurant.deliverables.map(item => `<h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.text)}</p>`).join('')}<a href="#restaurant-scorecard">Free restaurant website scorecard</a> · <a href="${escapeHTML(restaurant.casePath)}">Hot Plate Restaurant case study</a> · <a href="${escapeHTML(restaurant.quotePath)}">Get a quote for your restaurant website</a></section><section id="restaurant-scorecard"><h2>Restaurant website scorecard</h2><p>Check whether guests can find and read the menu, see opening hours and directions, request a table, and understand the booking status. Ask staff to answer a test request.</p></section>`
         : pathname === restaurant.casePath || detail?.id === 'st2usv9cb'
             ? `<section><h2>Hot Plate restaurant reservation walkthrough</h2><p>See how guests browse the menu and request a table.</p><a href="/media/hot-plate-reservation-walkthrough.mp4">Watch the 45-second video</a> · <a href="${restaurant.path}#restaurant-scorecard">Run the free six-point check</a></section>`
-            : pathname === '/blog/top-software-companies-in-bangladesh'
-                ? `<p><a href="${restaurant.casePath}">Hot Plate Restaurant case study</a></p>`
-                : '';
+            : '';
     const detailContent = detail ? `${detail.details ? `<section><h2>About this service or project</h2><p>${escapeHTML(detail.details)}</p></section>` : ''}${['capabilities','process'].map(key => Array.isArray(detail[key]) && detail[key].length ? `<section><h2>${key === 'capabilities' ? 'Capabilities' : 'Our process'}</h2><ul>${detail[key].map(value=>`<li>${escapeHTML(value)}</li>`).join('')}</ul></section>` : '').join('')}` : '';
     const isArticle = pathname.startsWith('/blog/') && detail?.content;
     const articleBody = isArticle ? detail.content.split(/\r?\n/).filter(line => line.trim()).map(line => {
@@ -147,7 +146,7 @@ async function renderPage(file, pathname, ready) {
             ? `<section><h2>Regional project guides</h2><ul>${internationalPages.map(item => `<li><a href="${item.path}" lang="${item.locale}">${escapeHTML(item.title)}</a></li>`).join('')}</ul></section>`
             : '';
 
-    const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(title)}</h1><p>${escapeHTML(description)}</p>${serviceContent}${restaurantContent}${detailContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;
+    const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(title)}</h1><p>${escapeHTML(description)}</p>${storiesContent}${serviceContent}${restaurantContent}${detailContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;
     const adminBoot = `<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0e0407;color:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased">
         <div style="width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#500000,#7e1735);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(80,0,0,0.55);margin-bottom:20px;border:1px solid rgba(255,255,255,0.12)">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fce4ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>

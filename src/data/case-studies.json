@@ -1,43 +1,5 @@
 [
   {
-    "id": "rizqara-admin-sign-in",
-    "slug": "rizqara-admin-sign-in",
-    "title": "RizQara Tech — Admin sign-in redesign",
-    "title_bn": "রিজকারা টেক — অ্যাডমিন সাইন-ইন রিডিজাইন",
-    "category": "In-house project",
-    "category_bn": "নিজস্ব প্রজেক্ট",
-    "image": "/images/case-studies/admin-sign-in.webp",
-    "gallery": [
-      "/images/case-studies/admin-sign-in-mobile.webp"
-    ],
-    "description": "A redesign of our own administration sign-in page, with the brand and form given separate space on desktop and a single-column layout on mobile.",
-    "description_bn": "আমাদের নিজস্ব অ্যাডমিন সাইন-ইন পেজের নতুন ডিজাইন। ডেস্কটপে ব্র্যান্ড ও ফর্ম আলাদা অংশে এবং মোবাইলে এক কলামে সাজানো হয়েছে।",
-    "problem": "The previous page relied on a small, centered card. The tiny field labels and password visibility control were harder to scan and use on a phone.",
-    "problem_bn": "আগের পেজে ছোট একটি কার্ড ছিল। ছোট ফিল্ড লেবেল এবং পাসওয়ার্ড দেখার বোতাম মোবাইলে ব্যবহার করা কঠিন ছিল।",
-    "solution": "We paired a branded panel with a dedicated form, connected visible labels to their fields, and gave the password visibility control a 44-pixel target. The same form and authentication endpoint serve the desktop and mobile layouts.",
-    "solution_bn": "ব্র্যান্ড ও ফর্ম আলাদা অংশে সাজিয়ে ফিল্ডের সঙ্গে লেবেল যুক্ত করা হয়েছে। পাসওয়ার্ড দেখার বোতাম ৪৪ পিক্সেলের। ডেস্কটপ ও মোবাইলে একই ফর্ম ও সাইন-ইন এন্ডপয়েন্ট ব্যবহৃত হয়।",
-    "impact": "We checked the page in Chrome at 1,440 and 375 pixels. Using a mocked sign-in response, we verified the password toggle, submission loading state, and invalid-credentials feedback.",
-    "impact_bn": "ক্রোমে ১,৪৪০ ও ৩৭৫ পিক্সেল প্রস্থে পেজটি পরীক্ষা করা হয়েছে। টেস্ট রেসপন্স দিয়ে পাসওয়ার্ড দেখানো, সাবমিশন চলাকালীন অবস্থা এবং ভুল তথ্যের বার্তা যাচাই করা হয়েছে।",
-    "features": [
-      "Responsive sign-in form",
-      "English and Bangla interface",
-      "Keyboard focus indicators",
-      "Password visibility control"
-    ],
-    "features_bn": [
-      "প্রতিক্রিয়াশীল সাইন-ইন ফর্ম",
-      "ইংরেজি ও বাংলা ইন্টারফেস",
-      "কীবোর্ড ফোকাস নির্দেশক",
-      "পাসওয়ার্ড দেখার নিয়ন্ত্রণ"
-    ],
-    "tech": [
-      "React",
-      "TypeScript",
-      "CSS",
-      "Playwright"
-    ]
-  },
-  {
     "id": "st2usv9cb",
     "category": "Restaurant Website Design, UI/UX Design, Web Development, Admin Panel System, Business Digital Transformation",
     "category_bn": "রেস্টুরেন্ট ওয়েবসাইট ডিজাইন, UI/UX ডিজাইন, ওয়েব ডেভেলপমেন্ট, অ্যাডমিন প্যানেল সিস্টেম, বিজনেস ডিজিটাল ট্রান্সফরমেশন",

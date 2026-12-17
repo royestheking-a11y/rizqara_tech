@@ -7,6 +7,7 @@ const catalog=require('../shared/service-catalog.json');
 const editorialFallback={blog:require('../src/data/blogs.json'),videos:require('../src/data/videos.json')};
 const teamMembers=require('../src/data/team-members.json');
 const origin='https://www.rizqara.tech';
+const retired=new Set(['/case-studies/rizqara-admin-sign-in','/blog/top-software-companies-in-bangladesh']);
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const slug=title=>title.toLowerCase().normalize('NFKC').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'item';
 async function sitemap(){
@@ -25,6 +26,6 @@ async function sitemap(){
   }
   for(const item of byId.values()) if(item.id&&item.title&&!item.archived)paths.push(`/${route}/${item.slug||`${slug(item.title)}-${item.id.slice(0,8)}`}`);
  }
- return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...new Set(paths)].map(p=>`<url><loc>${escape(origin+p)}</loc></url>`).join('')+'</urlset>';
+ return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...new Set(paths)].filter(p=>!retired.has(p)).map(p=>`<url><loc>${escape(origin+p)}</loc></url>`).join('')+'</urlset>';
 }
 module.exports={sitemap};

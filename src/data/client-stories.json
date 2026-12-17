@@ -1,0 +1,199 @@
+{
+  "stories": [
+    {
+      "id": "ecommerce-order-automation",
+      "variant": "orderDesk",
+      "mockupLabel": "admin · online store",
+      "industry": {
+        "en": "Online retail",
+        "bn": "অনলাইন ব্যবসা"
+      },
+      "title": {
+        "en": "From Facebook and WhatsApp orders to a store that runs itself",
+        "bn": "ফেসবুক আর হোয়াটসঅ্যাপের অর্ডার থেকে নিজে চলা অনলাইন স্টোর"
+      },
+      "problem": {
+        "en": "The owner took every order by hand through Facebook and WhatsApp messages, answering customers one at a time.",
+        "bn": "মালিক ফেসবুক আর হোয়াটসঅ্যাপ মেসেজে প্রতিটি অর্ডার হাতে নিতেন, একজন একজন করে গ্রাহকের উত্তর দিতেন।"
+      },
+      "built": {
+        "en": "We built a website first, then a complete e-commerce store. Orders confirm automatically. Paid orders go straight to the courier (Steadfast) for delivery. Unpaid orders get one verification call, and once the customer confirms, they go to delivery too.",
+        "bn": "প্রথমে একটি ওয়েবসাইট, তারপর পূর্ণাঙ্গ ই-কমার্স স্টোর তৈরি করেছি। অর্ডার নিজে থেকেই কনফার্ম হয়। পেমেন্ট করা অর্ডার সরাসরি কুরিয়ারে (স্টেডফাস্ট) ডেলিভারির জন্য চলে যায়। পেমেন্ট না করা অর্ডারে একবার যাচাই কল যায়, গ্রাহক কনফার্ম করলে সেটিও ডেলিভারিতে যায়।"
+      },
+      "result": {
+        "en": "The owner no longer handles orders by hand, spends that time on marketing, and ends each month with good sales.",
+        "bn": "এখন মালিককে আর হাতে অর্ডার সামলাতে হয় না। সেই সময়টা মার্কেটিংয়ে দেন, আর মাস শেষে ভালো বিক্রি হয়।"
+      }
+    },
+    {
+      "id": "restaurant-software-in-a-week",
+      "variant": "kitchen",
+      "mockupLabel": "restaurant · kitchen display",
+      "industry": {
+        "en": "Restaurant",
+        "bn": "রেস্তোরাঁ"
+      },
+      "title": {
+        "en": "A restaurant opening next week, with its software built in seven days",
+        "bn": "পরের সপ্তাহে রেস্তোরাঁ খুলবে, সফটওয়্যার তৈরি সাত দিনে"
+      },
+      "problem": {
+        "en": "The restaurant was opening the following week and needed software that fit the way its team worked.",
+        "bn": "রেস্তোরাঁটি পরের সপ্তাহেই খোলার কথা, আর দরকার ছিল তাদের কাজের ধরন অনুযায়ী একটি সফটওয়্যার।"
+      },
+      "built": {
+        "en": "We built custom software around their own process within one week.",
+        "bn": "এক সপ্তাহের মধ্যে তাদের নিজস্ব কাজের ধরন অনুযায়ী কাস্টম সফটওয়্যার তৈরি করেছি।"
+      },
+      "result": {
+        "en": "Delivered within the week, ready for the opening.",
+        "bn": "এক সপ্তাহের মধ্যেই ডেলিভারি, উদ্বোধনের জন্য প্রস্তুত।"
+      }
+    },
+    {
+      "id": "restaurant-pos-inventory",
+      "variant": "pos",
+      "mockupLabel": "restaurant · POS",
+      "industry": {
+        "en": "Restaurants",
+        "bn": "রেস্তোরাঁ"
+      },
+      "title": {
+        "en": "POS, website and inventory in one system",
+        "bn": "পিওএস, ওয়েবসাইট আর ইনভেন্টরি এক সিস্টেমে"
+      },
+      "problem": {
+        "en": "Restaurants needed to manage sales, their website and their stock together.",
+        "bn": "রেস্তোরাঁগুলোর দরকার ছিল বিক্রি, ওয়েবসাইট আর মজুত একসাথে সামলানো।"
+      },
+      "built": {
+        "en": "We combined a POS, the restaurant's website and a full inventory system into one product.",
+        "bn": "পিওএস, রেস্তোরাঁর ওয়েবসাইট আর পূর্ণ ইনভেন্টরি সিস্টেম একসাথে একটি প্রোডাক্টে করেছি।"
+      },
+      "result": {
+        "en": "Everything is managed from one place.",
+        "bn": "সবকিছু এক জায়গা থেকে পরিচালনা করা যায়।"
+      }
+    },
+    {
+      "id": "business-from-a-phone",
+      "variant": "mobile",
+      "mockupLabel": "admin app",
+      "industry": {
+        "en": "Small business",
+        "bn": "ছোট ব্যবসা"
+      },
+      "title": {
+        "en": "Running the whole business from a phone",
+        "bn": "পুরো ব্যবসা ফোন থেকে চালানো"
+      },
+      "problem": {
+        "en": "The owner was struggling to keep the business under control.",
+        "bn": "ব্যবসা সামলাতে মালিককে অনেক সমস্যায় পড়তে হচ্ছিল।"
+      },
+      "built": {
+        "en": "We built a website and an admin panel that works like a mobile app.",
+        "bn": "একটি ওয়েবসাইট আর মোবাইল অ্যাপের মতো চলা একটি অ্যাডমিন প্যানেল তৈরি করেছি।"
+      },
+      "result": {
+        "en": "The owner now runs the business from their phone.",
+        "bn": "এখন মালিক ফোন থেকেই ব্যবসা পরিচালনা করেন।"
+      }
+    },
+    {
+      "id": "office-management",
+      "variant": "enterprise",
+      "mockupLabel": "office management",
+      "industry": {
+        "en": "Corporate office",
+        "bn": "অফিস"
+      },
+      "title": {
+        "en": "A management system for a large office",
+        "bn": "একটি বড় অফিসের ম্যানেজমেন্ট সিস্টেম"
+      },
+      "problem": {
+        "en": "A large office needed one system for its day-to-day management.",
+        "bn": "একটি বড় অফিসের দৈনন্দিন ব্যবস্থাপনার জন্য একটি সিস্টেম দরকার ছিল।"
+      },
+      "built": {
+        "en": "We built an office management system for the whole team.",
+        "bn": "পুরো দলের জন্য একটি অফিস ম্যানেজমেন্ট সিস্টেম তৈরি করেছি।"
+      }
+    },
+    {
+      "id": "school-management",
+      "variant": "education",
+      "mockupLabel": "school portal",
+      "industry": {
+        "en": "School",
+        "bn": "স্কুল"
+      },
+      "title": {
+        "en": "Student and teacher management for a school",
+        "bn": "স্কুলের শিক্ষার্থী ও শিক্ষক ব্যবস্থাপনা"
+      },
+      "problem": {
+        "en": "A school needed to manage its students and teachers in one place.",
+        "bn": "একটি স্কুলের দরকার ছিল শিক্ষার্থী আর শিক্ষকদের তথ্য এক জায়গায় সামলানো।"
+      },
+      "built": {
+        "en": "We built a complete student and teacher management system.",
+        "bn": "পূর্ণাঙ্গ শিক্ষার্থী ও শিক্ষক ম্যানেজমেন্ট সিস্টেম তৈরি করেছি।"
+      }
+    },
+    {
+      "id": "coaching-centre",
+      "variant": "schedule",
+      "mockupLabel": "coaching centre",
+      "industry": {
+        "en": "Coaching centre",
+        "bn": "কোচিং সেন্টার"
+      },
+      "title": {
+        "en": "A system for a coaching centre's tutors and students",
+        "bn": "কোচিং সেন্টারের টিউটর ও শিক্ষার্থীদের জন্য সিস্টেম"
+      },
+      "problem": {
+        "en": "A coaching centre, where tutors teach students, needed a better way to run its classes.",
+        "bn": "একটি কোচিং সেন্টার, যেখানে টিউটররা শিক্ষার্থীদের পড়ান, তাদের ক্লাস পরিচালনার একটি ভালো উপায় দরকার ছিল।"
+      },
+      "built": {
+        "en": "We built a management system for the centre.",
+        "bn": "সেন্টারটির জন্য একটি ম্যানেজমেন্ট সিস্টেম তৈরি করেছি।"
+      }
+    }
+  ],
+  "principles": [
+    {
+      "title": {
+        "en": "Built the way you describe it",
+        "bn": "আপনি যেভাবে বলেন, সেভাবেই"
+      },
+      "text": {
+        "en": "We build each project the way the client describes it.",
+        "bn": "প্রতিটি প্রজেক্ট ক্লায়েন্ট যেভাবে বলেন, সেভাবেই তৈরি করি।"
+      }
+    },
+    {
+      "title": {
+        "en": "Features when you need them",
+        "bn": "দরকারমতো নতুন ফিচার"
+      },
+      "text": {
+        "en": "When a client needs a new feature, we add it.",
+        "bn": "ক্লায়েন্টের নতুন ফিচার দরকার হলে আমরা তা যোগ করি।"
+      }
+    },
+    {
+      "title": {
+        "en": "Fair for startups",
+        "bn": "স্টার্টআপদের জন্য সুবিধাজনক"
+      },
+      "text": {
+        "en": "We work closely with startups and have often delivered for less than their planned budget.",
+        "bn": "আমরা স্টার্টআপদের সঙ্গে কাছ থেকে কাজ করি, আর অনেক সময় তাদের পরিকল্পিত বাজেটের চেয়ে কমে প্রজেক্ট তৈরি করে দিয়েছি।"
+      }
+    }
+  ]
+}

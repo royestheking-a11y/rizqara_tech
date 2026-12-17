@@ -19,7 +19,6 @@ import { ClientDelivery } from './components/editorial/ClientDelivery';
 import { EditorialSection, TechnologyExperience } from './components/editorial/HomeEditorial';
 import './styles/footer-experience.css';
 import { CaseStudyExperience } from './components/case-studies/CaseStudyExperience';
-import { selectedConcepts } from './data/selected-concepts';
 import { DocumentedWork, RESTAURANT_CASE } from './components/projects/DocumentedWork';
 import { ConceptDetail } from './components/projects/ConceptDetail';
 import { ProjectShowcase } from './components/projects/ProjectShowcase';
@@ -49,9 +48,13 @@ const AdminDashboard = lazy(() => import('./components/AdminDashboard').then(mod
 import { GalleryPage } from './components/pages/GalleryPage';
 
 import { SEO } from './components/SEO';
-import { partners } from './data/partners';
+import { clients, ClientWordmark } from './data/partners';
+import { ClientStories } from './components/trust/ClientStories';
+import { ProductMockup, variantForCategory } from './components/trust/ProductMockup';
+import { HIDDEN_CASE_STUDY_IDS, HIDDEN_CASE_STUDY_SLUGS } from './data/hidden-content';
+import './styles/trust.css';
 import {
-    AutoScrollCarousel, StatsCounter,
+    StatsCounter,
     JourneyRoadmap,
     HeroCarousel, BuildPage,
     PricingDetailed,
@@ -70,7 +73,6 @@ import { PromotionOverlay } from './components/premium/PromotionOverlay';
 import { CookieConsent } from './components/premium/CookieConsent';
 import { FAQSection } from './components/premium/FAQSection';
 import { NoticeBar } from './components/premium/NoticeBar';
-import { TopCompaniesSEOPage } from './components/pages/TopCompaniesSEOPage';
 import { RegisteredCompanyPage } from './components/pages/RegisteredCompanyPage';
 import { GoogleTranslate } from './components/premium/GoogleTranslate';
 
@@ -147,16 +149,22 @@ const DetailSkeleton = () => (
 
 // --- Detail Components ---
 
-const CaseStudiesPage = () => <CaseStudyExperience page />;
+const CaseStudiesPage = () => <><div className="rq-stories-page"><ClientStories page /></div><CaseStudyExperience page secondary /></>;
 
 const CaseStudyDetail = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const { caseStudies, language, t, secondaryLoading: loading } = useData();
 
-    const study = caseStudies.find(s =>
+    const found = caseStudies.find(s =>
         matchesContent(s, id)
     );
+    const hidden = HIDDEN_CASE_STUDY_SLUGS.has(String(id)) || (found && HIDDEN_CASE_STUDY_IDS.has(found.id));
+    const study = hidden ? undefined : found;
+
+    useEffect(() => {
+        if (hidden) navigate('/case-studies', { replace: true });
+    }, [hidden, navigate]);
 
     useLayoutEffect(() => {
         if (!loading && study && String(study.id) === id) {
@@ -560,7 +568,7 @@ const ServiceDetail = () => {
                             {examples.map(project => (
                                 <Link key={project.id} to={`/projects/${getSlug(project)}`} className="rq-work-card">
                                     <div className="rq-work-art">
-                                        <img src={project.image} alt={selectedConcepts.find(concept => concept.id === project.id && concept.image === project.image)?.imageAlt || ''} width="1200" height="800" loading="lazy" />
+                                        <ProductMockup variant={variantForCategory(project.category)} label={project.title.split(' — ')[0]} />
                                     </div>
                                     <div className="rq-work-copy">
                                         <div><h3>{project.title}</h3><p>{project.description}</p></div>
@@ -921,7 +929,7 @@ const Navbar = () => {
 
 // --- Home Page Components ---
 
-const CaseStudyShowcase = () => <CaseStudyExperience />;
+const CaseStudyShowcase = () => <CaseStudyExperience secondary />;
 
 // --- Footer ---
 
@@ -1032,8 +1040,7 @@ const Footer = () => {
                                 { key: 'about', path: '/about' },
                                 { key: 'careers', path: '/careers' },
                                 { key: 'contact', path: '/contact' },
-                                { key: language === 'bn' ? 'ইনস্টাগ্রাম আপডেট' : 'Instagram updates', path: '/updates' },
-                                { key: 'Top 20 IT Firms', path: '/blog/top-software-companies-in-bangladesh' }
+                                { key: language === 'bn' ? 'ইনস্টাগ্রাম আপডেট' : 'Instagram updates', path: '/updates' }
                             ].map(item => (
                                 <li key={item.key}>
                                     <Link
@@ -1149,9 +1156,9 @@ const Footer = () => {
                         <Link to="/services#uiux-creative-design"><Globe size={19}/><span>{language === 'bn' ? 'UI/UX ও ডিজাইন' : 'UI/UX & creative design'}</span></Link>
                     </div>
                 </div>
-                <div className="rq-footer-wordmark" aria-label="Rizqara Tech trademark"><span className="rq-wordmark-text">RIZQARA TECH</span><sup>™</sup></div>
+                <div className="rq-footer-wordmark" aria-label="RizQara Tech trademark"><span className="rq-wordmark-text">RIZQARA TECH</span><sup>™</sup></div>
                 <div className="rq-footer-bottom border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-                    <p>© {new Date().getFullYear()} <span className="font-semibold text-gray-700">Rizqara Tech</span>. All rights reserved.</p>
+                    <p>© {new Date().getFullYear()} <span className="font-semibold text-gray-700">RizQara Tech</span>. All rights reserved.</p>
                     <div className="flex gap-6 mt-4 md:mt-0">
                         <button type="button" onClick={() => window.openCookieSettings?.()} className="cursor-pointer hover:text-[#500000] transition-colors">{language === 'bn' ? 'কুকি সেটিংস' : 'Cookie Settings'}</button>
                         <Link to="/privacy-policy" className="cursor-pointer hover:text-[#500000] transition-colors">{language === 'bn' ? 'গোপনীয়তা নীতি' : 'Privacy Policy'}</Link>
@@ -1214,22 +1221,22 @@ const Home = () => {
 
 
 
-            {/* 3. TRUSTED COMPANIES */}
-            <section data-rq-reveal className="container mx-auto px-6">
-                <h2 className="text-center mb-8 text-[#500000] uppercase tracking-widest text-sm font-black">{language === 'bn' ? 'শিল্প নেতাদের দ্বারা বিশ্বস্ত' : 'Trusted by Industry Leaders'}</h2>
-                <AutoScrollCarousel items={
-                    partners.map((partner, i) => (
-                        <div key={i} className="flex items-center gap-3 opacity-100 transition-opacity px-6 duration-500 shrink-0 min-w-[140px]">
-                            <div className="h-10 w-auto flex items-center justify-center">
-                                {partner.logo}
-                            </div>
-                        </div>
-                    ))
-                } />
+            {/* 3. CLIENTS WE'VE BUILT FOR */}
+            <section data-rq-reveal className="rq-clients container mx-auto px-6" aria-labelledby="rq-clients-heading">
+                <h2 id="rq-clients-heading" className="rq-clients-heading">{language === 'bn' ? 'যেসব ব্যবসার জন্য আমরা কাজ করেছি' : "Some of the businesses we've built for"}</h2>
+                <ul className="rq-clients-row">
+                    {clients.map(client => (
+                        <li key={client.name}>
+                            {client.url
+                                ? <a href={client.url} target="_blank" rel="noopener noreferrer"><ClientWordmark client={client} /></a>
+                                : <ClientWordmark client={client} />}
+                        </li>
+                    ))}
+                </ul>
             </section>
 
-
-
+            {/* 4. CLIENT CASE STUDIES */}
+            <ClientStories />
 
             <ServiceCategoryPreview />
 
@@ -1357,15 +1364,8 @@ const Home = () => {
 
             <TechnologyExperience />
 
-            {/* 12. FEEDBACK (Testimonials) - Separated & Carousel */}
-            <section data-rq-reveal className="container mx-auto px-6">
-                <SectionTitle
-                    title={t('whatClientsSay')}
-                    subtitle={language === 'bn' ? "আমাদের গ্রাহকরা আমাদের সম্পর্কে যা বলেন।" : "Hear from our satisfied partners and clients worldwide."}
-                    center
-                />
-                <TestimonialSlider />
-            </section>
+            {/* 12. Attributed testimonials: hidden until real, client-approved quotes are published */}
+            <TestimonialSlider />
 
             {/* 13. FAQ SECTION */}
             <FAQSection />
@@ -1580,17 +1580,8 @@ const MainContent = () => {
             {showNavbar && <Navbar />}
 
             {location.pathname.startsWith('/admin') && <SEO title="Administrator sign in" description="Private administration area." noIndex />}
-            {showNavbar && loading && (
-                <div className="rq-brand-loader" role="status">
-                    <div className="rq-loader-signature">
-                        <div className="rq-loader-art" aria-hidden="true">
-                            <img src="/images/brand/rizqara-loader.svg" alt="" width={144} height={161} />
-                        </div>
-                        <strong>RizQara Tech</strong>
-                        <span className="rq-loader-status">{language === 'bn' ? 'ওয়েবসাইট লোড হচ্ছে' : 'Loading website'}</span>
-                    </div>
-                </div>
-            )}
+            {/* Content renders straight away from bundled data; a slim bar shows while live data loads. */}
+            {showNavbar && loading && <div className="rq-top-progress" role="progressbar" aria-label={language === 'bn' ? 'লোড হচ্ছে' : 'Loading'} />}
             <main id="rq-main-content" tabIndex={-1} className={`relative z-10 ${location.pathname === '/' || location.pathname === '/admin' ? 'pt-0' : 'pt-24'}`}>
                 <Routes>
                     <Route path="/" element={<Home />} />
@@ -1676,7 +1667,7 @@ const MainContent = () => {
                     <Route path="/updates" element={<InstagramUpdates />} />
                     <Route path="/blog" element={<BlogPage />} />
                     <Route path="/blog/:id" element={<BlogDetail />} />
-                    <Route path="/blog/top-software-companies-in-bangladesh" element={<TopCompaniesSEOPage />} />
+                    <Route path="/blog/top-software-companies-in-bangladesh" element={<Navigate to="/blog" replace />} />
 
                     <Route path="/careers" element={<>
                         <SEO

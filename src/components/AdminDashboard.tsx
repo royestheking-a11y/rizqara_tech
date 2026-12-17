@@ -198,6 +198,11 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
             delete data.coverUrl;
         }
 
+        if (modalType === 'review') {
+            data.published = data.published === 'on';
+            for (const key of ['image', 'companyUrl', 'sourceUrl']) data[key] = String(data[key] || '').trim() || undefined;
+        }
+
         if (modalType === 'notice') {
             const newItem = {
                 id: editingItem ? editingItem.id : generateId(),
@@ -968,7 +973,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                     {item.company}
                                 </span>
                             </div>
-                            <p className="text-xs text-[#785967] font-medium mb-1.5">{item.role}</p>
+                            <p className="text-xs text-[#785967] font-medium mb-1.5">{item.role} · {item.published ? 'Shown on the website' : 'Hidden (not approved for publishing)'}</p>
                             <p className="text-xs text-[#3b1e2a] italic bg-[#faf6f8] p-3 rounded-xl border border-[#eedfe6]">"{item.content}"</p>
                         </div>
                     ))}
@@ -1314,7 +1319,14 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                     <AdminTextArea label="Review" name="content" defaultValue={editingItem?.content} required />
                                     <AdminTextArea label="Review (Bengali)" name="content_bn" defaultValue={editingItem?.content_bn} placeholder="বাংলা পর্যালোচনা" />
 
-                                    <AdminInput label="Rating (1-5)" name="rating" defaultValue={editingItem?.rating} type="number" max="5" min="1" required />
+                                    <AdminInput label="Client photo URL (with their permission)" name="image" defaultValue={editingItem?.image} placeholder="https://..." />
+                                    <AdminInput label="Company website or LinkedIn" name="companyUrl" defaultValue={editingItem?.companyUrl} placeholder="https://..." />
+                                    <AdminInput label="Original review link (Google, Facebook, Clutch)" name="sourceUrl" defaultValue={editingItem?.sourceUrl} placeholder="https://..." />
+                                    <AdminInput label="Rating (1-5, optional)" name="rating" defaultValue={editingItem?.rating} type="number" max="5" min="1" />
+                                    <label className="rq-academy-confirm">
+                                        <input type="checkbox" name="published" defaultChecked={editingItem?.published ?? false} />
+                                        The client approved this exact wording for the website (show it publicly)
+                                    </label>
                                 </>}
 
                                 {modalType === 'blog' && <>

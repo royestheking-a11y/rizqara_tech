@@ -5,6 +5,7 @@ import { ConceptPreview } from './ConceptPreview';
 import { selectedConcepts } from '../../data/selected-concepts';
 import { getSlug } from '../../utils/content';
 import { SEO } from '../SEO';
+import { ProductMockup, variantForCategory } from '../trust/ProductMockup';
 export function ConceptDetail({project}:{project:Project}) {
  const selected = selectedConcepts.find(concept => concept.id === project.id);
  if (selected) {
@@ -19,7 +20,8 @@ export function ConceptDetail({project}:{project:Project}) {
          <div className="rq-concept-intro"><p>{project.description}</p></div>
        </header>
        <figure>
-         <img className="rq-concept-cover" src={project.image} alt={project.image === selected.image ? selected.imageAlt : project.title} width="1200" height="800" />
+         <ProductMockup className="rq-concept-cover" variant={variantForCategory(project.category)} label={name} title={`${project.title}: illustrative design`} />
+         <figcaption className="rq-concept-caption">Illustrative design</figcaption>
        </figure>
        <section className="rq-concept-brief">
          <h2>The challenge</h2>

@@ -6,15 +6,17 @@ import initialCaseStudies from '../../data/case-studies.json';
 import { selectedConcepts } from '../../data/selected-concepts';
 import { getSlug } from '../../utils/content';
 import { SEO } from '../SEO';
+import { HIDDEN_CASE_STUDY_IDS } from '../../data/hidden-content';
+import { ProductMockup, variantForCategory } from '../trust/ProductMockup';
 import '../../styles/case-study-experience.css';
 
-export function CaseStudyExperience({page=false}:{page?:boolean}) {
+export function CaseStudyExperience({page=false, secondary=false}:{page?:boolean; secondary?:boolean}) {
   const { caseStudies, projects, language, secondaryLoading } = useData();
   const [active, setActive] = useState(0);
   const bn = language === 'bn';
-  const list = caseStudies && caseStudies.length > 0 ? caseStudies : (initialCaseStudies as CaseStudy[]);
+  const list = (caseStudies && caseStudies.length > 0 ? caseStudies : (initialCaseStudies as CaseStudy[])).filter(s => !HIDDEN_CASE_STUDY_IDS.has(s.id));
   const study = list[active] || list[0];
-  const Heading = page ? 'h1' : 'h2';
+  const Heading = page && !secondary ? 'h1' : 'h2';
   const local = (en: string, bengali?: string) => bn ? (bengali || en) : en;
 
   if (!study) {
@@ -22,7 +24,7 @@ export function CaseStudyExperience({page=false}:{page?:boolean}) {
       <section className="rq-studies container mx-auto px-6" role="status">
         {bn ? 'কেস স্টাডি লোড হচ্ছে…' : 'Loading case studies…'}
       </section>
-    ) : page ? (
+    ) : page && !secondary ? (
       <section className="rq-studies container mx-auto px-6">
         <h1>{bn ? 'কেস স্টাডি' : 'Case studies'}</h1>
         <p>{bn ? 'শীঘ্রই নতুন কেস স্টাডি আসছে।' : 'New case studies are coming soon.'}</p>
@@ -37,14 +39,14 @@ export function CaseStudyExperience({page=false}:{page?:boolean}) {
       {page && (
         <SEO
           title="Case Studies | RizQara Tech"
-          description="Read project case studies and independent design walkthroughs from RizQara Tech."
+          description="Client case studies from RizQara Tech: e-commerce automation, restaurant POS and inventory, school and office management systems, plus project write-ups."
           canonical="https://www.rizqara.tech/case-studies"
         />
       )}
       <header className="rq-studies-header">
         <div>
           <span className="rq-studies-eyebrow">RIZQARA / {bn ? 'কাজের গল্প' : 'BEHIND THE WORK'}</span>
-          <Heading>{bn ? 'কেস স্টাডি' : 'Case studies'}</Heading>
+          <Heading>{secondary ? (bn ? 'প্রজেক্ট রাইট-আপ' : 'Project write-ups') : (bn ? 'কেস স্টাডি' : 'Case studies')}</Heading>
           <p>{bn ? 'চ্যালেঞ্জ থেকে সমাধান—আমাদের কাজের সিদ্ধান্ত ও ফলাফল দেখুন।' : 'Read about the problem, the design decisions, and what was checked.'}</p>
         </div>
         {!page && (
@@ -145,7 +147,7 @@ export function CaseStudyExperience({page=false}:{page?:boolean}) {
             {selectedConcepts.flatMap(selected => projects.filter(project => project.id === selected.id && project.status === 'Concept')).map(concept => (
               <Link key={concept.id} to={`/projects/${getSlug(concept)}`} className="rq-study-card group">
                 <div className="rq-study-card-image">
-                  <img src={concept.image} alt={selectedConcepts.find(selected => selected.id === concept.id && selected.image === concept.image)?.imageAlt || ''} width="1200" height="800" loading="lazy" />
+                  <ProductMockup variant={variantForCategory(concept.category)} label={concept.title.split(' — ')[0]} title={`${concept.title}: illustrative design`} />
                 </div>
                 <div className="rq-study-card-body">
                   <span className="rq-study-card-cat">{concept.category}</span>

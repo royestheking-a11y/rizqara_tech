@@ -51,7 +51,12 @@ const ReviewSchema = new mongoose.Schema({
     company_bn: String,
     content: { type: String, required: true },
     content_bn: String,
-    rating: { type: Number, required: true, min: 1, max: 5 }
+    rating: { type: Number, min: 1, max: 5 },
+    image: { type: String, match: /^https:\/\//i },
+    companyUrl: { type: String, match: /^https?:\/\//i },
+    sourceUrl: { type: String, match: /^https?:\/\//i },
+    // Only reviews the client has approved for publication are shown publicly.
+    published: { type: Boolean, default: false }
 }, { timestamps: true });
 
 const BlogSchema = new mongoose.Schema({
