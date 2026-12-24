@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, MessageSquare, Mic, MicOff, Phone, PhoneOff, X } from 'lucide-react';
 import { useDialog } from '../../utils/useDialog';
 import { RizqiaFace } from './RizqiaFace';
+import type { RizqiaTopic } from './openRizqia';
 import { VoiceLine, type EndReason, type VoiceSnapshot } from './voiceLine';
 import '../../styles/voice-call.css';
 
@@ -25,8 +26,8 @@ const WhatsAppIcon = () => (
 );
 
 /** Rizqia's call screen: a phone in the middle of the blurred page, or the whole screen on a real phone. */
-export function CallScreen({ language, ready, onClose, onMessage }: {
-    language: 'en' | 'bn'; ready: boolean; onClose: () => void; onMessage: () => void;
+export function CallScreen({ language, ready, topic, onClose, onMessage }: {
+    language: 'en' | 'bn'; ready: boolean; topic?: RizqiaTopic; onClose: () => void; onMessage: () => void;
 }) {
     const bn = language === 'bn';
     const [view, setView] = useState<VoiceSnapshot | null>(null);
@@ -60,7 +61,7 @@ export function CallScreen({ language, ready, onClose, onMessage }: {
     }, [view?.talking]);
 
     const start = () => {
-        const next: VoiceLine = new VoiceLine(language, snapshot => { if (line.current === next) setView(snapshot); });
+        const next: VoiceLine = new VoiceLine(language, snapshot => { if (line.current === next) setView(snapshot); }, topic?.need);
         line.current = next;
         next.start();
     };

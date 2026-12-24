@@ -1,4 +1,4 @@
-// Draws the animated pictures for services, the homepage slides, the academy goal and the gallery.
+// Draws the animated pictures for services, the homepage slides, the process steps and the gallery.
 // Run after draw-course-covers.mjs: node scripts/draw-site-art.mjs
 import sharp from 'sharp';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -29,12 +29,6 @@ const plant = (pot, leaf) => f('M0 0C-44 -14 -50 -66 -42 -92 -8 -76 4 -40 0 0Z',
 const confetti = (spots, fills) => spots.map(([x, y], i) => i % 3 === 0 ? c(x, y, 8, fills[i % fills.length], 'class="glow"') : i % 3 === 1 ? `<g transform="translate(${x} ${y}) rotate(${i * 37})">${r(-9, -5, 18, 10, fills[i % fills.length], 4)}</g>` : c(x, y, 9, 'none', `stroke="${fills[i % fills.length]}" stroke-width="5"`)).join('');
 // A service scene: soft colour blend, a drifting backdrop and a floor to stand on.
 const scene = (label, [from, to], shape, floor, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="${label}"><style>${css}</style><defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="900" height="600" fill="url(#sky)"/><path d="M96 330C60 150 250 30 450 62 640 20 850 120 826 320 850 470 720 560 450 540 220 566 110 500 96 330Z" fill="${shape}" opacity=".55"/><path d="M0 524Q450 486 900 524V600H0Z" fill="${floor}"/>${body}</svg>`;
-
-const goal = async (label, file, bg, glow, frame, badges) => {
-  const shot = (await readFile(new URL(`projects/screens/${file}.jpg`, images))).toString('base64');
-  return picture(label, 900, 700, bg, glow, shade(170, 170, 560, 344, 24) + g(170, 170, r(0, 0, 560, 344, frame, 22) + `<svg x="13" y="13" width="534" height="306" viewBox="0 0 534 306"><image href="data:image/jpeg;base64,${shot}" width="534" height="306" preserveAspectRatio="xMidYMin slice"/></svg>` + f('M-44 344H604L582 370H-22Z', '#EFE6EA') + r(230, 344, 100, 9, '#c9bcc3', 4))
-    + badges.map(([x, y, fill, body], i) => g(x, y, shade(-50, -50, 100, 100, 28) + r(-50, -50, 100, 100, fill, 28) + body, 'float', i * .6)).join('') + confetti([[120, 420], [250, 110], [610, 116], [820, 360], [300, 610], [600, 606]], [YEL, RED, GRN, VIO, W]));
-};
 
 const art = {
   // One colour theme for each of the seven service groups, 900 x 600.
@@ -134,22 +128,6 @@ const art = {
       + g(400, 634, p('M-190 30H190', '#143D2B', 6, FLOW) + g(-60, 0, c(-46, 18, 18, INK) + c(-46, 18, 7, W) + c(54, 18, 18, INK) + c(54, 18, 7, W) + p('M-46 6h54l26 -46h16', RED, 13) + f('M-62 8h64l-8 -22h-50z', RED) + r(-76, -62, 52, 46, GRN, 8) + p('M50 -40L54 14', RED, 9), 'pulse'))
       + g(612, 610, f('M0 40C-46 -12 -28 -52 0 -52S46 -12 0 40Z', '#E8622C') + c(0, -16, 13, W), 'pulse', .5));
   },
-
-  // The three project choices in "What would you like to achieve?", 900 x 700, each with a real project on screen.
-  'goals/launch-a-product': () => goal('RizQara Shop, a project by RizQara Tech', 'shop', '#FFB37A', '#FFD9A6', '#4A1D5E',
-    [[150, 200, '#7A5BE0', f('M0 -34C20 -16 20 8 12 24H-12C-20 8 -20 -16 0 -34ZM-8 28Q0 46 8 28Z', W)], [752, 196, GRN, p('M-28 -20h10l10 32h28l9 -22h-40M-6 26v2M18 26v2', W, 7)], [762, 500, '#E5446D', heart(W)]]),
-  'goals/simplify-your-business': () => goal('A restaurant management system by RizQara Tech', 'restaurant', '#7FD6C8', '#C6F2EA', '#0F3F45',
-    [[150, 200, '#F2643D', [24, 40, 56].map((h, i) => r(-34 + i * 25, 28 - h, 18, h, W, 4)).join('')], [752, 196, YEL, `<g class="spin">${gear(24, '#0F3F45', YEL)}</g>`], [762, 500, VIO, tick(0, 0, '#5B3FC0', 28)]]),
-  'goals/upgrade-your-presence': () => goal('The Techno Care Academy website by RizQara Tech', 'technocare', '#B9A2FF', '#E3D9FF', '#2A1B5E',
-    [[150, 200, YEL, f('M0 -32L9 -9 33 -8 14 7 21 31 0 17 -21 31 -14 7 -33 -8 -9 -9Z', W)], [752, 196, PNK, p('M-24 18Q-12 -28 24 -22', W, 7) + r(-33, 9, 18, 18, W, 4) + r(15, -31, 18, 18, W, 4)], [762, 500, '#1F9E8E', c(-4, -4, 17, 'none', 'stroke="#fff" stroke-width="7"') + p('M10 10l16 16', W, 7)]]),
-
-  // The academy choice in "What would you like to achieve?", 900 x 700.
-  'academy/learn-a-skill': picture('A student learning with a laptop, surrounded by course topics', 900, 700, '#CDEBFF', '#93CDFB',
-    g(450, 330, scale(0, 0, 1.5, person(RED, '#2b1a18', 'long') + g(0, -93, cap('#1E2A6B'))), 'nod')
-    + g(318, 402, laptop(264, '#1E2A6B', '#E6EAF7') + r(34, 32, 92, 11, YEL, 5) + r(54, 56, 130, 11, '#7DE0C4', 5) + r(54, 80, 96, 11, PNK, 5) + r(34, 104, 66, 11, YEL, 5) + r(110, 101, 7, 17, W, 1, 'class="glow"'))
-    + r(120, 576, 660, 20, '#1E2A6B', 10)
-    + [[176, 220, VIO, p('M-15 -16l-16 16 16 16M15 -16l16 16 -16 16', W, 8)], [212, 408, '#E8622C', heart(W)], [722, 212, GRN, [24, 40, 56].map((h, i) => r(-34 + i * 25, 28 - h, 18, h, W, 4)).join('')], [700, 408, YEL, f('M-14 -24L26 0 -14 24Z', '#1E2A6B')]].map(([x, y, q, body], i) => g(x, y, r(-60, -56, 120, 112, q, 28) + body, 'float', i * .5)).join('')
-    + [[310, 156, RED], [600, 150, VIO], [100, 320, YEL], [806, 318, PNK]].map(([x, y, q]) => c(x, y, 10, q, 'class="glow"')).join('')),
 };
 
 // The five steps of a project, 400 x 300.
