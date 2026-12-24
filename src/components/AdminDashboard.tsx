@@ -1424,6 +1424,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                     <AdminSelect label="Button Action" name="cta" defaultValue={editingItem?.cta || 'Contact Now'}>
                                         <option value="View Projects">View Projects</option>
                                         <option value="View Services">View Services</option>
+                                        <option value="View Courses">View Courses</option>
                                         <option value="Contact Now">Contact Now</option>
                                         <option value="Appointment Now">Appointment Now</option>
                                         <option value="View Packages">View Packages</option>

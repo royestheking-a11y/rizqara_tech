@@ -2,3 +2,7 @@
 
 .rq-path-art{background:#f6f3f1}
 .rq-path-art img{animation:none}
+
+@media(min-width:651px){.rq-path-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Each goal has its own colour. */
+.rq-path-tabs button:nth-child(1) .rq-path-tab-icon{background:#ffe2c9;color:#a64b0d}.rq-path-tabs button:nth-child(2) .rq-path-tab-icon{background:#cdf3ec;color:#0f6b62}.rq-path-tabs button:nth-child(3) .rq-path-tab-icon{background:#e6dcff;color:#5b3fc0}.rq-path-tabs button:nth-child(4) .rq-path-tab-icon{background:#d3ebff;color:#1c5aa6}

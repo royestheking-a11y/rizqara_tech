@@ -22,7 +22,6 @@ import { useData } from '../../context/DataContext';
 import { getSlug } from '../../utils/content';
 import { RizqAIEngine, ChatbotState } from '../../utils/chatbotEngine';
 import defaultCarouselSlides from '../../data/carousel.json';
-import { heroShots, type ProjectShot } from '../../data/project-shots';
 import { getProxiedImage } from '../../utils/imageProxy';
 
 import { toast } from "sonner";
@@ -1127,6 +1126,7 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
     const handleCtaClick = (action: string) => {
         if (action.includes('Project') || action.includes('প্রকল্প')) onNavigate('Projects');
         else if (action.includes('Service') || action.includes('সেবা')) onNavigate('Services');
+        else if (action.includes('Course') || action.includes('কোর্স')) onNavigate('Academy');
         else if (action.includes('Package') || action.includes('প্যাকেজ')) onNavigate('Packages');
         else if (action.includes('Blog') || action.includes('ব্লগ')) onNavigate('Blog');
         else if (action.includes('Appointment') || action.includes('অ্যাপয়েন্টমেন্ট')) window.open('https://cal.com/rizqara-tech-a8z6yt', '_blank');
@@ -1180,8 +1180,6 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                     const title = language === 'bn' ? (slide.title_bn || slide.title) : slide.title;
                     const subtitle = language === 'bn' ? (slide.subtitle_bn || slide.subtitle) : slide.subtitle;
                     const cta = language === 'bn' ? (slide.cta_bn || slide.cta || 'Contact Now') : (slide.cta || 'Contact Now');
-                    // Stock carousel art is replaced by a real project; an image uploaded in the admin is used as is.
-                    const shot: ProjectShot | undefined = heroShots[slide.image];
 
                     return (
                         <div role="button" tabIndex={0} onKeyDown={event => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.click(); } }}
@@ -1199,8 +1197,8 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                                 if (!isActive) setHoveredIndex(idx);
                             }}
                         >
-                            <figure className="rq-hero-shot">
-                                <img src={shot ? shot.image : getProxiedImage(slide.image)} alt={shot ? `${shot.name}, a RizQara Tech project` : ''} loading={idx === 0 ? "eager" : "lazy"} />
+                            <figure className="rq-hero-shot" data-drawn={slide.image.endsWith('.svg') || undefined}>
+                                <img src={getProxiedImage(slide.image)} alt="" loading={idx === 0 ? "eager" : "lazy"} />
                             </figure>
 
                             {/* Vertical Title (when not hovered/collapsed) */}
@@ -1222,7 +1220,7 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                             {/* Expanded Content (when hovered/active) */}
                             <div className="rq-hero-content">
                                 <span className="rq-hero-eyebrow">RizQara Tech</span>
-                                <h2>{title}</h2>
+                                <h2><TwoTone text={title} dark={.6} /></h2>
                                 <p>{subtitle}</p>
                                 <button
                                     onClick={(e) => {
@@ -1610,7 +1608,7 @@ export const ContactFormWithMap = () => {
                                     type="text"
                                     required
                                     className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-4 pl-12 focus:outline-none focus:border-[#500000] focus:ring-1 focus:ring-[#500000] transition-all placeholder:text-gray-300 font-medium"
-                                    placeholder="John Doe"
+                                    placeholder="RizQara Tech"
                                 />
                             </div>
                         </div>
@@ -1624,7 +1622,7 @@ export const ContactFormWithMap = () => {
                                     type="email"
                                     required
                                     className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-4 pl-12 focus:outline-none focus:border-[#500000] focus:ring-1 focus:ring-[#500000] transition-all placeholder:text-gray-300 font-medium"
-                                    placeholder="john@example.com"
+                                    placeholder="rizqaratech@gmail.com"
                                 />
                             </div>
                         </div>

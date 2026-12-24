@@ -44,7 +44,7 @@ export function AcademySample() {
                     <li>{bn ? 'আগের তিনটি প্রস্থে পেজ পরীক্ষা করুন এবং Tab দিয়ে সব লিংকে যান।' : 'Repeat the three width checks and use Tab to reach each link in reading order.'}</li>
                     <li>{bn ? 'মোবাইল ও ডেস্কটপের স্ক্রিনশট নিন এবং একটি ডিজাইন সিদ্ধান্ত লিখুন।' : 'Save mobile and desktop screenshots and describe one design decision in your portfolio.'}</li>
                 </ol>
-                <Link className="rq-academy-button" to="/academy?course=responsive-website-studio#academy-catalog-title"
+                <Link className="rq-academy-button" to="/academy?course=responsive-website-studio#academy-packs-title"
                     onClick={() => trackGrowth('academy_sample_click')}>
                     {bn ? 'সম্পূর্ণ কোর্স দেখুন' : 'Find the full course'} <ArrowRight size={17} aria-hidden="true" />
                 </Link>

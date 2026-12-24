@@ -13,6 +13,7 @@ const slug=title=>title.toLowerCase().normalize('NFKC').trim().replace(/[^\p{L}\
 async function sitemap(){
  const paths=['/','/about','/services','/projects','/case-studies','/blog','/videos','/contact','/team','/gallery','/updates','/careers','/founder','/vision-2030','/ai-agent','/registered-company','/privacy-policy','/terms-of-service','/estimate','/academy','/academy/responsive-web-sample'];
  const courses = await Course.find({ published: true }).select('id').lean();
+ paths.push(...require('../shared/courses.json').map(course => '/academy/courses/' + course.slug));
  paths.push(...courses.map(course => '/academy/courses/' + encodeURIComponent(course.id)));
  paths.push(restaurant.path, ...require('../shared/international-pages.json').map(page => page.path));
  paths.push(...teamMembers.map(member=>'/'+member.slug));

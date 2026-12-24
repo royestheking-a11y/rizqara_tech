@@ -585,10 +585,10 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     },
     carousel: data => {
       const items = Array.isArray(data) && data.length > 0 ? data : (initialCarouselSlides as CarouselSlide[]);
-      const legacyImages = new Map(initialCarouselSlides.map(slide => [slide.previousImage, slide.image]));
+      const untouched = new Map(initialCarouselSlides.map(slide => [`${slide.previousImage} ${slide.previousTitle}`, slide]));
       const slides = items.map(slide => {
-        const image = legacyImages.get(slide.image);
-        return image ? { ...slide, image } : slide;
+        const fresh = untouched.get(`${slide.image} ${slide.title}`);
+        return fresh ? { ...slide, ...fresh } : slide;
       });
       snapshots.current.carousel = slides;
       setCarouselSlides(slides);
