@@ -301,6 +301,7 @@ export type VoiceCallRecord = {
   email?: string;
   need?: string;
   bestTime?: string;
+  meeting?: string;
   mayContact?: '' | 'yes' | 'no';
   summary?: string;
   nextStep?: string;
@@ -342,6 +343,7 @@ export type DataContextType = {
   loadErrors: string[];
   retryLoad: () => void;
   fetchAdminData: () => Promise<void>;
+  refreshLeads: () => Promise<void>;
 };
 
 // --- Initial Data Generators & Normalizers ---
@@ -684,6 +686,15 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const results = await Promise.allSettled(['messages', 'careerApplications', 'voiceCalls'].map(async key => commit(key, await getCollection(key))));
     if (results.some(result => result.status === 'rejected')) throw new Error('Unable to load private documents. Please sign in again.');
   };
+  // Brings in new messages and call leads while the admin is open. It never replaces a list that is being edited.
+  const refreshLeads = async () => {
+    await Promise.allSettled(['messages', 'voiceCalls'].map(async key => {
+      const before = snapshots.current[key];
+      if (pendingWrites.current.has(key)) return;
+      const latest = await getCollection(key);
+      if (!pendingWrites.current.has(key) && snapshots.current[key] === before) commit(key, latest);
+    }));
+  };
   const updateData = async (key: string, data: any, silent = false) => {
     if (pendingWrites.current.has(key)) throw new Error('A save is already in progress');
     pendingWrites.current.add(key);
@@ -743,7 +754,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <DataContext.Provider value={{ services, projects, courses, fetchCourses, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, promotion, notices, galleryItems, teamMembers, voiceCalls, language, setLanguage, t, updateData, resetData, addMessage, addCareerApplication, addVideoComment, deleteData, deleteMessage, markMessageRead, loading, secondaryLoading, loadErrors, retryLoad, fetchAdminData }}>
+    <DataContext.Provider value={{ services, projects, courses, fetchCourses, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, promotion, notices, galleryItems, teamMembers, voiceCalls, language, setLanguage, t, updateData, resetData, addMessage, addCareerApplication, addVideoComment, deleteData, deleteMessage, markMessageRead, loading, secondaryLoading, loadErrors, retryLoad, fetchAdminData, refreshLeads }}>
       {children}
     </DataContext.Provider>
   );

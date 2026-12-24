@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MessageSquare, Mic, MicOff, Phone, PhoneOff, X } from 'lucide-react';
+import { CalendarDays, MessageSquare, Mic, MicOff, Phone, PhoneOff, X } from 'lucide-react';
 import { useDialog } from '../../utils/useDialog';
 import { RizqiaFace } from './RizqiaFace';
 import { VoiceLine, type EndReason, type VoiceSnapshot } from './voiceLine';
@@ -20,6 +20,10 @@ const endings: Record<EndReason, [string, string]> = {
 };
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
+const WhatsAppIcon = () => (
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300a.4.4 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.6a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .2-1.200c-.1-.1-.3-.2-.8-.4z" /></svg>
+);
+
 /** Rizqia's call screen: a phone in the middle of the blurred page, or the whole screen on a real phone. */
 export function CallScreen({ language, ready, onClose, onMessage }: {
     language: 'en' | 'bn'; ready: boolean; onClose: () => void; onMessage: () => void;
@@ -39,7 +43,7 @@ export function CallScreen({ language, ready, onClose, onMessage }: {
         document.documentElement.style.overflow = 'hidden';
         return () => { document.documentElement.style.overflow = overflow; line.current?.finish('you'); };
     }, []);
-    useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [view?.lines]);
+    useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [view?.lines, view?.links]);
     useEffect(() => {
         if (!view?.talking) return;
         let frame = 0;
@@ -89,6 +93,17 @@ export function CallScreen({ language, ready, onClose, onMessage }: {
                 )}
 
                 {view?.state === 'ended' && <p className="rq-call-ending">{endings[view.reason || 'you'][bn ? 1 : 0]}</p>}
+
+                {view && view.links.length > 0 && (
+                    <div className="rq-call-links">
+                        {view.links.includes('booking') && <a href="https://cal.com/rizqara-tech-a8z6yt" target="_blank" rel="noopener noreferrer" onClick={hangUp}>
+                            <CalendarDays aria-hidden="true" />{bn ? 'মিটিং ঠিক করুন' : 'Schedule a call'}
+                        </a>}
+                        {view.links.includes('whatsapp') && <a className="is-whatsapp" href="https://wa.me/8801343042761" target="_blank" rel="noopener noreferrer" onClick={hangUp}>
+                            <WhatsAppIcon />WhatsApp
+                        </a>}
+                    </div>
+                )}
 
                 <div className="rq-call-keys">
                     {onCall ? <>
