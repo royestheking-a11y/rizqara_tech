@@ -8,6 +8,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { TeamAvatar } from '../pages/TeamProfiles';
 import { apiRequest } from '../../utils/api';
 import { CallScreen } from '../assistant/CallScreen';
+import { onOpenRizqia, type RizqiaTopic } from '../assistant/openRizqia';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import {
     ArrowRight, ChevronLeft, ChevronRight, Check, X,
@@ -1730,7 +1731,8 @@ export const RizqAIBot = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [mode, setMode] = useState<'call' | 'chat'>('call');
     const [callsReady, setCallsReady] = useState<boolean | null>(null); // null until the server answers
-    const closeAssistant = () => setIsOpen(false);
+    const [topic, setTopic] = useState<RizqiaTopic>(); // what the visitor picked on the page before opening Rizqia
+    const closeAssistant = () => { setIsOpen(false); setTopic(undefined); };
     const assistantDialog = useDialog(isOpen && mode === 'chat', closeAssistant);
     useEffect(() => {
         if (!isOpen || callsReady !== null) return;
@@ -1755,6 +1757,21 @@ export const RizqAIBot = () => {
         phone: '',
         requirements: ''
     });
+
+    const startChat = (about?: RizqiaTopic) => {
+        setMode('chat');
+        if (!about || chatState !== 'idle') return;
+        const bn = language === 'bn';
+        setMessages(prev => [...prev,
+            { id: Date.now(), text: bn ? about.needBn : about.need, sender: 'user' },
+            { id: Date.now() + 1, text: bn ? 'বুঝেছি। কয়েকটা তথ্য দিন, আমাদের টিম আপনার সঙ্গে যোগাযোগ করবে। আপনার নাম কী?' : 'Got it. Give me a few details and our team will get back to you. What is your name?', sender: 'bot' }]);
+        setChatState('collecting_name');
+    };
+    useEffect(() => onOpenRizqia(request => {
+        setTopic(request.topic);
+        if (request.mode === 'chat') startChat(request.topic); else setMode('call');
+        setIsOpen(true);
+    }));
 
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -1832,7 +1849,7 @@ export const RizqAIBot = () => {
 
     return (
         <div className="rq-assistant fixed bottom-6 right-6 z-[9999]">
-            {isOpen && mode === 'call' && <CallScreen language={language} ready={callsReady !== false} onClose={closeAssistant} onMessage={() => setMode('chat')} />}
+            {isOpen && mode === 'call' && <CallScreen language={language} ready={callsReady !== false} topic={topic} onClose={closeAssistant} onMessage={() => startChat(topic)} />}
             <AnimatePresence>
                 {isOpen && mode === 'chat' && (
                     <motion.div

@@ -48,7 +48,7 @@ export class VoiceLine {
     private hangingUp = false;
     private closed = false;
 
-    constructor(private language: 'en' | 'bn', private onChange: (view: VoiceSnapshot) => void) {}
+    constructor(private language: 'en' | 'bn', private onChange: (view: VoiceSnapshot) => void, private need?: string) {}
 
     // Call this straight from a click: phones only allow sound that a tap started.
     start() {
@@ -158,7 +158,7 @@ export class VoiceLine {
             if (this.view.muted || new Int16Array(event.data).some(Boolean)) this.lastSound = Date.now();
             this.send({ realtimeInput: { audio: { data: pack(event.data), mimeType: 'audio/pcm;rate=16000' } } });
         };
-        this.tell(`Note from the phone system: the call has started. Greet the caller now${this.pass?.greeting ? `, in Bangla, with exactly these words: ${this.pass.greeting}` : '.'}`);
+        this.tell(`Note from the phone system: the call has started. Greet the caller now${this.pass?.greeting ? `, in Bangla, with exactly these words: ${this.pass.greeting}` : '.'}${this.need ? ` Before calling, they chose this on the website: "${this.need}" So after the greeting, ask about that instead of asking how you can help.` : ''}`);
         this.timers.push(setInterval(() => this.tick(), 1000));
         this.publish();
     }

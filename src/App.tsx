@@ -13,7 +13,7 @@ import { VisitorTracker } from './components/VisitorTracker';
 import { useDialog } from './utils/useDialog';
 import './styles/mobile-navigation.css';
 import './styles/admin-login.css';
-import { ProjectPathfinder } from './components/studio/ProjectPathfinder';
+import { AskRizqia } from './components/assistant/AskRizqia';
 import { AcademySample } from './components/pages/AcademySample';
 import { ClientDelivery } from './components/editorial/ClientDelivery';
 
@@ -1232,8 +1232,8 @@ const Home = () => {
             <h1 className="sr-only">{siteSeo.home.h1}</h1>
                 <HeroCarousel onNavigate={onNavigate} />
 
-            {/* 2. BUILD PROJECT TEASER */}
-            <ProjectPathfinder />
+            {/* 2. TELL RIZQIA WHAT YOU NEED */}
+            <AskRizqia bn={language === 'bn'} />
 
 
 
