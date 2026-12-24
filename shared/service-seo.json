@@ -1,0 +1,326 @@
+{
+  "pos-systems": {
+    "title": "POS Software in Bangladesh for Shops & Restaurants",
+    "description": "Custom POS software for shops and restaurants in Bangladesh: billing, payments, receipts, stock and sales reports in one system, built around how you work.",
+    "faq": [
+      {
+        "q": {
+          "en": "Can the POS manage stock as well as sales?",
+          "bn": "পিওএস কি বিক্রির সঙ্গে স্টকও সামলাতে পারে?"
+        },
+        "a": {
+          "en": "Yes. We can connect billing to inventory so each sale updates your stock. For restaurants, we have combined a POS, a website and full inventory in one product.",
+          "bn": "হ্যাঁ। বিলিংয়ের সঙ্গে ইনভেন্টরি যুক্ত করা যায়, ফলে প্রতিটি বিক্রিতে স্টক আপডেট হয়। রেস্টুরেন্টের জন্য আমরা পিওএস, ওয়েবসাইট ও সম্পূর্ণ ইনভেন্টরি এক প্রোডাক্টে এনেছি।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can each staff member have different access?",
+          "bn": "প্রত্যেক কর্মীর জন্য আলাদা অনুমতি দেওয়া যাবে?"
+        },
+        "a": {
+          "en": "Yes. Operator permissions decide who can bill, change prices, or see sales summaries.",
+          "bn": "হ্যাঁ। কে বিল করবে, দাম বদলাবে বা বিক্রির হিসাব দেখবে, তা অনুমতি দিয়ে ঠিক করা যায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "How much does a custom POS system cost?",
+          "bn": "কাস্টম পিওএস সিস্টেমের খরচ কত?"
+        },
+        "a": {
+          "en": "It depends on the features, the number of users and the systems it must connect to. Use our project estimator for a planning range, or send us your requirements for a quote.",
+          "bn": "ফিচার, ব্যবহারকারীর সংখ্যা এবং কোন কোন সিস্টেমের সঙ্গে যুক্ত হবে, তার ওপর খরচ নির্ভর করে। আনুমানিক ধারণার জন্য আমাদের প্রজেক্ট এস্টিমেটর ব্যবহার করুন, অথবা চাহিদা লিখে কোটেশন নিন।"
+        }
+      }
+    ]
+  },
+  "inventory-management": {
+    "title": "Inventory Management Software in Bangladesh",
+    "description": "Inventory software that tracks stock movements, purchases, suppliers and reorder alerts, built for shops, restaurants and growing businesses in Bangladesh.",
+    "faq": [
+      {
+        "q": {
+          "en": "What can inventory software track?",
+          "bn": "ইনভেন্টরি সফটওয়্যার কী কী হিসাব রাখে?"
+        },
+        "a": {
+          "en": "Stock levels and movement history, purchases, supplier records, and items that need reordering.",
+          "bn": "স্টকের পরিমাণ ও চলাচলের ইতিহাস, ক্রয়, সরবরাহকারীর তথ্য এবং কোন পণ্য আবার কিনতে হবে।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can it connect to our POS or website?",
+          "bn": "এটি কি আমাদের পিওএস বা ওয়েবসাইটের সঙ্গে যুক্ত হবে?"
+        },
+        "a": {
+          "en": "Yes, when the other system allows it. We check the connection options before we agree on the scope.",
+          "bn": "হ্যাঁ, যদি অন্য সিস্টেমটি সেই সুযোগ দেয়। কাজের পরিধি ঠিক করার আগে আমরা সংযোগের উপায় যাচাই করি।"
+        }
+      },
+      {
+        "q": {
+          "en": "How much does inventory software cost?",
+          "bn": "ইনভেন্টরি সফটওয়্যারের খরচ কত?"
+        },
+        "a": {
+          "en": "It depends on the features, the number of users and the systems it must connect to. Use our project estimator for a planning range, or send us your requirements for a quote.",
+          "bn": "ফিচার, ব্যবহারকারীর সংখ্যা এবং কোন কোন সিস্টেমের সঙ্গে যুক্ত হবে, তার ওপর খরচ নির্ভর করে। আনুমানিক ধারণার জন্য আমাদের প্রজেক্ট এস্টিমেটর ব্যবহার করুন, অথবা চাহিদা লিখে কোটেশন নিন।"
+        }
+      }
+    ]
+  },
+  "restaurant-management-systems": {
+    "title": "Restaurant Management Software in Bangladesh",
+    "description": "Restaurant software for menus, tables, orders, billing, kitchen coordination and stock. Custom built by RizQara Tech for restaurants in Bangladesh and abroad.",
+    "faq": [
+      {
+        "q": {
+          "en": "Can one system run the POS, website and inventory?",
+          "bn": "এক সিস্টেমে কি পিওএস, ওয়েবসাইট ও ইনভেন্টরি চলবে?"
+        },
+        "a": {
+          "en": "Yes. We have combined a POS, the restaurant's website and a full inventory system into one product.",
+          "bn": "হ্যাঁ। আমরা পিওএস, রেস্টুরেন্টের ওয়েবসাইট ও সম্পূর্ণ ইনভেন্টরি সিস্টেম এক প্রোডাক্টে এনেছি।"
+        }
+      },
+      {
+        "q": {
+          "en": "How quickly can restaurant software be ready?",
+          "bn": "রেস্টুরেন্ট সফটওয়্যার কত দ্রুত তৈরি হয়?"
+        },
+        "a": {
+          "en": "It depends on the scope. For one restaurant that was opening the following week, we built custom software around their process within one week.",
+          "bn": "এটি কাজের পরিধির ওপর নির্ভর করে। পরের সপ্তাহে চালু হতে যাওয়া একটি রেস্টুরেন্টের জন্য আমরা এক সপ্তাহে তাদের কাজের ধরন অনুযায়ী সফটওয়্যার তৈরি করেছি।"
+        }
+      },
+      {
+        "q": {
+          "en": "How much does restaurant software cost?",
+          "bn": "রেস্টুরেন্ট সফটওয়্যারের খরচ কত?"
+        },
+        "a": {
+          "en": "It depends on the features, the number of users and the systems it must connect to. Use our project estimator for a planning range, or send us your requirements for a quote.",
+          "bn": "ফিচার, ব্যবহারকারীর সংখ্যা এবং কোন কোন সিস্টেমের সঙ্গে যুক্ত হবে, তার ওপর খরচ নির্ভর করে। আনুমানিক ধারণার জন্য আমাদের প্রজেক্ট এস্টিমেটর ব্যবহার করুন, অথবা চাহিদা লিখে কোটেশন নিন।"
+        }
+      }
+    ]
+  },
+  "crm-erp-systems": {
+    "title": "Custom CRM & ERP Software in Bangladesh",
+    "description": "Custom CRM and ERP software for customer records, internal processes, permissions and reporting, with data migration and integrations.",
+    "faq": [
+      {
+        "q": {
+          "en": "Do we need a CRM or an ERP?",
+          "bn": "আমাদের সিআরএম দরকার, নাকি ইআরপি?"
+        },
+        "a": {
+          "en": "A CRM manages customers and sales. An ERP connects wider operations such as stock, purchasing and staff. You can start with one module and add others later.",
+          "bn": "সিআরএম গ্রাহক ও বিক্রি সামলায়। ইআরপি স্টক, ক্রয় ও কর্মীর মতো বড় পরিসরের কাজ যুক্ত করে। একটি মডিউল দিয়ে শুরু করে পরে বাকিগুলো যোগ করা যায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can you move our existing data?",
+          "bn": "আমাদের বর্তমান ডেটা কি স্থানান্তর করা যাবে?"
+        },
+        "a": {
+          "en": "Data migration can be part of the project. We review your spreadsheets or current system first.",
+          "bn": "ডেটা স্থানান্তর প্রজেক্টের অংশ হতে পারে। আগে আমরা আপনার স্প্রেডশিট বা বর্তমান সিস্টেম দেখে নিই।"
+        }
+      },
+      {
+        "q": {
+          "en": "How much does a custom CRM or ERP cost?",
+          "bn": "কাস্টম সিআরএম বা ইআরপির খরচ কত?"
+        },
+        "a": {
+          "en": "It depends on the features, the number of users and the systems it must connect to. Use our project estimator for a planning range, or send us your requirements for a quote.",
+          "bn": "ফিচার, ব্যবহারকারীর সংখ্যা এবং কোন কোন সিস্টেমের সঙ্গে যুক্ত হবে, তার ওপর খরচ নির্ভর করে। আনুমানিক ধারণার জন্য আমাদের প্রজেক্ট এস্টিমেটর ব্যবহার করুন, অথবা চাহিদা লিখে কোটেশন নিন।"
+        }
+      }
+    ]
+  },
+  "ai-agents-chatbots": {
+    "title": "AI Agent & Chatbot Development in Bangladesh",
+    "description": "We build AI agents and chatbots that answer from your own knowledge, use your business tools and hand over to a person when needed. Based in Bangladesh.",
+    "faq": [
+      {
+        "q": {
+          "en": "What is the difference between an AI agent and a chatbot?",
+          "bn": "এআই এজেন্ট ও চ্যাটবটের পার্থক্য কী?"
+        },
+        "a": {
+          "en": "A chatbot mainly answers questions. An AI agent can also complete tasks, such as checking an order or updating a record, using the tools you allow.",
+          "bn": "চ্যাটবট মূলত প্রশ্নের উত্তর দেয়। এআই এজেন্ট আপনার অনুমোদিত টুল ব্যবহার করে কাজও করতে পারে, যেমন অর্ডার দেখা বা তথ্য আপডেট করা।"
+        }
+      },
+      {
+        "q": {
+          "en": "What happens when the AI does not know the answer?",
+          "bn": "এআই উত্তর না জানলে কী হয়?"
+        },
+        "a": {
+          "en": "We can design a handover so the conversation goes to your team, and set up monitoring so you can review the agent's answers.",
+          "bn": "কথোপকথন যেন আপনার টিমের কাছে যায়, সে ব্যবস্থা রাখা যায়। উত্তরগুলো পর্যালোচনার জন্য মনিটরিংও যোগ করা যায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "How much does an AI agent cost?",
+          "bn": "এআই এজেন্টের খরচ কত?"
+        },
+        "a": {
+          "en": "It depends on the features, the number of users and the systems it must connect to. Use our project estimator for a planning range, or send us your requirements for a quote.",
+          "bn": "ফিচার, ব্যবহারকারীর সংখ্যা এবং কোন কোন সিস্টেমের সঙ্গে যুক্ত হবে, তার ওপর খরচ নির্ভর করে। আনুমানিক ধারণার জন্য আমাদের প্রজেক্ট এস্টিমেটর ব্যবহার করুন, অথবা চাহিদা লিখে কোটেশন নিন।"
+        }
+      }
+    ]
+  },
+  "ai-customer-support": {
+    "title": "AI Customer Support Solutions for Business",
+    "description": "AI customer support that answers common questions from your knowledge base, sorts tickets and passes customers to the right person.",
+    "faq": [
+      {
+        "q": {
+          "en": "Will AI replace our support team?",
+          "bn": "এআই কি আমাদের সাপোর্ট টিমের জায়গা নেবে?"
+        },
+        "a": {
+          "en": "It is designed to handle common questions and sort requests, while your team handles the conversations that need a person.",
+          "bn": "এটি সাধারণ প্রশ্নের উত্তর দেয় ও অনুরোধ বাছাই করে। যেখানে মানুষের প্রয়োজন, সেখানে আপনার টিমই কথা বলে।"
+        }
+      },
+      {
+        "q": {
+          "en": "What do we need to get started?",
+          "bn": "শুরু করতে কী কী লাগবে?"
+        },
+        "a": {
+          "en": "Your common questions and answers, policies, product information, and details of the support tools you use now.",
+          "bn": "সাধারণ প্রশ্ন ও উত্তর, নীতিমালা, পণ্যের তথ্য এবং এখন যেসব সাপোর্ট টুল ব্যবহার করেন তার বিবরণ।"
+        }
+      },
+      {
+        "q": {
+          "en": "How much does AI customer support cost?",
+          "bn": "এআই কাস্টমার সাপোর্টের খরচ কত?"
+        },
+        "a": {
+          "en": "It depends on the features, the number of users and the systems it must connect to. Use our project estimator for a planning range, or send us your requirements for a quote.",
+          "bn": "ফিচার, ব্যবহারকারীর সংখ্যা এবং কোন কোন সিস্টেমের সঙ্গে যুক্ত হবে, তার ওপর খরচ নির্ভর করে। আনুমানিক ধারণার জন্য আমাদের প্রজেক্ট এস্টিমেটর ব্যবহার করুন, অথবা চাহিদা লিখে কোটেশন নিন।"
+        }
+      }
+    ]
+  },
+  "business-workflow-automation": {
+    "title": "Business Automation & AI Workflow Services",
+    "description": "Automate repetitive business work: approvals, notifications, orders and data moving between your tools, with clear error handling.",
+    "faq": [
+      {
+        "q": {
+          "en": "Which tasks can be automated?",
+          "bn": "কোন কাজগুলো অটোমেট করা যায়?"
+        },
+        "a": {
+          "en": "Repeated steps with clear rules are a good start: order confirmations, approvals, notifications and copying data between systems.",
+          "bn": "স্পষ্ট নিয়মের পুনরাবৃত্ত কাজ দিয়ে শুরু করা ভালো: অর্ডার নিশ্চিতকরণ, অনুমোদন, নোটিফিকেশন ও এক সিস্টেম থেকে অন্যটিতে ডেটা নেওয়া।"
+        }
+      },
+      {
+        "q": {
+          "en": "Do you have an example?",
+          "bn": "কোনো উদাহরণ আছে?"
+        },
+        "a": {
+          "en": "For an online retailer, we built a store where orders confirm automatically and paid orders go straight to the courier.",
+          "bn": "একটি অনলাইন দোকানের জন্য আমরা এমন স্টোর তৈরি করেছি, যেখানে অর্ডার নিজে থেকে নিশ্চিত হয় এবং পেমেন্ট করা অর্ডার সরাসরি কুরিয়ারে যায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "How much does business automation cost?",
+          "bn": "বিজনেস অটোমেশনের খরচ কত?"
+        },
+        "a": {
+          "en": "It depends on the features, the number of users and the systems it must connect to. Use our project estimator for a planning range, or send us your requirements for a quote.",
+          "bn": "ফিচার, ব্যবহারকারীর সংখ্যা এবং কোন কোন সিস্টেমের সঙ্গে যুক্ত হবে, তার ওপর খরচ নির্ভর করে। আনুমানিক ধারণার জন্য আমাদের প্রজেক্ট এস্টিমেটর ব্যবহার করুন, অথবা চাহিদা লিখে কোটেশন নিন।"
+        }
+      }
+    ]
+  },
+  "custom-website-development": {
+    "title": "Website Development Company in Bangladesh",
+    "description": "Custom website development for businesses in Bangladesh and abroad: responsive design, CMS, forms and search-friendly foundations.",
+    "faq": [
+      {
+        "q": {
+          "en": "Can we update the website ourselves?",
+          "bn": "আমরা কি নিজেরাই ওয়েবসাইট আপডেট করতে পারব?"
+        },
+        "a": {
+          "en": "Yes. We can add a content management system so your team can edit pages and images without code.",
+          "bn": "হ্যাঁ। কনটেন্ট ম্যানেজমেন্ট সিস্টেম যোগ করা যায়, ফলে কোড ছাড়াই আপনার টিম পেজ ও ছবি বদলাতে পারবে।"
+        }
+      },
+      {
+        "q": {
+          "en": "Will the website work on phones?",
+          "bn": "ওয়েবসাইট কি মোবাইলে ঠিকভাবে চলবে?"
+        },
+        "a": {
+          "en": "Yes. Responsive layouts and accessible navigation are part of the work.",
+          "bn": "হ্যাঁ। মোবাইলসহ সব স্ক্রিনের উপযোগী লেআউট ও সহজ নেভিগেশন কাজের অংশ।"
+        }
+      },
+      {
+        "q": {
+          "en": "How much does a business website cost?",
+          "bn": "ব্যবসায়িক ওয়েবসাইটের খরচ কত?"
+        },
+        "a": {
+          "en": "It depends on the features, the number of users and the systems it must connect to. Use our project estimator for a planning range, or send us your requirements for a quote.",
+          "bn": "ফিচার, ব্যবহারকারীর সংখ্যা এবং কোন কোন সিস্টেমের সঙ্গে যুক্ত হবে, তার ওপর খরচ নির্ভর করে। আনুমানিক ধারণার জন্য আমাদের প্রজেক্ট এস্টিমেটর ব্যবহার করুন, অথবা চাহিদা লিখে কোটেশন নিন।"
+        }
+      }
+    ]
+  },
+  "e-commerce-platforms": {
+    "title": "E-commerce Website Development in Bangladesh",
+    "description": "Online stores with product catalogues, checkout, payment and courier integrations, and simple order management for businesses in Bangladesh.",
+    "faq": [
+      {
+        "q": {
+          "en": "Can orders go to the courier automatically?",
+          "bn": "অর্ডার কি নিজে থেকেই কুরিয়ারে যেতে পারে?"
+        },
+        "a": {
+          "en": "Yes, where the courier offers an integration. We have built a store that sends paid orders straight to Steadfast.",
+          "bn": "হ্যাঁ, যদি কুরিয়ার সেই সুবিধা দেয়। আমরা এমন স্টোর তৈরি করেছি, যা পেমেন্ট করা অর্ডার সরাসরি Steadfast-এ পাঠায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "We sell on Facebook and WhatsApp. Can we move to a website?",
+          "bn": "আমরা ফেসবুক ও হোয়াটসঅ্যাপে বিক্রি করি। ওয়েবসাইটে আসা যাবে?"
+        },
+        "a": {
+          "en": "Yes. We have moved a business from handling every order by hand in Facebook and WhatsApp messages to a complete online store.",
+          "bn": "হ্যাঁ। ফেসবুক ও হোয়াটসঅ্যাপ মেসেজে হাতে হাতে অর্ডার নেওয়া একটি ব্যবসাকে আমরা সম্পূর্ণ অনলাইন স্টোরে এনেছি।"
+        }
+      },
+      {
+        "q": {
+          "en": "How much does an e-commerce website cost?",
+          "bn": "ই-কমার্স ওয়েবসাইটের খরচ কত?"
+        },
+        "a": {
+          "en": "It depends on the features, the number of users and the systems it must connect to. Use our project estimator for a planning range, or send us your requirements for a quote.",
+          "bn": "ফিচার, ব্যবহারকারীর সংখ্যা এবং কোন কোন সিস্টেমের সঙ্গে যুক্ত হবে, তার ওপর খরচ নির্ভর করে। আনুমানিক ধারণার জন্য আমাদের প্রজেক্ট এস্টিমেটর ব্যবহার করুন, অথবা চাহিদা লিখে কোটেশন নিন।"
+        }
+      }
+    ]
+  }
+}

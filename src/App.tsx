@@ -49,6 +49,8 @@ import { GalleryPage } from './components/pages/GalleryPage';
 
 import { SEO } from './components/SEO';
 import { clients, ClientWordmark } from './data/partners';
+import siteSeo from '../shared/site-seo.json';
+import serviceSeo from '../shared/service-seo.json';
 import { ClientStories } from './components/trust/ClientStories';
 import { HIDDEN_CASE_STUDY_IDS, HIDDEN_CASE_STUDY_SLUGS } from './data/hidden-content';
 import './styles/trust.css';
@@ -427,6 +429,8 @@ const restaurantExamples = new Set([
     'booking-appointment-systems', 'website-application-redesign',
 ]);
 
+type ServiceSeo = { title: string; description: string; faq: { q: Record<'en' | 'bn', string>; a: Record<'en' | 'bn', string> }[] };
+
 const ServiceDetail = () => {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -460,6 +464,7 @@ const ServiceDetail = () => {
     const details = language === 'bn' ? (service.details_bn || service.details) : service.details;
 
     const serviceKey = service.catalogKey || getSlug(service);
+    const seo = (serviceSeo as Record<string, ServiceSeo>)[serviceKey];
     const exampleIds = serviceExamples[serviceKey] || [];
     const examples = exampleIds.flatMap(id => projects.filter(project => project.id === `concept-${id}`));
 
@@ -478,9 +483,8 @@ const ServiceDetail = () => {
     return (
         <div className="container mx-auto px-6 py-24 min-h-screen">
             <SEO
-                title={`${title} | RizQara Tech`}
-                description={description}
-                keywords={`${title}, software company Bangladesh, ${title} service Dhaka, best ${title} company`}
+                title={`${language === 'en' && seo ? seo.title : title} | RizQara Tech`}
+                description={language === 'en' && seo ? seo.description : description}
                 canonical={`https://www.rizqara.tech/services/${getSlug(service)}`}
                 schema={schema}
             />
@@ -555,6 +559,14 @@ const ServiceDetail = () => {
                     </div>
                 </div>
             </div>
+
+            {seo && (
+                <section className="rq-service-faq" aria-labelledby="service-faq">
+                    <h2 id="service-faq">{language === 'bn' ? 'সাধারণ প্রশ্ন' : 'Common questions'}</h2>
+                    <dl>{seo.faq.map(item => <div key={item.q.en}><dt>{item.q[language]}</dt><dd>{item.a[language]}</dd></div>)}</dl>
+                    <Link to="/estimate">{language === 'bn' ? 'প্রজেক্ট এস্টিমেটর খুলুন' : 'Open the project estimator'}</Link>
+                </section>
+            )}
 
             <div className="rq-portfolio">
                 {restaurantExamples.has(serviceKey) && <DocumentedWork ids={[RESTAURANT_CASE]} />}
@@ -1206,12 +1218,11 @@ const Home = () => {
 
             {/* 1. HERO CAROUSEL */}
             <SEO
-                title="RizQara Tech | Custom Software for Business Operations"
-                description="RizQara Tech builds booking websites, inventory software, and workflow automation for growing businesses."
-                keywords="RizQara Tech, Rizq, Rizq Tech, Rizq Ara, software company Bangladesh, software development company in Dhaka, best software company in Bangladesh, AI software solutions BD, mobile app development Bangladesh"
+                title={siteSeo.home.title}
+                description={siteSeo.home.description}
                 canonical="https://www.rizqara.tech/"
             />
-            <h1 className="sr-only">RizQara Tech — Software and AI solutions</h1>
+            <h1 className="sr-only">{siteSeo.home.h1}</h1>
                 <HeroCarousel onNavigate={onNavigate} />
 
             {/* 2. BUILD PROJECT TEASER */}
@@ -1595,8 +1606,8 @@ const MainContent = () => {
 
                     <Route path="/services" element={<>
                         <SEO
-                            title="Software Development Services | RizQara Tech Bangladesh"
-                            description="Our services include web development, UI UX design, AI solutions, mobile apps, SEO, and custom enterprise software."
+                            title="Software Development Services in Bangladesh | RizQara Tech"
+                            description="AI agents, POS and inventory systems, websites, mobile apps, design and digital marketing. Explore every service from RizQara Tech."
                             canonical="https://www.rizqara.tech/services"
                         />
                         {loading && !services.length ? <ServicesSkeleton /> : <ServicesPage />}
@@ -1633,7 +1644,7 @@ const MainContent = () => {
 
                     <Route path="/about" element={<>
                         <SEO
-                            title="About RizQara Tech | Leading Software Company in Bangladesh"
+                            title="About RizQara Tech | Software Company in Bangladesh"
                             description="Learn about RizQara Tech’s journey, mission, and vision to become a global software and AI company from Bangladesh."
                             canonical="https://www.rizqara.tech/about"
                         />

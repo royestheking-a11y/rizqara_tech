@@ -162,6 +162,21 @@ test('production HTML has route-specific metadata, one entry script, and real 40
     assert.match(page.html, /<h1>Contact RizQara Tech<\/h1>/);
     assert.equal((await renderPage(file, '/unknown-page', true)).status, 404);
 
+    // The built page contains homepage search content, which must not leak into other pages.
+    const { injectHome } = require('../home-seo');
+    const built = path.join(directory, 'built.html');
+    await require('node:fs/promises').writeFile(built, injectHome(await require('node:fs/promises').readFile(file, 'utf8')));
+    for (const [route, heading] of [['/', 'RizQara Tech: software company'], ['/ai-agent', 'RizQara Agent'], ['/services/pos-systems', 'POS systems']]) {
+        const rendered = await renderPage(built, route, true);
+        assert.equal(rendered.status, 200, route);
+        assert.equal((rendered.html.match(/<h1>/g) || []).length, 1, route);
+        assert.ok(rendered.html.includes('<h1>' + heading), route);
+        assert.equal((rendered.html.match(/name="description"/g) || []).length, 1, route);
+        assert.ok(rendered.html.includes(`rel="canonical" href="https://www.rizqara.tech${route}"`), route);
+    }
+    const sitemapXml = await require('../sitemap').sitemap();
+    assert.ok(sitemapXml.includes('/services/pos-systems</loc>') && sitemapXml.includes('/ai-agent</loc>'));
+
     const articlePath = '/blog/scaling-react-performance-for-enterprise-dashboards-blog-rea';
     const videoPath = '/videos/from-tension-to-solution-in-30-seconds-pengu-rizqara-tech-wz9qq4ix';
     for (const route of [articlePath, videoPath]) {

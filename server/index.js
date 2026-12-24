@@ -50,7 +50,7 @@ function createApp() {
         try { res.type('application/xml').set('Cache-Control','public, max-age=3600').send(await require('./sitemap').sitemap()); } catch (error) { next(error); }
     });
     // Retired pages: the self-ranked "Top 20" list and the admin sign-in write-up.
-    const retired = { '/blog/top-software-companies-in-bangladesh': '/blog', '/case-studies/rizqara-admin-sign-in': '/case-studies' };
+    const retired = { '/blog/top-software-companies-in-bangladesh': '/blog', '/case-studies/rizqara-admin-sign-in': '/case-studies', '/services/ai-sales-agent': '/ai-agent' };
     app.get(Object.keys(retired), (req, res) => res.redirect(301, retired[req.path]));
     app.use(express.static(distPath, { index: false }));
     app.use(async (req, res, next) => {

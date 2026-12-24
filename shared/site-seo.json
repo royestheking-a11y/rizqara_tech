@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "RizQara Tech | Software Company in Bangladesh for AI, POS & Web Apps",
+    "description": "RizQara Tech is a software company in Bangladesh. We build AI agents, POS and inventory systems, business software, websites and mobile apps.",
+    "h1": "RizQara Tech: software company in Bangladesh for AI, POS and business software"
+  },
+  "organization": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.rizqara.tech/#organization",
+    "name": "RizQara Tech",
+    "url": "https://www.rizqara.tech/",
+    "logo": "https://www.rizqara.tech/images/brand/rizqara-official.png",
+    "description": "Software company in Bangladesh building AI agents, POS and inventory systems, business software, websites and mobile apps.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dhaka",
+      "addressCountry": "BD"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "telephone": "+8801343042761",
+      "email": "rizqaratech@gmail.com",
+      "availableLanguage": [
+        "en",
+        "bn"
+      ]
+    },
+    "sameAs": []
+  }
+}

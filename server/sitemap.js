@@ -7,7 +7,7 @@ const catalog=require('../shared/service-catalog.json');
 const editorialFallback={blog:require('../src/data/blogs.json'),videos:require('../src/data/videos.json')};
 const teamMembers=require('../src/data/team-members.json');
 const origin='https://www.rizqara.tech';
-const retired=new Set(['/case-studies/rizqara-admin-sign-in','/blog/top-software-companies-in-bangladesh']);
+const retired=new Set(['/case-studies/rizqara-admin-sign-in','/blog/top-software-companies-in-bangladesh','/services/ai-sales-agent']);
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const slug=title=>title.toLowerCase().normalize('NFKC').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'item';
 async function sitemap(){

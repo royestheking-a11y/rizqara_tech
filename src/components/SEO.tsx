@@ -1,6 +1,9 @@
-import { officialSocialLinks } from '../data/social-links';
+import siteSeo from '../../shared/site-seo.json';
+import socialProfiles from '../../shared/social-profiles.json';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+
+const defaultSchema = { ...siteSeo.organization, sameAs: socialProfiles };
 
 type SEOProps = {
     title: string;
@@ -19,7 +22,7 @@ export const SEO: React.FC<SEOProps> = ({
     description,
     keywords,
     canonical,
-    image = 'https://www.rizqara.tech/og-image.png',
+    image = 'https://www.rizqara.tech/images/brand/share-card.png',
     type = 'website',
     schema,
     noIndex = false,
@@ -27,23 +30,6 @@ export const SEO: React.FC<SEOProps> = ({
 }) => {
     const fullTitle = title.includes('|') ? title : `${title} | RizQara Tech`; // Auto-append brand if missing
     
-    // Default Organization Schema
-    const defaultSchema = {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "RizQara Tech",
-        "url": "https://www.rizqara.tech",
-        "logo": "https://www.rizqara.tech/images/brand/rizqara-official.png",
-        "sameAs": [
-            officialSocialLinks.facebook,
-            "https://x.com/Rizqaratech",
-            officialSocialLinks.instagram,
-            "https://linkedin.com/company/rizqara-tech",
-            "https://medium.com/@rizqaratech",
-            "https://www.youtube.com/@rizqaratech"
-        ]
-    };
-
     return (
         <Helmet>
             {/* Primary Meta Tags */}
