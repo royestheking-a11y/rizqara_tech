@@ -1,5 +1,5 @@
 .rq-journal {
-    border-top: 1px solid #eadde3;
+    border-top: 1px solid #e7e0e0;
     padding-block: 56px;
 }
 
@@ -42,7 +42,7 @@
 .rq-journal-card .rq-ed-meta {
     font-size: 11px;
     letter-spacing: .02em;
-    color: #75455b;
+    color: #6a5050;
 }
 
 .rq-journal-card .rq-ed-copy p {
@@ -99,14 +99,14 @@
 .rq-journal-tabs button,
 .rq-journal-search {
     padding: 10px 15px;
-    border: 1px solid #e8d9df;
+    border: 1px solid #e5dcdc;
     border-radius: 24px;
     font-size: 14px;
 }
 
 .rq-journal-tabs button[aria-pressed=true] {
-    border-color: #651c38;
-    background: #651c38;
+    border-color: #500000;
+    background: #500000;
     color: white;
 }
 
@@ -118,7 +118,7 @@
 }
 
 .rq-journal :is(button:focus-visible, label:focus-within) {
-    outline: 2px solid #9d5b76;
+    outline: 2px solid #8e6a6a;
     outline-offset: 3px;
 }
 
@@ -143,7 +143,7 @@
 }
 
 .rq-journal-body a {
-    color: #701b32;
+    color: #500000;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -164,7 +164,7 @@
 
 .rq-journal-card .rq-ed-art img[src^="/images/journal/"] {
     object-fit: contain;
-    background: #f6eef2;
+    background: #f4f0f0;
 }
 
 .rq-journal-feature .rq-ed-art {

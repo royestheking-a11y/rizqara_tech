@@ -50,7 +50,6 @@ import { GalleryPage } from './components/pages/GalleryPage';
 import { SEO } from './components/SEO';
 import { clients, ClientWordmark } from './data/partners';
 import { ClientStories } from './components/trust/ClientStories';
-import { ProductMockup, variantForCategory } from './components/trust/ProductMockup';
 import { HIDDEN_CASE_STUDY_IDS, HIDDEN_CASE_STUDY_SLUGS } from './data/hidden-content';
 import './styles/trust.css';
 import {
@@ -112,14 +111,14 @@ const ButtonPremium = ({ children, onClick, className = "", variant = "primary" 
 // --- Skeletons ---
 
 const AdminBootSkeleton = () => (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#0e0407] text-white font-sans">
-        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#500000] to-[#7e1735] flex items-center justify-center shadow-2xl shadow-[#500000]/60 mb-5 border border-white/10 animate-pulse">
-            <Shield size={26} className="text-[#fce4ec]" />
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#3a0000] text-white font-sans">
+        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#500000] to-[#500000] flex items-center justify-center shadow-2xl shadow-[#500000]/60 mb-5 border border-white/10 animate-pulse">
+            <Shield size={26} className="text-[#f4ebeb]" />
         </div>
-        <div className="text-[10px] font-bold tracking-[0.22em] uppercase text-[#d2869d] mb-1.5">RizQara Tech</div>
+        <div className="text-[10px] font-bold tracking-[0.22em] uppercase text-[#c19797] mb-1.5">RizQara Tech</div>
         <div className="text-base font-semibold text-[#fdf2f6] tracking-tight mb-6">Administrator Console</div>
         <div className="w-32 h-1 bg-white/10 rounded-full overflow-hidden relative">
-            <div className="h-full w-1/2 bg-gradient-to-r from-[#500000] to-[#e89bb1] rounded-full animate-pulse" />
+            <div className="h-full w-1/2 bg-gradient-to-r from-[#500000] to-[#d4afaf] rounded-full animate-pulse" />
         </div>
     </div>
 );
@@ -568,7 +567,7 @@ const ServiceDetail = () => {
                             {examples.map(project => (
                                 <Link key={project.id} to={`/projects/${getSlug(project)}`} className="rq-work-card">
                                     <div className="rq-work-art">
-                                        <ProductMockup variant={variantForCategory(project.category)} label={project.title.split(' — ')[0]} />
+                                        <img src={project.image} alt={project.title} width="1200" height="800" loading="lazy" decoding="async" />
                                     </div>
                                     <div className="rq-work-copy">
                                         <div><h3>{project.title}</h3><p>{project.description}</p></div>
@@ -1224,25 +1223,29 @@ const Home = () => {
             {/* 3. CLIENTS WE'VE BUILT FOR */}
             <section data-rq-reveal className="rq-clients container mx-auto px-6" aria-labelledby="rq-clients-heading">
                 <h2 id="rq-clients-heading" className="rq-clients-heading">{language === 'bn' ? 'যেসব ব্যবসার জন্য আমরা কাজ করেছি' : "Some of the businesses we've built for"}</h2>
-                <ul className="rq-clients-row">
-                    {clients.map(client => (
-                        <li key={client.name}>
-                            {client.url
-                                ? <a href={client.url} target="_blank" rel="noopener noreferrer"><ClientWordmark client={client} /></a>
-                                : <ClientWordmark client={client} />}
-                        </li>
+                <div className="rq-clients-marquee">
+                    {/* The second copy only makes the loop seamless, so it is hidden from screen readers and the keyboard. */}
+                    {[false, true].map(copy => (
+                        <ul className="rq-clients-row" key={String(copy)} aria-hidden={copy || undefined}>
+                            {clients.map(client => (
+                                <li key={client.name}>
+                                    {client.url
+                                        ? <a href={client.url} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}><ClientWordmark client={client} /></a>
+                                        : <ClientWordmark client={client} />}
+                                </li>
+                            ))}
+                        </ul>
                     ))}
-                </ul>
+                </div>
             </section>
 
-            {/* 4. CLIENT CASE STUDIES */}
-            <ClientStories />
-
+            {/* 4. SERVICES, THEN PROJECTS, THEN CASE STUDIES */}
             <ServiceCategoryPreview />
 
             <ProjectShowcase preview />
 
-            {/* 7. CASE STUDIES SHOWCASE */}
+            <ClientStories />
+
             <CaseStudyShowcase />
 
             {/* NEW: 3.7. OUR PROCESS */}

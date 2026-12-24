@@ -1,24 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { useData } from '../../context/DataContext';
-import { clientStories, workingPrinciples, type ClientStory } from '../../data/client-stories';
-import { ProductMockup } from './ProductMockup';
-
-function StoryVisual({ story, bn }: { story: ClientStory; bn: boolean }) {
-  if (story.screenshot) {
-    return <img src={story.screenshot} alt={story.screenshotAlt ? (bn ? story.screenshotAlt.bn : story.screenshotAlt.en) : ''} width="1200" height="800" loading="lazy" decoding="async" />;
-  }
-  return <>
-    <ProductMockup variant={story.variant} label={story.mockupLabel} title={bn ? `${story.title.bn}: নমুনা ডিজাইন` : `${story.title.en}: illustrative design`} />
-    <span className="rq-story-caption">{bn ? 'নমুনা ডিজাইন' : 'Illustrative design'}</span>
-  </>;
-}
+import { clientStories, workingPrinciples } from '../../data/client-stories';
 
 export function ClientStories({ page = false }: { page?: boolean }) {
   const { language } = useData();
   const bn = language === 'bn';
   const t = (v: { en: string; bn: string }) => (bn ? v.bn : v.en);
-  const list = page ? clientStories : clientStories.slice(0, 4);
+  const list = page ? clientStories : clientStories.slice(0, 3);
   const Heading = page ? 'h1' : 'h2';
 
   return (
@@ -35,12 +24,14 @@ export function ClientStories({ page = false }: { page?: boolean }) {
       </header>
 
       <div className="rq-stories-grid">
-        {list.map((story, i) => (
-          <article key={story.id} id={story.id} className={`rq-story ${i === 0 ? 'is-featured' : ''}`}>
-            <div className="rq-story-visual"><StoryVisual story={story} bn={bn} /></div>
+        {list.map(story => (
+          <article key={story.id} id={story.id} className="rq-story">
+            {story.screenshot && <div className="rq-story-visual"><img src={story.screenshot} alt={story.screenshotAlt ? t(story.screenshotAlt) : t(story.title)} width="1200" height="800" loading="lazy" decoding="async" /></div>}
             <div className="rq-story-body">
+              <div className="rq-story-lead">
               <span className="rq-story-industry">{story.client?.name ? `${story.client.name} · ` : ''}{t(story.industry)}</span>
               <h3>{t(story.title)}</h3>
+              </div>
               <dl>
                 <div><dt>{bn ? 'সমস্যা' : 'The problem'}</dt><dd>{t(story.problem)}</dd></div>
                 <div><dt>{bn ? 'আমরা যা তৈরি করেছি' : 'What we built'}</dt><dd>{t(story.built)}</dd></div>

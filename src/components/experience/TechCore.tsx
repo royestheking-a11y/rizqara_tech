@@ -48,7 +48,7 @@ export default function TechCore({ mode, paused }: Props) {
     group.rotation.set(0.23, -0.3, 0.05);
     scene.add(group);
     const red = new THREE.MeshPhysicalMaterial({
-      color: "#6d001a",
+      color: "#500000",
       metalness: 0.82,
       roughness: 0.22,
       clearcoat: 1,
@@ -72,7 +72,7 @@ export default function TechCore({ mode, paused }: Props) {
     const lattice = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.5, 1)),
       new THREE.LineBasicMaterial({
-        color: "#8a1533",
+        color: "#500000",
         transparent: true,
         opacity: 0.37,
       }),
@@ -84,7 +84,7 @@ export default function TechCore({ mode, paused }: Props) {
     const shell = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.86, 0)),
       new THREE.LineBasicMaterial({
-        color: "#93364b",
+        color: "#500000",
         transparent: true,
         opacity: 0.1,
       }),
@@ -93,7 +93,7 @@ export default function TechCore({ mode, paused }: Props) {
     const rings = new THREE.Group();
     scene.add(rings);
     const ringMaterial = new THREE.MeshBasicMaterial({
-      color: "#a5495e",
+      color: "#500000",
       transparent: true,
       opacity: 0.24,
     });
@@ -124,7 +124,7 @@ export default function TechCore({ mode, paused }: Props) {
     const key = new THREE.DirectionalLight("#ffffff", 3.5);
     key.position.set(4, 6, 5);
     scene.add(key);
-    const rim = new THREE.DirectionalLight("#ffb8c7", 2);
+    const rim = new THREE.DirectionalLight("#e6d1d1", 2);
     rim.position.set(-4, 2, -2);
     scene.add(rim);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");

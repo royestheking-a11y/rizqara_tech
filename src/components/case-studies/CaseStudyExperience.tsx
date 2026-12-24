@@ -7,7 +7,6 @@ import { selectedConcepts } from '../../data/selected-concepts';
 import { getSlug } from '../../utils/content';
 import { SEO } from '../SEO';
 import { HIDDEN_CASE_STUDY_IDS } from '../../data/hidden-content';
-import { ProductMockup, variantForCategory } from '../trust/ProductMockup';
 import '../../styles/case-study-experience.css';
 
 export function CaseStudyExperience({page=false, secondary=false}:{page?:boolean; secondary?:boolean}) {
@@ -147,7 +146,7 @@ export function CaseStudyExperience({page=false, secondary=false}:{page?:boolean
             {selectedConcepts.flatMap(selected => projects.filter(project => project.id === selected.id && project.status === 'Concept')).map(concept => (
               <Link key={concept.id} to={`/projects/${getSlug(concept)}`} className="rq-study-card group">
                 <div className="rq-study-card-image">
-                  <ProductMockup variant={variantForCategory(concept.category)} label={concept.title.split(' — ')[0]} title={`${concept.title}: illustrative design`} />
+                  <img src={concept.image} alt={selectedConcepts.find(selected => selected.id === concept.id && selected.image === concept.image)?.imageAlt || concept.title} width="1200" height="800" loading="lazy" />
                 </div>
                 <div className="rq-study-card-body">
                   <span className="rq-study-card-cat">{concept.category}</span>

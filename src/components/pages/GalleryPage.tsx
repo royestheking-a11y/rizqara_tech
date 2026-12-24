@@ -363,7 +363,7 @@ export const GalleryPage = () => {
                 {/* ── 4. BOTTOM INVITATION BANNER ── */}
                 <div 
                     className="mt-32 rounded-3xl p-8 md:p-14 text-white shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8"
-                    style={{ background: 'var(--rq-cta-plum, #380716)' }}
+                    style={{ background: 'var(--rq-cta-plum, #3a0000)' }}
                 >
                     <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-white/5 pointer-events-none" />
                     <div className="relative z-10 max-w-xl">
@@ -384,7 +384,7 @@ export const GalleryPage = () => {
                         <a
                             href="/careers"
                             className="px-8 py-4 rounded-xl font-black text-sm transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0"
-                            style={{ backgroundColor: '#fff', color: 'var(--rq-plum-base, #380716)' }}
+                            style={{ backgroundColor: '#fff', color: 'var(--rq-plum-base, #3a0000)' }}
                         >
                             {language === 'bn' ? 'ক্যারিয়ার সুযোগ দেখুন' : 'View Open Roles'}
                         </a>
@@ -582,7 +582,7 @@ export const GalleryPage = () => {
                                                 padding: '10px 16px', borderRadius: 12, fontWeight: 700, fontSize: 13, cursor: 'pointer', border: '1px solid',
                                                 background: likedItems.has(selectedImage.id) ? '#fff1f2' : '#f3f4f6',
                                                 color: likedItems.has(selectedImage.id) ? '#ef4444' : '#374151',
-                                                borderColor: likedItems.has(selectedImage.id) ? '#fecdd3' : 'transparent'
+                                                borderColor: likedItems.has(selectedImage.id) ? '#eddede' : 'transparent'
                                             }}
                                         >
                                             <Heart size={16} style={{ fill: likedItems.has(selectedImage.id) ? '#ef4444' : 'none' }} />

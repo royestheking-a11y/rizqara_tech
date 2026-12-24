@@ -6,7 +6,6 @@ import { useData } from '../../context/DataContext';
 import concepts from '../../data/project-concepts.json';
 import { selectedConcepts } from '../../data/selected-concepts';
 import { DocumentedWork } from './DocumentedWork';
-import { ProductMockup, variantForCategory } from '../trust/ProductMockup';
 import { getSlug } from '../../utils/content';
 import '../../styles/project-showcase.css';
 
@@ -100,6 +99,7 @@ export function ProjectShowcase({ preview = false, intro }: { preview?: boolean;
       )}
       <div className="rq-work-grid rq-portfolio-cards">
         {shown.map(project => {
+          const concept = selectedConcepts.find(item => item.id === project.id);
           const copy = projectCardCopy.get(project.id);
           const category = bn
             ? copy?.categoryBn || project.category_bn || categoryLabels[project.category] || project.category
@@ -111,7 +111,7 @@ export function ProjectShowcase({ preview = false, intro }: { preview?: boolean;
           return (
             <Link className="rq-work-card" key={project.id} to={`/projects/${getSlug(project)}`}>
               <div className="rq-work-art">
-                <ProductMockup variant={variantForCategory(copy?.category || project.category)} label={title} />
+                <img src={project.image} alt={concept?.imageAlt || title} width="1200" height="800" loading="lazy" decoding="async" />
               </div>
               <div className="rq-work-copy">
                 <div className="rq-portfolio-meta">

@@ -19,7 +19,8 @@ import { useData } from '../../context/DataContext';
 import { getSlug } from '../../utils/content';
 import { RizqAIEngine, ChatbotState } from '../../utils/chatbotEngine';
 import defaultCarouselSlides from '../../data/carousel.json';
-import { ProductMockup, type MockupVariant } from '../trust/ProductMockup';
+import { heroShots, type ProjectShot } from '../../data/project-shots';
+import { getProxiedImage } from '../../utils/imageProxy';
 
 import { toast } from "sonner";
 
@@ -342,7 +343,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="inline-block px-6 py-2 rounded-full border border-[#350b1d]/20 text-[#350b1d] uppercase tracking-wider mb-6"
+                    className="inline-block px-6 py-2 rounded-full border border-[#3a0000]/20 text-[#3a0000] uppercase tracking-wider mb-6"
                 >
                     {language === 'bn' ? 'আমাদের যাত্রা' : 'Our Journey'}
                 </motion.div>
@@ -350,7 +351,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
-                    className="text-3xl md:text-4xl font-black text-[#350b1d] mb-6 leading-tight"
+                    className="text-3xl md:text-4xl font-black text-[#3a0000] mb-6 leading-tight"
                 >
                     {language === 'bn' ? 'প্রবৃদ্ধির রোডম্যাপ' : 'Growth Roadmap'}
                 </motion.h1>
@@ -396,7 +397,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                             <motion.path
                                 key={`line-${i}`}
                                 d={`M ${x1} ${y1} Q ${midX} ${midY}, ${x2} ${y2}`}
-                                stroke="#350b1d"
+                                stroke="#3a0000"
                                 strokeWidth="0.5"
                                 fill="none"
                                 strokeDasharray="1 0.5"
@@ -437,7 +438,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                             <motion.path
                                 key={`line-${i}`}
                                 d={`M ${x1} ${y1} Q ${midX} ${midY}, ${x2} ${y2}`}
-                                stroke="#350b1d"
+                                stroke="#3a0000"
                                 strokeWidth="0.5"
                                 fill="none"
                                 strokeDasharray="1 0.5"
@@ -468,7 +469,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                 y1={y1}
                                 x2={x}
                                 y2={y2}
-                                stroke="#350b1d"
+                                stroke="#3a0000"
                                 strokeWidth="0.5"
                                 strokeDasharray="1 0.5"
                                 opacity="0.2"
@@ -492,22 +493,22 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, amount: 0.12 }}
                                 transition={{ duration: reduceMotion ? 0 : 0.42, delay: reduceMotion ? 0 : (i % 3) * 0.055, ease: [0.22, 1, 0.36, 1] }}
-                                className={`rq-roadmap-card p-8 rounded-3xl shadow-xl group border relative ${isMaroon ? 'rq-roadmap-dark border-[#350b1d]' : 'bg-white border-[#ead7e1] hover:border-[#a46681] hover:shadow-2xl'}`}
+                                className={`rq-roadmap-card p-8 rounded-3xl shadow-xl group border relative ${isMaroon ? 'rq-roadmap-dark border-[#3a0000]' : 'bg-white border-[#e6dbdb] hover:border-[#967474] hover:shadow-2xl'}`}
                             >
                                 {/* Year Badge */}
-                                <div className={`inline-block px-4 py-2 rounded-full mb-6 text-sm font-bold ${isMaroon ? 'bg-white/20 text-white' : 'bg-[#350b1d] text-white'}`}>
+                                <div className={`inline-block px-4 py-2 rounded-full mb-6 text-sm font-bold ${isMaroon ? 'bg-white/20 text-white' : 'bg-[#3a0000] text-white'}`}>
                                     {m.year}
                                 </div>
 
                                 {/* Icon */}
-                                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 rq-roadmap-icon ${isMaroon ? 'bg-white/10 text-white' : 'bg-[#f8edf2] text-[#350b1d]'}`}>
+                                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 rq-roadmap-icon ${isMaroon ? 'bg-white/10 text-white' : 'bg-[#f8edf2] text-[#3a0000]'}`}>
                                     <m.icon size={32} />
                                 </div>
 
                                 {/* Stats */}
                                 {m.stat && (
                                     <div className="mb-6">
-                                        <div className={`text-5xl font-black mb-1 ${isMaroon ? 'text-white' : 'text-[#350b1d]'}`}>
+                                        <div className={`text-5xl font-black mb-1 ${isMaroon ? 'text-white' : 'text-[#3a0000]'}`}>
                                             {m.stat}
                                         </div>
                                         <div className={`text-sm uppercase tracking-wider ${isMaroon ? 'text-white/80' : 'text-gray-500'}`}>
@@ -602,13 +603,13 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                     <div className="flex gap-3">
                                         <button aria-label="Previous"
                                             onClick={(e) => { e.stopPropagation(); setActiveIdx((prev) => prev !== null && prev > 0 ? prev - 1 : milestones.length - 1) }}
-                                            className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-[#350b1d] transition-all"
+                                            className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-[#3a0000] transition-all"
                                         >
                                             <ChevronLeft size={20} />
                                         </button>
                                         <button aria-label="Next"
                                             onClick={(e) => { e.stopPropagation(); setActiveIdx((prev) => prev !== null && prev < milestones.length - 1 ? prev + 1 : 0) }}
-                                            className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-[#350b1d] transition-all"
+                                            className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-[#3a0000] transition-all"
                                         >
                                             <ChevronRight size={20} />
                                         </button>
@@ -625,7 +626,7 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`,
                                     </p>
 
                                     <div className="mt-8 md:mt-12 pt-6 md:pt-8 border-t border-gray-100 flex items-center gap-4">
-                                        <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-50 flex items-center justify-center text-[#350b1d] shrink-0">
+                                        <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-50 flex items-center justify-center text-[#3a0000] shrink-0">
                                             <Users size={20} />
                                         </div>
                                         <div>
@@ -1111,15 +1112,14 @@ export const FeatureDetail = ({ id }: { id: string }) => {
 
 // --- 8. HERO CAROUSEL ---
 const DEFAULT_SLIDES = defaultCarouselSlides;
-// Code-drawn product visuals in place of the AI-generated hero photos.
-const HERO_VISUALS: MockupVariant[] = ['dashboard', 'workflow', 'design'];
 
 export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => void }) => {
     const { carouselSlides, language, loading } = useData();
     // Use Default Slides initially to prevent loading spinner (Instant Show) if not strictly loading
     const slides = (carouselSlides && carouselSlides.length > 0) ? carouselSlides : DEFAULT_SLIDES;
 
-    const [hoveredIndex, setHoveredIndex] = useState<number | null>(0);
+    const [hoveredIndex, setHoveredIndex] = useState<number>(0);
+    const touchStart = useRef<{ x: number; y: number } | null>(null);
 
     const handleCtaClick = (action: string) => {
         if (action.includes('Project') || action.includes('প্রকল্প')) onNavigate('Projects');
@@ -1155,7 +1155,18 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
 
     return (
         <section className="rq-hero container mx-auto px-4 md:px-6 pt-32 pb-12">
-            <div className="rq-hero-panels w-full h-[500px] md:h-[600px] lg:h-[650px] flex gap-2 md:gap-4">
+            <div className="rq-hero-panels w-full h-[500px] md:h-[600px] lg:h-[650px] flex gap-2 md:gap-4"
+                onTouchStart={event => { touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
+                onTouchEnd={event => {
+                    const start = touchStart.current;
+                    touchStart.current = null;
+                    if (!start) return;
+                    const dx = event.changedTouches[0].clientX - start.x;
+                    const dy = event.changedTouches[0].clientY - start.y;
+                    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+                    setHoveredIndex(current => (current + (dx < 0 ? 1 : -1) + slides.length) % slides.length);
+                }}
+            >
                 {slides.map((slide, idx) => {
                     const isActive = hoveredIndex === idx;
                     // When nothing is hovered, default back to 0 or stay as equal? Let's keep the one that was hovered as active.
@@ -1166,14 +1177,16 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                     const title = language === 'bn' ? (slide.title_bn || slide.title) : slide.title;
                     const subtitle = language === 'bn' ? (slide.subtitle_bn || slide.subtitle) : slide.subtitle;
                     const cta = language === 'bn' ? (slide.cta_bn || slide.cta || 'Contact Now') : (slide.cta || 'Contact Now');
+                    // Stock carousel art is replaced by a real project; an image uploaded in the admin is used as is.
+                    const shot: ProjectShot | undefined = heroShots[slide.image];
 
                     return (
                         <div role="button" tabIndex={0} onKeyDown={event => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.click(); } }}
                             data-active={isActive}
                             key={slide.id || idx}
                             onMouseEnter={() => setHoveredIndex(idx)}
-                            onMouseLeave={() => setHoveredIndex(0)}
-                            className="rq-hero-panel relative overflow-hidden cursor-pointer group flex-shrink-0 bg-gray-900 border border-gray-200 shadow-2xl"
+                            onMouseLeave={() => { if (window.matchMedia('(hover: hover) and (min-width: 768px)').matches) setHoveredIndex(0); }}
+                            className="rq-hero-panel relative overflow-hidden cursor-pointer group flex-shrink-0"
                             style={{
                                 flex: isActive ? "8 1 0%" : "1 1 0%",
                                 transition: "flex 0.8s cubic-bezier(0.22, 1, 0.36, 1)",
@@ -1183,16 +1196,9 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                                 if (!isActive) setHoveredIndex(idx);
                             }}
                         >
-                            <div
-                                className="absolute inset-0"
-                                style={{
-                                    transform: isActive ? "scale(1.03)" : "scale(1)",
-                                    filter: isActive ? "none" : "brightness(0.7) saturate(0.85)",
-                                    transition: "all 0.8s cubic-bezier(0.22, 1, 0.36, 1)",
-                                }}
-                            >
-                                <ProductMockup variant={HERO_VISUALS[idx % HERO_VISUALS.length]} tone="dark" label="rizqara.tech" />
-                            </div>
+                            <figure className="rq-hero-shot">
+                                <img src={shot ? shot.image : getProxiedImage(slide.image)} alt={shot ? `${shot.name}, a RizQara Tech project` : ''} loading={idx === 0 ? "eager" : "lazy"} />
+                            </figure>
 
                             {/* Vertical Title (when not hovered/collapsed) */}
                             <div 
@@ -1211,28 +1217,10 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                             </div>
 
                             {/* Expanded Content (when hovered/active) */}
-                            <div 
-                                className={`absolute inset-0 z-20 flex flex-col justify-end p-6 md:p-12 pb-12 md:pb-16 transition-all duration-700 ease-out ${isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'}`}
-                                style={{
-                                    background: "linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 60%, transparent 100%)",
-                                }}
-                            >
-                                <div className="w-12 h-[2px] bg-[#500000] mb-6" />
-                                
-                                <div className="flex mb-4">
-                                    <div className="inline-flex px-4 py-1.5 bg-[#500000]/90 backdrop-blur-md border border-[#500000] rounded-full text-white text-[10px] md:text-xs font-bold uppercase tracking-widest shadow-lg">
-                                        RizQara Tech
-                                    </div>
-                                </div>
-
-                                <h2 className="text-2xl md:text-4xl lg:text-5xl font-black text-white mb-4 leading-tight drop-shadow-lg whitespace-normal">
-                                    {title}
-                                </h2>
-                                
-                                <p className="text-sm md:text-lg text-white/90 mb-8 max-w-xl font-light leading-relaxed drop-shadow-md hidden md:block whitespace-normal">
-                                    {subtitle}
-                                </p>
-
+                            <div className="rq-hero-content">
+                                <span className="rq-hero-eyebrow">RizQara Tech</span>
+                                <h2>{title}</h2>
+                                <p>{subtitle}</p>
                                 <button
                                     onClick={(e) => {
                                         e.stopPropagation();
@@ -1247,6 +1235,15 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                     );
                 })}
             </div>
+            {slides.length > 1 && (
+                <div className="rq-hero-dots">
+                    {slides.map((slide, idx) => (
+                        <button type="button" key={slide.id || idx} aria-current={hoveredIndex === idx ? 'true' : undefined}
+                            aria-label={`${idx + 1}. ${language === 'bn' ? (slide.title_bn || slide.title) : slide.title}`}
+                            onClick={() => setHoveredIndex(idx)} />
+                    ))}
+                </div>
+            )}
         </section>
     );
 };
