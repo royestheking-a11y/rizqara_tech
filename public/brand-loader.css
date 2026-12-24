@@ -1,6 +1,6 @@
 :root {
-  --rq-plum-base: #380716;
-  --rq-cta-plum: radial-gradient(ellipse at 100% 100%, #7b304a, transparent 65%), var(--rq-plum-base);
+  --rq-plum-base: #500000;
+  --rq-cta-plum: var(--rq-plum-base);
 }
 
 .rq-brand-loader {
@@ -11,7 +11,7 @@
   place-items: center;
   padding: 20px;
   background: var(--rq-cta-plum);
-  color: #fff5fa;
+  color: #fff;
   font-family: system-ui, sans-serif;
 }
 
@@ -43,4 +43,4 @@
   white-space: nowrap;
 }
 
-.rq-load-notice{position:fixed;bottom:24px;left:24px;z-index:90;max-width:min(420px,calc(100vw - 108px));padding:16px 18px;background:#fffafc;color:#65334a;border:1px solid #e6ccd8;border-radius:15px;box-shadow:0 8px 35px #50000012;font-size:12px;line-height:1.6}.rq-load-notice button{display:block;margin-top:7px;color:#500000;font-weight:700;text-decoration:underline}.rq-load-notice button:focus-visible{outline:2px solid #9c5572;outline-offset:3px}
+.rq-load-notice{position:fixed;bottom:24px;left:24px;z-index:90;max-width:min(420px,calc(100vw - 108px));padding:16px 18px;background:#fff;color:#4d3a3a;border:1px solid #e6dcda;border-radius:15px;box-shadow:0 8px 35px #50000012;font-size:12px;line-height:1.6}.rq-load-notice button{display:block;margin-top:7px;color:#500000;font-weight:700;text-decoration:underline}.rq-load-notice button:focus-visible{outline:2px solid #500000;outline-offset:3px}

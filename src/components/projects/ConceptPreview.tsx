@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Bell, ChevronRight, Search, Heart, Calendar, LayoutGrid, Home, Plus } from 'lucide-react';
 import type { Project } from '../../context/DataContext';
-const palettes = ['#6b2038','#500000','#753e52','#843b48','#4b2335'];
+const palettes = ['#500000','#500000','#500000','#500000','#500000'];
 export function ConceptPreview({project,large=false}:{project:Project;large?:boolean}) {
  const index=[...project.id].reduce((n,c)=>n+c.charCodeAt(0),0); const tone=palettes[index%palettes.length]; const mobile=project.category==='Mobile App'; const name=project.title.split(' — ')[0];const industry=project.title.split(' — ')[1]||project.category; const features=project.features?.slice(0,3)||[];
  return <div className={`rq-product-scene ${mobile?'is-mobile':'is-web'} ${large?'is-large':''}`} style={{'--product-tone':tone} as CSSProperties} aria-label={`${name} illustrative interface concept`}>

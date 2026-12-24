@@ -26,7 +26,7 @@ export function RestaurantWebsiteService() {
                     <h1>{title}</h1>
                     <p>{description}</p>
                     {quoteLink}
-                    <a href="#restaurant-scorecard" className="ml-4 inline-block py-3 text-sm font-semibold text-[#742b48] underline">
+                    <a href="#restaurant-scorecard" className="ml-4 inline-block py-3 text-sm font-semibold text-[#500000] underline">
                         {bn ? 'বিনামূল্যে স্কোরকার্ড ব্যবহার করুন' : 'Try the free scorecard'}
                     </a>
                 </div>

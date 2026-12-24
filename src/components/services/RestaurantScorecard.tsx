@@ -64,7 +64,7 @@ export function RestaurantScorecard({ bn }: { bn: boolean }) {
     }
 
     return (
-        <section ref={section} id="restaurant-scorecard" aria-labelledby="scorecard-title" className="mt-12 scroll-mt-28 rounded-[22px] border border-[#e8d7df] bg-[#fbf5f7] p-5 sm:p-8">
+        <section ref={section} id="restaurant-scorecard" aria-labelledby="scorecard-title" className="mt-12 scroll-mt-28 rounded-[22px] border border-[#e4dbdb] bg-[#fbf5f7] p-5 sm:p-8">
             <div className="max-w-2xl">
                 <h2 id="scorecard-title">{bn ? 'রেস্তোরাঁর ওয়েবসাইট স্কোরকার্ড' : 'Restaurant website scorecard'}</h2>
                 <p>{bn ? 'ফোনে আপনার সাইট খুলুন এবং যে পরীক্ষাগুলোতে পাস করেছে সেগুলো চিহ্নিত করুন। কোনো অ্যাকাউন্ট লাগবে না।'
@@ -74,8 +74,8 @@ export function RestaurantScorecard({ bn }: { bn: boolean }) {
                 <fieldset className="grid min-w-0 gap-2">
                     <legend className="sr-only">{bn ? 'ওয়েবসাইটের পরীক্ষা' : 'Website checks'}</legend>
                     {checks.map((check, index) => (
-                        <label key={check.en} className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#e8d7df] bg-white px-4 py-3 text-sm leading-relaxed">
-                            <input type="checkbox" checked={passed.has(index)} className="mt-0.5 size-5 shrink-0 accent-[#701b32]"
+                        <label key={check.en} className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#e4dbdb] bg-white px-4 py-3 text-sm leading-relaxed">
+                            <input type="checkbox" checked={passed.has(index)} className="mt-0.5 size-5 shrink-0 accent-[#500000]"
                                 onChange={event => {
                                     const checked = event.currentTarget.checked;
                                     setPassed(current => {
@@ -89,12 +89,12 @@ export function RestaurantScorecard({ bn }: { bn: boolean }) {
                         </label>
                     ))}
                 </fieldset>
-                <div className="min-w-0 rounded-2xl border border-[#e8d7df] bg-white p-5">
+                <div className="min-w-0 rounded-2xl border border-[#e4dbdb] bg-white p-5">
                     <p className="!mb-2 text-sm font-semibold" aria-live="polite">
-                        <strong className="mr-2 text-3xl text-[#631c37]">{passed.size}/{checks.length}</strong>
+                        <strong className="mr-2 text-3xl text-[#500000]">{passed.size}/{checks.length}</strong>
                         {bn ? 'টি পরীক্ষায় পাস' : 'checks passing'}
                     </p>
-                    <progress className="w-full accent-[#701b32]" value={passed.size} max={checks.length}
+                    <progress className="w-full accent-[#500000]" value={passed.size} max={checks.length}
                         aria-label={bn ? 'পরীক্ষার ফলাফল' : 'Checks passing'} />
                     <h3 className="mt-4">{next ? (bn ? 'পরবর্তী করণীয়' : 'What to check next') : (bn ? 'সব পরীক্ষায় পাস' : 'All checks passing')}</h3>
                     <p>{next ? (bn ? next.fixBn : next.fix) : (bn ? 'ব্যস্ত সময়ে আবার পরীক্ষা করুন।' : 'Repeat the exercise during a busy service to check the staff handoff.')}</p>
@@ -103,12 +103,12 @@ export function RestaurantScorecard({ bn }: { bn: boolean }) {
                             <Share2 size={16} aria-hidden="true" />
                             {bn ? 'স্কোরকার্ড শেয়ার করুন' : 'Share scorecard'}
                         </button>
-                        <Link className="font-semibold text-[#742b48] underline" to={restaurant.quotePath} onClick={() => trackGrowth('restaurant_quote_clicked')}>
+                        <Link className="font-semibold text-[#500000] underline" to={restaurant.quotePath} onClick={() => trackGrowth('restaurant_quote_clicked')}>
                             {bn ? 'কোট নিন' : 'Get a quote'}
                         </Link>
                     </div>
                     <p role="status" className="!mb-0 mt-2 text-sm">{shareStatus}</p>
-                    <a className="mt-3 inline-flex items-center gap-1.5 text-sm text-[#742b48] underline" href={scorecardUrl}>
+                    <a className="mt-3 inline-flex items-center gap-1.5 text-sm text-[#500000] underline" href={scorecardUrl}>
                         <Clipboard size={14} aria-hidden="true" /> {bn ? 'স্কোরকার্ড লিংক' : 'Scorecard link'}
                     </a>
                 </div>

@@ -10,7 +10,7 @@ export type MockupVariant =
 type Tone = 'light' | 'dark';
 
 const C = {
-  wine: '#500000', wine2: '#7a1f35', rose: '#c99aa8', blush: '#f4e9ed', line: '#ead9df',
+  wine: '#500000', wine2: '#3a0000', rose: '#c4a3a3', blush: '#f4e9ed', line: '#ead9df',
   ink: '#2a1218', muted: '#9b8189', white: '#ffffff', green: '#2f7a57', amber: '#b7791f',
 };
 
@@ -76,7 +76,7 @@ function Sidebar({ h, items = 6 }: { h: number; items?: number }) {
 function Kpi({ x, y, label, value, accent = false }: { x: number; y: number; label: string; value: string; accent?: boolean }) {
   return <g>
     <rect x={x} y={y} width="190" height="96" rx="16" fill={accent ? C.wine : C.white} stroke={accent ? 'none' : C.line} />
-    <Txt x={x + 18} y={y + 32} size={12} fill={accent ? '#f1d6de' : C.muted} weight={600}>{label}</Txt>
+    <Txt x={x + 18} y={y + 32} size={12} fill={accent ? '#ecdcdc' : C.muted} weight={600}>{label}</Txt>
     <Txt x={x + 18} y={y + 70} size={28} fill={accent ? C.white : C.ink} weight={750}>{value}</Txt>
   </g>;
 }
@@ -91,7 +91,7 @@ function Table({ x, y, w, rows = 5, status = ['Active', 'Pending', 'Done'] }: { 
       return <g key={i}>
         <line x1={x} x2={x + w} y1={y + 44 + i * 46} y2={y + 44 + i * 46} stroke={C.line} />
         <circle cx={x + 34} cy={y + 67 + i * 46} r="13" fill={[C.blush, '#efe4e8', '#f6eef1'][i % 3]} />
-        <Line x={x + 58} y={y + 62 + i * 46} w={110 - (i % 3) * 18} fill={'#dccbd1'} />
+        <Line x={x + 58} y={y + 62 + i * 46} w={110 - (i % 3) * 18} fill={'#d9cfcf'} />
         <Line x={x + w * 0.45} y={y + 62 + i * 46} w={80 + (i % 2) * 30} />
         <Pill x={x + w - 130} y={y + 55 + i * 46} label={s} fill={done ? '#e4f1ea' : i % 3 === 1 ? '#fbf0dd' : C.blush} color={done ? C.green : i % 3 === 1 ? C.amber : C.wine} />
       </g>;
@@ -103,10 +103,10 @@ function Node({ x, y, title, sub, dark = false }: { x: number; y: number; title:
   return <g>
     <rect x={x} y={y + 8} width="230" height="86" rx="18" fill="#000" opacity=".1" />
     <rect x={x} y={y} width="230" height="86" rx="18" fill={dark ? C.wine : C.white} stroke={dark ? 'none' : C.line} />
-    <circle cx={x + 34} cy={y + 43} r="16" fill={dark ? '#7a1f35' : C.blush} />
+    <circle cx={x + 34} cy={y + 43} r="16" fill={dark ? '#500000' : C.blush} />
     <path d={`M${x + 27} ${y + 43}l5 5 9-10`} stroke={dark ? C.white : C.wine} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     <Txt x={x + 62} y={y + 38} size={15} fill={dark ? C.white : C.ink} weight={700}>{title}</Txt>
-    <Txt x={x + 62} y={y + 60} size={12} fill={dark ? '#f1d6de' : C.muted} weight={500}>{sub}</Txt>
+    <Txt x={x + 62} y={y + 60} size={12} fill={dark ? '#ecdcdc' : C.muted} weight={500}>{sub}</Txt>
   </g>;
 }
 
@@ -123,7 +123,7 @@ function Scene({ variant, label }: { variant: MockupVariant; label: string }) {
         <rect x={40} y={272} width="150" height="44" rx="22" fill={C.wine} /><rect x={204} y={272} width="130" height="44" rx="22" fill="none" stroke={C.rose} strokeWidth="2" />
         <rect x={480} y={90} width="420" height="250" rx="22" fill={C.blush} />
         <circle cx={620} cy={210} r="70" fill={C.rose} opacity=".7" /><rect x={680} y={150} width="160" height="130" rx="18" fill={C.wine} opacity=".85" />
-        {[0, 1, 2].map(i => <g key={i}><rect x={40 + i * 290} y={380} width="270" height="150" rx="18" fill={C.white} stroke={C.line} /><rect x={60 + i * 290} y={400} width="40" height="40" rx="12" fill={i === 1 ? C.wine : C.blush} /><Line x={60 + i * 290} y={458} w={160} fill="#dccbd1" /><Line x={60 + i * 290} y={480} w={200} /><Line x={60 + i * 290} y={500} w={140} /></g>)}
+        {[0, 1, 2].map(i => <g key={i}><rect x={40 + i * 290} y={380} width="270" height="150" rx="18" fill={C.white} stroke={C.line} /><rect x={60 + i * 290} y={400} width="40" height="40" rx="12" fill={i === 1 ? C.wine : C.blush} /><Line x={60 + i * 290} y={458} w={160} fill="#d9cfcf" /><Line x={60 + i * 290} y={480} w={200} /><Line x={60 + i * 290} y={500} w={140} /></g>)}
       </Browser>;
     case 'store':
       return <g>
@@ -134,7 +134,7 @@ function Scene({ variant, label }: { variant: MockupVariant; label: string }) {
           {[0, 1, 2, 3, 4, 5].map(i => { const cx = 36 + (i % 3) * 245; const cy = 176 + Math.floor(i / 3) * 175; return <g key={i}>
             <rect x={cx} y={cy} width="225" height="160" rx="18" fill="#fbf6f8" stroke={C.line} />
             <circle cx={cx + 62} cy={cy + 62} r="36" fill={i % 2 ? C.rose : C.wine} opacity={i % 2 ? .7 : .85} />
-            <Line x={cx + 120} y={cy + 40} w={80} fill="#dccbd1" /><Line x={cx + 120} y={cy + 62} w={60} />
+            <Line x={cx + 120} y={cy + 40} w={80} fill="#d9cfcf" /><Line x={cx + 120} y={cy + 62} w={60} />
             <Txt x={cx + 120} y={cy + 104} size={16} fill={C.wine} weight={750}>৳ {(i + 2) * 450}</Txt>
             <rect x={cx + 18} y={cy + 118} width="189" height="28" rx="14" fill={C.wine} opacity={i === 1 ? 1 : .12} />
           </g>; })}
@@ -153,9 +153,9 @@ function Scene({ variant, label }: { variant: MockupVariant; label: string }) {
         <Sidebar h={572} />
         <Line x={220} y={30} w={200} h={20} fill={C.ink} r={6} /><Line x={220} y={60} w={140} />
         <Kpi x={220} y={92} label="Revenue" value="৳ 4.8L" accent /><Kpi x={426} y={92} label="Orders" value="1,284" /><Kpi x={632} y={92} label="Customers" value="312" />
-        <rect x={220} y={210} width="420" height="330" rx="18" fill={C.white} stroke={C.line} /><Line x={244} y={232} w={120} fill="#dccbd1" />
+        <rect x={220} y={210} width="420" height="330" rx="18" fill={C.white} stroke={C.line} /><Line x={244} y={232} w={120} fill="#d9cfcf" />
         <Chart x={244} y={270} w={370} h={240} />
-        <rect x={656} y={210} width="300" height="330" rx="18" fill={C.white} stroke={C.line} /><Line x={680} y={232} w={100} fill="#dccbd1" />
+        <rect x={656} y={210} width="300" height="330" rx="18" fill={C.white} stroke={C.line} /><Line x={680} y={232} w={100} fill="#d9cfcf" />
         <Bars x={676} y={290} w={260} h={220} />
       </Browser>;
     case 'pos':
@@ -169,11 +169,11 @@ function Scene({ variant, label }: { variant: MockupVariant; label: string }) {
           {Array.from({ length: 9 }).map((_, i) => { const x = 24 + (i % 3) * 196; const y = 84 + Math.floor(i / 3) * 150; return <g key={i}>
             <rect x={x} y={y} width="180" height="134" rx="16" fill="#fbf6f8" stroke={C.line} />
             <circle cx={x + 44} cy={y + 46} r="26" fill={[C.wine, C.rose, C.wine2][i % 3]} opacity=".8" />
-            <Line x={x + 18} y={y + 88} w={110} fill="#dccbd1" /><Txt x={x + 18} y={y + 120} size={14} fill={C.wine} weight={750}>৳ {180 + i * 40}</Txt>
+            <Line x={x + 18} y={y + 88} w={110} fill="#d9cfcf" /><Txt x={x + 18} y={y + 120} size={14} fill={C.wine} weight={750}>৳ {180 + i * 40}</Txt>
           </g>; })}
           <rect x={620} y={60} width="320" height="490" fill="#fbf7f8" />
           <Txt x={644} y={100} size={16} weight={750}>Table 4 · Order</Txt>
-          {[0, 1, 2, 3].map(i => <g key={i}><Line x={644} y={128 + i * 46} w={140} fill="#dccbd1" /><Txt x={916} y={140 + i * 46} size={13} fill={C.ink} weight={650} anchor="end">৳ {220 + i * 60}</Txt><line x1={644} x2={916} y1={156 + i * 46} y2={156 + i * 46} stroke={C.line} /></g>)}
+          {[0, 1, 2, 3].map(i => <g key={i}><Line x={644} y={128 + i * 46} w={140} fill="#d9cfcf" /><Txt x={916} y={140 + i * 46} size={13} fill={C.ink} weight={650} anchor="end">৳ {220 + i * 60}</Txt><line x1={644} x2={916} y1={156 + i * 46} y2={156 + i * 46} stroke={C.line} /></g>)}
           <Txt x={644} y={360} size={13} fill={C.muted} weight={600}>Stock updated</Txt><Pill x={760} y={344} label="Inventory synced" fill="#e4f1ea" color={C.green} />
           <Txt x={644} y={418} size={15} weight={700}>Total</Txt><Txt x={916} y={418} size={22} fill={C.wine} weight={800} anchor="end">৳ 1,240</Txt>
           <rect x={644} y={444} width="272" height="54" rx="16" fill={C.wine} /><Txt x={780} y={477} size={15} fill={C.white} weight={700} anchor="middle">Charge</Txt>
@@ -201,14 +201,14 @@ function Scene({ variant, label }: { variant: MockupVariant; label: string }) {
       return <g>
         <Phone x={330} y={140}>
           <Line x={20} y={14} w={90} h={14} fill={C.wine} /><circle cx={208} cy={20} r="12" fill={C.blush} />
-          <rect x={16} y={48} width="200" height="120" rx="18" fill={C.wine} /><Txt x={34} y={86} size={12} fill="#f1d6de" weight={600}>Today's sales</Txt><Txt x={34} y={126} size={28} fill={C.white} weight={800}>৳ 38,450</Txt><Pill x={34} y={136} label="Updated live" fill="#7a1f35" color="#ffe4ea" />
-          {[0, 1, 2, 3].map(i => <g key={i}><rect x={16} y={186 + i * 62} width="200" height="52" rx="14" fill="#fbf6f8" /><circle cx={42} cy={212 + i * 62} r="14" fill={i % 2 ? C.rose : C.blush} /><Line x={66} y={202 + i * 62} w={90} fill="#dccbd1" /><Line x={66} y={218 + i * 62} w={60} h={8} /></g>)}
+          <rect x={16} y={48} width="200" height="120" rx="18" fill={C.wine} /><Txt x={34} y={86} size={12} fill="#ecdcdc" weight={600}>Today's sales</Txt><Txt x={34} y={126} size={28} fill={C.white} weight={800}>৳ 38,450</Txt><Pill x={34} y={136} label="Updated live" fill="#500000" color="#ffe4ea" />
+          {[0, 1, 2, 3].map(i => <g key={i}><rect x={16} y={186 + i * 62} width="200" height="52" rx="14" fill="#fbf6f8" /><circle cx={42} cy={212 + i * 62} r="14" fill={i % 2 ? C.rose : C.blush} /><Line x={66} y={202 + i * 62} w={90} fill="#d9cfcf" /><Line x={66} y={218 + i * 62} w={60} h={8} /></g>)}
           <rect x={16} y={420} width="200" height="20" rx="10" fill="#f7f0f2" />
         </Phone>
         <Phone x={620} y={200}>
           <Txt x={20} y={26} size={15} weight={750}>Orders</Txt>
           {['New', 'Packed', 'Shipped'].map((t, i) => <Pill key={t} x={20 + i * 66} y={44} label={t} fill={i === 0 ? C.wine : C.blush} color={i === 0 ? C.white : C.wine} />)}
-          {[0, 1, 2, 3, 4].map(i => <g key={i}><Line x={20} y={96 + i * 54} w={110} fill="#dccbd1" /><Line x={20} y={114 + i * 54} w={70} h={8} /><rect x={168} y={98 + i * 54} width="44" height="24" rx="12" fill={i < 2 ? C.wine : C.line} /><circle cx={i < 2 ? 200 : 180} cy={110 + i * 54} r="9" fill={C.white} /></g>)}
+          {[0, 1, 2, 3, 4].map(i => <g key={i}><Line x={20} y={96 + i * 54} w={110} fill="#d9cfcf" /><Line x={20} y={114 + i * 54} w={70} h={8} /><rect x={168} y={98 + i * 54} width="44" height="24" rx="12" fill={i < 2 ? C.wine : C.line} /><circle cx={i < 2 ? 200 : 180} cy={110 + i * 54} r="9" fill={C.white} /></g>)}
         </Phone>
       </g>;
     case 'design':
@@ -224,8 +224,8 @@ function Scene({ variant, label }: { variant: MockupVariant; label: string }) {
         {[C.wine, C.wine2, C.rose, C.blush, C.ink].map((c, i) => <g key={c}><rect x={808} y={170 + i * 40} width="32" height="32" rx="9" fill={c} stroke={C.line} /><Line x={852} y={182 + i * 40} w={90 + (i % 2) * 40} fill={C.line} /></g>)}
         <rect x={780} y={410} width="300" height="280" rx="24" fill={C.wine} />
         <Txt x={808} y={520} size={96} fill={C.white} weight={700}>Aa</Txt>
-        <Line x={808} y={570} w={200} fill="#9b4a5e" /><Line x={808} y={594} w={150} fill="#9b4a5e" />
-        <path d="M900 640c40-60 90-60 130-20" stroke="#f1d6de" strokeWidth="3" fill="none" /><circle cx={900} cy={640} r="7" fill={C.white} /><circle cx={1030} cy={620} r="7" fill={C.white} />
+        <Line x={808} y={570} w={200} fill="#8a5555" /><Line x={808} y={594} w={150} fill="#8a5555" />
+        <path d="M900 640c40-60 90-60 130-20" stroke="#ecdcdc" strokeWidth="3" fill="none" /><circle cx={900} cy={640} r="7" fill={C.white} /><circle cx={1030} cy={620} r="7" fill={C.white} />
       </g>;
     case 'education':
       return <Browser x={110} y={90} w={980} h={620} url={label}>
@@ -259,7 +259,7 @@ function Scene({ variant, label }: { variant: MockupVariant; label: string }) {
         {[0, 1, 2, 3, 4].map(i => <g key={i}>
           <rect x={782} y={242 + i * 60} width="198" height="48" rx="12" fill="#fbf6f8" />
           <circle cx={806} cy={266 + i * 60} r="12" fill={C.blush} /><path d={`M800 ${262 + i * 60}c2 6 6 10 12 12l3-3`} stroke={C.wine} strokeWidth="2.5" fill="none" strokeLinecap="round" />
-          <Line x={826} y={258 + i * 60} w={80} fill="#dccbd1" /><Line x={826} y={274 + i * 60} w={50} h={8} />
+          <Line x={826} y={258 + i * 60} w={80} fill="#d9cfcf" /><Line x={826} y={274 + i * 60} w={50} h={8} />
           <rect x={918} y={254 + i * 60} width="50" height="24" rx="12" fill={i === 0 ? C.wine : C.blush} /><Txt x={943} y={271 + i * 60} size={11} fill={i === 0 ? C.white : C.wine} weight={700} anchor="middle">{i === 0 ? 'Call' : 'Next'}</Txt>
         </g>)}
       </Browser>;
@@ -272,7 +272,7 @@ function Scene({ variant, label }: { variant: MockupVariant; label: string }) {
             <rect x={30 + ci * 330} y={122 + i * 150} width="300" height="134" rx="16" fill={C.white} stroke={ci === 1 && i === 0 ? C.wine : C.line} strokeWidth={ci === 1 && i === 0 ? 2 : 1} />
             <Txt x={50 + ci * 330} y={154 + i * 150} size={15} weight={750}>Table {3 + i + ci * 3}</Txt>
             <Pill x={226 + ci * 330} y={138 + i * 150} label={`${6 + i * 3}m`} fill={ci === 2 ? '#e4f1ea' : C.blush} color={ci === 2 ? C.green : C.wine} />
-            <Line x={50 + ci * 330} y={176 + i * 150} w={180} fill="#dccbd1" /><Line x={50 + ci * 330} y={198 + i * 150} w={140} /><Line x={50 + ci * 330} y={220 + i * 150} w={160} />
+            <Line x={50 + ci * 330} y={176 + i * 150} w={180} fill="#d9cfcf" /><Line x={50 + ci * 330} y={198 + i * 150} w={140} /><Line x={50 + ci * 330} y={220 + i * 150} w={160} />
           </g>)}
         </g>)}
       </Browser>;
@@ -288,18 +288,18 @@ function Scene({ variant, label }: { variant: MockupVariant; label: string }) {
         {[[0, 0, 'Physics'], [1, 1, 'Maths'], [2, 0, 'Chemistry'], [3, 2, 'English'], [4, 1, 'Maths'], [1, 3, 'Biology'], [3, 0, 'Physics'], [0, 2, 'ICT']].map(([d, r, s], i) =>
           <g key={i}><rect x={238 + Number(d) * 140 + 42} y={120 + Number(r) * 110} width="124" height="94" rx="14" fill={i % 3 === 0 ? C.wine : i % 3 === 1 ? C.blush : '#fbf0f3'} />
             <Txt x={252 + Number(d) * 140 + 42} y={150 + Number(r) * 110} size={14} fill={i % 3 === 0 ? C.white : C.wine} weight={750}>{String(s)}</Txt>
-            <Line x={252 + Number(d) * 140 + 42} y={164 + Number(r) * 110} w={70} h={8} fill={i % 3 === 0 ? '#9b4a5e' : '#dccbd1'} />
-            <Line x={252 + Number(d) * 140 + 42} y={182 + Number(r) * 110} w={50} h={8} fill={i % 3 === 0 ? '#9b4a5e' : C.line} /></g>)}
+            <Line x={252 + Number(d) * 140 + 42} y={164 + Number(r) * 110} w={70} h={8} fill={i % 3 === 0 ? '#8a5555' : '#d9cfcf'} />
+            <Line x={252 + Number(d) * 140 + 42} y={182 + Number(r) * 110} w={50} h={8} fill={i % 3 === 0 ? '#8a5555' : C.line} /></g>)}
       </Browser>;
     case 'brand':
       return <g>
         <rect x={120} y={120} width="440" height="300" rx="26" fill={C.wine} />
-        <circle cx={340} cy={250} r="64" fill="none" stroke="#f1d6de" strokeWidth="10" /><path d="M310 280l30-70 30 70" stroke={C.white} strokeWidth="10" fill="none" strokeLinejoin="round" />
-        <Line x={270} y={350} w={140} fill="#9b4a5e" />
+        <circle cx={340} cy={250} r="64" fill="none" stroke="#ecdcdc" strokeWidth="10" /><path d="M310 280l30-70 30 70" stroke={C.white} strokeWidth="10" fill="none" strokeLinejoin="round" />
+        <Line x={270} y={350} w={140} fill="#8a5555" />
         <rect x={600} y={120} width="480" height="300" rx="26" fill={C.white} stroke={C.line} />
         <Line x={640} y={170} w={160} h={18} fill={C.ink} r={6} /><Line x={640} y={204} w={110} />
         <Line x={640} y={330} w={220} /><Line x={640} y={354} w={170} /><circle cx={1010} cy={190} r="34" fill={C.wine} />
-        {[0, 1, 2].map(i => <g key={i}><rect x={120 + i * 330} y={460} width="300" height="230" rx="22" fill={i === 1 ? C.blush : C.white} stroke={C.line} /><rect x={146 + i * 330} y={486} width="248" height="120" rx="14" fill={[C.rose, C.wine, C.wine2][i]} opacity=".75" /><Line x={146 + i * 330} y={626} w={180} fill="#dccbd1" /><Line x={146 + i * 330} y={648} w={120} /></g>)}
+        {[0, 1, 2].map(i => <g key={i}><rect x={120 + i * 330} y={460} width="300" height="230" rx="22" fill={i === 1 ? C.blush : C.white} stroke={C.line} /><rect x={146 + i * 330} y={486} width="248" height="120" rx="14" fill={[C.rose, C.wine, C.wine2][i]} opacity=".75" /><Line x={146 + i * 330} y={626} w={180} fill="#d9cfcf" /><Line x={146 + i * 330} y={648} w={120} /></g>)}
       </g>;
   }
 }
@@ -313,7 +313,7 @@ export function ProductMockup({ variant, label = 'yourbusiness.com', tone = 'lig
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
           {tone === 'dark'
-            ? <><stop offset="0" stopColor="#24070e" /><stop offset=".6" stopColor="#3d0a15" /><stop offset="1" stopColor="#5a0d1c" /></>
+            ? <><stop offset="0" stopColor="#2a0000" /><stop offset=".6" stopColor="#3a0000" /><stop offset="1" stopColor="#500000" /></>
             : <><stop offset="0" stopColor="#fbf6f8" /><stop offset="1" stopColor="#efdfe5" /></>}
         </linearGradient>
         <pattern id={`${id}-dots`} width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill={tone === 'dark' ? '#ffffff' : C.wine} opacity={tone === 'dark' ? .07 : .07} /></pattern>
@@ -321,7 +321,7 @@ export function ProductMockup({ variant, label = 'yourbusiness.com', tone = 'lig
       </defs>
       <rect width="1200" height="800" fill={`url(#${id})`} />
       <rect width="1200" height="800" fill={`url(#${id}-dots)`} />
-      <circle cx="1060" cy="120" r="260" fill={tone === 'dark' ? '#7a1f35' : '#ffffff'} opacity={tone === 'dark' ? .35 : .6} />
+      <circle cx="1060" cy="120" r="260" fill={tone === 'dark' ? '#500000' : '#ffffff'} opacity={tone === 'dark' ? .35 : .6} />
       <Scene variant={variant} label={label} />
     </svg>
   );

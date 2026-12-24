@@ -2,8 +2,6 @@
   "stories": [
     {
       "id": "ecommerce-order-automation",
-      "variant": "orderDesk",
-      "mockupLabel": "admin · online store",
       "industry": {
         "en": "Online retail",
         "bn": "অনলাইন ব্যবসা"
@@ -27,8 +25,6 @@
     },
     {
       "id": "restaurant-software-in-a-week",
-      "variant": "kitchen",
-      "mockupLabel": "restaurant · kitchen display",
       "industry": {
         "en": "Restaurant",
         "bn": "রেস্তোরাঁ"
@@ -52,8 +48,6 @@
     },
     {
       "id": "restaurant-pos-inventory",
-      "variant": "pos",
-      "mockupLabel": "restaurant · POS",
       "industry": {
         "en": "Restaurants",
         "bn": "রেস্তোরাঁ"
@@ -77,8 +71,6 @@
     },
     {
       "id": "business-from-a-phone",
-      "variant": "mobile",
-      "mockupLabel": "admin app",
       "industry": {
         "en": "Small business",
         "bn": "ছোট ব্যবসা"
@@ -102,8 +94,6 @@
     },
     {
       "id": "office-management",
-      "variant": "enterprise",
-      "mockupLabel": "office management",
       "industry": {
         "en": "Corporate office",
         "bn": "অফিস"
@@ -123,8 +113,6 @@
     },
     {
       "id": "school-management",
-      "variant": "education",
-      "mockupLabel": "school portal",
       "industry": {
         "en": "School",
         "bn": "স্কুল"
@@ -144,8 +132,6 @@
     },
     {
       "id": "coaching-centre",
-      "variant": "schedule",
-      "mockupLabel": "coaching centre",
       "industry": {
         "en": "Coaching centre",
         "bn": "কোচিং সেন্টার"
