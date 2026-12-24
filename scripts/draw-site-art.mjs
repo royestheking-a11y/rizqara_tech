@@ -179,6 +179,103 @@ art['gallery/keep-going'] = poster(['Keep going.', 'The view is worth it.'], '#0
   + g(470, 130, p('M0 0V-92', '#5A1226', 8) + f('M4 -92L84 -66 4 -40Z', '#E5446D'), 'nod') + g(372, 400, scale(0, 0, .62, person(RED, '#2b1a18', 'short') + r(-74, 26, 30, 72, YEL, 12)), 'float')
   + [[170, 130], [716, 262]].map(([x, y], i) => g(x, y, f('M-60 24C-88 24 -86 -10 -56 -10 -48 -40 -6 -42 6 -18 34 -30 58 -8 48 8 72 10 68 24 50 24Z', '#ffffffdd'), 'float', i * .8)).join(''));
 
+// Journal covers, 900 x 600: one colour theme per article. A JPG copy of each is used in link previews.
+const tile = (x, y, fill, body, wait = 0) => g(x, y, shade(-46, -46, 92, 92, 26) + r(-46, -46, 92, 92, fill, 26) + body, 'float', wait);
+const code = p('M-13 -15l-15 15 15 15M13 -15l15 15 -15 15', W, 8), bars = [24, 40, 56].map((h, i) => r(-34 + i * 25, 28 - h, 18, h, W, 4)).join('');
+const cart = p('M-28 -20h10l10 32h28l9 -22h-40M-6 26v2M18 26v2', W, 7), mail = p('M-26 -18H26V18H-26ZM-26 -18L0 4 26 -18', W, 6);
+const journal = {
+  'why-businesses-choose-rizqara-tech': scene('A shop owner and a developer agreeing on a plan', ['#FFE27A', '#FFB02E'], '#FFF3C4', '#D9730D',
+    confetti([[80, 110], [240, 64], [640, 60], [838, 250], [60, 320], [820, 96]], [RED, VIO, GRN, BLU])
+    + shade(270, 84, 360, 250) + g(270, 84, browser(360, 250, '#5B2BD6', [0, 1, 2].map(i => tick(50, 78 + i * 58, [GRN, BLU, '#E5446D'][i], 20) + lines(88, 66 + i * 58, [[210, 140], [180, 120], [220, 96]][i], '#E9E0FA', 17, 9)).join('')))
+    + g(236, 420, scale(0, 0, 1.25, worker('#E5446D', '#4A1D5E', 'scarf', null, [142, 38])), 'nod') + g(664, 420, scale(0, 0, 1.25, worker('#2F74D0', '#2b1a18', 'short', [-142, 38], null)), 'nod', .5)
+    + g(450, 466, c(0, 0, 40, W) + `<g transform="scale(.95)">${heart('#E5446D')}</g>`, 'pulse') + tile(130, 190, '#1F9E8E', bars) + tile(780, 190, VIO, code, .7)),
+  'rizqara-agent-more-than-a-chatbot': scene('A robot answering customers and taking an order', ['#7DE8E0', '#1FA6B8'], '#C9FAF5', '#0C5B6B',
+    confetti([[70, 90], [260, 56], [650, 58], [846, 120], [50, 420], [850, 400]], [YEL, PNK, W, VIO])
+    + ground(450, 552, 170) + g(450, 306, scale(0, 0, 1.4, p('M-84 100Q-130 116 -116 60M84 100Q132 110 122 48', '#E0561F', 24) + c(-116, 54, 17, '#FFF4EE') + c(122, 42, 17, '#FFF4EE') + r(-114, -40, 22, 56, YEL, 10) + r(92, -40, 22, 56, YEL, 10) + robot('#F2743A', '#7DF0D8')), 'nod')
+    + [[70, 130, '#5B2BD6', [120, 80]], [44, 250, '#E5446D', [96, 124]], [78, 370, GRN, [128, 70]]].map(([x, y, q, w], i) => g(x, y, shade(0, 0, 196, 84, 24) + r(0, 0, 196, 84, W, 24) + f('M160 76l32 24 -8 -36z', W) + c(36, 42, 20, q) + lines(66, 28, w.map(v => v * .86), '#CFE6EA', 18, 9), 'float', i * .5)).join('')
+    + g(650, 150, shade(0, 0, 190, 212, 22) + r(0, 0, 190, 212, W, 22) + r(18, 18, 154, 96, '#FFD9E4', 14) + f('M70 36h50l24 20 -14 16 -8 -6v36H68V66l-8 6 -14 -16z', '#E5446D') + lines(18, 130, [120, 84], '#CFE6EA', 18, 9) + r(18, 170, 154, 28, GRN, 14) + p('M84 184l8 8 14 -16', W, 5), 'float', .9)),
+  'ai-in-2027-what-to-expect': scene('A robot and a rocket climbing towards the year 2027', ['#3B2BA8', '#141047'], '#5445D6', '#0C0930',
+    confetti([[80, 80], [200, 160], [420, 50], [560, 110], [846, 330], [60, 330], [300, 90], [860, 90]], [YEL, W, PNK, '#7DE0C4'])
+    + word(450, 330, '2027', 210, '#FFFFFF', 'text-anchor="middle" letter-spacing="-10" opacity=".96"')
+    + p('M40 530Q300 520 470 420T860 200', YEL, 9, FLOW)
+    + g(724, 170, `<g transform="rotate(38)">${f('M0 -100C40 -66 44 -8 30 44H-30C-44 -8 -40 -66 0 -100Z', W) + c(0, -26, 17, BLU) + f('M-32 0L-62 50 -28 42ZM32 0L62 50 28 42Z', '#E5446D') + f('M-18 48Q0 118 18 48Z', YEL, 'class="glow"')}</g>`, 'float')
+    + g(214, 430, scale(0, 0, .98, robot('#FF8A3D', '#7DF0D8')), 'nod') + g(470, 470, worker('#1F9E8E', '#2b1a18', 'long', null, [76, -20]), 'nod', .5) + tile(640, 440, VIO, code) + tile(770, 420, '#E5446D', bars, .6)),
+  'software-for-restaurants': scene('A chef and a waiter sharing one order screen', ['#FF9A8A', '#E23E3E'], '#FFD0C4', '#8E1420',
+    confetti([[70, 100], [230, 60], [660, 56], [842, 260], [50, 330], [830, 90]], [YEL, W, GRN, BLU])
+    + shade(300, 92, 300, 236) + g(300, 92, r(0, 0, 300, 236, '#4A0B14', 20) + r(12, 12, 276, 212, W, 11) + [['#FFB37A', 0], ['#7DD6B0', 1], ['#FFD65C', 2]].map(([q, i]) => r(24 + i * 88, 26, 76, 120, '#FFF3EC', 10) + c(62 + i * 88, 62, 24, q) + lines(36 + i * 88, 102, [52, 34], '#F0CFC2', 16, 7)).join('') + r(24, 164, 252, 40, GRN, 12, 'class="glow"') + p('M138 184l8 9 16 -18', W, 6))
+    + g(196, 420, scale(0, 0, 1.2, worker(W, '#2b1a18', 'short', null, [92, 30]) + f('M-30 -60C-62 -66 -54 -104 -26 -98 -20 -122 20 -122 26 -98 54 -104 62 -66 30 -60Z', W) + r(-30, -66, 60, 14, '#F1E3DF', 4)), 'nod')
+    + g(704, 420, scale(0, 0, 1.2, worker('#2F74D0', '#5A1226', 'scarf', [-88, 34], null) + f('M-28 34H28L36 120H-36Z', '#FFF4DF')), 'nod', .6)
+    + r(90, 516, 720, 26, '#5E0C16', 10) + g(450, 470, c(0, 0, 66, W) + c(0, 0, 50, '#FFE08A') + [[-18, -14], [14, -22], [22, 12], [-10, 22]].map(([x, y]) => c(x, y, 10, '#D93A3A')).join('') + c(2, -2, 7, GRN) + c(-28, 8, 6, GRN), 'pulse')
+    + tile(130, 180, YEL, p('M-14 -26v52M-24 -26v16q10 14 20 0V-26M16 -26q-14 20 0 28v24', '#8E1420', 6)) + tile(780, 180, '#1F9E8E', bars, .7)),
+  'software-for-schools-and-coaching-centres': scene('A teacher and students in front of a class board', ['#A6EFA0', '#3DB56B'], '#DDFBD6', '#1C6B3A',
+    confetti([[70, 90], [170, 180], [740, 70], [846, 220], [50, 330], [820, 400]], [YEL, '#E5446D', VIO, W])
+    + shade(220, 62, 460, 260) + g(220, 62, r(0, 0, 460, 260, '#8A4B14', 16) + r(14, 14, 432, 232, '#124D3A', 8) + [0, 1, 2, 3].map(i => c(52, 56 + i * 48, 14, [YEL, PNK, BLU, RED][i]) + r(78, 50 + i * 48, [120, 92, 134, 104][i], 11, '#ffffffcc', 5) + p(`M${238} ${56 + i * 48}l7 8 14 -16`, '#8CF0B8', 6)).join('') + [54, 90, 128].map((h, i) => r(300 + i * 42, 212 - h, 28, h, [YEL, PNK, BLU][i], 5)).join(''))
+    + g(748, 372, scale(0, 0, 1.25, worker('#E5446D', '#4A1D5E', 'scarf', [-104, -40], null)), 'nod')
+    + [['#F2B632', '#2b1a18', 'short', 190], ['#5B2BD6', '#2b1a18', 'long', 360], ['#2F74D0', '#3a1d12', 'short', 530]].map(([q, h, s, x], i) => g(x, 446, scale(0, 0, .98, person(q, h, s)), 'nod', i * .4)).join('')
+    + [190, 360, 530].map((x, i) => r(x - 70, 528, 140, 18, '#8A4B14', 8) + r(x - 26, 512, 52, 14, [RED, YEL, GRN][i], 4)).join('')),
+  'ai-jobs-and-skills-2027': scene('A person and a robot fitting puzzle pieces together', ['#FFB3D1', '#F0508E'], '#FFDDEB', '#A31857',
+    confetti([[70, 110], [250, 60], [650, 60], [840, 260], [60, 330], [820, 100]], [YEL, W, VIO, '#7DE0C4'])
+    + g(450, 230, shade(-150, -80, 300, 170, 24) + r(-150, -80, 146, 170, YEL, 20) + c(0, 6, 28, YEL) + f('M4 -80H130Q150 -80 150 -60V70Q150 90 130 90H4V38A32 32 0 0 0 4 -26Z', '#5B2BD6') + `<g transform="translate(-86 6)">${heart('#A31857')}</g>` + g(92, 6, code), 'pulse')
+    + g(220, 416, scale(0, 0, 1.3, worker('#1F9E8E', '#2b1a18', 'long', null, [76, -50])), 'nod') + g(690, 400, scale(0, 0, 1.02, p('M-84 100Q-140 70 -128 -20', '#3F86E8', 24) + c(-128, -26, 17, '#FFF4EE') + robot('#5AA0F2', '#FFE08A')), 'nod', .5)
+    + tile(126, 170, '#E8622C', p('M0 -26V20M-18 -6L0 -26 18 -6', W, 8)) + tile(786, 160, GRN, tick(0, 0, '#2C7A46', 26), .6)),
+  'from-inbox-orders-to-automatic-store': scene('Messages turning into a parcel on a delivery van', ['#A8DCFF', '#3D9BEB'], '#DDF2FF', '#155A9E',
+    confetti([[330, 70], [470, 56], [650, 80], [846, 180], [50, 400], [420, 170]], [YEL, '#E5446D', VIO, W])
+    + p('M262 260Q360 160 440 250', W, 8, FLOW) + p('M560 280Q640 210 700 300', W, 8, FLOW)
+    + shade(90, 96, 180, 330, 28) + g(90, 96, phone(180, 330, '#143B66', [['#E5446D', 0, 118], [VIO, 1, 96], [GRN, 2, 112], [YEL, 3, 84]].map(([q, i, w]) => c(38, 54 + i * 62, 16, q) + r(62, 38 + i * 62, w * .86, 32, '#E2F0FC', 14)).join('')), 'float')
+    + g(500, 292, shade(-86, -70, 172, 160, 10) + g(-86, -70, box(172, 150, '#D88F4A', '#F9E6C8')) + `<g transform="translate(46 44) scale(.7)">${heart('#E5446D')}</g>` + tick(-86, -70, GRN, 28), 'pulse')
+    + g(560, 400, r(0, 0, 200, 120, W, 14) + f('M200 34h56l40 46v40h-96z', '#F2B632') + f('M212 46h38l26 32h-64z', '#D6EDFF') + r(0, 84, 296, 14, '#E5446D', 0) + word(24, 56, 'Order', 34, '#155A9E') + [56, 236].map(x => c(x, 124, 30, '#143B66') + c(x, 124, 12, W)).join(''), 'float', .4)
+    + g(380, 476, scale(0, 0, .95, worker('#E8622C', '#2b1a18', 'short', [-60, 0], [62, -6])), 'nod')),
+  'does-your-business-need-an-ai-agent': scene('A checklist of five signs held by a robot', ['#E9F77A', '#A4CE1F'], '#F9FFD0', '#5B7A0E',
+    confetti([[80, 100], [220, 60], [660, 60], [844, 240], [50, 320], [812, 100]], ['#E5446D', VIO, BLU, W])
+    + g(300, 58, shade(0, 0, 300, 440, 24) + r(0, 0, 300, 440, W, 24) + r(90, -20, 120, 42, '#5B2BD6', 14) + [0, 1, 2, 3, 4].map(i => r(28, 48 + i * 76, 44, 44, [YEL, PNK, '#7DE0C4', BLU, RED][i], 12) + (i < 4 ? p(`M40 ${70 + i * 76}l8 9 14 -18`, W, 7) : word(41, 382, '?', 30, W)) + lines(92, 58 + i * 76, [[164, 110], [140, 92], [170, 80], [128, 104], [150, 70]][i], '#E3EBC4', 18, 9)).join(''), 'float')
+    + g(716, 398, scale(0, 0, 1.1, p('M-84 100Q-130 80 -118 20', '#E8622C', 24) + c(-118, 14, 17, '#FFF4EE') + robot('#F2743A', '#7DF0D8')), 'nod') + g(168, 420, scale(0, 0, 1.25, worker('#2F74D0', '#5A1226', 'scarf', null, [92, -40])), 'nod', .5)
+    + tile(140, 190, '#E5446D', mail) + tile(790, 180, VIO, cart, .7)),
+  'why-ai-projects-fail': scene('A team checking the road before moving on', ['#8C5BE8', '#4A1D8A'], '#A87DF5', '#2A0E57',
+    confetti([[70, 90], [250, 60], [450, 50], [846, 260], [50, 330], [690, 70]], [YEL, PNK, '#7DE0C4', W])
+    + f('M330 600L430 250H480L640 600Z', '#3A2A66') + p('M455 280V320M462 356V410M470 446V520', W, 9)
+    + g(660, 100, shade(-46, 0, 92, 236, 28) + r(-46, 0, 92, 236, '#1D1140', 28) + c(0, 46, 27, RED, 'class="glow"') + c(0, 118, 27, YEL) + c(0, 190, 27, '#59D68A') + r(-9, 236, 18, 180, '#1D1140', 4), 'nod')
+    + g(330, 330, shade(-118, -34, 236, 74, 12) + r(-118, -34, 236, 68, W, 12) + [0, 1, 2, 3].map(i => f(`M${-104 + i * 58} 34l30 -68h28l-30 68z`, '#F2643D')).join('') + r(-88, 34, 16, 86, W, 4) + r(72, 34, 16, 86, W, 4), 'float')
+    + g(164, 424, scale(0, 0, 1.25, worker(YEL, '#2b1a18', 'short', null, [70, 20])), 'nod') + g(780, 440, scale(0, 0, 1.12, worker('#E5446D', '#2b1a18', 'long', [-72, 10], null)), 'nod', .6)
+    + g(206, 140, shade(-90, -52, 180, 104, 22) + r(-90, -52, 180, 104, W, 22) + p('M-62 28l34 -30 28 14 56 -46', GRN, 8) + c(56, -34, 9, GRN), 'float') + tile(812, 150, '#1F9E8E', tick(0, 0, '#0E6E62', 26), .5)),
+  'meet-rizqia-ai-assistant': scene('Rizqia with a headset, talking with callers', ['#FFD1C2', '#F2857A'], '#FFE9DF', '#7A1420',
+    confetti([[80, 90], [250, 64], [650, 64], [842, 330], [60, 420], [820, 90]], [YEL, '#5B2BD6', GRN, W])
+    + c(450, 280, 206, '#fff', 'opacity=".45" class="pulse"') + c(450, 280, 164, W)
+    + g(450, 316, scale(0, 0, 1.9, person('#7A1420', '#2b1510', 'long') + p('M-32 -40C-34 -88 34 -88 32 -40', '#500000', 6) + r(-41, -50, 14, 28, '#500000', 7) + r(27, -50, 14, 28, '#500000', 7) + p('M-34 -22Q-30 -2 -12 -6', '#500000', 4.500)), 'nod')
+    + f('M240 524Q450 500 660 524V600H240Z', '#7A1420')
+    + g(66, 150, bubble(190, 92, '#5B2BD6', lines(26, 28, [130, 92], '#ffffffcc', 22, 11)), 'float') + g(90, 330, shade(-20, -30, 160, 76, 38) + r(-20, -30, 160, 76, W, 38) + [18, 38, 56, 34, 48, 22].map((h, i) => r(6 + i * 20, 8 - h / 2, 10, h, ['#E5446D', VIO, YEL, GRN, BLU, '#E8622C'][i], 5, 'class="glow"')).join(''), 'float', .7)
+    + g(654, 130, bubble(176, 88, W, lines(26, 28, [116, 78], '#F6C9C0', 20, 10)), 'float', .4) + g(744, 344, shade(-50, -50, 100, 100, 50) + c(0, 0, 54, GRN) + f('M-24 -26l14 -4 8 20 -9 8q8 16 22 22l8 -10 20 9 -4 14q-6 8 -18 5 -34 -10 -44 -46 -1 -12 3 -18z', W), 'pulse')),
+  'ai-for-small-business-in-bangladesh-2027': scene('A small shop with a calendar and a rising chart', ['#8FF0C8', '#17A673'], '#D3FBE8', '#0B5E44',
+    confetti([[70, 90], [250, 60], [640, 60], [846, 240], [50, 330], [820, 90]], [RED, YEL, W, VIO])
+    + g(300, 150, shade(0, 0, 320, 330, 14) + r(0, 0, 320, 340, '#FFF4DF', 12) + r(-20, -46, 360, 54, '#C0202E', 12) + Array.from({ length: 6 }, (_, i) => f(`M${-20 + i * 60} 4h60v24q-30 32 -60 0z`, i % 2 ? W : '#E5344A')).join('') + r(28, 84, 128, 120, '#BFEFFF', 10) + [[40, 40, RED], [72, 56, YEL], [104, 34, VIO]].map(([x, h, q]) => r(x + 2, 196 - h, 26, h, q, 5)).join('') + r(190, 84, 100, 256, '#0B5E44', 10) + c(272, 216, 7, YEL) + r(28, 226, 128, 80, '#F2B632', 10) + word(92, 276, 'OPEN', 32, '#7A3B00', 'text-anchor="middle"'))
+    + g(74, 118, shade(0, 0, 190, 186, 20) + r(0, 0, 190, 186, W, 20) + f('M0 48V20Q0 0 20 0H170Q190 0 190 20V48Z', '#5B2BD6') + word(95, 36, '2027', 30, W, 'text-anchor="middle"') + Array.from({ length: 12 }, (_, i) => r(18 + (i % 4) * 40, 64 + Math.floor(i / 4) * 38, 30, 28, i < 5 ? GRN : '#E5EFEA', 7)).join(''), 'float')
+    + g(660, 130, shade(0, 0, 180, 150, 20) + r(0, 0, 180, 150, W, 20) + [34, 58, 84, 110].map((h, i) => r(20 + i * 37, 132 - h, 27, h, [PNK, YEL, BLU, GRN][i], 6)).join(''), 'float', .6)
+    + g(716, 440, scale(0, 0, 1.2, worker('#E8622C', '#2b1a18', 'short', [-80, 24], null)), 'nod') + g(180, 450, scale(0, 0, 1.12, worker('#E5446D', '#4A1D5E', 'scarf', null, [78, 10])), 'nod', .5)),
+  'what-rizqara-tech-services-do': scene('Seven coloured service tiles around one person', ['#D9C7FF', '#9C7BF0'], '#EFE6FF', '#4B2BA0',
+    confetti([[60, 90], [270, 50], [630, 50], [850, 100], [40, 440], [860, 440]], [YEL, '#E5446D', GRN, W])
+    + p('M170 400A290 290 0 0 1 730 400', W, 6, FLOW)
+    + [[150, 400, '#2F74D0', code], [186, 254, '#E8622C', bars], [298, 146, '#E5446D', heart(W)], [450, 104, '#1F9E8E', p('M0 -28L8 -8 28 0 8 8 0 28 -8 8 -28 0 -8 -8Z', W, 6)], [602, 146, '#F2B632', p('M-15 -28H15V28H-15ZM-4 18H4', '#4B2BA0', 6)], [714, 254, '#5AA02C', p('M0 -26V20M-18 -6L0 -26 18 -6', W, 8)], [750, 400, '#3A1696', p('M-28 0H28M0 -28q-22 28 0 56q22 -28 0 -56', W, 6) + c(0, 0, 28, 'none', 'stroke="#fff" stroke-width="6"')]].map(([x, y, q, body], i) => g(x, y, scale(0, 0, 1.18, shade(-46, -46, 92, 92, 26) + r(-46, -46, 92, 92, q, 26) + body), 'float', i * .3)).join('')
+    + g(450, 380, scale(0, 0, 1.6, worker('#E5446D', '#2b1a18', 'long', [-90, -8], [90, -8])), 'nod')),
+  'run-your-business-from-your-phone': scene('An owner beside a large phone showing sales', ['#5FE3D0', '#0E9C9C'], '#BDF7EE', '#07575C',
+    confetti([[80, 100], [230, 60], [640, 60], [846, 250], [60, 420], [812, 420]], [YEL, '#E5446D', W, VIO])
+    + shade(340, 46, 226, 456, 34) + g(340, 46, phone(226, 456, '#0A3438', r(26, 36, 174, 92, '#5B2BD6', 18) + lines(44, 58, [70, 112], '#ffffffaa', 24, 12) + r(26, 144, 174, 128, '#EFFAF8', 16) + [36, 58, 48, 82, 98].map((h, i) => r(42 + i * 30, 258 - h, 20, h, [PNK, YEL, BLU, RED, GRN][i], 5)).join('') + [[YEL, 0], ['#E5446D', 1]].map(([q, i]) => r(26, 288 + i * 64, 174, 52, '#EFFAF8', 14) + c(54, 314 + i * 64, 15, q) + lines(82, 304 + i * 64, [90, 60], '#BFDCD8', 16, 8)).join('')), 'float')
+    + g(210, 424, scale(0, 0, 1.3, worker('#E8622C', '#2b1a18', 'short', [-10, 30], [86, -6]) + g(-10, 14, r(-16, -26, 32, 52, '#0A3438', 7) + r(-11, -20, 22, 38, '#7DE0C4', 3))), 'nod')
+    + g(150, 160, bubble(150, 84, W, tick(38, 42, GRN, 20) + lines(70, 32, [54, 38], '#BFDCD8', 18, 9)), 'float', .5) + tile(680, 170, '#E5446D', cart) + tile(760, 310, YEL, bars, .5) + tile(660, 430, VIO, mail, 1)),
+  'what-happens-after-you-say-yes': scene('Five coloured steps leading up to a flag', ['#FFDDB8', '#FF9E6B'], '#FFF0DE', '#B8481A',
+    confetti([[70, 90], [220, 150], [420, 70], [560, 60], [60, 300], [330, 200]], ['#E5446D', VIO, GRN, BLU])
+    + [['#5427C4', 0], ['#E5446D', 1], ['#2F74D0', 2], ['#F2B632', 3], ['#1F9E8E', 4]].map(([q, i]) => r(80 + i * 148, 470 - i * 68, 148, 140 + i * 68, q, 10) + r(80 + i * 148, 470 - i * 68, 148, 16, '#ffffff44', 8) + c(154 + i * 148, 528 - i * 68, 26, W) + word(154 + i * 148, 539 - i * 68, i + 1, 32, q, 'text-anchor="middle"')).join('')
+    + g(154, 372, scale(0, 0, .82, worker('#E8622C', '#2b1a18', 'short', null, [74, -20])), 'nod') + g(450, 236, scale(0, 0, .82, worker('#5B2BD6', '#5A1226', 'scarf', null, [74, -20])), 'nod', .5)
+    + g(730, 198, p('M0 0V-136', '#5A1226', 9) + f('M4 -136L104 -106 4 -72Z', '#E5446D'), 'nod') + g(784, 150, scale(0, 0, .5, person(YEL, '#2b1a18', 'long')))),
+  'what-to-learn-first-in-2027': scene('A learner at a signpost with four paths', ['#9DB4FF', '#4C63E8'], '#D3DDFF', '#23318F',
+    confetti([[70, 90], [240, 60], [640, 56], [846, 340], [50, 360], [830, 80]], [YEL, W, PNK, '#7DE0C4'])
+    + r(566, 90, 22, 430, '#7A3B00', 6) + [[YEL, 0, code.replace(/#ffffff/g, '#23318F')], ['#E5446D', 1, heart(W)], ['#1F9E8E', 0, p('M-22 18Q-12 -22 22 -16', W, 7)], ['#E8622C', 1, p('M0 -24L7 -7 24 0 7 7 0 24 -7 7 -24 0 -7 -7Z', W, 6)]].map(([q, side, icon], i) => g(577, 126 + i * 86, `<g transform="scale(${side ? -1 : 1} 1)">${shade(-40, -34, 210, 68, 12)}${f('M-40 -34H150L190 0 150 34H-40Z', q)}</g>` + g(side ? -70 : 70, 0, scale(0, 0, .8, icon)), 'nod', i * .3)).join('')
+    + g(250, 372, scale(0, 0, 1.55, person('#F2B632', '#2b1a18', 'long') + g(0, -92, cap('#1E2A6B'))), 'nod') + g(250, 500, f('M0 24C-50 -10 -120 -8 -160 8V-74C-120 -92 -50 -90 0 -60Z', W) + f('M0 24C50 -10 120 -8 160 8V-74C120 -92 50 -90 0 -60Z', '#FFE3C2') + p('M0 -60V24', '#C9BFD8', 5) + lines(-134, -56, [96, 106, 78], '#D3DDFF', 20, 8) + lines(38, -56, [96, 78, 100], '#F0C296', 20, 8))
+    + tile(110, 180, VIO, p('M-14 -20L20 0 -14 20Z', W, 8))),
+};
+for (const [slug, drawing] of Object.entries(journal)) {
+  art['journal/' + slug] = drawing;
+  await sharp(Buffer.from(drawing)).resize(1200, 800).jpeg({ quality: 84 }).toFile(new URL(`journal/${slug}.jpg`, images).pathname);
+}
+
 for (const [name, scene] of Object.entries(art)) {
   const target = new URL(name + '.svg', images);
   await mkdir(new URL('.', target), { recursive: true });

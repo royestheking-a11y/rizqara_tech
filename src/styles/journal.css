@@ -163,8 +163,7 @@
 }
 
 .rq-journal-card .rq-ed-art img[src^="/images/journal/"] {
-    object-fit: contain;
-    background: #f4f0f0;
+    object-fit: cover;
 }
 
 .rq-journal-feature .rq-ed-art {
@@ -177,4 +176,12 @@
 
 .rq-premium .rq-home > section.rq-journal {
     padding-top: clamp(24px, 3vw, 36px);
+}
+
+/* Phones: the first article full width, the rest two by two. */
+@media (max-width: 640px) {
+    .rq-journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .rq-journal-card:not(.rq-journal-feature) .rq-ed-copy { padding: 12px 12px 14px; }
+    .rq-journal-card:not(.rq-journal-feature) :is(.rq-ed-copy p, time) { display: none; }
+    .rq-journal-card:not(.rq-journal-feature) h3 { margin-block: 6px 12px; font-size: 15px; line-height: 1.35; }
 }

@@ -177,7 +177,7 @@ test('production HTML has route-specific metadata, one entry script, and real 40
     const sitemapXml = await require('../sitemap').sitemap();
     assert.ok(sitemapXml.includes('/services/pos-systems</loc>') && sitemapXml.includes('/ai-agent</loc>'));
 
-    const articlePath = '/blog/scaling-react-performance-for-enterprise-dashboards-blog-rea';
+    const articlePath = '/blog/software-for-restaurants';
     const videoPath = '/videos/from-tension-to-solution-in-30-seconds-pengu-rizqara-tech-wz9qq4ix';
     for (const route of [articlePath, videoPath]) {
         const bundledPage = await renderPage(file, route, false);
@@ -542,9 +542,28 @@ test('records an admin deletes stay deleted when the server restarts', async () 
     assert.equal(await GalleryItem.countDocuments(), 0);
     assert.equal(await Blog.exists({ id: blog.id }), null);
     // The live database has no memory yet: its first start with this version must not add old records back either.
-    await GalleryItem.db.collection('startup_seed').deleteMany({ _id: 'Blog' });
+    const video = await Video.findOneAndDelete({});
+    await GalleryItem.db.collection('startup_seed').deleteMany({ _id: 'Video' });
     await syncDatabase();
-    assert.equal(await Blog.exists({ id: blog.id }), null);
+    assert.equal(await Video.exists({ id: video.id }), null);
+});
+
+test('the first journal moves to the archive and its old links open the new one', async () => {
+    const { syncDatabase } = require('../syncDatabase');
+    const { Blog } = require('../models/Schemas');
+    const [id] = require('../retired-articles.json');
+    const articles = require('../../src/data/blogs.json');
+    const post = { title: 'Old', excerpt: 'Old', content: 'Old words', date: '2026-01-01', image: '/logo.png', category: 'Test' };
+    await Blog.create({ ...post, id }, { ...post, id: 'written-in-admin', title: 'Mine' });
+    await Blog.db.collection('startup_seed').deleteMany({ _id: 'Blog' });
+    await Blog.deleteMany({ id: { $in: articles.map(article => article.id) } });
+    await syncDatabase();
+    assert.equal(await Blog.exists({ id }), null);
+    assert.equal((await Blog.db.collection('blogs_archive').findOne({ id })).content, 'Old words');
+    assert.ok(await Blog.exists({ id: 'written-in-admin' }));
+    assert.equal(await Blog.countDocuments({ id: { $in: articles.map(article => article.id) } }), 15);
+    for (const article of articles) for (const type of ['svg', 'jpg']) assert.ok(require('node:fs').existsSync(path.join(__dirname, '../../public/images/journal', `${article.slug}.${type}`)));
+    await Blog.deleteMany({ id: 'written-in-admin' });
 });
 
 test('homepage slides move to the new default only when nobody edited them', async () => {

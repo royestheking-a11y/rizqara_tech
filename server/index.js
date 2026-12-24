@@ -57,6 +57,8 @@ function createApp() {
         if (req.method !== 'GET' || path.extname(req.path)) return res.status(404).send('Not found');
         try {
             const page = await renderPage(path.join(distPath, 'index.html'), req.path, mongoose.connection.readyState === 1);
+            // Articles that left the journal send their old links to it.
+            if (page.status === 404 && req.path.startsWith('/blog/')) return res.redirect(301, '/blog');
             res.status(page.status).type('html').send(page.html);
         } catch (error) { next(error); }
     });
