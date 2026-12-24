@@ -241,7 +241,46 @@ const CourseSchema = new mongoose.Schema({
     published: { type: Boolean, default: false },
 }, { timestamps: true });
 
+const TeamMemberSchema = new mongoose.Schema({
+    id: { type: String, required: true, unique: true },
+    slug: { type: String, required: true, unique: true },
+    name: { type: String, required: true, trim: true, maxlength: 120 },
+    role: { type: String, required: true, trim: true, maxlength: 120 },
+    roleBn: { type: String, trim: true, maxlength: 120 },
+    bio: { type: String, required: true, trim: true, maxlength: 3000 },
+    bioBn: { type: String, trim: true, maxlength: 3000 },
+    focus: { type: [{ type: String, trim: true, maxlength: 80 }], validate: value => value.length <= 12 },
+    image: String,
+    email: { type: String, trim: true, maxlength: 300, match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
+    phone: { type: String, trim: true, match: /^\+?[\d\s()-]{7,24}$/ },
+    linkedin: { type: String, trim: true, maxlength: 300, match: /^https:\/\/([a-z]+\.)?linkedin\.com\/\S+$/i },
+    story: String
+}, { timestamps: true });
+
+// A conversation with the website's voice assistant. Sound is never stored.
+const VoiceCallSchema = new mongoose.Schema({
+    id: { type: String, required: true, unique: true },
+    secretHash: { type: String, required: true, select: false },
+    language: String,
+    page: String,
+    seconds: { type: Number, default: 0 },
+    endedAt: { type: Date, default: null },
+    lines: [{ _id: false, who: { type: String, enum: ['caller', 'agent'] }, text: String }],
+    name: String,
+    phone: String,
+    whatsapp: String,
+    email: String,
+    need: String,
+    bestTime: String,
+    mayContact: { type: String, enum: ['', 'yes', 'no'] },
+    summary: String,
+    nextStep: String,
+    status: { type: String, enum: ['New', 'Contacted', 'Closed'], default: 'New' }
+}, { timestamps: true });
+
 module.exports = {
+    VoiceCall: mongoose.model('VoiceCall', VoiceCallSchema),
+    TeamMember: mongoose.model('TeamMember', TeamMemberSchema),
     Course: mongoose.model('Course', CourseSchema),
     Service: mongoose.model('Service', ServiceSchema),
     Project: mongoose.model('Project', ProjectSchema),

@@ -1,3 +1,4 @@
+import { TeamAvatar } from './pages/TeamProfiles';
 import { InstagramAdmin } from './admin/InstagramAdmin';
 import '../styles/admin-dashboard.css';
 import { VisitorAnalytics } from './admin/VisitorAnalytics';
@@ -12,7 +13,7 @@ import {
     LayoutDashboard, Briefcase, Users, MessageSquare,
     Plus, Trash2, Edit2, Save, X, RotateCcw,
     FileText, PlayCircle, Image, Settings, LogOut,
-    ChevronRight, Search, Sliders, Globe, Inbox, Mail, FileDown, Tag, Bell, Sparkles, BookOpen
+    ChevronRight, Search, Sliders, Globe, Inbox, Mail, FileDown, Tag, Bell, Sparkles, BookOpen, Contact, PhoneCall
 } from 'lucide-react';
 import { ImageUploader } from './admin/ImageUploader';
 import { UserInteractionAnalytics } from './admin/UserInteractionAnalytics';
@@ -32,7 +33,7 @@ const PremiumStatCard = ({ icon: Icon, value, label }: {
 );
 
 export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
-    const { services, projects, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, promotion, notices, galleryItems, courses, fetchCourses, updateData, resetData, language, deleteData, fetchAdminData, markMessageRead } = useData();
+    const { services, projects, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, promotion, notices, galleryItems, teamMembers, voiceCalls, courses, fetchCourses, updateData, resetData, language, deleteData, fetchAdminData, markMessageRead } = useData();
 
     const [privateStatus, setPrivateStatus] = useState<'loading' | 'ready' | 'error'>('loading');
     const [privateAttempt, setPrivateAttempt] = useState(0);
@@ -63,7 +64,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
     const [editingItem, setEditingItem] = useState<any>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const dialogRef = useDialog(isModalOpen, () => setIsModalOpen(false));
-    const [modalType, setModalType] = useState<'service' | 'project' | 'review' | 'blog' | 'job' | 'video' | 'carousel' | 'buildOption' | 'caseStudy' | 'notice' | 'galleryItem' | 'course'>('service');
+    const [modalType, setModalType] = useState<'service' | 'project' | 'review' | 'blog' | 'job' | 'video' | 'carousel' | 'buildOption' | 'caseStudy' | 'notice' | 'galleryItem' | 'course' | 'teamMember'>('service');
     const [searchTerm, setSearchTerm] = useState('');
     const [videoUrl, setVideoUrl] = useState('');
     const [carouselImage, setCarouselImage] = useState('');
@@ -89,6 +90,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
 
         try {
         if (type === 'message') await deleteData('messages', id);
+        if (type === 'voiceCall') await deleteData('voiceCalls', id);
         if (type === 'application') await deleteData('careerApplications', id);
         if (type === 'service') await deleteData('services', id);
         if (type === 'project') await deleteData('projects', id);
@@ -198,6 +200,8 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
             delete data.coverUrl;
         }
 
+        if (modalType === 'teamMember') data.focus = String(data.focus || '').split('\n').map(item => item.trim()).filter(Boolean);
+
         if (modalType === 'review') {
             data.published = data.published === 'on';
             for (const key of ['image', 'companyUrl', 'sourceUrl']) data[key] = String(data[key] || '').trim() || undefined;
@@ -234,6 +238,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         if (modalType === 'carousel') await updateData('carousel', editingItem ? carouselSlides.map(c => c.id === editingItem.id ? newItem : c) : [...carouselSlides, newItem]);
         if (modalType === 'buildOption') await updateData('buildOptions', editingItem ? buildOptions.map(b => b.id === editingItem.id ? newItem : b) : [...buildOptions, newItem]);
         if (modalType === 'caseStudy') await updateData('caseStudies', editingItem ? caseStudies.map(c => c.id === editingItem.id ? newItem : c) : [...caseStudies, newItem]);
+        if (modalType === 'teamMember') await updateData('teamMembers', newItem);
         if (modalType === 'course') await updateData('courses', newItem);
         if (modalType === 'galleryItem') await updateData('galleryItems', editingItem ? galleryItems.map(g => g.id === editingItem.id ? newItem : g) : [...galleryItems, newItem]);
 
@@ -381,7 +386,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                 </button>
                             )}
                         </div>
-                        {!['message', 'application'].includes(type) && (
+                        {!['message', 'application', 'voiceCall', 'teamMember'].includes(type) && (
                             <AdminButton onClick={() => openModal(type)} className="whitespace-nowrap">
                                 <Plus size={16} /> {language === 'bn' ? 'নতুন যোগ করুন' : 'Add New'}
                             </AdminButton>
@@ -399,7 +404,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                 {renderItem(item)}
                             </div>
                             <div className="rq-admin-record-actions">
-                                {!['message', 'application'].includes(type) && (
+                                {!['message', 'application', 'voiceCall'].includes(type) && (
                                     <AdminButton
                                         aria-label="Edit record"
                                         variant="secondary"
@@ -410,7 +415,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                         <span className="hidden md:inline">{language === 'bn' ? 'সম্পাদনা' : 'Edit'}</span>
                                     </AdminButton>
                                 )}
-                                <AdminButton
+                                {type !== 'teamMember' && <AdminButton
                                     aria-label="Delete record"
                                     variant="danger"
                                     onClick={() => handleDelete(type, item.id)}
@@ -418,7 +423,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                 >
                                     <Trash2 size={14} />
                                     <span className="hidden md:inline">{language === 'bn' ? 'মুছুন' : 'Delete'}</span>
-                                </AdminButton>
+                                </AdminButton>}
                             </div>
                         </div>
                     ))}
@@ -436,7 +441,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                     ? (language === 'bn' ? 'আপনার অনুসন্ধানের সাথে মিলছে এমন কোনো আইটেম নেই।' : 'No items match your search term. Try adjusting your filter.')
                                     : (language === 'bn' ? 'এই ক্যাটাগরিতে এখনও কোনো আইটেম যোগ করা হয়নি।' : 'No entries have been created for this category yet.')}
                             </p>
-                            {!searchTerm.trim() && !['message', 'application'].includes(type) && (
+                            {!searchTerm.trim() && !['message', 'application', 'voiceCall', 'teamMember'].includes(type) && (
                                 <AdminButton onClick={() => openModal(type)} className="mx-auto text-xs py-2 px-4">
                                     <Plus size={15} /> {language === 'bn' ? 'প্রথম আইটেম যোগ করুন' : 'Add First Entry'}
                                 </AdminButton>
@@ -470,6 +475,8 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
             { src: 'type', dest: 'type_bn' },
             { src: 'features', dest: 'features_bn' },
             { src: 'role', dest: 'role_bn' },
+            { src: 'role', dest: 'roleBn' },
+            { src: 'bio', dest: 'bioBn' },
             { src: 'company', dest: 'company_bn' }
         ];
 
@@ -512,9 +519,14 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         }
     };
 
+    // A call becomes a lead once the caller has said something or left a contact detail.
+    const callLeads = voiceCalls.filter(call => call.name || call.phone || call.whatsapp || call.email || call.lines.some(line => line.who === 'caller'));
+    const newLeads = callLeads.filter(call => call.status === 'New').length;
+
     const navItems = [
         { id: 'dashboard', icon: LayoutDashboard, label: language === 'bn' ? 'ড্যাশবোর্ড' : 'Dashboard' },
         { id: 'inbox', icon: Inbox, label: language === 'bn' ? 'বার্তা' : 'Messages' },
+        { id: 'calls', icon: PhoneCall, label: (language === 'bn' ? 'কল লিড' : 'Call Leads') + (newLeads ? ` (${newLeads})` : '') },
         { id: 'promotions', icon: Tag, label: language === 'bn' ? 'প্রমোশন' : 'Promotions' },
         { id: 'buildOption', icon: Settings, label: language === 'bn' ? 'বিল্ড সিস্টেম' : 'Build System' },
         { id: 'carousel', icon: Image, label: language === 'bn' ? 'হিরো ক্যারোজেল' : 'Hero Carousel' },
@@ -523,6 +535,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         { id: 'reviews', icon: MessageSquare, label: language === 'bn' ? 'পর্যালোচনা' : 'Reviews' },
         { id: 'blogs', icon: FileText, label: language === 'bn' ? 'ব্লগ পোস্ট' : 'Blog Posts' },
         { id: 'caseStudies', icon: Globe, label: language === 'bn' ? 'কেস স্টাডিজ' : 'Case Studies' },
+        { id: 'team', icon: Contact, label: language === 'bn' ? 'টিম সদস্য' : 'Team' },
         { id: 'jobs', icon: Users, label: language === 'bn' ? 'ক্যারিয়ার' : 'Careers (Posts)' },
         { id: 'applications', icon: FileDown, label: language === 'bn' ? 'আবেদন' : 'Applications' },
         { id: 'videos', icon: PlayCircle, label: language === 'bn' ? 'ভিডিও' : 'Videos' },
@@ -844,6 +857,47 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                         </div>
                     ) : <p className="rq-admin-report-state" role="status">{language === 'bn' ? 'কোর্স লোড হচ্ছে…' : 'Loading courses…'}</p>)}
 
+                    {activeTab === 'calls' && (privateStatus === 'ready' ? renderList(callLeads, 'voiceCall', call => (
+                        <div className="rq-admin-call">
+                            <div className="rq-admin-call-head">
+                                <h3>{call.name || (language === 'bn' ? 'নাম জানা যায়নি' : 'Name not given')}</h3>
+                                <span>{new Date(call.createdAt).toLocaleString('en', { timeZone: 'Asia/Dhaka', dateStyle: 'medium', timeStyle: 'short' })} · {Math.floor(call.seconds / 60)}:{String(call.seconds % 60).padStart(2, '0')}</span>
+                                <select aria-label="Call status" value={call.status}
+                                    onChange={event => { void updateData('voiceCalls', [{ id: call.id, status: event.target.value }], true).catch(() => {}); }}>
+                                    <option>New</option><option>Contacted</option><option>Closed</option>
+                                </select>
+                            </div>
+                            <p>{call.summary || call.need || (call.lines.some((line: any) => line.who === 'caller')
+                                ? (language === 'bn' ? 'সারাংশ নেই। কথোপকথন দেখুন।' : 'No summary. Open the conversation.')
+                                : (language === 'bn' ? 'কলার কিছু বলেননি।' : 'The caller did not say anything.'))}</p>
+                            {call.nextStep && <p><strong>{language === 'bn' ? 'পরবর্তী কাজ:' : 'Next:'}</strong> {call.nextStep}</p>}
+                            <p className="rq-admin-call-contact">
+                                {call.phone ? <a href={`tel:${call.phone.replace(/[^+\d]/g, '')}`}>{call.phone}</a> : <span>{language === 'bn' ? 'ফোন নম্বর দেননি' : 'No phone number given'}</span>}
+                                {call.whatsapp && <a href={`https://wa.me/${call.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">WhatsApp {call.whatsapp}</a>}
+                                {call.email ? <a href={`mailto:${call.email}`}>{call.email}</a> : <span>{language === 'bn' ? 'ইমেইল দেননি' : 'No email given'}</span>}
+                                {call.bestTime && <span>{language === 'bn' ? 'সময়:' : 'Best time:'} {call.bestTime}</span>}
+                                {(call.phone || call.whatsapp || call.email) && <span>{call.mayContact === 'yes' ? (language === 'bn' ? 'যোগাযোগের অনুমতি দিয়েছেন' : 'Agreed to be contacted')
+                                    : call.mayContact === 'no' ? (language === 'bn' ? 'যোগাযোগ করতে মানা করেছেন' : 'Asked not to be contacted') : (language === 'bn' ? 'অনুমতি নিশ্চিত হয়নি' : 'Permission not confirmed')}</span>}
+                            </p>
+                            {call.lines.length > 0 && <details>
+                                <summary>{language === 'bn' ? 'কথোপকথন' : 'Conversation'}</summary>
+                                {call.lines.map((line: any, index: number) => <p key={index}><strong>{line.who === 'caller' ? (language === 'bn' ? 'কলার' : 'Caller') : 'Rizqia'}:</strong> {line.text}</p>)}
+                            </details>}
+                        </div>
+                    )) : <p className="rq-admin-report-state">{privateStatus === 'error' ? (language === 'bn' ? 'কল লোড করা যায়নি।' : 'Calls could not load.') : (language === 'bn' ? 'কল লোড হচ্ছে…' : 'Loading calls…')}</p>)}
+                    {activeTab === 'team' && renderList(teamMembers, 'teamMember', member => (
+                        <div className="rq-admin-team-entry">
+                            <TeamAvatar member={member} />
+                            <div>
+                                <h3>{member.name}</h3>
+                                <p>{member.role}</p>
+                                <p className="rq-admin-team-contact">
+                                    {[member.email, member.phone, member.linkedin && 'LinkedIn'].filter(Boolean).join(' · ')
+                                        || (language === 'bn' ? 'নিজস্ব যোগাযোগের তথ্য নেই' : 'No personal contact details')}
+                                </p>
+                            </div>
+                        </div>
+                    ))}
                     {activeTab === 'instagram' && <InstagramAdmin />}
                     {activeTab === 'gallery' && renderList(galleryItems, 'galleryItem', (item) => (
                         <div className="rq-admin-gallery-entry">
@@ -1110,7 +1164,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                     <Sparkles size={16} />
                                 </div>
                                 <h3 id="rq-admin-editor-title" className="text-lg font-black text-[#230711] tracking-tight">
-                                    {editingItem ? (language === 'bn' ? 'সম্পাদনা করুন' : 'Edit') : (language === 'bn' ? 'নতুন যোগ করুন' : 'Add New')} {modalType.charAt(0).toUpperCase() + modalType.slice(1)}
+                                    {editingItem ? (language === 'bn' ? 'সম্পাদনা করুন' : 'Edit') : (language === 'bn' ? 'নতুন যোগ করুন' : 'Add New')} {modalType.charAt(0).toUpperCase() + modalType.slice(1).replace(/([A-Z])/g, ' $1')}
                                 </h3>
                             </div>
                             <div className="flex items-center gap-2">
@@ -1461,6 +1515,26 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                         <input type="checkbox" name="published" defaultChecked={editingItem?.published ?? false} />
                                         {language === 'bn' ? 'একাডেমিতে প্রকাশ করুন' : 'Publish in the Academy catalog'}
                                     </label>
+                                </>}
+
+                                {modalType === 'teamMember' && <>
+                                    <AdminInput label="Name" name="name" defaultValue={editingItem?.name} maxLength={120} required />
+                                    <AdminInput label="Position" name="role" defaultValue={editingItem?.role} maxLength={120} required />
+                                    <AdminInput label="Position (Bengali)" name="roleBn" defaultValue={editingItem?.roleBn} maxLength={120} />
+                                    <AdminTextArea label="About" name="bio" defaultValue={editingItem?.bio} maxLength={3000} rows={5} required />
+                                    <AdminTextArea label="About (Bengali)" name="bioBn" defaultValue={editingItem?.bioBn} maxLength={3000} rows={5} />
+                                    <p className="rq-admin-team-note">{language === 'bn'
+                                        ? 'নিচের যোগাযোগের তথ্য সবার জন্য প্রকাশ করা হবে। ইমেইল বা ফোন খালি রাখলে কোম্পানির তথ্য দেখানো হবে।'
+                                        : 'The contact details below are public. Leave email or phone empty to show the company’s instead.'}</p>
+                                    <AdminInput label="Email" name="email" type="email" defaultValue={editingItem?.email} maxLength={300} placeholder="name@example.com" />
+                                    <AdminInput label="Phone number" name="phone" type="tel" defaultValue={editingItem?.phone} pattern="\+?[0-9\s\(\)\-]{7,24}"
+                                        title="Use digits, spaces and an optional + at the start" placeholder="+880 1XXX-XXXXXX" />
+                                    <AdminInput label="LinkedIn profile" name="linkedin" type="url" defaultValue={editingItem?.linkedin} maxLength={300}
+                                        pattern="https://([A-Za-z]+\.)?linkedin\.com/.+" title="Paste the full address, starting with https://www.linkedin.com/" placeholder="https://www.linkedin.com/in/…" />
+                                    <AdminTextArea label="Areas of focus (one per line)" name="focus" defaultValue={editingItem?.focus?.join('\n')} rows={4} />
+                                    <ImageUploader label="Photo" defaultValue={editingItem?.image} onImageChange={() => {}} aspectRatio={1}
+                                        onUploadStart={() => setUploadingCount(value => value + 1)}
+                                        onUploadEnd={() => setUploadingCount(value => value - 1)} />
                                 </>}
 
                                 {modalType === 'galleryItem' && <>

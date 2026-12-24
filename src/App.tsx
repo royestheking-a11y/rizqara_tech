@@ -66,7 +66,8 @@ import {
     SectionTitle, XLogo, MediumLogo, WhatsAppLogo
 } from './components/premium/UIComponents';
 import { BlogPage, VideosPage, VideoDetail, BlogDetail, CareersPage } from './components/pages/ExtraPages';
-import { TeamPage, TeamProfile, TeamSection, teamMembers } from './components/pages/TeamProfiles';
+import { TeamPage, TeamProfile, TeamSection } from './components/pages/TeamProfiles';
+import teamRoster from './data/team-members.json';
 import FounderPage from './components/pages/FounderPage';
 import { Vision2030Page } from './components/pages/Vision2030Page';
 import { PrivacyPolicy, TermsOfService } from './components/LegalPages';
@@ -1677,7 +1678,7 @@ const MainContent = () => {
                     <Route path="/academy" element={<AcademyPage />} />
                     <Route path="/academy/courses/:courseId" element={<AcademyPage />} />
                     <Route path="/academy/responsive-web-sample" element={<AcademySample />} />
-                    {teamMembers.map(member => <Route key={member.slug} path={`/${member.slug}`} element={<TeamProfile member={member} />} />)}
+                    {teamRoster.map(({ slug }) => <Route key={slug} path={`/${slug}`} element={<TeamProfile key={slug} slug={slug} />} />)}
                     <Route path="/updates" element={<InstagramUpdates />} />
                     <Route path="/blog" element={<BlogPage />} />
                     <Route path="/blog/:id" element={<BlogDetail />} />

@@ -7,11 +7,12 @@ const cloudinary = require('cloudinary').v2;
 const multer = require('multer');
 const { getStarterResource } = require('./academy/starter-courses');
 const { requireAdmin, rateLimit, mountAuth } = require('./security');
-const { Course, Service, Project, Review, Blog, Job, Video, Carousel, BuildOption, Message, Promotion, CareerApplication, CaseStudy, Notice, GalleryItem } = require('./models/Schemas');
+const { Course, Service, Project, Review, Blog, Job, Video, Carousel, BuildOption, Message, Promotion, CareerApplication, CaseStudy, Notice, GalleryItem, TeamMember, VoiceCall } = require('./models/Schemas');
+const { bundledMembers } = require('./team');
 const router = express.Router();
-const models = Object.freeze({ courses: Course, services: Service, projects: Project, reviews: Review, blogs: Blog, jobs: Job, videos: Video, carousel: Carousel, buildOptions: BuildOption, messages: Message, promotion: Promotion, careerApplications: CareerApplication, caseStudies: CaseStudy, notice: Notice, galleryItems: GalleryItem });
+const models = Object.freeze({ teamMembers: TeamMember, voiceCalls: VoiceCall, courses: Course, services: Service, projects: Project, reviews: Review, blogs: Blog, jobs: Job, videos: Video, carousel: Carousel, buildOptions: BuildOption, messages: Message, promotion: Promotion, careerApplications: CareerApplication, caseStudies: CaseStudy, notice: Notice, galleryItems: GalleryItem });
 const bundledProjects = new Map([...require('../src/data/project-concepts.json'), ...require('../src/data/selected-concepts.json')].map(project => [project.id, project]));
-const privateCollections = new Set(['messages', 'careerApplications', 'courses']);
+const privateCollections = new Set(['messages', 'careerApplications', 'courses', 'voiceCalls']);
 const cvDirectory = path.resolve(process.env.PRIVATE_UPLOAD_DIR || path.join(__dirname, 'private-uploads'));
 cloudinary.config({ cloud_name: process.env.CLOUDINARY_CLOUD_NAME, api_key: process.env.CLOUDINARY_API_KEY, api_secret: process.env.CLOUDINARY_API_SECRET });
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 10, fieldSize: 20000 } });
@@ -19,6 +20,7 @@ mountAuth(router);
 require('./analytics')(router);
 const ready = (req, res, next) => mongoose.connection.readyState === 1 ? next() : res.status(503).json({ error: 'Database is unavailable. Please try again later.' });
 require('./instagram').mountInstagram(router, ready);
+require('./voice-agent').mountVoiceAgent(router, ready);
 function modelFor(req, res, next) {
     if (!Object.hasOwn(models, req.params.collection)) return res.status(404).json({ error: 'Collection not found' });
     req.model = models[req.params.collection]; next();
@@ -230,6 +232,9 @@ router.get('/:collection/:id', async (req, res) => {
     if (!item || item.archived) return res.status(404).json({ error: 'Record not found' });
     res.json(publicRecord(item, req.params.collection));
 });
+// The roster is fixed: administrators edit profiles, they do not add or remove them here.
+router.post('/teamMembers', (req, res) => res.status(405).set('Allow', 'GET').json({ error: 'Team members can only be edited' }));
+router.delete('/teamMembers/:id', (req, res) => res.status(405).set('Allow', 'GET, PUT').json({ error: 'Team members can only be edited' }));
 router.post('/:collection', async (req, res) => {
     const data = safeBody(req.model, req.body);
     const id = crypto.randomUUID();
@@ -242,15 +247,17 @@ router.put('/:collection/:id', async (req, res) => {
     const version = req.body?.__v;
     if (!Number.isInteger(version) || version < 0) return res.status(400).json({ error: 'A record version is required' });
     const data = safeBody(req.model, req.body);
-    if (['messages', 'careerApplications'].includes(req.params.collection) && Object.keys(data).some(key => !['read', 'status'].includes(key))) return res.status(400).json({ error: 'Only status and read state can be updated' });
+    if (['messages', 'careerApplications', 'voiceCalls'].includes(req.params.collection) && Object.keys(data).some(key => !['read', 'status'].includes(key))) return res.status(400).json({ error: 'Only status and read state can be updated' });
     const existing = await req.model.findOne({ id: req.params.id });
     if (!existing) {
-        const bundled = req.params.collection === 'projects' && bundledProjects.get(req.params.id);
+        const bundled = { projects: bundledProjects, teamMembers: bundledMembers }[req.params.collection]?.get(req.params.id);
         if (!bundled) return res.status(404).json({ error: 'Record not found' });
         if (version !== 0) return res.status(409).json({ error: 'This record changed. Reload before editing again.' });
         try {
-            const created = await Project.create({ ...bundled, ...data, __v: 1 });
-            return res.json(publicRecord(created, 'projects'));
+            await req.model.create({ ...bundled, ...data });
+            // Mongoose always inserts version 0, which is also the version of an unsaved bundled record.
+            const created = await req.model.findOneAndUpdate({ id: req.params.id, __v: 0 }, { $set: { __v: 1 } }, { returnDocument: 'after' });
+            return res.json(publicRecord(created, req.params.collection));
         } catch (error) {
             if (error.code !== 11000) throw error;
             return res.status(409).json({ error: 'This record changed. Reload before editing again.' });

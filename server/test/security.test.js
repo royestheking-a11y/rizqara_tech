@@ -205,6 +205,78 @@ test('admin forms can persist translated fields and project build options', asyn
         for (const [key, value] of Object.entries(body)) assert.equal(saved[key], value);
     }
 });
+test('administrators edit team profiles and the public page uses the saved details', async () => {
+    const edit = (body, admin = true) => request('/teamMembers/pritomsarker', { admin, method: 'PUT', headers: json(), body: JSON.stringify(body) });
+    const profile = { name: 'Pritom Sarker', role: 'Managing Director', bio: 'An updated biography.', focus: ['Operations'], phone: '+880 1700-000000', email: 'pritom@example.invalid', linkedin: 'https://www.linkedin.com/in/example', image: 'https://res.cloudinary.com/demo/image/upload/a.jpg', __v: 0 };
+    assert.equal((await edit(profile, false)).status, 401);
+    for (const invalid of [{ email: 'nope' }, { phone: 'call me' }, { linkedin: 'javascript:alert(1)' }, { linkedin: 'https://linkedin.com.evil.invalid/in/x' }, { name: '' }]) {
+        assert.equal((await edit({ ...profile, ...invalid })).status, 400, JSON.stringify(invalid));
+    }
+    const response = await edit(profile);
+    assert.equal(response.status, 200);
+    const saved = await response.json();
+    assert.equal(saved.slug, 'pritomsarker');
+    assert.equal(saved.phone, profile.phone);
+    assert.equal((await edit({ role: 'Stale edit', __v: 0 })).status, 409);
+    assert.equal((await edit({ linkedin: 'not a link', __v: saved.__v })).status, 400);
+    const listed = await (await request('/teamMembers')).json();
+    assert.equal(listed.find(member => member.id === 'pritomsarker').role, 'Managing Director');
+    const { renderPage } = require('../render');
+    const page = await renderPage(path.join(__dirname, '../../index.html'), '/pritomsarker', true);
+    assert.match(page.html, /Managing Director/);
+    assert.match(page.html, /https:\/\/res\.cloudinary\.com\/demo/);
+    const cleared = await edit({ email: '', phone: '', linkedin: '', image: '', __v: saved.__v });
+    assert.equal(cleared.status, 200);
+    assert.equal((await cleared.json()).email, '');
+    assert.equal((await request('/teamMembers', { admin: true, method: 'POST', headers: json(), body: '{}' })).status, 405);
+    assert.equal((await request('/teamMembers/pritomsarker', { admin: true, method: 'DELETE', headers: { 'If-Match': '2' } })).status, 405);
+});
+test('voice calls keep the key and transcripts private and close after hanging up', async () => {
+    const send = (step, body) => request('/voice/' + step, { method: 'POST', headers: json(), body: JSON.stringify(body) });
+    const originalFetch = global.fetch, originalKey = process.env.GEMINI_API_KEY;
+    const google = [];
+    try {
+        delete process.env.GEMINI_API_KEY;
+        assert.deepEqual(await (await request('/voice/status')).json(), { ready: false });
+        assert.equal((await send('start', { agreed: true })).status, 503);
+        process.env.GEMINI_API_KEY = 'test-voice-key';
+        global.fetch = async (url, options) => {
+            if (!String(url).startsWith('https://generativelanguage.googleapis.com')) return originalFetch(url, options);
+            google.push({ url: String(url), body: JSON.parse(options.body) });
+            return Response.json(String(url).includes('auth_tokens') ? { name: 'auth_tokens/one-call' }
+                : { candidates: [{ content: { parts: [{ text: JSON.stringify({ summary: 'Wants a POS.', next_step: 'Send a quote.' }) }] } }] });
+        };
+        assert.equal((await send('start', {})).status, 400);
+        const response = await send('start', { agreed: true, language: 'bn', page: '/' });
+        assert.equal(response.status, 201);
+        const raw = await response.text();
+        assert.doesNotMatch(raw, /test-voice-key/);
+        const line = JSON.parse(raw);
+        assert.equal(line.pass, 'auth_tokens/one-call');
+        assert.equal(google[0].body.uses, 1);
+        assert.match(google[0].body.bidiGenerateContentSetup.systemInstruction.parts[0].text, /Never invent prices/);
+        assert.equal((await send('save', { call: line.call, secret: 'wrong', lines: [] })).status, 404);
+        const conversation = { call: line.call, secret: line.secret, seconds: 9999, lines: [{ who: 'caller', text: 'I need a POS' }], details: { name: 'Caller', phone: '+880 1700-000000', email: 'bad', may_contact: 'yes' }, end: true };
+        assert.equal((await send('save', conversation)).status, 200);
+        assert.equal((await send('save', conversation)).status, 404);
+        assert.equal((await request('/voiceCalls')).status, 401);
+        let saved;
+        for (let attempt = 0; attempt < 40 && !saved?.summary; attempt++) {
+            await new Promise(resolve => setTimeout(resolve, 25));
+            [saved] = await (await request('/voiceCalls', { admin: true })).json();
+        }
+        assert.equal(saved.summary, 'Wants a POS.');
+        assert.equal(saved.phone, '+880 1700-000000');
+        assert.equal(saved.email, '');
+        assert.equal(saved.seconds, 360);
+        assert.equal(saved.secretHash, undefined);
+        assert.equal((await request('/voiceCalls/' + saved.id, { admin: true, method: 'PUT', headers: json(), body: JSON.stringify({ status: 'Contacted', __v: saved.__v }) })).status, 200);
+        assert.equal((await request('/voiceCalls/' + saved.id, { admin: true, method: 'PUT', headers: json(), body: JSON.stringify({ phone: '1', __v: saved.__v + 1 }) })).status, 400);
+    } finally {
+        global.fetch = originalFetch;
+        if (originalKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = originalKey;
+    }
+});
 test('service categories, generated artwork and editor fields persist without dropping catalog identity', async () => {
     const payload = { title:'Odoo implementation test', description:'Business integration', details:'Configuration and handover', icon:'Server', categoryId:'enterprise-custom-solutions', catalogKey:'test-odoo', image:'/images/services/premium/enterprise-custom-v1.webp', imageAlt:'Maroon and white enterprise illustration', capabilities:['Configuration','Data migration'], process:['Discovery','Testing'] };
     const response = await request('/services', {admin:true, method:'POST', headers:json(), body:JSON.stringify(payload)});

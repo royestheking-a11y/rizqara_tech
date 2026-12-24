@@ -5,7 +5,7 @@ import { Search } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import concepts from '../../data/project-concepts.json';
 import { selectedConcepts } from '../../data/selected-concepts';
-import { DocumentedWork } from './DocumentedWork';
+import { RESTAURANT_CASE } from './DocumentedWork';
 import { getSlug } from '../../utils/content';
 import '../../styles/project-showcase.css';
 
@@ -16,7 +16,17 @@ const categoryLabels: Record<string, string> = {
   'Web App': 'ওয়েব অ্যাপ', 'AI Automation': 'এআই অটোমেশন', 'UI/UX Design': 'ইউআই/ইউএক্স ডিজাইন', 'Analytics Dashboard': 'অ্যানালিটিক্স ড্যাশবোর্ড',
 };
 
-const projectCardCopy = new Map([
+const projectCardCopy = new Map<string, {
+  title: string; titleBn?: string; category: string; categoryBn: string; summary: string; summaryBn: string;
+}>([
+  [RESTAURANT_CASE, {
+    title: 'Hot Plate Restaurant',
+    titleBn: 'হট প্লেট রেস্তোরাঁ',
+    category: 'Restaurant website',
+    categoryBn: 'রেস্তোরাঁর ওয়েবসাইট',
+    summary: 'Menu browsing, table reservations, and catering requests on one website.',
+    summaryBn: 'এক ওয়েবসাইটেই মেনু দেখা, টেবিল বুকিং ও ক্যাটারিংয়ের অনুরোধ।',
+  }],
   ['1ylv2p2wb', {
     title: 'RizQara Solution',
     category: 'Retail & POS',
@@ -41,7 +51,7 @@ const projectCardCopy = new Map([
 ]);
 
 export function ProjectShowcase({ preview = false, intro }: { preview?: boolean; intro?: ReactNode }) {
-  const { projects, language } = useData();
+  const { projects, caseStudies, language } = useData();
   const bn = language === 'bn';
   const [params] = useSearchParams();
   const [query, setQuery] = useState(params.get('q') || '');
@@ -53,14 +63,19 @@ export function ProjectShowcase({ preview = false, intro }: { preview?: boolean;
   const curated = selectedConcepts.flatMap(concept => projects.filter(project => project.id === concept.id));
   const work = projects.filter(project => !curatedIds.has(project.id) &&
     (!archiveIds.has(project.id) || project.status !== 'Concept' || (project.__v ?? 0) > 0));
-  const all = [...work, ...curated];
+  // Hot Plate is a case study record, shown here alongside the other projects.
+  const restaurant = caseStudies.filter(study => study.id === RESTAURANT_CASE).map(study => ({
+    ...study, category: 'Website', status: 'Completed', path: `/case-studies/${getSlug(study)}`,
+  }));
+  const all = [...restaurant, ...[...work, ...curated].map(project => ({ ...project, path: `/projects/${getSlug(project)}` }))];
   const categories = [...new Set(all.map(project => project.category))];
   const filtered = all.filter(project =>
     (!filter || project.category === filter) &&
     [project.title, project.title_bn, project.description, project.description_bn, project.category, categoryLabels[project.category]]
       .join(' ').toLowerCase().includes(query.trim().toLowerCase()),
   );
-  const shown = preview ? all.slice(0, 9) : filtered.slice(0, limit);
+  // Fill whole rows on the homepage so no card is left alone beside empty space.
+  const shown = preview ? all.slice(0, all.length >= 12 ? 12 : Math.max(3, all.length - all.length % 3)) : filtered.slice(0, limit);
 
   return (
     <section className={`rq-work rq-portfolio ${preview ? 'rq-work-preview' : 'rq-work-page'} container mx-auto px-6`}>
@@ -76,8 +91,6 @@ export function ProjectShowcase({ preview = false, intro }: { preview?: boolean;
           {preview ? (bn ? 'সব প্রজেক্ট' : 'All projects') : (bn ? 'কেস স্টাডি' : 'Case studies')}
         </Link>
       </header>
-      <DocumentedWork />
-      <h2 className="rq-portfolio-gallery-heading">{bn ? 'সফটওয়্যার প্রজেক্ট' : 'Software projects'}</h2>
       {!preview && (
         <div className="rq-work-tools">
           <div className="rq-work-tabs" aria-label={bn ? 'প্রজেক্টের ধরন' : 'Project categories'}>
@@ -104,12 +117,12 @@ export function ProjectShowcase({ preview = false, intro }: { preview?: boolean;
           const category = bn
             ? copy?.categoryBn || project.category_bn || categoryLabels[project.category] || project.category
             : copy?.category || project.category;
-          const title = (bn && project.title_bn) || copy?.title || project.title;
+          const title = (bn && (copy?.titleBn || project.title_bn)) || copy?.title || project.title;
           const summary = bn
             ? copy?.summaryBn || project.description_bn || project.description
             : copy?.summary || project.description;
           return (
-            <Link className="rq-work-card" key={project.id} to={`/projects/${getSlug(project)}`}>
+            <Link className="rq-work-card" key={project.id} to={project.path}>
               <div className="rq-work-art">
                 <img src={project.image} alt={concept?.imageAlt || title} width="1200" height="800" loading="lazy" decoding="async" />
               </div>

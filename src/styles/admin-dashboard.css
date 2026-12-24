@@ -125,3 +125,20 @@ textarea.rq-admin-field-control { min-height: 92px; resize: vertical; }
     .rq-admin-gallery-entry { grid-template-columns: 58px minmax(0, 1fr); gap: 9px; }
     .rq-admin-gallery-thumb { width: 58px; height: 58px; }
 }
+
+.rq-admin-team-entry { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.rq-admin-team-entry .rq-team-avatar { width: 54px; height: 54px; font-size: 17px; }
+.rq-admin-team-entry h3 { font-weight: 700; color: #230711; }
+.rq-admin-team-entry p { font-size: 13px; color: #654753; }
+.rq-admin-team-entry .rq-admin-team-contact { font-size: 12px; overflow-wrap: anywhere; }
+.rq-admin-team-note { margin: 4px 0 16px; padding: 12px 14px; border-radius: 10px; background: #f7efef; color: #500000; font-size: 13px; line-height: 1.55; }
+
+.rq-admin-call { display: grid; gap: 8px; color: #4a3535; font-size: 14px; line-height: 1.55; }
+.rq-admin-call-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.rq-admin-call-head h3 { font-weight: 700; color: #230711; }
+.rq-admin-call-head span { font-size: 12px; color: #76595f; }
+.rq-admin-call-head select { margin-left: auto; padding: 5px 9px; border: 1px solid #e5d4d4; border-radius: 8px; background: #fff; font-size: 12px; font-weight: 700; }
+.rq-admin-call-contact { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+.rq-admin-call-contact a { color: #500000; font-weight: 700; text-decoration: underline; }
+.rq-admin-call details p { margin-top: 6px; font-size: 13px; }
+.rq-admin-call summary { cursor: pointer; color: #500000; font-weight: 700; font-size: 13px; }
