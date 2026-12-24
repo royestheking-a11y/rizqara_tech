@@ -946,7 +946,6 @@ const Navbar = () => {
 
 // --- Home Page Components ---
 
-const CaseStudyShowcase = () => <CaseStudyExperience secondary />;
 
 // --- Footer ---
 
@@ -1263,8 +1262,6 @@ const Home = () => {
             <ProjectShowcase preview />
 
             <ClientStories />
-
-            <CaseStudyShowcase />
 
             {/* NEW: 3.7. OUR PROCESS */}
             <section data-rq-reveal className="rq-home-process">
