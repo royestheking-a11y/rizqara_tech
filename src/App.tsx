@@ -1274,13 +1274,15 @@ const Home = () => {
                     </div>
                     <ProcessJourney bn={language === 'bn'} />
 
-                    <div className="rq-process-booking">
-                        <p>
-                            {language === 'bn' ? 'বিশেষজ্ঞ কোড দিয়ে নির্ভরযোগ্য, ব্যবহারকারী-কেন্দ্রিক পণ্য তৈরি করুন।' : 'Build reliable, user-focused products with expert code.'}
-                        </p>
-                        <a href={bookingUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGrowth('booking_clicked')}>
-                            {language === 'bn' ? 'কল বুক করুন' : 'Book a call'}
-                        </a>
+                    <div className="rq-journey-booking">
+                        <div>
+                            <h3>{language === 'bn' ? 'প্রথম ধাপ দিয়ে শুরু করি?' : 'Ready for step one?'}</h3>
+                            <p>{language === 'bn' ? 'একটা সময় বেছে নিন। আপনার ভাবনাটা বলুন, আমরা শুনবো।' : 'Pick a time that suits you, and tell us what you have in mind.'}</p>
+                            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackGrowth('booking_clicked')}>
+                                {language === 'bn' ? 'কল বুক করুন' : 'Book a call'}
+                            </a>
+                        </div>
+                        <img src="/images/process/book-a-call.svg" alt="" width="520" height="300" loading="lazy" decoding="async" />
                     </div>
                 </div>
             </section>

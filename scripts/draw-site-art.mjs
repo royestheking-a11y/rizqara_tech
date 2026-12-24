@@ -18,7 +18,7 @@ const cap = fill => f('M-62 -6L0 -36 62 -6 0 24Z', fill) + f('M-34 10v22q34 20 6
 const robot = (body, eye) => r(-84, 74, 168, 104, body, 36) + r(-96, -84, 192, 148, '#FFF4EE', 50) + r(-72, -54, 144, 88, INK, 34)
   + `<g class="blink">${c(-28, -12, 11, eye)}${c(28, -12, 11, eye)}</g>` + p('M-14 14q14 12 28 0', eye, 5) + p('M0 -86V-114', '#FFF4EE', 8) + c(0, -122, 13, YEL, 'class="glow"') + tick(0, 122, YEL, 19);
 
-const picture = (label, w, h, bg, glow, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}"><style>${css}</style><rect width="${w}" height="${h}" fill="${bg}"/><circle cx="${w / 2}" cy="${h / 2}" r="${h * .47}" fill="${glow}" opacity=".45"/>${body}</svg>`;
+const picture = (label, w, h, bg, glow, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}"><style>${css}</style><rect x="${-w}" y="${-h}" width="${w * 3}" height="${h * 3}" fill="${bg}"/><circle cx="${w / 2}" cy="${h / 2}" r="${h * .47}" fill="${glow}" opacity=".45"/>${body}</svg>`;
 
 const shade = (x, y, w, h, rx = 20) => r(x + 6, y + 18, w - 12, h, '#1a1030', rx, 'opacity=".16"');
 const ground = (x, y, w) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="13" fill="#1a1030" opacity=".18"/>`;
@@ -104,11 +104,17 @@ const art = {
     + g(268, 496, scale(0, 0, .92, worker(VIO, '#2b1a18', 'short', [-8, 78], [16, 80]) + r(-24, 58, 56, 40, W, 6) + lines(-14, 68, [36, 24], '#C9BFEF', 11, 5)), 'nod') + g(450, 500, scale(0, 0, .92, worker('#2E9E8F', '#F0B6B0', 'scarf', null, null)), 'nod', .5) + g(632, 496, scale(0, 0, .92, worker('#E5446D', '#2b1a18', 'long', [-88, 30], null)), 'nod', .9)),
 
   // Homepage slides, 800 x 800. Phones crop them to the middle 550 rows.
-  'carousel/service-ai-agent': picture('RizQara Agent answering a customer', 800, 800, '#3B1D78', '#7B4FE0',
-    g(300, 420, scale(0, 0, 1.4, robot(RED, '#7DF0D8')), 'nod')
-    + g(478, 214, phone(180, 370, '#160A33', r(26, 32, 90, 34, '#EFE8FF', 14) + r(56, 78, 100, 46, '#7DE0C4', 14) + lines(70, 92, [72, 46], W, 14, 7) + r(26, 138, 118, 74, '#EFE8FF', 14) + c(56, 175, 20, YEL) + lines(86, 160, [46, 36, 46], '#BBA6EE', 14, 7) + r(70, 226, 86, 34, '#7DE0C4', 14) + r(26, 278, 128, 56, '#E8622C', 16) + p('M52 306l12 12 24 -26', W, 7) + r(100, 302, 40, 9, W, 4)), 'float')
-    + [[150, 190, '#F2B632', p('M-24 -16H24V18H-24ZM-24 -16L0 4 24 -16', '#3B1D78', 6)], [640, 196, PNK, heart(W)], [146, 594, '#7DE0C4', f('M-28 -22H28V14H0l-18 18V14H-28Z', '#3B1D78')]].map(([x, y, q, body], i) => g(x, y, c(0, 0, 50, q) + body, 'float', i * .6)).join('')
-    + [[90, 380, YEL], [700, 420, '#7DE0C4'], [410, 160, PNK], [700, 640, YEL], [400, 660, BLU]].map(([x, y, q]) => c(x, y, 9, q, 'class="glow"')).join('')),
+  'carousel/service-ai-agent': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 104 740 696" role="img" aria-label="RizQara Agent answering customers and packing orders while the shop owner enjoys tea"><style>${css}</style><defs><linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="800" y2="800"><stop stop-color="#FFE1C7"/><stop offset=".5" stop-color="#FFC2D4"/><stop offset="1" stop-color="#C9A8FF"/></linearGradient><clipPath id="face"><circle r="27"/></clipPath></defs><rect x="-800" y="-800" width="2400" height="2400" fill="url(#sky)"/>`
+    + f('M-800 640Q-400 560 0 610 180 560 400 590T800 570Q1200 520 1600 620V1700H-800Z', '#8A5CF0') + ground(400, 776, 292) + confetti([[70, 250], [96, 520], [730, 420], [716, 170], [60, 390], [744, 300], [360, 90], [500, 104]], ['#E8622C', VIO, GRN, '#E5446D', BLU])
+    + shade(170, 160, 460, 420, 16) + r(170, 160, 460, 440, '#8FDCCF', 16) + r(196, 250, 408, 14, '#5FBDAE', 4) + [[214, 46, RED], [248, 32, BLU], [496, 40, GRN], [530, 52, YEL], [566, 30, VIO]].map(([x, h, q]) => r(x, 250 - h, 26, h, q, 6)).join('')
+    + r(150, 134, 500, 48, '#5B2BD6', 14) + Array.from({ length: 8 }, (_, i) => f(`M${150 + i * 62.5} 174h62.5v26q-31 36 -62.5 0z`, i % 2 ? W : '#E8622C')).join('')
+    + g(392, 420, scale(0, 0, 1.12, p('M-84 100Q-140 96 -136 40', '#6A3BE0', 26) + c(-136, 34, 18, '#FFF4EE') + p('M84 104Q122 132 96 156', '#6A3BE0', 26) + r(-116, -44, 24, 62, YEL, 12) + r(92, -44, 24, 62, YEL, 12) + p('M-104 -40C-104 -124 104 -124 104 -40', YEL, 9) + robot('#8E72E0', '#7DF0D8') + p('M-104 14Q-100 50 -58 44', YEL, 6) + c(-54, 44, 8, YEL) + c(-52, 12, 9, '#FF8FB4', 'opacity=".8"') + c(52, 12, 9, '#FF8FB4', 'opacity=".8"')), 'nod')
+    + g(596, 470, worker('#1F9E8E', '#2b1a18', 'short', null, null) + f('M-30 34H30L38 120H-38Z', '#FFF4DF') + p('M-46 52Q-78 92 -52 70', '#1F9E8E', 22) + g(-54, 48, r(-19, -18, 38, 32, W, 8) + p('M19 -10q16 8 0 18', W, 6) + r(-19, -18, 38, 9, '#C98343', 4)) + c(-54, 68, 12, SKIN) + p('M-62 18q-8 -12 0 -22M-46 18q-8 -12 0 -22', '#E3B08C', 5, 'class="float"'), 'nod', .7)
+    + r(110, 580, 580, 32, '#7A3B00', 14) + r(136, 612, 528, 162, '#C46A24', 0) + r(158, 630, 484, 126, '#D88239', 12) + r(196, 657, 408, 72, '#FFF4DF', 36) + word(400, 705, 'RizQara Agent', 40, '#5B2BD6', 'text-anchor="middle" letter-spacing="-1"')
+    + g(176, 494, box(108, 86, '#C98343', '#F4D9AE') + g(20, -58, box(74, 58, '#E0A05C', '#F9E6C8')) + `<g transform="translate(26 66) scale(.5)">${heart('#E5446D')}</g>`) + g(356, 526, r(0, 0, 92, 54, '#D9935A', 7) + r(38, 0, 16, 54, '#F9E6C8', 2) + tick(74, 40, GRN, 14), 'pulse')
+    + [[92, 232, '#2389C9', '#2b1a18', 'short', [62, 40]], [76, 330, '#E5446D', '#5A1226', 'scarf', [54, 66]], [96, 428, GRN, '#2b1a18', 'long', [66, 34]]].map(([x, y, q, hair, style, w], i) => g(x, y, shade(0, 0, 172, 78, 22) + r(0, 0, 172, 78, W, 22) + f('M140 70l30 22 -8 -34z', W) + c(38, 39, 27, q) + `<g transform="translate(38 39)" clip-path="url(#face)"><g transform="translate(0 12) scale(.42)">${person(YEL, hair, style)}</g></g>` + lines(78, 26, w, '#D9CFF5', 17, 9) + c(152, 14, 11, q, 'class="glow"'), 'float', i * .7)).join('')
+    + g(572, 250, shade(0, 0, 146, 104, 24) + r(0, 0, 146, 104, W, 24) + f('M22 104l-4 0 30 24 10 -26z', W) + p('M22 28h13l11 34h32l10 -24h-46', '#5B2BD6', 7) + c(50, 76, 6, '#5B2BD6') + c(74, 76, 6, '#5B2BD6') + tick(112, 46, GRN, 20), 'float', 1.2)
+    + '</svg>',
 
   'carousel/course-full-stack': async () => {
     const cover = (await readFile(new URL('academy/courses/full-stack-development-course.svg', images), 'utf8')).replace(/<style>[\s\S]*?<\/style>/, '').replace(/^<svg[^>]*>|<\/svg>$/g, '');
@@ -166,6 +172,14 @@ Object.assign(art, {
     + g(224, 54, r(0, 0, 122, 74, W, 20) + f('M26 66l-14 28 42 -24z', W) + [0, 1, 2].map(i => c(37 + i * 24, 37, 8, [VIO, '#E8622C', GRN][i], `class="float" style="animation-delay:${i * .25}s"`)).join(''), 'float')
     + g(300, 206, shade(-38, -38, 76, 76, 22) + r(-38, -38, 76, 76, VIO, 22) + tick(0, 0, '#5B3FC0', 23), 'pulse')),
 });
+
+// Stands on the coloured "book a call" card below the steps, so it has no background of its own.
+art['process/book-a-call'] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" role="img" aria-label="Two people on a call beside a calendar"><style>${css}</style><circle cx="270" cy="170" r="150" fill="#fff" opacity=".14"/>`
+  + p('M150 120Q270 40 392 120', '#fff', 6, FLOW) + g(112, 212, person(YEL, '#2b1a18', 'short'), 'nod') + g(430, 212, person('#FF8FB4', '#2A1B5E', 'scarf'), 'nod', .6)
+  + shade(186, 96, 170, 168) + g(186, 96, r(0, 0, 170, 168, W, 20) + f('M0 44V20Q0 0 20 0H150Q170 0 170 20V44Z', '#E8622C') + r(38, -12, 12, 30, '#2A1B5E', 6) + r(120, -12, 12, 30, '#2A1B5E', 6)
+    + Array.from({ length: 12 }, (_, i) => i === 6 ? '' : r(18 + (i % 4) * 36, 60 + Math.floor(i / 4) * 34, 26, 24, ['#EDE7FD', '#FFE9D9', '#E3F6EC'][i % 3], 7)).join('') + g(103, 106, tick(0, 0, GRN, 24), 'pulse'))
+  + g(46, 34, r(0, 0, 92, 56, W, 18) + f('M22 48l-8 24 32-20z', W) + lines(16, 18, [58, 38], '#CDBBFA', 15, 7), 'float') + g(388, 26, r(0, 0, 86, 58, '#7DE0C4', 18) + f('M58 50l12 24 -34-20z', '#7DE0C4') + `<g transform="translate(43 30) scale(.7)">${heart('#3A1696')}</g>`, 'float', .8)
+  + confetti([[170, 60], [350, 58], [270, 28], [30, 150], [496, 140]], [YEL, W, '#FF8FB4']) + '</svg>';
 
 // Gallery posters, 900 x 680, with the words at the bottom.
 const poster = (rows, bg, glow, ink, body) => picture(rows.join(' '), 900, 680, bg, glow, body + rows.map((row, i) => word(56, 632 - (rows.length - 1 - i) * 66, row, 62, ink, 'letter-spacing="-2"')).join(''));
