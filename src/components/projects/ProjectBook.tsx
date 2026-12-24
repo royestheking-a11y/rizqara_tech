@@ -177,9 +177,14 @@ Pick a project from the contents, or turn the pages one at a time. "More details
           {Array.from({ length: total }, (_, sheet) => {
             const turned = sheet < page;
             const depth = turned ? page - 1 - sheet : sheet - page;
+            // The first and last sheets are the hard cover. Lying open, each shows its board and page edges around the paper.
+            const hard = sheet === 0 || sheet === total - 1;
+            const lying = sheet === 0 ? turned : hard && !turned;
+            const share = sheet === 0 ? page / last : 1 - page / last;
             return (
-              <div key={sheet} className="rq-book-sheet" data-turned={turned || undefined} data-far={depth > 3 || undefined}
-                style={{ '--depth': `${-Math.min(depth, 6)}px` } as CSSProperties}>
+              <div key={sheet} className="rq-book-sheet" data-turned={turned || undefined} data-hard={hard || undefined} data-far={(depth > 3 && !hard) || undefined}
+                style={{ '--depth': `${-Math.min(depth, 6) - (lying ? 3 : 0)}px`, '--stack': share } as CSSProperties}>
+                {hard && <div className={`rq-book-board ${sheet === 0 ? 'is-left' : 'is-right'}`} aria-hidden="true" />}
                 <Face side="front" open={sheet === page} className={sheet === 0 ? 'is-hard' : ''}>{front(sheet)}</Face>
                 <Face side="back" open={sheet === page - 1} className={sheet === count + 1 ? 'is-hard' : ''}>{back(sheet)}</Face>
               </div>

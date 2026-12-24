@@ -1,4 +1,4 @@
-import { BlogJournal } from '../editorial/BlogJournal';
+import { BlogJournal, articleDate } from '../editorial/BlogJournal';
 import { useDialog } from '../../utils/useDialog';
 import React, { useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
@@ -125,8 +125,8 @@ const ApplicationModal = ({ job, onClose, onSubmit }: any) => {
 
 export const BlogPage = () => (
     <>
-        <SEO title="RizQara Journal | Software Guides and Project Stories"
-            description="Practical software planning guides, website checklists, and behind-the-scenes stories from RizQara Tech."
+        <SEO title="RizQara Journal | Our Work, AI Agents and AI in 2027"
+            description="What we build for shops, restaurants and schools, how AI agents work, and what AI may change in 2027. Articles from RizQara Tech in Bangla and English."
             canonical="https://www.rizqara.tech/blog" />
         <BlogJournal />
     </>
@@ -138,8 +138,9 @@ function BlogContent({ content }: { content: string }) {
             {content.split(/\r?\n/).map((line, index) => {
                 if (!line.trim()) return null;
                 if (line.startsWith('## ')) return <h2 key={index}>{line.slice(3)}</h2>;
-                return <p key={index}>{line.split(/(\[[^\]\n]+\]\(\/[a-z0-9][a-z0-9/-]*\))/gi).map((part, position) => {
-                    const link = part.match(/^\[([^\]]+)\]\((\/[a-z0-9][a-z0-9/-]*)\)$/i);
+                return <p key={index}>{line.split(/(\[[^\]\n]+\]\((?:\/[a-z0-9][a-z0-9/#-]*|https:\/\/[^\s)]+)\))/gi).map((part, position) => {
+                    const link = part.match(/^\[([^\]]+)\]\((\/[a-z0-9][a-z0-9/#-]*|https:\/\/[^\s)]+)\)$/i);
+                    if (link?.[2].startsWith('https:')) return <a key={position} href={link[2]} target="_blank" rel="noopener noreferrer">{link[1]}</a>;
                     return link ? <Link key={position} to={link[2]}>{link[1]}</Link> : part;
                 })}</p>;
             })}
@@ -220,12 +221,14 @@ export const BlogDetail = () => {
     const relatedBlogs = (blogs as BlogPost[]).filter((b: BlogPost) => b.id !== blog.id && b.category === blog.category).slice(0, 3);
 
     const canonical = `https://www.rizqara.tech/blog/${getSlug(blog)}`;
+    // Link previews cannot show SVG, so each journal drawing has a JPG beside it.
+    const shareImage = blog.image.replace(/^(\/images\/journal\/.+)\.svg$/, '$1.jpg');
     const schema = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": title,
         "description": excerpt,
-        "image": blog.image.startsWith('/') ? `https://www.rizqara.tech${blog.image}` : blog.image,
+        "image": shareImage.startsWith('/') ? `https://www.rizqara.tech${shareImage}` : shareImage,
         "mainEntityOfPage": canonical,
         ...(/^\d{4}-\d{2}-\d{2}$/.test(blog.date) ? { datePublished: blog.date } : {}),
         "author": {
@@ -237,19 +240,19 @@ export const BlogDetail = () => {
     return (
         <div className="container mx-auto px-6 py-32 min-h-screen">
             <SEO 
-                title={`${title} | Tech Blog | RizQara Tech`}
+                title={`${title} | RizQara Journal`}
                 description={excerpt}
                 canonical={canonical}
                 schema={schema}
                 type="article"
-                image={blog.image}
+                image={shareImage}
             />
             <div className="flex justify-between items-center mb-12">
                 <button onClick={() => navigate('/blog')} className="flex items-center text-gray-500 hover:text-[#500000] transition-colors group">
                     <div className="p-2 rounded-full bg-gray-100 group-hover:bg-gray-200 mr-4 transition-colors">
                         <ArrowRight className="rotate-180" size={20} />
                     </div>
-                    <span className="text-sm uppercase tracking-widest font-bold">{language === 'bn' ? 'ব্লগে ফিরে যান' : 'Back to Blog'}</span>
+                    <span className="text-sm uppercase tracking-widest font-bold">{language === 'bn' ? 'জার্নালে ফিরে যান' : 'Back to the journal'}</span>
                 </button>
                 <button onClick={handleShare} className="flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 hover:bg-[#500000] hover:text-white hover:border-[#500000] transition-all text-sm font-bold text-gray-600">
                     <Share2 size={16} /> {language === 'bn' ? 'শেয়ার করুন' : 'Share'}
@@ -258,12 +261,12 @@ export const BlogDetail = () => {
 
             <div className="max-w-4xl mx-auto">
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                    <div className="aspect-video rounded-3xl overflow-hidden mb-12 border border-gray-200 shadow-2xl">
+                    <div className="aspect-[3/2] rounded-3xl overflow-hidden mb-12 border border-gray-200 shadow-2xl">
                         <img src={blog.image} alt={title} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex items-center gap-6 mb-8">
                         <span className="bg-[#500000] text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md">{category}</span>
-                        <span className="text-gray-500 flex items-center gap-2 text-sm"><Calendar size={16} /> {blog.date}</span>
+                        <span className="text-gray-500 flex items-center gap-2 text-sm"><Calendar size={16} /> {articleDate(blog.date, language === 'bn')}</span>
                     </div>
                     <h1 className="text-4xl md:text-6xl font-black text-gray-900 mb-8 leading-tight">{title}</h1>
                     <BlogContent content={content} />

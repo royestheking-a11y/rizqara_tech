@@ -1,4 +1,4 @@
-.rq-book { --page-w: min(500px, 43vw); --page-h: clamp(530px, 70vh, 640px); color: #2a1a1a; }
+.rq-book { --board: 20px; --page-w: min(500px, 43vw); --page-h: clamp(530px, 70vh, 640px); color: #2a1a1a; }
 .rq-book-stage { padding: 22px 0 58px; overflow: hidden; overflow: clip; perspective: 2400px; touch-action: pan-y; }
 .rq-book-body { position: relative; width: calc(var(--page-w) * 2); height: var(--page-h); margin-inline: auto; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.4, .1, .2, 1); }
 .rq-book-body[data-closed="start"] { transform: translateX(calc(var(--page-w) / -2)); }
@@ -7,9 +7,18 @@
 .rq-book-sheet[data-turned] { transform: translateZ(var(--depth)) rotateY(-180deg); }
 .rq-book-sheet[data-far] { visibility: hidden; }
 .rq-book-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fffdfb; border: 1px solid #e6d8d3; }
-.rq-book-face.is-front { border-left: 0; border-radius: 3px 10px 10px 3px; background-image: linear-gradient(90deg, #4a1a1a26, #4a1a1a00 9%); }
-.rq-book-face.is-back { border-right: 0; border-radius: 10px 3px 3px 10px; background-image: linear-gradient(270deg, #4a1a1a26, #4a1a1a00 9%); transform: rotateY(180deg); }
-.rq-book-face.is-hard { border-color: #3a0000; background: #500000; box-shadow: 0 16px 34px #2a00003d; }
+.rq-book-face.is-front { border-left: 0; border-radius: 3px 10px 10px 3px; background-image: linear-gradient(90deg, #4a1a1a4d, #4a1a1a1a 5%, #4a1a1a00 15%); }
+.rq-book-face.is-back { border-right: 0; border-radius: 10px 3px 3px 10px; background-image: linear-gradient(270deg, #4a1a1a4d, #4a1a1a1a 5%, #4a1a1a00 15%); transform: rotateY(180deg); }
+.rq-book-face.is-hard { inset: calc(var(--board) * -.75) calc(var(--board) * -1) calc(var(--board) * -.75) 0; border-color: #3a0000; background: #500000; box-shadow: 0 16px 34px #2a00003d; }
+/* The open cover: a maroon board wider than the paper, with the edges of the page block between them. */
+.rq-book-board { position: absolute; inset: calc(var(--board) * -.75) calc(var(--board) * -1) calc(var(--board) * -.75) 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: linear-gradient(180deg, #7a1616, #500000 12%, #430000); box-shadow: 0 calc(var(--board) * .4) 0 #2c0000, 0 26px 40px -6px #2a000059; }
+.rq-book-board::before { content: ''; position: absolute; top: calc(var(--board) * .75); bottom: calc(var(--board) * .3); border-radius: 0 0 6px 6px; background: repeating-linear-gradient(90deg, #fffaf4 0 1px, #d9c6ba 1px 2px); }
+.rq-book-board.is-left { border-radius: 12px 0 0 12px; transform: rotateY(180deg); }
+.rq-book-board.is-right { border-radius: 0 12px 12px 0; }
+.rq-book-board.is-left::before { right: 0; left: calc(var(--board) * (.85 - .55 * var(--stack))); border-radius: 11px 0 0 5px; }
+.rq-book-board.is-right::before { left: 0; right: calc(var(--board) * (.85 - .55 * var(--stack))); border-radius: 0 11px 5px 0; }
+.rq-book-sheet[data-hard] > .is-front:not(.is-hard) { transform: translateZ(1px); }
+.rq-book-sheet[data-hard] > .is-back:not(.is-hard) { transform: rotateY(180deg) translateZ(1px); }
 
 .rq-book-cover { position: relative; display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; padding: 13% 12% 11% 16%; background: linear-gradient(90deg, #2c0000 0, #5e0d0d 3.5%, #3c0000 6%, #500000 9%, #640a0a 100%); color: #fff; text-align: left; }
 .is-back .rq-book-cover { padding: 13% 16% 11% 12%; background: linear-gradient(270deg, #2c0000 0, #5e0d0d 3.5%, #3c0000 6%, #500000 9%, #640a0a 100%); }
@@ -40,10 +49,10 @@ button.rq-book-cover { cursor: pointer; }
 .rq-book-intro .rq-book-more { margin-top: 14px; cursor: pointer; }
 .rq-book-contents ol { display: grid; flex: 1; grid-auto-rows: minmax(0, 1fr); min-height: 0; margin: 0; padding: 0; list-style: none; }
 .rq-book-face .rq-book-contents li { display: grid; min-width: 0; padding: 0; border-left: 0; border-top: 1px solid #eadfdb; }
-.rq-book-contents button { display: grid; grid-template-columns: minmax(0, 1fr) auto 24px; align-items: center; gap: 12px; min-width: 0; text-align: left; cursor: pointer; }
+.rq-book-contents button { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(36%) 24px; align-items: center; gap: 12px; min-width: 0; text-align: left; cursor: pointer; }
 .rq-book-contents button:hover { background: #f8eeee; }
 .rq-book-contents span { overflow: hidden; font-size: 15px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
-.rq-book-contents small { color: #7d6262; font-size: 13px; white-space: nowrap; }
+.rq-book-contents small { overflow: hidden; color: #7d6262; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 .rq-book-contents b { color: #500000; font-size: 15px; text-align: right; }
 .rq-book-challenge { margin-top: 14px; }
 .rq-book-facts { display: grid; gap: 7px; margin: 16px 0 14px; padding-top: 14px; border-top: 1px solid #eadfdb; font-size: 14px; line-height: 1.45; }
@@ -64,7 +73,7 @@ button.rq-book-cover { cursor: pointer; }
 
 /* Smaller screens keep both pages of the book in view; everything on them is scaled down. */
 @media (max-width: 1000px) {
-    .rq-book { --page-w: min(46vw, 440px); --page-h: 540px; }
+    .rq-book { --board: 14px; --page-w: min(44vw, 440px); --page-h: 540px; }
     .rq-book :is(.rq-book-details, .rq-book-overview, .rq-book-intro, .rq-book-contents) { padding: 24px 22px 22px; }
     .rq-book-overview ul { grid-template-columns: 1fr; }
     .rq-book-face li { -webkit-line-clamp: 1; }
@@ -72,7 +81,7 @@ button.rq-book-cover { cursor: pointer; }
     .rq-book-contents button { grid-template-columns: minmax(0, 1fr) 24px; }
 }
 @media (max-width: 640px) {
-    .rq-book { --page-w: min(48vw, 270px); --page-h: clamp(300px, 96vw, 460px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .rq-book { --board: 8px; --page-w: min(calc(50vw - 26px), 270px); --page-h: clamp(300px, 96vw, 460px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     .rq-book-stage { margin-inline: -24px; padding: 14px 0 44px; perspective: 1500px; }
     .rq-book :is(.rq-book-details, .rq-book-overview, .rq-book-intro, .rq-book-contents) { padding: 13px 12px 12px; }
     .rq-book-labels { gap: 3px 6px; font-size: 10px; line-height: 1.3; }

@@ -7,11 +7,11 @@ import { getSlug } from '../../utils/content';
 import '../../styles/home-editorial.css';
 import '../../styles/journal.css';
 
-function BlogCard({ post, bn, featured = false }: { post: BlogPost; bn: boolean; featured?: boolean }) {
-    const date = /^\d{4}-\d{2}-\d{2}$/.test(post.date)
-        ? new Intl.DateTimeFormat(bn ? 'bn-BD' : 'en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(post.date))
-        : post.date;
+export const articleDate = (date: string, bn: boolean) => /^\d{4}-\d{2}-\d{2}$/.test(date)
+    ? new Intl.DateTimeFormat(bn ? 'bn-BD' : 'en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date))
+    : date;
 
+function BlogCard({ post, bn, featured = false }: { post: BlogPost; bn: boolean; featured?: boolean }) {
     return (
         <Link className={`rq-ed-card rq-journal-card${featured ? ' rq-journal-feature' : ''}`} to={`/blog/${getSlug(post)}`}>
             <div className="rq-ed-art">
@@ -20,7 +20,7 @@ function BlogCard({ post, bn, featured = false }: { post: BlogPost; bn: boolean;
             <div className="rq-ed-copy">
                 <div className="rq-ed-meta">
                     <span>{(bn && post.category_bn) || post.category}</span>
-                    <time dateTime={/^\d{4}-\d{2}-\d{2}$/.test(post.date) ? post.date : undefined}>{date}</time>
+                    <time dateTime={/^\d{4}-\d{2}-\d{2}$/.test(post.date) ? post.date : undefined}>{articleDate(post.date, bn)}</time>
                 </div>
                 <h3>{(bn && post.title_bn) || post.title}</h3>
                 <p>{(bn && post.excerpt_bn) || post.excerpt}</p>
@@ -38,12 +38,9 @@ export function BlogJournal({ preview = false }: { preview?: boolean }) {
     const Heading = preview ? 'h2' : 'h1';
     const isoDate = (date: string) => /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : '';
     const sorted = [...blogs].sort((a, b) => isoDate(b.date).localeCompare(isoDate(a.date)));
-    const lead = sorted.find(post => post.slug === 'hot-plate-restaurant-project-notes') || sorted[0];
-    const academy = sorted.find(post => post.slug === 'rizqara-academy-free-courses');
-    const highlights = [lead, academy, ...sorted.filter(post => post !== lead && post !== academy)].filter((post): post is BlogPost => Boolean(post));
-    const items = preview ? highlights.slice(0, 4) : sorted.filter(post => {
-        const story = post.category === 'RizQara Stories';
-        return (filter === 'all' || (filter === 'stories' ? story : !story)) &&
+    const categories = [...new Map(sorted.map(post => [post.category, (bn && post.category_bn) || post.category]))];
+    const items = preview ? sorted.slice(0, 7) : sorted.filter(post => {
+        return (filter === 'all' || post.category === filter) &&
             [post.title, post.title_bn, post.excerpt, post.excerpt_bn, post.category, post.category_bn]
                 .join(' ').toLowerCase().includes(query.trim().toLowerCase());
     });
@@ -53,7 +50,7 @@ export function BlogJournal({ preview = false }: { preview?: boolean }) {
             <header>
                 <div>
                     <Heading className="rq-title"><TwoTone text={bn ? 'রিজকারা জার্নাল' : 'RizQara Journal'} /></Heading>
-                    <p>{bn ? 'সফটওয়্যার পরিকল্পনা, ওয়েব ডিজাইন ও আমাদের কাজের গল্প।' : 'Practical guides for planning software, improving websites, and learning from projects we’ve documented.'}</p>
+                    <p>{bn ? 'আমরা কী বানাই, এআই এজেন্ট কীভাবে কাজ করে, আর ২০২৭ সালে কী আসছে।' : 'What we build, how AI agents work, and what 2027 may bring.'}</p>
                 </div>
                 {preview && <Link to="/blog">{bn ? 'সব নিবন্ধ' : 'All articles'}</Link>}
             </header>
@@ -62,8 +59,7 @@ export function BlogJournal({ preview = false }: { preview?: boolean }) {
                     <div className="rq-journal-tabs" aria-label={bn ? 'নিবন্ধের ধরন' : 'Article type'}>
                         {[
                             ['all', bn ? 'সব নিবন্ধ' : 'All articles'],
-                            ['guides', bn ? 'গাইড' : 'Guides'],
-                            ['stories', bn ? 'রিজকারার গল্প' : 'RizQara stories'],
+                            ...categories,
                         ].map(([id, label]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>)}
                     </div>
                     <label className="rq-journal-search">

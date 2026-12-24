@@ -201,20 +201,15 @@ async function syncDatabase() {
   // 7. SYNC BLOGS
   if (fs.existsSync(blogsPath)) {
     const blogs = JSON.parse(fs.readFileSync(blogsPath, 'utf8'));
-    const previousJournalCovers = {
-      'rizqara-academy-free-courses': '/images/academy/responsive-web-sample.jpg',
-      'rizqara-remote-delivery': '/images/brand/rizqara-official.png',
-      'rizqara-software-project-estimator-guide': '/images/projects/selected/pocketstock.webp',
-    };
-    const blogChanges = await seedOnce(Blog, blogs, fresh);
-    for (const blog of blogs) {
-      if (blog.id === `editorial-${blog.slug}` && blog.image === `/images/journal/${blog.slug}.webp`) {
-        // Match only the previous bundled cover so editor-selected images are preserved.
-        const previous = previousJournalCovers[blog.slug] || `/images/blog/${blog.slug}.webp`;
-        await Blog.updateOne({ id: blog.id, image: previous }, { $set: { image: blog.image }, $inc: { __v: 1 } });
-      }
+    // The first journal was replaced. Its articles leave the site but stay readable in blogs_archive.
+    const retired = await Blog.find({ id: { $in: require('./retired-articles.json') } }).lean();
+    if (retired.length) {
+      await Blog.db.collection('blogs_archive').bulkWrite(retired.map(article => ({ replaceOne: { filter: { _id: article._id }, replacement: article, upsert: true } })));
+      await Blog.deleteMany({ _id: { $in: retired.map(article => article._id) } });
     }
-    summary.blogs = { total: await Blog.countDocuments(), seeded: blogChanges };
+    // These articles are newer than the memory, so a database without one has never had them. The site lists the newest first.
+    const blogChanges = await seedOnce(Blog, [...blogs].reverse(), true);
+    summary.blogs = { total: await Blog.countDocuments(), seeded: blogChanges, archived: retired.length };
   }
 
   // 8. SYNC VIDEOS

@@ -29,7 +29,7 @@ const pages = {
     '/case-studies': ['Client Case Studies | RizQara Tech', 'How RizQara Tech helped businesses: e-commerce order automation, restaurant POS and inventory, school, coaching centre and office management systems.'],
     '/careers': ['Careers at RizQara Tech', 'Explore open roles and submit your application.'],
     '/updates': ['Instagram Updates | RizQara Tech', 'Latest updates and project highlights from RizQara Tech on Instagram.'],
-    '/blog': ['RizQara Journal | Software Guides and Project Stories', 'Practical software planning guides, website checklists, and behind-the-scenes stories from RizQara Tech.'],
+    '/blog': ['RizQara Journal | Our Work, AI Agents and AI in 2027', 'What we build for shops, restaurants and schools, how AI agents work, and what AI may change in 2027. Articles from RizQara Tech in Bangla and English.'],
     '/videos': ['RizQara Tech Videos', 'Project showcases, technology videos and tutorials.'],
     '/academy/responsive-web-sample': ['Build a Responsive Card Grid | RizQara Tech Academy', 'A free Responsive Website Studio sample lesson on CSS Grid and testing layouts at three screen widths.'],
     '/academy': ['RizQara Tech Academy | AI, Coding, Marketing and Design Courses', 'Explore 16 courses in AI, web development, digital marketing, SEO and design, explained in Bangla and English, and join our WhatsApp group for free lessons.'],
@@ -104,7 +104,7 @@ async function renderPage(file, pathname, ready) {
             }
             const records = recordsById.size ? [...recordsById.values()].filter(item => !item.archived) : (editorialFallback[collection] || []);
             const item = records.find(record => [record.id, record.slug, `${slug(record.title)}-${record.id}`, `${slug(record.title)}-${record.id.slice(0, 8)}-${record.id}`, `${slug(record.title)}-${record.id.slice(0, 8)}`, slug(record.title), record.title.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]/g, ''), ...(record.previousSlugs || [])].includes(candidate));
-            if (item) { detail = item; const seo = collection === 'services' && serviceSeo[item.slug]; page = [`${seo ? seo.title : item.title} | RizQara Tech`, seo ? seo.description : (item.description || item.excerpt || item.title)]; canonicalPath = `/${collection}/${item.slug || `${slug(item.title)}-${item.id.slice(0, 8)}`}`; if (item.image?.startsWith('https://')) image = item.image; else if (item.image?.startsWith('/images/') && !item.image.startsWith('//')) image = `${SITE_URL}${item.image}`; }
+            if (item) { detail = item; const seo = collection === 'services' && serviceSeo[item.slug]; page = [`${seo ? seo.title : item.title} | RizQara Tech`, seo ? seo.description : (item.description || item.excerpt || item.title)]; canonicalPath = `/${collection}/${item.slug || `${slug(item.title)}-${item.id.slice(0, 8)}`}`; if (item.image?.startsWith('https://')) image = item.image; else if (item.image?.startsWith('/images/') && !item.image.startsWith('//')) image = `${SITE_URL}${item.image.replace(/^(\/images\/journal\/.+)\.svg$/, '$1.jpg')}`; }
         }
     }
     if (!page && pathname.startsWith('/feature/')) page = ['Project feature', 'Learn about the selected project capability.'];
@@ -134,7 +134,7 @@ async function renderPage(file, pathname, ready) {
     const isArticle = pathname.startsWith('/blog/') && detail?.content;
     const articleBody = isArticle ? detail.content.split(/\r?\n/).filter(line => line.trim()).map(line => {
         if (line.startsWith('## ')) return `<h2>${escapeHTML(line.slice(3))}</h2>`;
-        const paragraph = escapeHTML(line).replace(/\[([^\]\n]+)\]\((\/[a-z0-9][a-z0-9/-]*)\)/gi, '<a href="$2">$1</a>');
+        const paragraph = escapeHTML(line).replace(/\[([^\]\n]+)\]\((\/[a-z0-9][a-z0-9/#-]*|https:\/\/[^\s)]+)\)/gi, '<a href="$2">$1</a>');
         return `<p>${paragraph}</p>`;
     }).join('') : '';
     if (isArticle) {
