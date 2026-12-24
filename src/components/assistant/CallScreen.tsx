@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MessageSquare, Mic, MicOff, Phone, PhoneOff, Send } from 'lucide-react';
+import { MessageSquare, Mic, MicOff, Phone, PhoneOff, X } from 'lucide-react';
 import { useDialog } from '../../utils/useDialog';
 import { RizqiaFace } from './RizqiaFace';
 import { VoiceLine, type EndReason, type VoiceSnapshot } from './voiceLine';
@@ -13,7 +13,9 @@ const endings: Record<EndReason, [string, string]> = {
     line: ['The line dropped. Call again or send a message.', 'লাইন কেটে গেছে। আবার কল করুন বা বার্তা পাঠান।'],
     busy: ['Rizqia is on other calls. Please send a message.', 'রিজকিয়া এখন অন্য কলে আছে। একটি বার্তা পাঠান।'],
     setup: ['Rizqia can’t take calls right now. Please send a message.', 'রিজকিয়া এখন কল নিতে পারছে না। একটি বার্তা পাঠান।'],
-    browser: ['This browser can’t make the call. Try the newest Chrome, Safari or Edge.', 'এই ব্রাউজারে কল করা যাচ্ছে না। নতুন Chrome, Safari বা Edge ব্যবহার করুন।'],
+    browser: ['This browser can’t make the call. Open this page in Chrome, Safari or Edge.', 'এই ব্রাউজারে কল করা যাচ্ছে না। Chrome, Safari বা Edge দিয়ে পেজটি খুলুন।'],
+    micBlocked: ['Your microphone is blocked, so Rizqia can’t hear you. Click the icon beside the web address, allow the microphone, then call again.', 'মাইক্রোফোন বন্ধ থাকায় রিজকিয়া আপনার কথা শুনতে পাচ্ছে না। ওয়েব ঠিকানার পাশের আইকনে ক্লিক করে মাইক্রোফোনের অনুমতি দিন, তারপর আবার কল করুন।'],
+    micMissing: ['We couldn’t use a microphone. Connect one, close other apps that are using it, then call again.', 'মাইক্রোফোন পাওয়া যায়নি। মাইক্রোফোন যুক্ত করুন, অন্য অ্যাপে চালু থাকলে বন্ধ করুন, তারপর আবার কল করুন।'],
     server: ['We couldn’t connect the call. Try again or send a message.', 'কল সংযোগ করা যায়নি। আবার চেষ্টা করুন বা বার্তা পাঠান।'],
 };
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -24,8 +26,6 @@ export function CallScreen({ language, ready, onClose, onMessage }: {
 }) {
     const bn = language === 'bn';
     const [view, setView] = useState<VoiceSnapshot | null>(null);
-    const [typing, setTyping] = useState(false);
-    const [text, setText] = useState('');
     const line = useRef<VoiceLine | null>(null);
     const log = useRef<HTMLDivElement>(null);
     const face = useRef<HTMLDivElement>(null);
@@ -58,18 +58,15 @@ export function CallScreen({ language, ready, onClose, onMessage }: {
     const start = () => {
         const next: VoiceLine = new VoiceLine(language, snapshot => { if (line.current === next) setView(snapshot); });
         line.current = next;
-        setTyping(false);
         next.start();
     };
 
-    const live = view?.state === 'live';
-    const showInput = live && (typing || !view.hasMic);
     const mood = !view ? 'ready' : view.state !== 'live' ? view.state : view.talking ? 'talking' : 'listening';
     const status = !view ? (ready ? (bn ? 'রিজকারা টেকের এআই সহকারী' : 'AI assistant at RizQara Tech') : (bn ? 'এখন কল নিতে পারছে না' : 'Not taking calls right now'))
-        : view.state === 'calling' ? (bn ? 'কল করা হচ্ছে…' : 'Calling…')
+        : view.state === 'calling' ? (view.asking ? (bn ? 'মাইক্রোফোনের অনুমতি দিন' : 'Allow your microphone') : (bn ? 'কল করা হচ্ছে…' : 'Calling…'))
         : view.state === 'ended' ? (view.seconds ? `${bn ? 'কল শেষ' : 'Call ended'} · ${clock(view.seconds)}` : (bn ? 'সংযোগ হয়নি' : 'Not connected'))
         : `${clock(view.seconds)} · ${view.talking ? (bn ? 'বলছে' : 'Speaking') : view.muted ? (bn ? 'আপনার মাইক বন্ধ' : 'You are muted')
-            : view.hasMic ? (bn ? 'শুনছে' : 'Listening') : (bn ? 'নিচে আপনার প্রশ্ন লিখুন' : 'Type your question below')}`;
+            : view.unheard ? (bn ? 'আপনার কথা শোনা যাচ্ছে না, মাইক দেখুন' : 'Can’t hear you, check your mic') : (bn ? 'শুনছে' : 'Listening')}`;
     const messageKey = (
         <button type="button" onClick={onMessage}><span><MessageSquare aria-hidden="true" /></span>{bn ? 'বার্তা' : 'Message'}</button>
     );
@@ -91,30 +88,21 @@ export function CallScreen({ language, ready, onClose, onMessage }: {
                     </div>
                 )}
 
-                {showInput && (
-                    <form className="rq-call-type" onSubmit={event => { event.preventDefault(); line.current?.type(text); setText(''); }}>
-                        <input value={text} maxLength={500} onChange={event => setText(event.target.value)} autoFocus={typing}
-                            aria-label={bn ? 'রিজকিয়াকে লিখুন' : 'Type to Rizqia'} placeholder={bn ? 'রিজকিয়াকে লিখুন' : 'Type to Rizqia'} />
-                        <button type="submit" aria-label={bn ? 'পাঠান' : 'Send'} disabled={!text.trim()}><Send size={19} /></button>
-                    </form>
-                )}
                 {view?.state === 'ended' && <p className="rq-call-ending">{endings[view.reason || 'you'][bn ? 1 : 0]}</p>}
 
                 <div className="rq-call-keys">
                     {onCall ? <>
-                        {view.hasMic && <button type="button" aria-pressed={view.muted} onClick={() => line.current?.toggleMute()}>
-                            <span>{view.muted ? <MicOff aria-hidden="true" /> : <Mic aria-hidden="true" />}</span>{view.muted ? (bn ? 'মাইক চালু' : 'Unmute') : (bn ? 'মাইক বন্ধ' : 'Mute')}
-                        </button>}
+                        <button type="button" aria-pressed={view.muted} onClick={() => line.current?.toggleMute()}>
+                            <span>{view.muted ? <MicOff aria-hidden="true" /> : <Mic aria-hidden="true" />}</span>{view.muted ? (bn ? 'আনমিউট' : 'Unmute') : (bn ? 'মিউট' : 'Mute')}
+                        </button>
                         <button type="button" className="is-hangup" onClick={hangUp}><span><PhoneOff aria-hidden="true" /></span>{bn ? 'কল কাটুন' : 'End call'}</button>
-                        {view.hasMic && <button type="button" aria-pressed={typing} disabled={!live} onClick={() => setTyping(value => !value)}>
-                            <span><MessageSquare aria-hidden="true" /></span>{bn ? 'বার্তা' : 'Message'}
-                        </button>}
+                        <button type="button" className="is-small" onClick={() => { hangUp(); onMessage(); }}><span><MessageSquare aria-hidden="true" /></span>{bn ? 'বার্তা' : 'Message'}</button>
                     </> : <>
                         {messageKey}
                         {ready
                             ? <button type="button" className="is-call" onClick={start}><span><Phone aria-hidden="true" /></span>{view ? (bn ? 'আবার কল' : 'Call again') : (bn ? 'কল করুন' : 'Call')}</button>
                             : <a className="is-call" href="tel:+8801343042761"><span><Phone aria-hidden="true" /></span>{bn ? 'অফিসে কল' : 'Call office'}</a>}
-                        <button type="button" className="is-hangup" onClick={onClose}><span><PhoneOff aria-hidden="true" /></span>{bn ? 'বন্ধ করুন' : 'Close'}</button>
+                        <button type="button" className={view ? undefined : 'is-hangup'} onClick={onClose}><span>{view ? <X aria-hidden="true" /> : <PhoneOff aria-hidden="true" />}</span>{bn ? 'বন্ধ করুন' : 'Close'}</button>
                     </>}
                 </div>
             </div>

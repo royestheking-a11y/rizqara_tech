@@ -1,4 +1,4 @@
-// Turns the microphone into small pieces of 16 kHz sound for the voice assistant. With no microphone it sends quiet, which keeps the line open.
+// Turns the microphone into small pieces of 16 kHz sound for the voice assistant.
 registerProcessor('rq-mic', class extends AudioWorkletProcessor {
     constructor() { super(); this.out = new Int16Array(640); this.filled = 0; this.step = sampleRate / 16000; this.at = 0; this.sum = 0; this.count = 0; }
     process(inputs) {

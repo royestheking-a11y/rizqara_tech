@@ -33,22 +33,20 @@
 .rq-call-lines .is-agent { align-self: flex-start; background: #ffffff24; color: #fff; border-bottom-left-radius: 5px; }
 .rq-call-lines .is-caller { align-self: flex-end; background: #fff; color: #500000; border-bottom-right-radius: 5px; }
 .rq-call-ending { margin: 16px 0 0; text-align: center; font-size: 16px; color: #fff; }
-.rq-call-type { display: flex; gap: 9px; width: 100%; margin-top: 14px; }
-.rq-assistant .rq-call-type input { flex: 1; min-width: 0; min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: #fff; color: #2c0a0a; font-size: 16px; }
-.rq-call-type button { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #500000; cursor: pointer; }
-.rq-call-type button:disabled { opacity: .6; cursor: default; }
 .rq-call-keys { display: flex; flex: none; justify-content: center; align-items: flex-start; gap: clamp(18px, 6vw, 30px); margin-top: auto; padding-top: 22px; }
 .rq-call-keys > * { display: flex; flex-direction: column; align-items: center; gap: 9px; min-width: 70px; color: #fff; font-size: 14px; font-weight: 600; text-align: center; cursor: pointer; }
 .rq-call-keys span { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; background: #ffffff29; transition: background .2s, transform .2s; }
 .rq-call-keys > *:hover span { transform: scale(1.05); }
 .rq-call-keys svg { width: 27px; height: 27px; }
 .rq-call-keys [aria-pressed=true] span { background: #fff; color: #500000; }
+.rq-call-keys .is-small span { width: 48px; height: 48px; margin: 9px; }
+.rq-call-keys .is-small svg { width: 20px; height: 20px; }
 .rq-call-keys .is-call span { background: #1d8a4a; }
 .rq-call[data-state=ready] .rq-call-keys .is-call span { animation: rq-call-buzz 2.6s ease-in-out infinite; }
 .rq-call-keys .is-hangup span { background: #d5332a; }
 .rq-call-keys button:disabled { opacity: .5; cursor: default; }
 .rq-call :is(button, a, input):focus-visible { outline: 3px solid #fff !important; outline-offset: 3px; }
-@media (max-height: 640px) { .rq-call-invite { margin-top: 10px; font-size: 15px; } .rq-call h2 { margin-top: 10px; } .rq-call-keys { padding-top: 12px; } .rq-call-keys span { width: 56px; height: 56px; } }
+@media (max-height: 640px) { .rq-call-invite { margin-top: 10px; font-size: 15px; } .rq-call h2 { margin-top: 10px; } .rq-call-keys { padding-top: 12px; } .rq-call-keys span { width: 56px; height: 56px; } .rq-call-keys .is-small span { width: 44px; height: 44px; margin: 6px; } }
 @media (max-width: 600px) {
     .rq-call { padding: 0; }
     .rq-call-stage { width: 100%; height: 100dvh; padding-top: max(44px, env(safe-area-inset-top)); padding-bottom: max(34px, env(safe-area-inset-bottom)); border: 0; border-radius: 0; box-shadow: none; }

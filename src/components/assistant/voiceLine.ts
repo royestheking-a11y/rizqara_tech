@@ -1,13 +1,14 @@
 import { apiRequest, ApiError } from '../../utils/api';
 
-export type EndReason = 'you' | 'agent' | 'time' | 'quiet' | 'line' | 'busy' | 'setup' | 'browser' | 'server';
+export type EndReason = 'you' | 'agent' | 'time' | 'quiet' | 'line' | 'busy' | 'setup' | 'browser' | 'server' | 'micBlocked' | 'micMissing';
 export type VoiceSnapshot = {
     state: 'calling' | 'live' | 'ended';
     lines: { who: 'caller' | 'agent'; text: string }[];
     seconds: number;
     talking: boolean;
     muted: boolean;
-    hasMic: boolean;
+    asking: boolean; // waiting for the visitor to allow the microphone
+    unheard: boolean; // the microphone is on but gives no sound at all
     reason?: EndReason;
 };
 
@@ -24,7 +25,7 @@ const pack = (buffer: ArrayBuffer) => {
 
 /** One call: the microphone, the assistant's voice and live captions. */
 export class VoiceLine {
-    private view: VoiceSnapshot = { state: 'calling', lines: [], seconds: 0, talking: false, muted: false, hasMic: false };
+    private view: VoiceSnapshot = { state: 'calling', lines: [], seconds: 0, talking: false, muted: false, asking: true, unheard: false };
     private context?: AudioContext;
     private output?: GainNode;
     private meter?: AnalyserNode;
@@ -42,6 +43,7 @@ export class VoiceLine {
     private quiet = 0;
     private nudged = false;
     private warned = false;
+    private lastSound = 0;
     private hangingUp = false;
     private closed = false;
 
@@ -53,7 +55,7 @@ export class VoiceLine {
         this.publish();
         this.connect().catch(error => this.finish(
             error instanceof ApiError ? (error.status === 429 || error.message === 'busy' ? 'busy' : error.message === 'setup' ? 'setup' : 'server')
-                : error.message === 'browser' ? 'browser' : 'server'));
+                : ['browser', 'micBlocked', 'micMissing'].includes(error.message) ? error.message as EndReason : 'server'));
     }
 
     /** How the mouth should look right now: loudness opens it, and sharper sounds such as "ee" widen it. */
@@ -81,14 +83,6 @@ export class VoiceLine {
         this.publish();
     }
 
-    type(text: string) {
-        if (this.view.state !== 'live' || !text.trim()) return;
-        this.silence();
-        this.agentTurn = null;
-        this.say('caller', ' ' + text.trim());
-        this.tell(text.trim());
-    }
-
     finish = (reason: EndReason) => {
         if (this.closed) return;
         this.closed = true;
@@ -109,7 +103,7 @@ export class VoiceLine {
 
     private async connect() {
         const Sound = window.AudioContext || (window as any).webkitAudioContext;
-        if (!Sound || !window.WebSocket || !window.AudioWorkletNode) throw new Error('browser');
+        if (!Sound || !window.WebSocket || !window.AudioWorkletNode || !navigator.mediaDevices?.getUserMedia) throw new Error('browser');
         const context: AudioContext = this.context = new Sound();
         void context.resume();
         this.output = context.createGain();
@@ -117,14 +111,17 @@ export class VoiceLine {
         this.meter.fftSize = 1024;
         this.meter.smoothingTimeConstant = 0.35;
         this.output.connect(this.meter).connect(context.destination);
-        this.startRinging(context);
 
-        // Ask about the microphone first, so nobody waits on an open line.
-        const mic = await navigator.mediaDevices?.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).catch(() => null);
-        if (this.closed) { mic?.getTracks().forEach(track => track.stop()); return; }
-        this.mic = mic || null;
-        this.view.hasMic = Boolean(mic);
+        // A call without a microphone is no use to anyone, so it stops here and the screen says how to fix it.
+        const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
+            .catch(error => { throw new Error(['NotAllowedError', 'SecurityError'].includes(error?.name) ? 'micBlocked' : 'micMissing'); });
+        if (this.closed) { mic.getTracks().forEach(track => track.stop()); return; }
+        this.mic = mic;
+        mic.getAudioTracks()[0]?.addEventListener('ended', () => this.finish('micMissing'));
+        this.view.asking = false;
         this.publish();
+        void context.resume();
+        this.startRinging(context);
 
         const [response] = await Promise.all([
             post('start', { agreed: true, language: this.language, page: location.pathname }),
@@ -153,9 +150,13 @@ export class VoiceLine {
         this.view.state = 'live';
         this.began = Date.now();
         const node = new AudioWorkletNode(context, 'rq-mic', { numberOfInputs: 1, numberOfOutputs: 1 });
-        if (this.mic) context.createMediaStreamSource(this.mic).connect(node);
+        context.createMediaStreamSource(this.mic!).connect(node);
         node.connect(context.destination);
-        node.port.onmessage = event => this.send({ realtimeInput: { audio: { data: pack(event.data), mimeType: 'audio/pcm;rate=16000' } } });
+        this.lastSound = Date.now();
+        node.port.onmessage = event => {
+            if (this.view.muted || new Int16Array(event.data).some(Boolean)) this.lastSound = Date.now();
+            this.send({ realtimeInput: { audio: { data: pack(event.data), mimeType: 'audio/pcm;rate=16000' } } });
+        };
         this.tell('Note from the phone system: the call has started. Greet the caller now.');
         this.timers.push(setInterval(() => this.tick(), 1000));
         this.publish();
@@ -263,7 +264,8 @@ export class VoiceLine {
             this.tell('Note from the phone system: about thirty seconds are left on this call. Tell the caller kindly and offer a follow-up from the team.');
         }
         if (left <= 0) return this.finish('time');
-        const patient = this.view.muted || !this.view.hasMic;
+        const patient = this.view.muted;
+        this.view.unheard = Date.now() - this.lastSound > 6000;
         if (!patient && this.quiet === 25 && !this.nudged) {
             this.nudged = true;
             this.tell('Note from the phone system: the caller has been quiet for a while. Ask gently whether they are still there.');
