@@ -1,3 +1,6 @@
+const siteSeo = require('../shared/site-seo.json');
+const serviceSeo = require('../shared/service-seo.json');
+const { homeTags, homeMain, stripHome, schemaTag, organization } = require('./home-seo');
 const internationalPages = require('../shared/international-pages.json');
 const restaurant = require('../shared/restaurant-service.json');
 const fs = require('node:fs/promises');
@@ -15,11 +18,12 @@ const bundled = { services: serviceEntries, projects: selectedConcepts, 'case-st
 const teamMembers = require('../src/data/team-members.json');
 const SITE_URL = 'https://www.rizqara.tech';
 const pages = {
-    '/': ['RizQara Tech | Software & AI Solutions', 'Custom web, mobile and AI software built by RizQara Tech in Bangladesh.'],
-    '/about': ['About RizQara Tech', 'Meet our software team and learn about our engineering approach.'],
+    '/': [siteSeo.home.title, siteSeo.home.description],
+    '/ai-agent': ['RizQara Agent: AI Sales Agent for Messenger, Instagram & WhatsApp | RizQara Tech', 'A hybrid AI sales agent for Bangladeshi brands. It answers in Bangla, finds products from photos, takes orders and screens fake COD orders. Join the waitlist.'],
+    '/about': ['About RizQara Tech | Software Company in Bangladesh', 'Meet our software team and learn about our engineering approach.'],
     '/contact': ['Contact RizQara Tech', 'Contact RizQara Tech about your software, web, mobile or AI project.'],
     [restaurant.path]: [restaurant.title + ' | RizQara Tech', restaurant.description],
-    '/services': ['Our Services | RizQara Tech', 'Explore 44 core offerings across software, business systems, AI, mobile, design, digital marketing and enterprise solutions.'],
+    '/services': ['Software Development Services in Bangladesh | RizQara Tech', 'AI agents, POS and inventory systems, websites, mobile apps, design and digital marketing. Explore every service from RizQara Tech.'],
     '/projects': ['Software Projects | RizQara Tech', 'Explore selected software projects, including mobile apps, websites, web applications and design concepts.'],
     '/case-studies': ['Client Case Studies | RizQara Tech', 'How RizQara Tech helped businesses: e-commerce order automation, restaurant POS and inventory, school, coaching centre and office management systems.'],
     '/careers': ['Careers at RizQara Tech', 'Explore open roles and submit your application.'],
@@ -45,7 +49,7 @@ const slug = title => title.toLowerCase().normalize('NFKC').trim().replace(/[^\p
 async function renderPage(file, pathname, ready) {
     let detail = null;
     const regionalPage = internationalPages.find(item => item.path === pathname);
-    let page = regionalPage ? [regionalPage.title + ' | RizQara Tech', regionalPage.description] : pages[pathname], status = 200, canonicalPath = pathname, image = `${SITE_URL}/og-image.png`;
+    let page = regionalPage ? [regionalPage.title + ' | RizQara Tech', regionalPage.description] : pages[pathname], status = 200, canonicalPath = pathname, image = `${SITE_URL}/images/brand/share-card.png`;
     const member = teamMembers.find(item => pathname === '/' + item.slug);
     if (member && !page) {
         page = [member.name + ' — ' + member.role + ' | RizQara Tech', member.bio];
@@ -85,7 +89,7 @@ async function renderPage(file, pathname, ready) {
             }
             const records = recordsById.size ? [...recordsById.values()].filter(item => !item.archived) : (editorialFallback[collection] || []);
             const item = records.find(record => [record.id, record.slug, `${slug(record.title)}-${record.id}`, `${slug(record.title)}-${record.id.slice(0, 8)}-${record.id}`, `${slug(record.title)}-${record.id.slice(0, 8)}`, slug(record.title), record.title.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]/g, ''), ...(record.previousSlugs || [])].includes(candidate));
-            if (item) { detail = item; page = [item.title, item.description || item.excerpt || item.title]; canonicalPath = `/${collection}/${item.slug || `${slug(item.title)}-${item.id.slice(0, 8)}`}`; if (item.image?.startsWith('https://')) image = item.image; else if (item.image?.startsWith('/images/') && !item.image.startsWith('//')) image = `${SITE_URL}${item.image}`; }
+            if (item) { detail = item; const seo = collection === 'services' && serviceSeo[item.slug]; page = [`${seo ? seo.title : item.title} | RizQara Tech`, seo ? seo.description : (item.description || item.excerpt || item.title)]; canonicalPath = `/${collection}/${item.slug || `${slug(item.title)}-${item.id.slice(0, 8)}`}`; if (item.image?.startsWith('https://')) image = item.image; else if (item.image?.startsWith('/images/') && !item.image.startsWith('//')) image = `${SITE_URL}${item.image}`; }
         }
     }
     if (!page && pathname.startsWith('/feature/')) page = ['Project feature', 'Learn about the selected project capability.'];
@@ -93,7 +97,10 @@ async function renderPage(file, pathname, ready) {
     const [title, description] = page;
     const canonical = `${SITE_URL}${canonicalPath}`;
     const tags = `<title>${escapeHTML(title)}</title>\n<meta data-rh="true" name="description" content="${escapeHTML(description)}">\n<link data-rh="true" rel="canonical" href="${escapeHTML(canonical)}">\n<meta data-rh="true" property="og:title" content="${escapeHTML(title)}">\n<meta data-rh="true" property="og:description" content="${escapeHTML(description)}">\n<meta data-rh="true" property="og:url" content="${escapeHTML(canonical)}">\n<meta data-rh="true" property="og:image" content="${escapeHTML(image)}">\n<meta data-rh="true" name="twitter:card" content="summary_large_image">\n${pathname === '/admin' || status !== 200 ? '<meta data-rh="true" name="robots" content="noindex">' : ''}`;
-    let html = await fs.readFile(file, 'utf8');
+    // The built page already carries the homepage's search content (Vercel serves it directly for "/").
+    let html = stripHome(await fs.readFile(file, 'utf8'));
+    if (pathname === '/') return { html: html.replace(/<title>[\s\S]*?<\/title>/, homeTags()).replace(/(<\/div>)(\s*<!--app-root-end-->)/, (_, close, end) => homeMain() + close + end), status };
+    const heading = detail?.title || title.replace(/ \| RizQara Tech$/, '');
     if (regionalPage) {
         const alternatives = regionalPage.locale.endsWith('-AE') ? internationalPages.filter(item => item.locale.endsWith('-AE')) : [];
         const links = alternatives.map(item => `<link data-rh="true" rel="alternate" hreflang="${item.locale}" href="${SITE_URL}${item.path}">`).join('\n');
@@ -101,8 +108,8 @@ async function renderPage(file, pathname, ready) {
     }
     html = html.replace(/<title>[\s\S]*?<\/title>/, tags);
     const navigation = Object.entries(pages).filter(([url]) => !['/admin','/build','/packages'].includes(url)).map(([url, info]) => `<a href="${url}">${escapeHTML(info[0])}</a>`).join(' · ');
-    const storiesContent = ['/', '/case-studies'].includes(pathname) ? `<section><h2>Client case studies</h2>${clientStories.map(story => `<article><h3>${escapeHTML(story.title.en)}</h3><p>${escapeHTML(story.problem.en)}</p><p>${escapeHTML(story.built.en)}</p>${story.result ? `<p>${escapeHTML(story.result.en)}</p>` : ''}</article>`).join('')}</section>` : '';
-    const serviceContent = ['/', '/services'].includes(pathname) ? `<section><h2>Software, mobile applications and digital services</h2>${catalog.categories.map(category => `<article><h3><a href="/services#${category.id}">${escapeHTML(category.title || category.name)}</a></h3><p>${escapeHTML(category.description || category.summary || '')}</p></article>`).join('')}</section>` : '';
+    const storiesContent = pathname === '/case-studies' ? `<section><h2>Client case studies</h2>${clientStories.map(story => `<article><h3>${escapeHTML(story.title.en)}</h3><p>${escapeHTML(story.problem.en)}</p><p>${escapeHTML(story.built.en)}</p>${story.result ? `<p>${escapeHTML(story.result.en)}</p>` : ''}</article>`).join('')}</section>` : '';
+    const serviceContent = pathname === '/services' ? `<section><h2>Software, mobile applications and digital services</h2>${catalog.categories.map(category => `<article><h3><a href="/services#${category.id}">${escapeHTML(category.title || category.name)}</a></h3><p>${escapeHTML(category.description || category.summary || '')}</p></article>`).join('')}</section>` : '';
     const restaurantContent = pathname === restaurant.path
         ? `<section><h2>What your restaurant website can include</h2>${restaurant.deliverables.map(item => `<h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.text)}</p>`).join('')}<a href="#restaurant-scorecard">Free restaurant website scorecard</a> · <a href="${escapeHTML(restaurant.casePath)}">Hot Plate Restaurant case study</a> · <a href="${escapeHTML(restaurant.quotePath)}">Get a quote for your restaurant website</a></section><section id="restaurant-scorecard"><h2>Restaurant website scorecard</h2><p>Check whether guests can find and read the menu, see opening hours and directions, request a table, and understand the booking status. Ask staff to answer a test request.</p></section>`
         : pathname === restaurant.casePath || detail?.id === 'st2usv9cb'
@@ -119,7 +126,7 @@ async function renderPage(file, pathname, ready) {
         const articleSchema = {
             '@context': 'https://schema.org',
             '@type': 'BlogPosting',
-            headline: title,
+            headline: heading,
             description,
             image,
             mainEntityOfPage: canonical,
@@ -128,6 +135,12 @@ async function renderPage(file, pathname, ready) {
         };
         html = html.replace('</head>', () => `<meta data-rh="true" property="og:type" content="article"><script data-rh="true" type="application/ld+json">${JSON.stringify(articleSchema).replace(/</g, '\\u003c')}</script></head>`);
     }
+    const isService = pathname.startsWith('/services/') && detail;
+    const faq = isService ? serviceSeo[detail.slug]?.faq || [] : [];
+    const faqContent = faq.length ? `<section><h2>Common questions</h2>${faq.map(item => `<h3>${escapeHTML(item.q.en)}</h3><p>${escapeHTML(item.a.en)}</p>`).join('')}</section>` : '';
+    const agent = pathname === '/ai-agent' && serviceEntries.find(item => item.slug === 'ai-sales-agent');
+    const agentContent = agent ? `<section><h2>What RizQara Agent does</h2><ul>${agent.capabilities.map(value => `<li>${escapeHTML(value)}</li>`).join('')}</ul></section>` : '';
+    if (isService) html = html.replace('</head>', () => schemaTag({ '@context': 'https://schema.org', '@type': 'Service', name: heading, description, url: canonical, areaServed: 'BD', provider: { '@id': organization['@id'], '@type': 'Organization', name: organization.name, url: organization.url } }) + '</head>');
     let directory = '';
     const listModel = {'/services':Service,'/projects':Project,'/blog':Blog,'/case-studies':CaseStudy,'/videos':Video}[pathname];
     if (listModel) {
@@ -146,7 +159,7 @@ async function renderPage(file, pathname, ready) {
             ? `<section><h2>Regional project guides</h2><ul>${internationalPages.map(item => `<li><a href="${item.path}" lang="${item.locale}">${escapeHTML(item.title)}</a></li>`).join('')}</ul></section>`
             : '';
 
-    const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(title)}</h1><p>${escapeHTML(description)}</p>${storiesContent}${serviceContent}${restaurantContent}${detailContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;
+    const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(heading)}</h1><p>${escapeHTML(description)}</p>${agentContent}${storiesContent}${serviceContent}${restaurantContent}${detailContent}${faqContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;
     const adminBoot = `<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0e0407;color:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased">
         <div style="width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#500000,#7e1735);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(80,0,0,0.55);margin-bottom:20px;border:1px solid rgba(255,255,255,0.12)">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fce4ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>

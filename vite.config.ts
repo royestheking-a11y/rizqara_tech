@@ -2,9 +2,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react-swc';
 import path from 'path';
+import { createRequire } from 'module';
+
+const { injectHome } = createRequire(path.join(__dirname, 'vite.config.ts'))('./server/home-seo.js');
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), { name: 'homepage-search-content', apply: 'build', transformIndexHtml: { order: 'post', handler: (html: string) => injectHome(html) } }],
   resolve: {
     extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
     alias: {
