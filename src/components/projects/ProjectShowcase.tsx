@@ -1,3 +1,4 @@
+import { TwoTone } from '../TwoTone';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -5,6 +6,8 @@ import { Search } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import concepts from '../../data/project-concepts.json';
 import { selectedConcepts } from '../../data/selected-concepts';
+import { ProjectBook } from './ProjectBook';
+import { projectStories } from '../../data/project-stories';
 import { RESTAURANT_CASE } from './DocumentedWork';
 import { getSlug } from '../../utils/content';
 import '../../styles/project-showcase.css';
@@ -15,6 +18,8 @@ const categoryLabels: Record<string, string> = {
   'Web Application': 'ওয়েব অ্যাপ্লিকেশন', 'E-commerce': 'ই-কমার্স', 'Tablet App': 'ট্যাবলেট অ্যাপ',
   'Web App': 'ওয়েব অ্যাপ', 'AI Automation': 'এআই অটোমেশন', 'UI/UX Design': 'ইউআই/ইউএক্স ডিজাইন', 'Analytics Dashboard': 'অ্যানালিটিক্স ড্যাশবোর্ড',
 };
+
+const statusLabels: Record<string, string> = { Live: 'চালু আছে', Ongoing: 'কাজ চলছে', Completed: 'সম্পন্ন' };
 
 const projectCardCopy = new Map<string, {
   title: string; titleBn?: string; category: string; categoryBn: string; summary: string; summaryBn: string;
@@ -50,6 +55,19 @@ const projectCardCopy = new Map<string, {
   }],
 ]);
 
+/** Descriptions typed in the admin often hold one item per line; join those into readable sentences. */
+const tidy = (text = '') => text.split(/\n+/).map(line => line.trim()).filter(Boolean).reduce((result, line) => {
+  if (!result) return line;
+  if (/[:：]$/.test(result)) return `${result} ${line}`;
+  const last = result.slice(result.lastIndexOf('\n') + 1);
+  return /[.!?।…]$/.test(last) || line.length > 60 ? `${result}\n\n${line}` : `${result}, ${line}`;
+}, '');
+/** Bangla lists are sometimes only half translated; use them when they are complete enough to stand alone. */
+const pickList = (bangla: string[] = [], english: string[] = [], bn: boolean) => {
+  const clean = (list: string[]) => list.map(item => item.trim()).filter(Boolean);
+  return bn && clean(bangla).length >= Math.min(3, clean(english).length) && clean(bangla).length ? clean(bangla) : clean(english);
+};
+
 export function ProjectShowcase({ preview = false, intro }: { preview?: boolean; intro?: ReactNode }) {
   const { projects, caseStudies, language } = useData();
   const bn = language === 'bn';
@@ -74,15 +92,29 @@ export function ProjectShowcase({ preview = false, intro }: { preview?: boolean;
     [project.title, project.title_bn, project.description, project.description_bn, project.category, categoryLabels[project.category]]
       .join(' ').toLowerCase().includes(query.trim().toLowerCase()),
   );
-  // Fill whole rows on the homepage so no card is left alone beside empty space.
-  const shown = preview ? all.slice(0, all.length >= 12 ? 12 : Math.max(3, all.length - all.length % 3)) : filtered.slice(0, limit);
+  const shown = preview ? all.slice(0, 12) : filtered.slice(0, limit);
+
+  const describe = (project: (typeof all)[number]) => {
+    const copy = projectCardCopy.get(project.id);
+    return {
+      project,
+      concept: selectedConcepts.find(item => item.id === project.id),
+      category: bn
+        ? copy?.categoryBn || project.category_bn || categoryLabels[project.category] || project.category
+        : copy?.category || project.category,
+      title: (bn && (copy?.titleBn || project.title_bn)) || copy?.title || project.title,
+      summary: bn
+        ? copy?.summaryBn || project.description_bn || project.description
+        : copy?.summary || project.description,
+    };
+  };
 
   return (
     <section className={`rq-work rq-portfolio ${preview ? 'rq-work-preview' : 'rq-work-page'} container mx-auto px-6`}>
       {intro && <div className="rq-work-intro">{intro}</div>}
       <header className="rq-work-heading">
         <div>
-          <Heading>{bn ? 'নির্বাচিত প্রজেক্ট' : 'Selected projects'}</Heading>
+          <Heading className="rq-title"><TwoTone text={bn ? 'নির্বাচিত প্রজেক্ট' : 'Selected projects'} /></Heading>
           <p>{bn
             ? 'মোবাইল অ্যাপ, ওয়েবসাইট এবং দৈনন্দিন কাজের সফটওয়্যারের ডিজাইন দেখুন।'
             : 'Explore the interfaces and workflows behind mobile apps, websites, and software for everyday operations.'}</p>
@@ -110,18 +142,23 @@ export function ProjectShowcase({ preview = false, intro }: { preview?: boolean;
           </label>
         </div>
       )}
-      <div className="rq-work-grid rq-portfolio-cards">
-        {shown.map(project => {
-          const concept = selectedConcepts.find(item => item.id === project.id);
-          const copy = projectCardCopy.get(project.id);
-          const category = bn
-            ? copy?.categoryBn || project.category_bn || categoryLabels[project.category] || project.category
-            : copy?.category || project.category;
-          const title = (bn && (copy?.titleBn || project.title_bn)) || copy?.title || project.title;
-          const summary = bn
-            ? copy?.summaryBn || project.description_bn || project.description
-            : copy?.summary || project.description;
-          return (
+      {preview ? shown.length > 0 && <ProjectBook bn={bn} projects={shown.map(describe).map(({ project, concept, category, title, summary }) => {
+        const extra = project as { features?: string[]; features_bn?: string[]; tech?: string[]; problem?: string; solution?: string };
+        const written = projectStories[project.id]?.[bn ? 'bn' : 'en'];
+        const story = written || [
+          (bn && project.description_bn) || project.description || summary,
+          ...(bn ? [] : [concept?.challenge, concept && `What we would check first: ${concept.validation.charAt(0).toLowerCase()}${concept.validation.slice(1)}`,
+            ...[extra.problem, extra.solution].map(text => text?.trim().split(/\n+/)[0])]),
+        ].filter(Boolean).map(text => tidy(text)).join('\n\n');
+        const features = pickList(extra.features_bn, extra.features, bn);
+        return {
+          id: project.id, title: title.trim(), category, story, image: project.image, imageAlt: concept?.imageAlt || title, path: project.path,
+          concept: project.status === 'Concept', tech: extra.tech || [],
+          features: features.length || !concept ? features : concept.workflow.map(step => `${step.title}: ${step.detail}`),
+          status: project.status === 'Concept' ? undefined : bn ? statusLabels[project.status] : project.status,
+        };
+      })} /> : <div className="rq-work-grid rq-portfolio-cards">
+        {shown.map(describe).map(({ project, concept, category, title, summary }) => (
             <Link className="rq-work-card" key={project.id} to={project.path}>
               <div className="rq-work-art">
                 <img src={project.image} alt={concept?.imageAlt || title} width="1200" height="800" loading="lazy" decoding="async" />
@@ -140,9 +177,8 @@ export function ProjectShowcase({ preview = false, intro }: { preview?: boolean;
                 </span>
               </div>
             </Link>
-          );
-        })}
-      </div>
+        ))}
+      </div>}
       {!shown.length && <div className="rq-work-empty" role="status">{bn ? 'কোনো প্রজেক্ট পাওয়া যায়নি।' : 'No matching projects.'}</div>}
       {!preview && filtered.length > limit && (
         <button type="button" className="rq-work-more" onClick={() => setLimit(previous => previous + 12)}>

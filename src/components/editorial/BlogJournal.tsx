@@ -1,3 +1,4 @@
+import { TwoTone } from '../TwoTone';
 import { useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -51,7 +52,7 @@ export function BlogJournal({ preview = false }: { preview?: boolean }) {
         <section className={`rq-editorial rq-journal container mx-auto px-6${preview ? '' : ' rq-journal-page'}`} id={preview ? 'tech-blog' : undefined}>
             <header>
                 <div>
-                    <Heading>{bn ? 'রিজকারা জার্নাল' : 'RizQara Journal'}</Heading>
+                    <Heading className="rq-title"><TwoTone text={bn ? 'রিজকারা জার্নাল' : 'RizQara Journal'} /></Heading>
                     <p>{bn ? 'সফটওয়্যার পরিকল্পনা, ওয়েব ডিজাইন ও আমাদের কাজের গল্প।' : 'Practical guides for planning software, improving websites, and learning from projects we’ve documented.'}</p>
                 </div>
                 {preview && <Link to="/blog">{bn ? 'সব নিবন্ধ' : 'All articles'}</Link>}

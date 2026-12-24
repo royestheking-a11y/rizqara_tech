@@ -4,7 +4,7 @@ import data from './client-stories.json';
 // The text lives in client-stories.json (also used for server-rendered SEO text).
 // Client names are left out until each client agrees to be named.
 //
-// Visuals: a story is text-only until a real screenshot exists. To use a real screenshot, put the file in
+// Visuals: a story shows its drawing from components/trust/StoryArt.tsx until a real screenshot exists. To use a real screenshot, put the file in
 // public/images/case-studies/ and set "screenshot" (and "screenshotAlt") on that story in client-stories.json.
 export type Localized = { en: string; bn: string };
 export type ClientStory = {

@@ -1,3 +1,4 @@
+import { TwoTone } from '../TwoTone';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -45,7 +46,7 @@ export function CaseStudyExperience({page=false, secondary=false}:{page?:boolean
       <header className="rq-studies-header">
         <div>
           <span className="rq-studies-eyebrow">RIZQARA / {bn ? 'কাজের গল্প' : 'BEHIND THE WORK'}</span>
-          <Heading>{secondary ? (bn ? 'প্রজেক্ট রাইট-আপ' : 'Project write-ups') : (bn ? 'কেস স্টাডি' : 'Case studies')}</Heading>
+          <Heading className="rq-title"><TwoTone text={secondary ? (bn ? 'প্রজেক্ট রাইট-আপ' : 'Project write-ups') : (bn ? 'কেস স্টাডি' : 'Case studies')} /></Heading>
           <p>{bn ? 'চ্যালেঞ্জ থেকে সমাধান—আমাদের কাজের সিদ্ধান্ত ও ফলাফল দেখুন।' : 'Read about the problem, the design decisions, and what was checked.'}</p>
         </div>
         {!page && (

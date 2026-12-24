@@ -113,29 +113,30 @@ export function VisitorAnalytics() {
                         </div>
                     </div>
 
-                    <section aria-label="Growth actions" className="mb-8">
-                        <h3 className="mb-3 font-bold">Growth actions</h3>
-                        <div className="rq-admin-stat-grid">
+                    <div className="rq-admin-panels">
+                    <section aria-label="Growth actions" className="rq-admin-panel">
+                        <h3>Growth actions</h3>
+                        <div className="rq-admin-figures">
                             {Object.entries({ estimate_completed: 'Estimates completed', estimate_shared: 'Estimate links copied', booking_clicked: 'Booking clicks', inquiry_sent: 'Inquiries sent', academy_sample_click: 'Sample-to-course clicks' }).map(([key, label]) => (
-                                <div className="rq-admin-stat" key={key}>
+                                <div key={key}>
                                     <strong>{data.actions?.find(action => action._id === key)?.count ?? 0}</strong>
                                     <span>{label}</span>
                                 </div>
                             ))}
                         </div>
                     </section>
-                    <section aria-label="Restaurant service activity" className="mb-8">
-                        <h3 className="mb-3 font-bold">Restaurant service activity</h3>
-                        <div className="rq-admin-stat-grid">
+                    <section aria-label="Restaurant service activity" className="rq-admin-panel">
+                        <h3>Restaurant service activity</h3>
+                        <div className="rq-admin-figures">
                             {[
                                 ['Service page views', data.restaurantViews ?? 0],
                                 ['Quote button clicks', data.actions?.find(action => action._id === 'restaurant_quote_clicked')?.count ?? 0],
                                 ['Completed restaurant inquiries', data.actions?.find(action => action._id === 'restaurant_inquiry_sent')?.count ?? 0],
-                            ].map(([label, count]) => <div className="rq-admin-stat" key={label}><strong>{count}</strong><span>{label}</span></div>)}
+                            ].map(([label, count]) => <div key={label}><strong>{count}</strong><span>{label}</span></div>)}
                         </div>
                     </section>
-                    <section aria-label="Hot Plate campaign" className="mb-8">
-                        <h3 className="mb-3 font-bold">Hot Plate campaign</h3>
+                    <section aria-label="Hot Plate campaign" className="rq-admin-panel is-wide">
+                        <h3>Hot Plate campaign</h3>
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm">
                                 <thead><tr>
@@ -154,6 +155,7 @@ export function VisitorAnalytics() {
                             </table>
                         </div>
                     </section>
+                    </div>
                     {data.totals.views === 0 ? (
                         <div className="text-center py-10 px-4 rounded-2xl bg-[#faf6f8] border border-dashed border-[#e6d5de]">
                             <p className="text-sm font-semibold text-[#5a3a49]">No recorded visits in this period.</p>
@@ -169,7 +171,7 @@ export function VisitorAnalytics() {
                                     <span>Daily Page Views</span>
                                     <span className="text-[10px] font-medium text-[#9a7d8c] lowercase">volume per day</span>
                                 </h3>
-                                <div className="space-y-3">
+                                <div className="space-y-3 rq-admin-daily">
                                     {data.daily.map(row => {
                                         const pct = Math.max(4, Math.round((row.views / maxDailyViews) * 100));
                                         return (
@@ -227,7 +229,7 @@ export function VisitorAnalytics() {
 
                     <div className="mt-6 pt-4 border-t border-[#f0e4eb] flex items-center gap-2 text-[11px] text-[#8c6d7a]">
                         <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
-                        <span>
+                        <span style={{ fontSize: 13 }}>
                             Unique browsers are counted using anonymous browser tokens. No IP addresses, query parameters, or personal identities are stored. Excludes admin views.
                         </span>
                     </div>

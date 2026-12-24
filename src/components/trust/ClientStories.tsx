@@ -1,6 +1,8 @@
+import { TwoTone } from '../TwoTone';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { useData } from '../../context/DataContext';
+import { StoryArt } from './StoryArt';
 import { clientStories, workingPrinciples } from '../../data/client-stories';
 
 export function ClientStories({ page = false }: { page?: boolean }) {
@@ -15,7 +17,7 @@ export function ClientStories({ page = false }: { page?: boolean }) {
       <header className="rq-stories-head">
         <div>
           <span className="rq-stories-eyebrow">{bn ? 'ক্লায়েন্ট কেস স্টাডি' : 'Client case studies'}</span>
-          <Heading id="rq-stories-title">{bn ? 'যেভাবে আমরা ব্যবসাগুলোকে সাহায্য করেছি' : "How we've helped businesses run better"}</Heading>
+          <Heading id="rq-stories-title" className="rq-title"><TwoTone text={bn ? 'যেভাবে আমরা ব্যবসাগুলোকে সাহায্য করেছি' : "How we've helped businesses run better"} /></Heading>
           <p>{bn
             ? 'বাস্তব ব্যবসার জন্য করা বাস্তব প্রজেক্ট। ক্লায়েন্টের নাম শুধু তাদের অনুমতি নিয়ে প্রকাশ করা হয়।'
             : 'Real projects for real businesses. Client names are shared only with their permission.'}</p>
@@ -26,7 +28,8 @@ export function ClientStories({ page = false }: { page?: boolean }) {
       <div className="rq-stories-grid">
         {list.map(story => (
           <article key={story.id} id={story.id} className="rq-story">
-            {story.screenshot && <div className="rq-story-visual"><img src={story.screenshot} alt={story.screenshotAlt ? t(story.screenshotAlt) : t(story.title)} width="1200" height="800" loading="lazy" decoding="async" /></div>}
+            {story.screenshot ? <div className="rq-story-visual"><img src={story.screenshot} alt={story.screenshotAlt ? t(story.screenshotAlt) : t(story.title)} width="1200" height="800" loading="lazy" decoding="async" /></div>
+              : <StoryArt id={story.id} labels={bn ? ['সমস্যা', 'সমাধান'] : ['The problem', 'What we built']} />}
             <div className="rq-story-body">
               <div className="rq-story-lead">
               <span className="rq-story-industry">{story.client?.name ? `${story.client.name} · ` : ''}{t(story.industry)}</span>

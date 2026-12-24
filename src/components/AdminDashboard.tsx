@@ -12,8 +12,8 @@ import { AdminButton, AdminInput, AdminTextArea, AdminSelect } from './AdminComp
 import {
     LayoutDashboard, Briefcase, Users, MessageSquare,
     Plus, Trash2, Edit2, Save, X, RotateCcw,
-    FileText, PlayCircle, Image, Settings, LogOut,
-    ChevronRight, Search, Sliders, Globe, Inbox, Mail, FileDown, Tag, Bell, Sparkles, BookOpen, Contact, PhoneCall
+    FileText, PlayCircle, Image, LogOut,
+    ChevronRight, Search, Globe, Inbox, Mail, FileDown, Tag, Bell, Sparkles, BookOpen, Contact, PhoneCall, Menu, ExternalLink
 } from 'lucide-react';
 import { ImageUploader } from './admin/ImageUploader';
 import { UserInteractionAnalytics } from './admin/UserInteractionAnalytics';
@@ -22,15 +22,31 @@ import { PromotionCard } from './premium/PromotionOverlay';
 
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
-const PremiumStatCard = ({ icon: Icon, value, label }: {
-    icon: typeof Briefcase; value: number; label: string;
+const StatLink = ({ icon: Icon, value, label, note, onClick }: {
+    icon: typeof Briefcase; value: number; label: string; note?: string; onClick: () => void;
 }) => (
-    <div className="rq-admin-stat">
-        <span className="rq-admin-stat-icon"><Icon size={19} aria-hidden="true" /></span>
-        <strong>{value.toLocaleString()}</strong>
-        <span>{label}</span>
-    </div>
+    <button type="button" className="rq-admin-kpi" onClick={onClick}>
+        <span className="rq-admin-kpi-top"><span>{label}</span><Icon size={18} aria-hidden="true" /></span>
+        <span className="rq-admin-kpi-value"><strong>{value.toLocaleString()}</strong>{note && <small>{note}</small>}</span>
+    </button>
 );
+
+const AdminClock = ({ language }: { language: string }) => {
+    const [now, setNow] = useState(() => new Date());
+    useEffect(() => {
+        const timer = window.setInterval(() => setNow(new Date()), 1000);
+        return () => window.clearInterval(timer);
+    }, []);
+    const show = (options: Intl.DateTimeFormatOptions) =>
+        new Intl.DateTimeFormat(language === 'bn' ? 'bn-BD' : 'en-GB', { timeZone: 'Asia/Dhaka', ...options }).format(now);
+    return (
+        <time className="rq-admin-clock" dateTime={now.toISOString().slice(0, 16)}>
+            <strong>{show({ hour: 'numeric', minute: '2-digit', hour12: true })}</strong>
+            <span className="is-long">{show({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
+            <span className="is-short">{show({ weekday: 'short', day: 'numeric', month: 'short' })}</span>
+        </time>
+    );
+};
 
 export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
     const { services, projects, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, promotion, notices, galleryItems, teamMembers, voiceCalls, courses, fetchCourses, updateData, resetData, language, deleteData, fetchAdminData, markMessageRead, refreshLeads } = useData();
@@ -64,7 +80,9 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
     const [editingItem, setEditingItem] = useState<any>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const dialogRef = useDialog(isModalOpen, () => setIsModalOpen(false));
-    const [modalType, setModalType] = useState<'service' | 'project' | 'review' | 'blog' | 'job' | 'video' | 'carousel' | 'buildOption' | 'caseStudy' | 'notice' | 'galleryItem' | 'course' | 'teamMember'>('service');
+    const [modalType, setModalType] = useState<'service' | 'project' | 'review' | 'blog' | 'job' | 'video' | 'carousel' | 'caseStudy' | 'notice' | 'galleryItem' | 'course' | 'teamMember'>('service');
+    const [menuOpen, setMenuOpen] = useState(false);
+    const menuRef = useDialog(menuOpen, () => setMenuOpen(false));
     const [searchTerm, setSearchTerm] = useState('');
     const [videoUrl, setVideoUrl] = useState('');
     const [carouselImage, setCarouselImage] = useState('');
@@ -99,7 +117,6 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         if (type === 'job') await deleteData('jobs', id);
         if (type === 'video') await deleteData('videos', id);
         if (type === 'carousel') await deleteData('carousel', id);
-        if (type === 'buildOption') await deleteData('buildOptions', id);
         if (type === 'caseStudy') await deleteData('caseStudies', id);
         if (type === 'notice') await deleteData('notice', id);
         if (type === 'galleryItem') await deleteData('galleryItems', id);
@@ -236,7 +253,6 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         if (modalType === 'job') await updateData('jobs', editingItem ? jobs.map(j => j.id === editingItem.id ? newItem : j) : [...jobs, newItem]);
         if (modalType === 'video') await updateData('videos', editingItem ? videos.map(v => v.id === editingItem.id ? newItem : v) : [...videos, newItem]);
         if (modalType === 'carousel') await updateData('carousel', editingItem ? carouselSlides.map(c => c.id === editingItem.id ? newItem : c) : [...carouselSlides, newItem]);
-        if (modalType === 'buildOption') await updateData('buildOptions', editingItem ? buildOptions.map(b => b.id === editingItem.id ? newItem : b) : [...buildOptions, newItem]);
         if (modalType === 'caseStudy') await updateData('caseStudies', editingItem ? caseStudies.map(c => c.id === editingItem.id ? newItem : c) : [...caseStudies, newItem]);
         if (modalType === 'teamMember') await updateData('teamMembers', newItem);
         if (modalType === 'course') await updateData('courses', newItem);
@@ -265,95 +281,63 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
 
     // --- Renderers ---
 
-    const renderDashboard = () => (
-        <div className="rq-admin-overview">
-            {/* Core Solutions & Catalog */}
-            <div>
-                <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#8c6d7a]">
-                        {language === 'bn' ? "মূল কনটেন্ট ও সেবা" : "Core Solutions & Assets"}
-                    </h3>
-                    <span className="text-[11px] font-medium text-[#a38795]">Published catalog</span>
-                </div>
-                <div className="rq-admin-stat-grid">
-                    <PremiumStatCard
-                        icon={Briefcase}
-                        value={services.length}
-                        label={language === 'bn' ? "মোট সেবা" : "Total Services"}
-                    />
-                    <PremiumStatCard
-                        icon={LayoutDashboard}
-                        value={projects.length}
-                        label={language === 'bn' ? "প্রজেক্ট রেকর্ড" : "Project records"}
-                    />
-                    <PremiumStatCard
-                        icon={Globe}
-                        value={caseStudies.length}
-                        label={language === 'bn' ? "কেস স্টাডি" : "Case Studies"}
-                    />
-                    <PremiumStatCard
-                        icon={MessageSquare}
-                        value={reviews.length}
-                        label={language === 'bn' ? "মোট পর্যালোচনা" : "Client Reviews"}
-                    />
-                </div>
-            </div>
+    const openTab = (id: string) => { setActiveTab(id); setSearchTerm(''); setMenuOpen(false); window.scrollTo(0, 0); };
 
-            {/* Inquiries & Content Operations */}
-            <div>
-                <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#8c6d7a]">
-                        {language === 'bn' ? "অপারেশনস ও পাইপলাইন" : "Operations & Communications"}
-                    </h3>
-                    <span className="text-[11px] font-medium text-[#a38795]">Incoming leads & media updates</span>
+    const renderDashboard = () => {
+        const bn = language === 'bn';
+        const inquiries = messages.filter(m => m.type === 'Contact');
+        const unread = inquiries.filter(m => !m.read).length;
+        const catalog = [
+            { tab: 'services', icon: Briefcase, label: bn ? 'সেবা' : 'Services', value: services.length },
+            { tab: 'projects', icon: LayoutDashboard, label: bn ? 'প্রজেক্ট' : 'Projects', value: projects.length },
+            { tab: 'caseStudies', icon: Globe, label: bn ? 'কেস স্টাডি' : 'Case studies', value: caseStudies.length },
+            { tab: 'reviews', icon: MessageSquare, label: bn ? 'ক্লায়েন্ট রিভিউ' : 'Client reviews', value: reviews.length },
+            { tab: 'blogs', icon: FileText, label: bn ? 'ব্লগ পোস্ট' : 'Blog posts', value: blogs.length },
+            { tab: 'videos', icon: PlayCircle, label: bn ? 'ভিডিও' : 'Videos', value: videos.length },
+        ];
+        const newNote = (count: number) => count ? (bn ? `${count.toLocaleString('bn-BD')}টি নতুন` : `${count} new`) : undefined;
+        return (
+            <div className="rq-admin-overview">
+                <div className="rq-admin-kpis">
+                    <StatLink icon={PhoneCall} value={voiceCalls.length} label={bn ? 'কল লিড' : 'Call leads'} note={newNote(newLeads)} onClick={() => openTab('calls')} />
+                    <StatLink icon={Inbox} value={inquiries.length} label={bn ? 'বার্তা' : 'Inquiries'} note={newNote(unread)} onClick={() => openTab('inbox')} />
+                    <StatLink icon={FileDown} value={careerApplications.length} label={bn ? 'চাকরির আবেদন' : 'Job applications'} onClick={() => openTab('applications')} />
+                    <StatLink icon={Users} value={jobs.length} label={bn ? 'খালি পদ' : 'Open jobs'} onClick={() => openTab('jobs')} />
                 </div>
-                <div className="rq-admin-stat-grid">
-                    <PremiumStatCard
-                        icon={Inbox}
-                        value={messages.filter(m => m.type === 'Contact').length}
-                        label={language === 'bn' ? "বার্তা" : "Inquiries"}
-                    />
-                    <PremiumStatCard
-                        icon={Users}
-                        value={jobs.length}
-                        label={language === 'bn' ? "খালি পদ" : "Open Jobs"}
-                    />
-                    <PremiumStatCard
-                        icon={FileDown}
-                        value={careerApplications.length}
-                        label={language === 'bn' ? "আবেদন" : "Submissions"}
-                    />
-                    <PremiumStatCard
-                        icon={FileText}
-                        value={blogs.length}
-                        label={language === 'bn' ? "ব্লগ পোস্ট" : "Blog Posts"}
-                    />
-                    <PremiumStatCard
-                        icon={PlayCircle}
-                        value={videos.length}
-                        label={language === 'bn' ? "ভিডিও" : "Videos"}
-                    />
+
+                <div className="rq-admin-split">
+                    <UserInteractionAnalytics status={privateStatus} retry={() => setPrivateAttempt(attempt => attempt + 1)} />
+                    <section className="rq-admin-report" aria-labelledby="rq-catalog-title">
+                        <header className="rq-admin-report-header">
+                            <div>
+                                <h2 id="rq-catalog-title">{bn ? 'ওয়েবসাইটের কনটেন্ট' : 'Website content'}</h2>
+                                <p>{bn ? 'এডিট করতে যেকোনোটিতে ক্লিক করুন' : 'Select one to edit it'}</p>
+                            </div>
+                        </header>
+                        <div className="rq-admin-catalog">
+                            {catalog.map(({ tab, icon: Icon, label, value }) => (
+                                <button type="button" key={tab} onClick={() => openTab(tab)}>
+                                    <Icon size={17} aria-hidden="true" /><span>{label}</span><strong>{value.toLocaleString()}</strong><ChevronRight size={15} aria-hidden="true" />
+                                </button>
+                            ))}
+                        </div>
+                    </section>
                 </div>
-            </div>
 
-            <VisitorAnalytics />
-            <UserInteractionAnalytics status={privateStatus} retry={() => setPrivateAttempt(attempt => attempt + 1)} />
+                <VisitorAnalytics />
 
-            {/* System Preferences Card */}
-            <div className="rq-admin-report rq-admin-preferences">
-                <div>
-                    <div className="flex items-center gap-2 mb-1.5">
-                        <div className="w-2 h-2 rounded-full bg-[#500000] animate-pulse"></div>
-                        <h3 className="text-base font-bold text-[#230711]">{language === 'bn' ? "সিস্টেম ও লোকাল কন্ট্রোল" : "Language preference"}</h3>
+                <div className="rq-admin-report rq-admin-preferences">
+                    <div>
+                        <h2>{bn ? 'ভাষার পছন্দ' : 'Language preference'}</h2>
+                        <p>{bn ? 'এই ব্রাউজারে ওয়েবসাইটের ডিফল্ট ভাষা ফিরিয়ে আনুন।' : 'Restore the default website language in this browser.'}</p>
                     </div>
-                    <p className="text-xs text-[#8c6d7a] max-w-xl">{language === 'bn' ? "এই ব্রাউজারে ওয়েবসাইটের ডিফল্ট ভাষা ফিরিয়ে আনুন।" : "Restore the default website language in this browser."}</p>
+                    <AdminButton variant="secondary" onClick={() => { if (window.confirm(bn ? 'ভাষার পছন্দ রিসেট করবেন?' : 'Reset your language preference?')) resetData(); }}>
+                        <RotateCcw size={16} /> {bn ? 'রিসেট করুন' : 'Reset language'}
+                    </AdminButton>
                 </div>
-                <AdminButton variant="secondary" onClick={() => { if (window.confirm(language === 'bn' ? 'ভাষার পছন্দ রিসেট করবেন?'  : 'Reset your language preference?')) resetData(); }}>
-                    <RotateCcw size={16} /> {language === 'bn' ? "ভাষার পছন্দ রিসেট করুন" : "Reset Language Preference"}
-                </AdminButton>
             </div>
-        </div>
-    );
+        );
+    };
 
     const renderList = (data: any[], type: string, renderItem: (item: any) => React.ReactNode) => {
         const filteredData = data.filter(item =>
@@ -538,12 +522,11 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         return () => { clearInterval(timer); document.removeEventListener('visibilitychange', refresh); };
     }, [privateStatus]);
 
-    const navItems = [
+    const navItems: { id: string; icon: typeof Briefcase; label: string; count?: number }[] = [
         { id: 'dashboard', icon: LayoutDashboard, label: language === 'bn' ? 'ড্যাশবোর্ড' : 'Dashboard' },
-        { id: 'inbox', icon: Inbox, label: language === 'bn' ? 'বার্তা' : 'Messages' },
-        { id: 'calls', icon: PhoneCall, label: (language === 'bn' ? 'কল লিড' : 'Call Leads') + (newLeads ? ` (${newLeads})` : '') },
+        { id: 'inbox', icon: Inbox, label: language === 'bn' ? 'বার্তা' : 'Messages', count: messages.filter(m => !m.read).length },
+        { id: 'calls', icon: PhoneCall, label: language === 'bn' ? 'কল লিড' : 'Call Leads', count: newLeads },
         { id: 'promotions', icon: Tag, label: language === 'bn' ? 'প্রমোশন' : 'Promotions' },
-        { id: 'buildOption', icon: Settings, label: language === 'bn' ? 'বিল্ড সিস্টেম' : 'Build System' },
         { id: 'carousel', icon: Image, label: language === 'bn' ? 'হিরো ক্যারোজেল' : 'Hero Carousel' },
         { id: 'services', icon: Briefcase, label: language === 'bn' ? 'সেবাসমূহ' : 'Services' },
         { id: 'projects', icon: LayoutDashboard, label: language === 'bn' ? 'প্রকল্প' : 'Projects' },
@@ -560,76 +543,55 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         { id: 'gallery', icon: Image, label: language === 'bn' ? 'গ্যালারি' : 'Gallery' },
     ];
 
+    const navGroups = [
+        { title: '', ids: ['dashboard'] },
+        { title: language === 'bn' ? 'লিড ও আবেদন' : 'Leads', ids: ['inbox', 'calls', 'applications'] },
+        { title: language === 'bn' ? 'কাজ ও সেবা' : 'Work', ids: ['services', 'projects', 'caseStudies', 'reviews'] },
+        { title: language === 'bn' ? 'কনটেন্ট' : 'Content', ids: ['carousel', 'promotions', 'notice', 'blogs', 'videos', 'gallery', 'instagram'] },
+        { title: language === 'bn' ? 'টিম ও শেখা' : 'People', ids: ['team', 'jobs', 'academy'] },
+    ];
+
     return (
         <div className="rq-admin">
-
-            {/* Top Header */}
-            <header className="rq-admin-top">
-                <div className="rq-admin-header-group">
-                    <div className="rq-admin-mark">
-                        R
-                    </div>
-                    <div>
-                        <div className="flex items-center gap-2">
-                            <h1 className="text-lg font-bold text-[#230711] tracking-tight leading-none">RizQara Tech</h1>
-                        </div>
-                        <p className="text-[10px] font-semibold tracking-wider uppercase text-[#967484] mt-0.5">Control & Management Portal</p>
-                    </div>
+            {menuOpen && <div className="rq-admin-shade" onClick={() => setMenuOpen(false)} />}
+            <aside className="rq-admin-side" id="rq-admin-menu" ref={menuRef} tabIndex={-1} data-open={menuOpen || undefined}>
+                <div className="rq-admin-brand">
+                    <img src="/logo.png" alt="" width="36" height="36" />
+                    <div><strong>RizQara Tech</strong><span>{language === 'bn' ? 'অ্যাডমিন প্যানেল' : 'Admin panel'}</span></div>
+                    <button type="button" className="rq-admin-menu-close" onClick={() => setMenuOpen(false)} aria-label={language === 'bn' ? 'মেনু বন্ধ করুন' : 'Close menu'}><X size={20} aria-hidden="true" /></button>
                 </div>
-                <div className="rq-admin-header-group">
-                    <a
-                        href="/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rq-admin-site-link"
-                    >
-                        <span>{language === 'bn' ? 'ওয়েবসাইট দেখুন' : 'View Live Site'}</span>
-                        <ChevronRight size={13} />
-                    </a>
-                    <div className="h-6 w-px bg-[#ebdbe3] hidden sm:block"></div>
-                    <div className="text-right hidden md:block">
-                        <div className="text-xs font-bold text-[#230711]">{language === 'bn' ? 'সুপার অ্যাডমিনিস্ট্রেটর' : 'Administrator'}</div>
-                    </div>
-                    <AdminButton
-                        variant="secondary"
-                        aria-label="Sign out"
-                        onClick={onLogout}
-                        className="rq-admin-signout"
-                    >
-                        <LogOut size={14} />
-                        <span className="hidden sm:inline">{language === 'bn' ? 'প্রস্থান' : 'Sign out'}</span>
-                    </AdminButton>
-                </div>
-            </header>
-
-            <div className="rq-admin-layout">
-
-                {/* Sidebar Navigation */}
                 <nav className="rq-admin-nav" aria-label="Admin sections">
-                    <div className="rq-admin-nav-inner">
-                        <div className="px-3 py-2 text-[10px] font-bold tracking-[0.16em] uppercase text-[#967484]">
-                            Navigation
+                    {navGroups.map(group => (
+                        <div className="rq-admin-nav-group" key={group.ids[0]}>
+                            {group.title && <p>{group.title}</p>}
+                            {group.ids.map(id => {
+                                const tab = navItems.find(item => item.id === id)!;
+                                return (
+                                    <button key={id} type="button" onClick={() => openTab(id)} className="rq-admin-nav-button" aria-current={activeTab === id ? 'page' : undefined}>
+                                        <tab.icon size={17} aria-hidden="true" />
+                                        <span>{tab.label}</span>
+                                        {!!tab.count && <b>{tab.count}</b>}
+                                    </button>
+                                );
+                            })}
                         </div>
-                        {navItems.map(tab => (
-                            <button
-                                key={tab.id}
-                                onClick={() => { setActiveTab(tab.id); setSearchTerm(''); }}
-                                className="rq-admin-nav-button"
-                                aria-current={activeTab === tab.id ? "page" : undefined}
-                            >
-                                <div className="flex items-center gap-3">
-                                    <tab.icon size={17} />
-                                    <span>{tab.label}</span>
-                                </div>
-                                {activeTab === tab.id && <ChevronRight size={15} />}
-                            </button>
-                        ))}
-                    </div>
+                    ))}
                 </nav>
+                <div className="rq-admin-side-foot">
+                    <a href="/" target="_blank" rel="noopener noreferrer"><Globe size={17} aria-hidden="true" /><span>{language === 'bn' ? 'ওয়েবসাইট দেখুন' : 'View website'}</span></a>
+                    <button type="button" className="rq-admin-signout" onClick={onLogout}><LogOut size={17} aria-hidden="true" /><span>{language === 'bn' ? 'সাইন আউট' : 'Sign out'}</span></button>
+                </div>
+            </aside>
 
-                {/* Main Content Area */}
+            <div className="rq-admin-main">
+                <header className="rq-admin-top">
+                    <button type="button" className="rq-admin-menu-button" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} aria-controls="rq-admin-menu" aria-label={language === 'bn' ? 'মেনু খুলুন' : 'Open menu'}><Menu size={22} aria-hidden="true" /></button>
+                    <h1 className="rq-admin-page-title">{navItems.find(tab => tab.id === activeTab)?.label}</h1>
+                    <AdminClock language={language} />
+                    <a className="rq-admin-visit" href="/" target="_blank" rel="noopener noreferrer" aria-label={language === 'bn' ? 'ওয়েবসাইট দেখুন' : 'View website'}><ExternalLink size={19} aria-hidden="true" /></a>
+                </header>
                 <div className="rq-admin-content">
-                    <h2 className="rq-admin-page-title">{navItems.find(tab => tab.id === activeTab)?.label}</h2>
+                    <h1 className="rq-admin-page-title is-inside">{navItems.find(tab => tab.id === activeTab)?.label}</h1>
                     {activeTab === 'dashboard' && renderDashboard()}
 
                     {activeTab === 'inbox' && renderList(messages, 'message', (item) => (
@@ -935,49 +897,6 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                             </div>
                         </div>
                     ))}
-
-                    {activeTab === 'buildOption' && (
-                        <div className="rq-admin-workspace">
-                            <div className="pb-4 border-b border-[#f0e4eb]">
-                                <p className="text-xs text-[#8c6d7a] mt-1">Configure interactive pricing models and feature multipliers.</p>
-                            </div>
-
-                            {['type', 'feature', 'time', 'project'].map(cat => (
-                                <div key={cat} className="bg-white/95 backdrop-blur-sm p-6 rounded-2xl shadow-xs border border-[#ebdce3]">
-                                    <div className="flex justify-between items-center mb-5 pb-3 border-b border-[#f0e4eb]">
-                                        <div className="flex items-center gap-2.5">
-                                            <div className="w-8 h-8 rounded-lg bg-[#500000]/10 text-[#500000] flex items-center justify-center">
-                                                {cat === 'type' && <LayoutDashboard size={16} />}
-                                                {cat === 'feature' && <Sliders size={16} />}
-                                                {cat === 'time' && <Globe size={16} />}
-                                                {cat === 'project' && <Briefcase size={16} />}
-                                            </div>
-                                            <h3 className="text-base font-bold capitalize text-[#230711]">{cat} Options</h3>
-                                        </div>
-                                        <AdminButton variant="secondary" onClick={() => openModal('buildOption', { category: cat })} className="py-1.5 px-3.5 text-xs">
-                                            <Plus size={14} /> Add Option
-                                        </AdminButton>
-                                    </div>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                                        {buildOptions.filter(b => b.category === cat).map(item => (
-                                            <div key={item.id} className="p-4 rounded-xl bg-[#fcf9fa] border border-[#e5d4dc] flex justify-between items-center group hover:bg-white hover:border-[#500000]/30 hover:shadow-xs transition-all">
-                                                <div>
-                                                    <div className="font-bold text-sm text-[#230711]">{item.label}</div>
-                                                    <div className="text-xs font-mono font-semibold text-[#500000] mt-1">
-                                                        {(cat === 'type' || cat === 'project') ? `${item.value}` : `x${item.value}`}
-                                                    </div>
-                                                </div>
-                                                <div className="flex gap-1.5">
-                                                    <button aria-label="Edit" onClick={() => openModal('buildOption', item)} className="p-2 bg-white rounded-lg text-gray-500 hover:text-[#500000] border border-[#e5d4dc] shadow-xs cursor-pointer"><Edit2 size={13} /></button>
-                                                    <button aria-label="Delete" onClick={() => handleDelete('buildOption', item.id)} className="p-2 bg-white rounded-lg text-gray-500 hover:text-red-600 border border-[#e5d4dc] shadow-xs cursor-pointer"><Trash2 size={13} /></button>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    )}
 
                     {activeTab === 'carousel' && renderList(carouselSlides, 'carousel', (item) => (
                         <div className="flex items-center gap-4">
@@ -1578,17 +1497,6 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                             onUploadEnd={() => setUploadingCount(prev => Math.max(0, prev - 1))}
                                         />
                                     </div>
-                                </>}
-
-                                {modalType === 'buildOption' && <>
-                                    <AdminSelect label="Option Category" name="category" defaultValue={editingItem?.category || 'type'}>
-                                        <option value="type">Project Type (Base Price)</option>
-                                        <option value="feature">Feature Complexity (Multiplier)</option>
-                                        <option value="time">Timeline (Multiplier)</option>
-                                        <option value="project">Project Selection (Base Price)</option>
-                                    </AdminSelect>
-                                    <AdminInput label="Label" name="label" defaultValue={editingItem?.label} placeholder="e.g. Web App or E-commerce Project" required />
-                                    <AdminInput label="Value" name="value" defaultValue={editingItem?.value} type="number" step="0.1" placeholder="Price or Multiplier" required />
                                 </>}
 
                                 {modalType === 'notice' && <>

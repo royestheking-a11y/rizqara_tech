@@ -1799,14 +1799,13 @@ body:has(.rq-language-widget .goog-te-combo) iframe:is(.goog-te-banner-frame, .V
 .rq-hero-eyebrow { margin-bottom: 18px; color: #500000; font-size: 13px; font-weight: 700; }
 .rq-hero-content h2 { margin: 0 0 18px; color: #500000; font-size: clamp(30px, 3.5vw, 54px); font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; }
 .rq-hero-content p { margin: 0 0 30px; color: #5d4b50; font-size: 17px; line-height: 1.6; }
-.rq-hero-dots { display: none; }
 @media (max-width: 767px) {
-  .rq-premium .rq-hero-panel[data-active="false"] { display: none; }
-  .rq-hero-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; }
-  .rq-hero-dots button { display: grid; place-items: center; width: 44px; height: 44px; }
-  .rq-hero-dots button::before { content: ""; width: 28px; height: 5px; border-radius: 3px; background: #d9cccc; transition: background 0.2s; }
-  .rq-hero-dots button[aria-current="true"]::before { background: #500000; }
-  .rq-hero-dots button:focus-visible { outline: 2px solid #500000; outline-offset: -4px; border-radius: 8px; }
+  /* The same accordion as on desktop, turned upright: one open card, the others as bars to tap. */
+  .rq-premium .rq-hero-panels { flex-direction: column; gap: 8px; height: auto; }
+  .rq-premium .rq-hero-panel { flex: 0 0 54px !important; border-radius: 14px; }
+  .rq-premium .rq-hero-panel[data-active="true"] { flex-basis: 460px !important; border-radius: 18px; }
+  .rq-hero-label { justify-content: center; padding: 0 18px; }
+  .rq-hero-label p { overflow: hidden; writing-mode: horizontal-tb !important; transform: none !important; text-overflow: ellipsis; letter-spacing: .06em; }
   .rq-hero-shot { inset: 0 0 52% 0; }
   .rq-hero-content { inset: 48% 0 0 0; padding: 20px; }
   .rq-hero-eyebrow { display: none; }
