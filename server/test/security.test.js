@@ -270,6 +270,15 @@ test('voice calls keep the key and transcripts private and close after hanging u
         assert.equal(saved.email, '');
         assert.equal(saved.seconds, 360);
         assert.equal(saved.secretHash, undefined);
+        // A page that closes without ending its call still becomes a finished lead.
+        const lost = await (await send('start', { agreed: true })).json();
+        await send('save', { call: lost.call, secret: lost.secret, lines: [{ who: 'caller', text: 'Hello' }] });
+        await require('../voice-agent').finishCalls();
+        const find = async () => (await (await request('/voiceCalls', { admin: true })).json()).find(call => call.id === lost.call);
+        assert.equal((await find()).endedAt, null);
+        await require('../voice-agent').finishCalls(Date.now() + 8 * 60000);
+        assert.ok((await find()).endedAt);
+        assert.equal((await find()).summary, 'Wants a POS.');
         assert.equal((await request('/voiceCalls/' + saved.id, { admin: true, method: 'PUT', headers: json(), body: JSON.stringify({ status: 'Contacted', __v: saved.__v }) })).status, 200);
         assert.equal((await request('/voiceCalls/' + saved.id, { admin: true, method: 'PUT', headers: json(), body: JSON.stringify({ phone: '1', __v: saved.__v + 1 }) })).status, 400);
     } finally {
@@ -493,3 +502,14 @@ test('disconnected database reports not ready and rejects new submissions prompt
     } finally { await mongoose.connect(testUri, { dbName: testDbName }); }
 });
 
+
+test('the voice assistant knows when the office is open', () => {
+    const { officeTime } = require('../voice-agent');
+    const open = time => officeTime(new Date(time + '+06:00')).endsWith('is open');
+    assert.equal(open('2026-12-27T10:00:00'), true); // Sunday
+    assert.equal(open('2026-12-31T16:59:00'), true); // Thursday
+    assert.equal(open('2026-12-27T09:59:00'), false);
+    assert.equal(open('2026-12-27T17:00:00'), false);
+    assert.equal(open('2026-12-25T12:00:00'), false); // Friday
+    assert.equal(open('2026-12-26T12:00:00'), false); // Saturday
+});

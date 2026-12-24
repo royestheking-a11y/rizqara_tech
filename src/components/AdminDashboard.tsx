@@ -5,7 +5,7 @@ import { VisitorAnalytics } from './admin/VisitorAnalytics';
 import serviceCatalog from '../../shared/service-catalog.json';
 import { useDialog } from '../utils/useDialog';
 import { apiRequest, API_URL } from '../utils/api';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { toast } from "sonner";
 import { useData } from '../context/DataContext';
 import { AdminButton, AdminInput, AdminTextArea, AdminSelect } from './AdminComponents';
@@ -33,7 +33,7 @@ const PremiumStatCard = ({ icon: Icon, value, label }: {
 );
 
 export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
-    const { services, projects, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, promotion, notices, galleryItems, teamMembers, voiceCalls, courses, fetchCourses, updateData, resetData, language, deleteData, fetchAdminData, markMessageRead } = useData();
+    const { services, projects, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, promotion, notices, galleryItems, teamMembers, voiceCalls, courses, fetchCourses, updateData, resetData, language, deleteData, fetchAdminData, markMessageRead, refreshLeads } = useData();
 
     const [privateStatus, setPrivateStatus] = useState<'loading' | 'ready' | 'error'>('loading');
     const [privateAttempt, setPrivateAttempt] = useState(0);
@@ -522,6 +522,21 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
     // A call becomes a lead once the caller has said something or left a contact detail.
     const callLeads = voiceCalls.filter(call => call.name || call.phone || call.whatsapp || call.email || call.lines.some(line => line.who === 'caller'));
     const newLeads = callLeads.filter(call => call.status === 'New').length;
+    const knownLeads = useRef<Set<string> | null>(null);
+    useEffect(() => {
+        if (privateStatus !== 'ready') return;
+        const known = knownLeads.current;
+        const arrived = known ? callLeads.filter(call => !known.has(call.id)) : [];
+        knownLeads.current = new Set(callLeads.map(call => call.id));
+        if (arrived.length) toast.success(language === 'bn' ? 'নতুন কল লিড এসেছে' : 'New call lead');
+    }, [voiceCalls, privateStatus]);
+    useEffect(() => {
+        if (privateStatus !== 'ready') return;
+        const refresh = () => { if (document.visibilityState === 'visible') void refreshLeads(); };
+        const timer = setInterval(refresh, 10000);
+        document.addEventListener('visibilitychange', refresh);
+        return () => { clearInterval(timer); document.removeEventListener('visibilitychange', refresh); };
+    }, [privateStatus]);
 
     const navItems = [
         { id: 'dashboard', icon: LayoutDashboard, label: language === 'bn' ? 'ড্যাশবোর্ড' : 'Dashboard' },
@@ -871,6 +886,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                 ? (language === 'bn' ? 'সারাংশ নেই। কথোপকথন দেখুন।' : 'No summary. Open the conversation.')
                                 : (language === 'bn' ? 'কলার কিছু বলেননি।' : 'The caller did not say anything.'))}</p>
                             {call.nextStep && <p><strong>{language === 'bn' ? 'পরবর্তী কাজ:' : 'Next:'}</strong> {call.nextStep}</p>}
+                            {call.meeting && <p><strong>{language === 'bn' ? 'মিটিং চেয়েছেন (Cal.com-এ বুকিং দেখুন):' : 'Meeting requested (check Cal.com for the booking):'}</strong> {call.meeting}</p>}
                             <p className="rq-admin-call-contact">
                                 {call.phone ? <a href={`tel:${call.phone.replace(/[^+\d]/g, '')}`}>{call.phone}</a> : <span>{language === 'bn' ? 'ফোন নম্বর দেননি' : 'No phone number given'}</span>}
                                 {call.whatsapp && <a href={`https://wa.me/${call.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">WhatsApp {call.whatsapp}</a>}

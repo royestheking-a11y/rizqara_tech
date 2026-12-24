@@ -272,9 +272,11 @@ const VoiceCallSchema = new mongoose.Schema({
     email: String,
     need: String,
     bestTime: String,
+    meeting: String,
     mayContact: { type: String, enum: ['', 'yes', 'no'] },
     summary: String,
     nextStep: String,
+    summaryTries: { type: Number, default: 0, select: false },
     status: { type: String, enum: ['New', 'Contacted', 'Closed'], default: 'New' }
 }, { timestamps: true });
 

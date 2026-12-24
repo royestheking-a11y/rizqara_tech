@@ -9,11 +9,12 @@ export type VoiceSnapshot = {
     muted: boolean;
     asking: boolean; // waiting for the visitor to allow the microphone
     unheard: boolean; // the microphone is on but gives no sound at all
+    links: ('whatsapp' | 'booking')[]; // buttons Rizqia has put on the screen
     reason?: EndReason;
 };
 
 const SOCKET = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=';
-const DETAILS = ['name', 'phone', 'whatsapp', 'email', 'need', 'best_time', 'may_contact'];
+const DETAILS = ['name', 'phone', 'whatsapp', 'email', 'need', 'best_time', 'meeting', 'may_contact'];
 const post = (step: string, body: object, last = false) => apiRequest(`voice/${step}`, {
     method: 'POST', keepalive: last, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
 });
@@ -25,7 +26,7 @@ const pack = (buffer: ArrayBuffer) => {
 
 /** One call: the microphone, the assistant's voice and live captions. */
 export class VoiceLine {
-    private view: VoiceSnapshot = { state: 'calling', lines: [], seconds: 0, talking: false, muted: false, asking: true, unheard: false };
+    private view: VoiceSnapshot = { state: 'calling', lines: [], seconds: 0, talking: false, muted: false, asking: true, unheard: false, links: [] };
     private context?: AudioContext;
     private output?: GainNode;
     private meter?: AnalyserNode;
@@ -188,6 +189,12 @@ export class VoiceLine {
                 this.save();
                 return { id: call.id, name: call.name, scheduling: 'WHEN_IDLE', response: { result: 'Saved. If you have not answered yet, read the detail back once to confirm it. If you already did, say nothing.' } };
             }
+            if (call.name === 'show_whatsapp' || call.name === 'show_booking') {
+                const link = call.name === 'show_whatsapp' ? 'whatsapp' : 'booking';
+                if (!this.view.links.includes(link)) this.view.links = [...this.view.links, link];
+                this.publish();
+                return { id: call.id, name: call.name, scheduling: 'SILENT', response: { result: 'The button is on the screen.' } };
+            }
             if (call.name === 'end_call') this.hangingUp = true;
             return { id: call.id, name: call.name, response: { result: 'ok' } };
         });
@@ -277,6 +284,12 @@ export class VoiceLine {
         if (!this.pass) return;
         const body = { call: this.pass.call, secret: this.pass.secret, seconds: this.view.seconds, details: this.details, lines: this.view.lines, end };
         // A closing page may only send a small amount.
-        void post('save', body, end && JSON.stringify(body).length < 30000).catch(() => {});
+        const attempt = (left: number) => {
+            post('save', body, end && JSON.stringify(body).length < 30000).catch(error => {
+                // The end of a call matters most, so it is tried again unless the server has already closed the call.
+                if (end && left && error?.status !== 404) setTimeout(() => attempt(left - 1), 3000);
+            });
+        };
+        attempt(3);
     }
 }
