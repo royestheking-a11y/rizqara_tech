@@ -1,24 +1,52 @@
-.rq-journey { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; margin: 44px 0 0; padding: 0; list-style: none; }
-.rq-journey li { position: relative; opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+/* The five steps of a project: one coloured card each, joined by a short line. */
+.rq-journey { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 44px 0 0; padding: 0; list-style: none; }
+.rq-journey li { position: relative; border-radius: 22px; background: var(--card); color: var(--ink, #fff); opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
 .rq-journey[data-seen] li { opacity: 1; transform: none; }
-.rq-journey li:nth-child(2) { --wait: .35s; }
-.rq-journey li:nth-child(3) { --wait: .7s; }
-.rq-journey li:nth-child(4) { --wait: 1.05s; }
-.rq-journey li:nth-child(5) { --wait: 1.4s; }
+.rq-journey li:nth-child(1) { --card: #5427c4; }
+.rq-journey li:nth-child(2) { --card: #c22a63; --wait: .25s; }
+.rq-journey li:nth-child(3) { --card: #1f5fc9; --wait: .5s; }
+.rq-journey li:nth-child(4) { --card: #bf4610; --wait: .75s; }
+.rq-journey li:nth-child(5) { --card: #d3e44a; --ink: #26300a; --wait: 1s; }
 .rq-journey li, .rq-journey li::before { transition-delay: var(--wait, 0s); }
-.rq-journey-picture { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 18px; }
+.rq-journey-picture { overflow: hidden; aspect-ratio: 4 / 3; border-radius: 22px 22px 0 0; }
 .rq-journey-picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* The piece of line that joins a step to the one before it. */
-.rq-journey li + li::before { content: ''; position: absolute; top: calc((100cqw - 88px) / 5 * .375); left: -22px; width: 22px; height: 4px; background: #7a0c0c; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; transition-delay: calc(var(--wait) + .3s); }
+.rq-journey li + li::before { content: ''; position: absolute; top: 72px; left: -16px; width: 16px; height: 4px; background: #7a0c0c; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; transition-delay: calc(var(--wait) + .3s); }
 .rq-journey[data-seen] li + li::before { transform: none; }
-.rq-home-process > .container { container-type: inline-size; }
-.rq-journey h3 { margin: 18px 0 6px; color: #211a1a; font-size: 21px; font-weight: 750; letter-spacing: -.02em; }
-.rq-journey p { margin: 0; color: #5d4b50; font-size: 15px; line-height: 1.6; }
-@media (max-width: 900px) {
-  .rq-journey { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
-  .rq-journey li { display: grid; grid-template-columns: minmax(130px, 38%) minmax(0, 1fr); gap: 18px; align-items: center; }
-  .rq-journey li + li::before { top: -24px; left: calc(max(130px, 38%) / 2 - 2px); width: 4px; height: 24px; transform: scaleY(0); transform-origin: top; }
-  .rq-journey h3 { margin-top: 0; font-size: 19px; }
+.rq-journey-copy { padding: 18px 18px 24px; }
+.rq-journey h3 { margin: 0 0 6px; color: inherit; font-size: 23px; font-weight: 780; letter-spacing: -.02em; }
+.rq-journey p { margin: 0; color: inherit; font-size: 15px; line-height: 1.55; }
+@media (max-width: 960px) {
+  .rq-journey { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rq-journey li { grid-column: span 2; }
+  .rq-journey li:nth-child(n + 4) { grid-column: span 3; }
+  .rq-journey li:nth-child(n + 4) .rq-journey-picture { aspect-ratio: 3 / 2; }
+  .rq-journey li + li::before { content: none; }
+}
+@media (max-width: 640px) {
+  /* Two cards side by side, so all five steps fit on about one phone screen. */
+  .rq-journey { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+  .rq-journey li, .rq-journey li:nth-child(4) { grid-column: auto; border-radius: 18px; }
+  .rq-journey-picture, .rq-journey li:nth-child(4) .rq-journey-picture { aspect-ratio: 3 / 2; border-radius: 18px 18px 0 0; }
+  .rq-journey li:nth-child(5) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0 10px; }
+  .rq-journey li:nth-child(5) .rq-journey-picture { align-self: stretch; aspect-ratio: auto; min-height: 118px; border-radius: 18px 0 0 18px; }
+  .rq-journey li:nth-child(5) img { position: absolute; width: calc(50% - 5px); }
+  .rq-journey-copy { padding: 12px 13px 16px; }
+  .rq-journey h3 { margin-bottom: 4px; font-size: 19px; }
+  .rq-journey p { font-size: 14px; line-height: 1.45; }
 }
 @media (prefers-reduced-motion: reduce) { .rq-journey li, .rq-journey li::before { transition: none; } }
-.rq-journey + .rq-process-booking { margin-top: 40px; }
+
+/* The invitation below the steps wears the colours of the first one. */
+.rq-journey-booking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 32px; align-items: end; margin-top: 48px; padding: 0 48px; overflow: hidden; border-radius: 24px; background: linear-gradient(100deg, #5427c4 25%, #9a6bff); color: #fff; }
+.rq-journey-booking > div { align-self: center; padding: 40px 0; }
+.rq-journey-booking h3 { margin: 0 0 10px; color: #fff; font-size: clamp(26px, 3vw, 38px); font-weight: 780; line-height: 1.15; letter-spacing: -.03em; }
+.rq-journey-booking p { max-width: 440px; margin: 0 0 24px; color: #f0e9ff; font-size: 17px; line-height: 1.6; }
+.rq-journey-booking a { display: inline-block; padding: 14px 24px; border-radius: 12px; background: #fff; color: #3a1696; font-size: 16px; font-weight: 750; transition: background-color .2s, color .2s; }
+.rq-journey-booking a:hover { background: #f2b632; color: #2a1b5e; }
+.rq-journey-booking a:focus-visible { outline: 3px solid #f2b632; outline-offset: 3px; }
+.rq-journey-booking img { display: block; width: 100%; height: auto; padding-top: 24px; }
+@media (max-width: 960px) { .rq-journey-booking { grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 32px; } }
+@media (max-width: 640px) {
+  .rq-journey-booking { grid-template-columns: 1fr; gap: 0; padding: 0 24px; background: linear-gradient(170deg, #5427c4 40%, #9a6bff); }
+  .rq-journey-booking > div { padding: 30px 0 4px; }
+}
