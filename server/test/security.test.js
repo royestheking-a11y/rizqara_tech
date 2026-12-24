@@ -513,3 +513,50 @@ test('the voice assistant knows when the office is open', () => {
     assert.equal(open('2026-12-25T12:00:00'), false); // Friday
     assert.equal(open('2026-12-26T12:00:00'), false); // Saturday
 });
+
+test('every catalogue course has a page, a cover and a sitemap entry', async () => {
+    const { existsSync } = require('node:fs');
+    const { renderPage } = require('../render');
+    const { sitemap } = require('../sitemap');
+    const root = path.join(__dirname, '..', '..');
+    const xml = await sitemap();
+    for (const course of require('../../shared/courses.json')) {
+        const { html, status } = await renderPage(path.join(root, 'index.html'), '/academy/courses/' + course.slug, false);
+        assert.equal(status, 200);
+        assert.ok(html.includes(course.title.bn) && html.includes('"@type":"Course"') && html.includes(`${course.slug}.jpg`));
+        assert.ok(xml.includes(`/academy/courses/${course.slug}</loc>`));
+        for (const type of ['svg', 'jpg']) assert.ok(existsSync(path.join(root, 'public/images/academy/courses', `${course.slug}.${type}`)));
+    }
+});
+
+test('records an admin deletes stay deleted when the server restarts', async () => {
+    const { syncDatabase } = require('../syncDatabase');
+    const { GalleryItem, Blog, Review, Video } = require('../models/Schemas');
+    await GalleryItem.db.collection('startup_seed').deleteMany({});
+    await GalleryItem.db.collection('startup_seed').insertMany([GalleryItem, Blog, Review, Video].map(model => ({ _id: model.modelName, ids: [] })));
+    await syncDatabase();
+    assert.ok(await GalleryItem.exists({ id: 'poster-start-small' }));
+    await GalleryItem.deleteMany({});
+    const blog = await Blog.findOneAndDelete({});
+    await syncDatabase();
+    assert.equal(await GalleryItem.countDocuments(), 0);
+    assert.equal(await Blog.exists({ id: blog.id }), null);
+    // The live database has no memory yet: its first start with this version must not add old records back either.
+    await GalleryItem.db.collection('startup_seed').deleteMany({ _id: 'Blog' });
+    await syncDatabase();
+    assert.equal(await Blog.exists({ id: blog.id }), null);
+});
+
+test('homepage slides move to the new default only when nobody edited them', async () => {
+    const { syncDatabase } = require('../syncDatabase');
+    const { Carousel } = require('../models/Schemas');
+    const [first, second] = require('../../src/data/carousel.json');
+    const old = slide => ({ title: slide.previousTitle, image: slide.previousImage });
+    await syncDatabase();
+    for (const slide of [first, second]) await Carousel.updateOne({ id: slide.id }, { $set: { subtitle: 'Old text', cta: 'Contact Now', title: slide.title, image: slide.image } }, { upsert: true });
+    await Carousel.updateOne({ id: first.id }, { $set: old(first) });
+    await Carousel.updateOne({ id: second.id }, { $set: { ...old(second), title: 'My own title' } });
+    await syncDatabase();
+    assert.equal((await Carousel.findOne({ id: first.id })).title, first.title);
+    assert.equal((await Carousel.findOne({ id: second.id })).title, 'My own title');
+});

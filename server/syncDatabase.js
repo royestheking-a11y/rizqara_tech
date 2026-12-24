@@ -27,8 +27,26 @@ const legacyServiceMap = {
 const slugify = title =>
   title.toLowerCase().normalize('NFKC').trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'item';
 
+// Adds each bundled record once, ever. The server syncs on every start, so without this memory
+// anything an admin deleted would come back with the next deploy or restart.
+async function seedOnce(Model, items, fresh) {
+  const memory = Model.db.collection('startup_seed');
+  const saved = await memory.findOne({ _id: Model.modelName });
+  // A database that was in use before this memory existed already received every record below.
+  const known = new Set(saved ? saved.ids : fresh ? [] : items.map(item => item.id));
+  let added = 0;
+  for (const item of items) {
+    if (known.has(item.id) || await Model.exists({ id: item.id })) continue;
+    await Model.create(item);
+    added++;
+  }
+  await memory.updateOne({ _id: Model.modelName }, { $addToSet: { ids: { $each: items.map(item => item.id) } } }, { upsert: true });
+  return added;
+}
+
 async function syncDatabase() {
   const summary = {};
+  const fresh = !await Service.exists({});
 
   // 1. SYNC SERVICES
   if (fs.existsSync(catalogPath)) {
@@ -139,22 +157,10 @@ async function syncDatabase() {
   // 3. SYNC CAROUSEL SLIDES
   if (fs.existsSync(carouselPath)) {
     const slides = JSON.parse(fs.readFileSync(carouselPath, 'utf8'));
-    let carouselChanges = 0;
-    for (const { previousImage, ...slide } of slides) {
-      const inserted = await Carousel.updateOne(
-        { id: slide.id },
-        { $setOnInsert: slide },
-        { upsert: true, timestamps: false }
-      );
-      if (inserted.upsertedCount) {
-        carouselChanges++;
-        continue;
-      }
-
-      const updated = await Carousel.updateOne(
-        { id: slide.id, image: previousImage },
-        { $set: { image: slide.image } }
-      );
+    let carouselChanges = await seedOnce(Carousel, slides.map(({ previousImage, previousTitle, ...slide }) => slide).reverse(), fresh); // The site lists the newest first.
+    for (const { previousImage, previousTitle, ...slide } of slides) {
+      // Only a slide nobody edited in the admin is moved on to the new default.
+      const updated = await Carousel.updateOne({ id: slide.id, image: previousImage, title: previousTitle }, { $set: slide, $inc: { __v: 1 } });
       carouselChanges += updated.modifiedCount;
     }
     summary.carousel = { total: (await Carousel.countDocuments()), updated: carouselChanges };
@@ -163,13 +169,10 @@ async function syncDatabase() {
   // 4. SYNC CASE STUDIES
   if (fs.existsSync(caseStudiesPath)) {
     const caseStudies = JSON.parse(fs.readFileSync(caseStudiesPath, 'utf8'));
-    let caseChanges = 0;
+    let caseChanges = await seedOnce(CaseStudy, caseStudies, fresh);
     for (const study of caseStudies) {
       const existing = await CaseStudy.findOne({ id: study.id }).lean();
-      if (!existing) {
-        await CaseStudy.create(study);
-        caseChanges++;
-      } else if (!existing.slug || existing.slug !== study.slug) {
+      if (existing && existing.slug !== study.slug) {
         await CaseStudy.updateOne({ id: study.id }, { $set: { slug: study.slug } });
         caseChanges++;
       }
@@ -178,85 +181,20 @@ async function syncDatabase() {
   }
 
   // 5. SYNC GALLERY ITEMS
-  const richGalleryItems = [
-    {
-      id: 'gal-1',
-      title: 'Annual Tech Summit 2026',
-      title_bn: 'বার্ষিক টেক সামিট ২০২৬',
-      date: '2026-05-15',
-      category: 'Event',
-      category_bn: 'ইভেন্ট',
-      image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80',
-      location: 'Dhaka HQ, Bangladesh',
-      location_bn: 'ঢাকা হেডকোয়ার্টার, বাংলাদেশ',
-      description: 'Our annual gathering of engineers, innovators, and industry leaders exploring what next-generation software and AI can achieve.',
-      description_bn: 'আমাদের প্রকৌশলী, উদ্ভাবক এবং শিল্প নেতাদের বার্ষিক সম্মেলন যেখানে পরবর্তী প্রজন্মের সফটওয়্যার এবং এআই কী অর্জন করতে পারে তা অন্বেষণ করা হয়।'
-    },
-    {
-      id: 'gal-2',
-      title: 'Team Building Workshop',
-      title_bn: 'টিম বিল্ডিং কর্মশালা',
-      date: '2026-06-01',
-      category: 'Workshop',
-      category_bn: 'ওয়ার্কশপ',
-      image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80',
-      location: 'Dhaka HQ, Bangladesh',
-      location_bn: 'ঢাকা হেডকোয়ার্টার, বাংলাদেশ',
-      description: 'Collaborative problem solving, design thinking sprints, and cross-functional engineering alignment.',
-      description_bn: 'সহযোগিতামূলক সমস্যা সমাধান, ডিজাইন থিংকিং স্প্রিন্ট এবং ক্রস-ফাংশনাল ইঞ্জিনিয়ারিং সমন্বয়।'
-    },
-    {
-      id: 'gal-3',
-      title: 'UI/UX Brainstorming Session',
-      title_bn: 'UI/UX ব্রেনস্টর্মিং সেশন',
-      date: '2026-04-10',
-      category: 'Team',
-      category_bn: 'টিম',
-      image: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800&auto=format&fit=crop&q=80',
-      location: 'Dhaka HQ, Bangladesh',
-      location_bn: 'ঢাকা হেডকোয়ার্টার, বাংলাদেশ',
-      description: 'Deep-dive user journey mapping, design system token refinement, and micro-interaction prototyping.',
-      description_bn: 'গভীর ব্যবহারকারী যাত্রা ম্যাপিং, ডিজাইন সিস্টেম টোকেন পরিমার্জন এবং মাইক্রো-ইন্টারঅ্যাকশন প্রোটোটাইপিং।'
-    },
-    {
-      id: 'gal-4',
-      title: 'Global Client Strategy Meeting',
-      title_bn: 'গ্লোবাল ক্লায়েন্ট কৌশল বৈঠক',
-      date: '2026-03-20',
-      category: 'Achievement',
-      category_bn: 'অর্জিত সাফল্য',
-      image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&auto=format&fit=crop&q=80',
-      location: 'Dhaka HQ, Bangladesh',
-      location_bn: 'ঢাকা হেডকোয়ার্টার, বাংলাদেশ',
-      description: 'Quarterly review aligning international digital roadmap goals with scalable engineering deliverables.',
-      description_bn: 'আন্তর্জাতিক ডিজিটাল রোডম্যাপের লক্ষ্যগুলির সাথে স্কেলেবল ইঞ্জিনিয়ারিং ডেলিভারিবলগুলির সমন্বয়কারী ত্রৈমাসিক পর্যালোচনা।'
-    }
-  ];
-
-  let galleryChanges = 0;
-  for (const item of richGalleryItems) {
-    const existing = await GalleryItem.findOne({ id: item.id }).lean();
-    if (!existing) {
-      await GalleryItem.create(item);
-      galleryChanges++;
-    } else if (!existing.location || !existing.description) {
-      await GalleryItem.updateOne({ id: item.id }, { $set: item });
-      galleryChanges++;
-    }
-  }
+  const galleryPosters = [
+    { id: 'poster-start-small', title: 'Start small. Start today.', title_bn: 'ছোট করে শুরু করুন। আজই শুরু করুন।', image: '/images/gallery/start-small.svg', description: 'A small step taken today is worth more than a big plan for later.', description_bn: 'পরের জন্য রাখা বড় পরিকল্পনার চেয়ে আজকের ছোট একটি পদক্ষেপ অনেক দামি।' },
+    { id: 'poster-learn-every-day', title: 'Learn something new every day.', title_bn: 'প্রতিদিন নতুন কিছু শিখুন।', image: '/images/gallery/learn-every-day.svg', description: 'A little learning each day takes you further than you expect.', description_bn: 'প্রতিদিন একটু শেখা আপনাকে ভাবনার চেয়েও দূরে নিয়ে যায়।' },
+    { id: 'poster-better-together', title: 'Big ideas grow in good teams.', title_bn: 'ভালো টিমেই বড় ভাবনা বেড়ে ওঠে।', image: '/images/gallery/better-together.svg', description: 'Share the idea, listen to each other, and build it together.', description_bn: 'ভাবনা ভাগ করুন, একে অন্যের কথা শুনুন, একসঙ্গে গড়ে তুলুন।' },
+    { id: 'poster-keep-going', title: 'Keep going. The view is worth it.', title_bn: 'থামবেন না। চূড়ার দৃশ্যটা সুন্দর।', image: '/images/gallery/keep-going.svg', description: 'The hard part of the climb is often just before the top.', description_bn: 'চূড়ায় পৌঁছানোর ঠিক আগের পথটাই প্রায়ই সবচেয়ে কঠিন।' },
+  ].map(poster => ({ ...poster, date: '2026-12-25', category: 'Motivation', category_bn: 'মোটিভেশন' }));
+  // These posters are newer than the memory, so a database without one has never had them.
+  const galleryChanges = await seedOnce(GalleryItem, galleryPosters, true);
   summary.galleryItems = { total: (await GalleryItem.countDocuments()), updated: galleryChanges };
 
   // 6. SYNC REVIEWS
   if (fs.existsSync(reviewsPath)) {
     const reviews = JSON.parse(fs.readFileSync(reviewsPath, 'utf8'));
-    let reviewChanges = 0;
-    for (const rev of reviews) {
-      const existing = await Review.findOne({ id: rev.id }).lean();
-      if (!existing) {
-        await Review.create(rev);
-        reviewChanges++;
-      }
-    }
+    const reviewChanges = await seedOnce(Review, reviews, fresh);
     summary.reviews = { total: await Review.countDocuments(), seeded: reviewChanges };
   }
 
@@ -268,13 +206,9 @@ async function syncDatabase() {
       'rizqara-remote-delivery': '/images/brand/rizqara-official.png',
       'rizqara-software-project-estimator-guide': '/images/projects/selected/pocketstock.webp',
     };
-    let blogChanges = 0;
+    const blogChanges = await seedOnce(Blog, blogs, fresh);
     for (const blog of blogs) {
-      const existing = await Blog.findOne({ id: blog.id }).lean();
-      if (!existing) {
-        await Blog.create(blog);
-        blogChanges++;
-      } else if (blog.id === `editorial-${blog.slug}` && blog.image === `/images/journal/${blog.slug}.webp`) {
+      if (blog.id === `editorial-${blog.slug}` && blog.image === `/images/journal/${blog.slug}.webp`) {
         // Match only the previous bundled cover so editor-selected images are preserved.
         const previous = previousJournalCovers[blog.slug] || `/images/blog/${blog.slug}.webp`;
         await Blog.updateOne({ id: blog.id, image: previous }, { $set: { image: blog.image }, $inc: { __v: 1 } });
@@ -286,14 +220,7 @@ async function syncDatabase() {
   // 8. SYNC VIDEOS
   if (fs.existsSync(videosPath)) {
     const videos = JSON.parse(fs.readFileSync(videosPath, 'utf8'));
-    let videoChanges = 0;
-    for (const vid of videos) {
-      const existing = await Video.findOne({ id: vid.id }).lean();
-      if (!existing) {
-        await Video.create(vid);
-        videoChanges++;
-      }
-    }
+    const videoChanges = await seedOnce(Video, videos, fresh);
     summary.videos = { total: await Video.countDocuments(), seeded: videoChanges };
   }
 

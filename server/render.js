@@ -15,6 +15,7 @@ const serviceEntries = catalog.categories.flatMap(category => category.offerings
 })));
 const editorialFallback = { blog: require('../src/data/blogs.json'), videos: require('../src/data/videos.json') };
 const bundled = { services: serviceEntries, projects: selectedConcepts, 'case-studies': caseStudies };
+const courses = require('../shared/courses.json');
 const { roster, findMember } = require('./team');
 const SITE_URL = 'https://www.rizqara.tech';
 const pages = {
@@ -31,7 +32,7 @@ const pages = {
     '/blog': ['RizQara Journal | Software Guides and Project Stories', 'Practical software planning guides, website checklists, and behind-the-scenes stories from RizQara Tech.'],
     '/videos': ['RizQara Tech Videos', 'Project showcases, technology videos and tutorials.'],
     '/academy/responsive-web-sample': ['Build a Responsive Card Grid | RizQara Tech Academy', 'A free Responsive Website Studio sample lesson on CSS Grid and testing layouts at three screen widths.'],
-    '/academy': ['RizQara Tech Academy | Courses and Learning Resources', 'Explore courses and downloadable learning resources from RizQara Tech Academy.'],
+    '/academy': ['RizQara Tech Academy | AI, Coding, Marketing and Design Courses', 'Explore 16 courses in AI, web development, digital marketing, SEO and design, explained in Bangla and English, and join our WhatsApp group for free lessons.'],
     '/team': ['Our Team', 'Meet the RizQara Tech team.'],
     '/gallery': ['Gallery', 'Team activities and events at RizQara Tech.'],
     '/founder': ['Md Mizanur Rahman | Founder of RizQara Tech', 'Learn about Md Mizanur Rahman and his role as founder of RizQara Tech.'],
@@ -46,6 +47,15 @@ const pages = {
 };
 const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
 const slug = title => title.toLowerCase().normalize('NFKC').trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'item';
+const courseImage = course => `${SITE_URL}/images/academy/courses/${course.slug}.jpg`;
+// Matches courseSeo in src/components/academy/courses.ts.
+const courseSchema = course => ({
+    '@context': 'https://schema.org', '@type': 'Course', name: course.title.en, alternateName: course.title.bn, description: course.summary.en,
+    url: `${SITE_URL}/academy/courses/${course.slug}`, image: courseImage(course), educationalLevel: course.level, inLanguage: ['bn', 'en'],
+    teaches: course.lessons.map(([en]) => en), provider: { '@type': 'Organization', name: 'RizQara Tech', url: SITE_URL },
+});
+const courseMain = course => `<img src="${courseImage(course)}" alt="${escapeHTML(course.title.en)} illustration" width="1200" height="675"><section><h2>What you will learn</h2><ol>${course.lessons.map(([en]) => `<li>${escapeHTML(en)}</li>`).join('')}</ol><h2>Who it is for</h2><p>${escapeHTML(course.who.en)}</p><h2>What you will make</h2><p>${escapeHTML(course.project.en)}</p><h2>Tools you will use</h2><p>${escapeHTML(course.tools.join(', '))}</p></section><section lang="bn"><h2>${escapeHTML(course.title.bn)}</h2><p>${escapeHTML(course.summary.bn)}</p><ol>${course.lessons.map(([, bn]) => `<li>${escapeHTML(bn)}</li>`).join('')}</ol><p>${escapeHTML(course.who.bn)}</p><p>${escapeHTML(course.project.bn)}</p></section>`;
+const courseList = (title, list) => `<section><h2>${title}</h2><ul>${list.map(course => `<li><a href="/academy/courses/${course.slug}">${escapeHTML(course.title.en)} (${escapeHTML(course.title.bn)})</a><p>${escapeHTML(course.summary.en)}</p></li>`).join('')}</ul></section>`;
 async function renderPage(file, pathname, ready) {
     let detail = null;
     const regionalPage = internationalPages.find(item => item.path === pathname);
@@ -64,7 +74,12 @@ async function renderPage(file, pathname, ready) {
     if (pathname === '/academy/responsive-web-sample') image = SITE_URL + '/images/academy/responsive-web-sample.jpg';
 
     const courseMatch = pathname.match(/^\/academy\/courses\/([^/]+)$/);
-    if (ready && courseMatch) {
+    const catalogCourse = courseMatch && courses.find(course => course.slug === courseMatch[1]);
+    if (pathname === '/academy') image = SITE_URL + '/images/academy/courses/ai-agent-course.jpg';
+    if (catalogCourse) {
+        page = [`${catalogCourse.title.en} in Bangladesh (${catalogCourse.title.bn}) | RizQara Tech Academy`, catalogCourse.summary.en];
+        image = courseImage(catalogCourse);
+    } else if (ready && courseMatch) {
         let courseId;
         try { courseId = decodeURIComponent(courseMatch[1]); } catch { /* Invalid course ID. */ }
         const course = courseId && await Course.findOne({ id: courseId, published: true }).select('title description').lean();
@@ -100,7 +115,7 @@ async function renderPage(file, pathname, ready) {
     // The built page already carries the homepage's search content (Vercel serves it directly for "/").
     let html = stripHome(await fs.readFile(file, 'utf8'));
     if (pathname === '/') return { html: html.replace(/<title>[\s\S]*?<\/title>/, homeTags()).replace(/(<\/div>)(\s*<!--app-root-end-->)/, (_, close, end) => homeMain() + close + end), status };
-    const heading = detail?.title || title.replace(/ \| RizQara Tech$/, '');
+    const heading = detail?.title || catalogCourse?.title.en || title.replace(/ \| RizQara Tech$/, '');
     if (regionalPage) {
         const alternatives = regionalPage.locale.endsWith('-AE') ? internationalPages.filter(item => item.locale.endsWith('-AE')) : [];
         const links = alternatives.map(item => `<link data-rh="true" rel="alternate" hreflang="${item.locale}" href="${SITE_URL}${item.path}">`).join('\n');
@@ -141,6 +156,9 @@ async function renderPage(file, pathname, ready) {
     const agent = pathname === '/ai-agent' && serviceEntries.find(item => item.slug === 'ai-sales-agent');
     const agentContent = agent ? `<section><h2>What RizQara Agent does</h2><ul>${agent.capabilities.map(value => `<li>${escapeHTML(value)}</li>`).join('')}</ul></section>` : '';
     if (isService) html = html.replace('</head>', () => schemaTag({ '@context': 'https://schema.org', '@type': 'Service', name: heading, description, url: canonical, areaServed: 'BD', provider: { '@id': organization['@id'], '@type': 'Organization', name: organization.name, url: organization.url } }) + '</head>');
+    const academyContent = catalogCourse ? courseMain(catalogCourse) + courseList('More courses', courses.filter(course => course !== catalogCourse && course.group === catalogCourse.group))
+        : pathname === '/academy' ? courseList('Courses', courses) : '';
+    if (catalogCourse) html = html.replace('</head>', () => schemaTag(courseSchema(catalogCourse)) + '</head>');
     let directory = '';
     const listModel = {'/services':Service,'/projects':Project,'/blog':Blog,'/case-studies':CaseStudy,'/videos':Video}[pathname];
     if (listModel) {
@@ -159,7 +177,7 @@ async function renderPage(file, pathname, ready) {
             ? `<section><h2>Regional project guides</h2><ul>${internationalPages.map(item => `<li><a href="${item.path}" lang="${item.locale}">${escapeHTML(item.title)}</a></li>`).join('')}</ul></section>`
             : '';
 
-    const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(heading)}</h1><p>${escapeHTML(description)}</p>${agentContent}${storiesContent}${serviceContent}${restaurantContent}${detailContent}${faqContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;
+    const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(heading)}</h1><p>${escapeHTML(description)}</p>${academyContent}${agentContent}${storiesContent}${serviceContent}${restaurantContent}${detailContent}${faqContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;
     const adminBoot = `<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0e0407;color:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased">
         <div style="width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#500000,#7e1735);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(80,0,0,0.55);margin-bottom:20px;border:1px solid rgba(255,255,255,0.12)">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fce4ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>

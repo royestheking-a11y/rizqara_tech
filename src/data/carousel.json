@@ -1,35 +1,38 @@
 [
   {
     "id": "0mpe4fgn9",
-    "title": "Launch something remarkable.",
-    "title_bn": "অসাধারণ কিছু শুরু করুন।",
-    "subtitle": "Websites, mobile apps and SaaS — built around your next big idea.",
-    "subtitle_bn": "ওয়েবসাইট, মোবাইল অ্যাপ ও সাস — আপনার পরবর্তী বড় ধারণার জন্য।",
-    "image": "/images/carousel/product-launch.webp",
-    "previousImage": "/firstcover.png",
-    "cta": "View Projects",
-    "cta_bn": "প্রকল্প দেখুন"
+    "title": "Meet the AI agent that sells for you.",
+    "title_bn": "যে এআই এজেন্ট আপনার হয়ে বিক্রি করে।",
+    "subtitle": "RizQara Agent answers customers on Messenger, Instagram and WhatsApp, and takes their orders.",
+    "subtitle_bn": "মেসেঞ্জার, ইনস্টাগ্রাম ও হোয়াটসঅ্যাপে গ্রাহকের উত্তর দেয়, অর্ডারও নেয়।",
+    "image": "/images/carousel/service-ai-agent.svg",
+    "cta": "View Services",
+    "cta_bn": "সেবাসমূহ দেখুন",
+    "previousImage": "/images/carousel/product-launch.webp",
+    "previousTitle": "Launch something remarkable."
   },
   {
     "id": "ayi3qrui3",
-    "title": "Give busywork to AI.",
-    "title_bn": "পুনরাবৃত্তির কাজ দিন এআইকে।",
-    "subtitle": "Connect your tools. Automate the repetitive work. Make room for what matters.",
-    "subtitle_bn": "আপনার টুলগুলো সংযুক্ত করুন। সময় বাঁচান, গুরুত্বপূর্ণ কাজে মন দিন।",
-    "image": "/images/carousel/workflow-automation.webp",
-    "previousImage": "/secondcover.png",
-    "cta": "View Services",
-    "cta_bn": "সেবাসমূহ দেখুন"
+    "title": "GoFresh: food ordering made simple.",
+    "title_bn": "গোফ্রেশ: সহজে খাবার অর্ডার।",
+    "subtitle": "Menu, checkout and live order tracking in one app. See how we designed it.",
+    "subtitle_bn": "মেনু, পেমেন্ট আর অর্ডার ট্র্যাকিং এক অ্যাপেই। আমাদের কাজটি দেখুন।",
+    "image": "/images/carousel/project-gofresh.svg",
+    "cta": "View Projects",
+    "cta_bn": "প্রকল্প দেখুন",
+    "previousImage": "/images/carousel/workflow-automation.webp",
+    "previousTitle": "Give busywork to AI."
   },
   {
     "id": "hvgmvfh3w",
-    "title": "Make your brand hard to ignore.",
-    "title_bn": "আপনার ব্র্যান্ডকে আলাদা করে তুলুন।",
-    "subtitle": "Distinctive design, thoughtful websites and digital marketing with a clear direction.",
-    "subtitle_bn": "স্বতন্ত্র ডিজাইন, সুপরিকল্পিত ওয়েবসাইট ও লক্ষ্যভিত্তিক ডিজিটাল মার্কেটিং।",
-    "image": "/images/carousel/brand-design.webp",
-    "previousImage": "/thirdcover.png",
-    "cta": "Contact Now",
-    "cta_bn": "কথা বলুন"
+    "title": "Become a full-stack developer.",
+    "title_bn": "ফুল-স্ট্যাক ডেভেলপার হয়ে উঠুন।",
+    "subtitle": "Learn to build complete web apps, step by step, at RizQara Tech Academy.",
+    "subtitle_bn": "রিজকারা টেক একাডেমিতে ধাপে ধাপে সম্পূর্ণ ওয়েব অ্যাপ বানানো শিখুন।",
+    "image": "/images/carousel/course-full-stack.svg",
+    "cta": "View Courses",
+    "cta_bn": "কোর্স দেখুন",
+    "previousImage": "/images/carousel/brand-design.webp",
+    "previousTitle": "Make your brand hard to ignore."
   }
 ]

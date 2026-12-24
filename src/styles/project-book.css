@@ -62,27 +62,47 @@ button.rq-book-cover { cursor: pointer; }
 .rq-book :is(button, a):focus-visible { outline: 3px solid #b45c5c; outline-offset: 2px; }
 .rq-book .rq-book-cover:focus-visible { outline-color: #fff; outline-offset: -10px; }
 
-@media (max-width: 860px) {
-    .rq-book { --page-w: min(100%, 440px); --page-h: 690px; }
-    .rq-book-stage { margin-inline: -24px; padding-inline: 24px; }
-    .rq-book-body { width: var(--page-w); }
-    .rq-book-body[data-closed] { transform: none; }
-    .rq-book-sheet { inset: 0; }
-    .rq-book-sheet[data-turned] { opacity: 0; transition: transform .8s cubic-bezier(.4, .1, .2, 1), opacity .25s .45s; }
-    .rq-book-details { padding: 20px 20px 22px; }
-    .rq-book-details .rq-book-labels { margin-top: 18px; }
-    .rq-book-details h3 { margin: 9px 0 8px; font-size: 23px; -webkit-line-clamp: 2; }
-    .rq-book-intro, .rq-book-contents { padding: 22px 18px 18px; }
+/* Smaller screens keep both pages of the book in view; everything on them is scaled down. */
+@media (max-width: 1000px) {
+    .rq-book { --page-w: min(46vw, 440px); --page-h: 540px; }
+    .rq-book :is(.rq-book-details, .rq-book-overview, .rq-book-intro, .rq-book-contents) { padding: 24px 22px 22px; }
+    .rq-book-overview ul { grid-template-columns: 1fr; }
+    .rq-book-face li { -webkit-line-clamp: 1; }
     .rq-book-contents small { display: none; }
-    .rq-book h4 { margin: 14px 0 7px; font-size: 15px; }
-    .rq-book-face ul { gap: 6px; }
-    .rq-book-face li { font-size: 14px; -webkit-line-clamp: 1; }
-    .rq-book-facts { gap: 4px; margin: 13px 0 12px; padding-top: 11px; font-size: 13px; }
-    .rq-book-facts dd { -webkit-line-clamp: 1; }
-    .rq-book-picture { aspect-ratio: 2 / 1; }
-    .rq-book-cover-title { font-size: 38px; }
+    .rq-book-contents button { grid-template-columns: minmax(0, 1fr) 24px; }
+}
+@media (max-width: 640px) {
+    .rq-book { --page-w: min(48vw, 270px); --page-h: clamp(300px, 96vw, 460px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .rq-book-stage { margin-inline: -24px; padding: 14px 0 44px; perspective: 1500px; }
+    .rq-book :is(.rq-book-details, .rq-book-overview, .rq-book-intro, .rq-book-contents) { padding: 13px 12px 12px; }
+    .rq-book-labels { gap: 3px 6px; font-size: 10px; line-height: 1.3; }
+    .rq-book-labels .is-concept { padding: 1px 5px; font-size: 9.5px; }
+    .rq-book-details h3 { margin: 6px 0 5px; font-size: 15px; }
+    .rq-book :is(.rq-book-intro, .rq-book-contents) h3 { margin: 8px 0 6px; font-size: 16px; }
+    .rq-book .rq-book-contents h3 { margin-top: 0; }
+    .rq-book-fill p { line-height: 1.5; }
+    .rq-book h4 { margin: 9px 0 5px; font-size: 12px; }
+    .rq-book-face ul { gap: 5px; }
+    .rq-book-face li { padding-left: 7px; font-size: 10.5px; line-height: 1.35; -webkit-line-clamp: 2; }
+    .rq-book .rq-book-overview .rq-book-picture { flex: none; aspect-ratio: 3 / 2; border-radius: 5px; }
+    .rq-book-facts { gap: 3px; margin: 7px 0 10px; padding-top: 6px; font-size: 10px; }
+    .rq-book-facts > div { display: block; }
+    .rq-book-facts :is(dt, dd) { display: inline; margin-right: 4px; }
+    .rq-book-folio { right: 11px; bottom: 6px; font-size: 10px; }
+    .rq-book-intro > img { width: 32px; height: 32px; padding: 3px; border-radius: 8px; }
+    .rq-book-face .rq-book-more { margin-top: 8px; padding: 8px 10px; border-radius: 7px; font-size: 11px; gap: 5px; }
+    .rq-book-contents ol { grid-auto-rows: 34px; overflow-y: auto; overscroll-behavior: contain; }
+    .rq-book-contents button { grid-template-columns: minmax(0, 1fr) 18px; gap: 4px; }
+    .rq-book-contents :is(span, b) { font-size: 11px; }
+    .rq-book-cover img { width: 40px; height: 40px; padding: 5px; border-radius: 9px; }
+    .rq-book-cover::after, .is-back .rq-book-cover::after { inset: 9px; }
+    .rq-book-cover-title { font-size: 21px; }
+    .rq-book-cover-name { margin-top: 7px; font-size: 13px; }
+    .rq-book-cover-open { margin-top: 14px; padding: 8px 10px; border-radius: 7px; font-size: 11.5px; gap: 5px; }
+    .rq-book-caption { display: grid; justify-items: center; gap: 12px; margin-top: 18px; font-size: 18px; text-align: center; }
+    .rq-book-caption .rq-book-more { align-self: auto; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
     .rq-book-body, .rq-book-sheet, .rq-book-sheet[data-turned] { transition: none; }
 }
-.rq-book .rq-book-overview .rq-book-picture { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+@media (min-width: 641px) { .rq-book .rq-book-overview .rq-book-picture { flex: 1 1 0; min-height: 0; aspect-ratio: auto; } }

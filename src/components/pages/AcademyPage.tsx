@@ -2,18 +2,22 @@ import { officialSocialLinks } from '../../data/social-links';
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { createPortal } from 'react-dom';
-import { ArrowRight, BookOpen, Download, Facebook, Instagram, Search, X } from 'lucide-react';
+import { ArrowRight, Download, Facebook, Instagram, Search, X } from 'lucide-react';
 import { useData, type Course } from '../../context/DataContext';
 import { apiRequest } from '../../utils/api';
 import { useDialog } from '../../utils/useDialog';
 import { SEO } from '../SEO';
+import { TwoTone } from '../TwoTone';
+import { CourseCard } from '../academy/CourseCard';
+import { CourseDetail } from '../academy/CourseDetail';
+import { FreeLessons } from '../academy/FreeLessons';
+import { catalogCourses, courseCover, courseGroups, coursePath } from '../academy/courses';
 import '../../styles/academy.css';
 
 type PublicCourse = Omit<Course, 'downloadUrl' | 'published' | '__v'>;
 
 const featuredCourseId = 'academy-starter-responsive-web';
 const samplePath = '/academy/responsive-web-sample';
-const coursePath = (id: string) => '/academy/courses/' + encodeURIComponent(id);
 
 const socialPages = [
     { name: 'Facebook', url: officialSocialLinks.facebook, Icon: Facebook },
@@ -104,8 +108,7 @@ export function AcademyPage() {
     const { courseId } = useParams();
     const sampleCourse = params.get('course') === 'responsive-website-studio';
     const [query, setQuery] = useState('');
-    const [onlySampleCourse, setOnlySampleCourse] = useState(sampleCourse);
-    const [category, setCategory] = useState('');
+    const [group, setGroup] = useState('');
     const [selected, setSelected] = useState<PublicCourse | null>(null);
 
     useEffect(() => {
@@ -122,22 +125,21 @@ export function AcademyPage() {
     }, [attempt]);
 
     useEffect(() => {
-        if (sampleCourse && courses) document.getElementById('academy-catalog-title')?.scrollIntoView();
+        if (sampleCourse && courses) document.getElementById('academy-packs-title')?.scrollIntoView();
     }, [sampleCourse, courses]);
 
-    const categories = [...new Set((courses || []).map(course => course.category))];
-    const visible = (courses || []).filter(course =>
-        (!onlySampleCourse || course.id === featuredCourseId) &&
-        (!category || course.category === category) &&
-        `${course.title} ${course.description} ${course.level} ${course.category}`.toLowerCase().includes(query.trim().toLowerCase()),
-    );
+    const search = query.trim().toLowerCase();
+    const visible = catalogCourses.filter(item => (!group || item.group === group) &&
+        [item.title.en, item.title.bn, item.summary.en, item.summary.bn, ...item.tools].join(' ').toLowerCase().includes(search));
 
+    const planned = catalogCourses.find(item => item.slug === courseId);
     const course = courses?.find(item => item.id === courseId);
     const featured = course?.id === featuredCourseId;
     const projectSteps = bn
         ? ['সার্ভিস পেজের কাঠামো তৈরি করুন', 'CSS Grid দিয়ে কার্ড সাজান', 'মোবাইল ও কিবোর্ড দিয়ে পরীক্ষা করুন']
         : ['Structure a service landing page', 'Build the card layout with CSS Grid', 'Test on mobile and with a keyboard'];
 
+    if (planned) return <CourseDetail key={planned.slug} course={planned} bn={bn} />;
     if (courseId) return (
         <main className="rq-academy">
             <Link to="/academy" className="rq-academy-card-action">{bn ? 'সব কোর্স' : 'All courses'}</Link>
@@ -175,73 +177,57 @@ export function AcademyPage() {
 
     return (
         <div className="rq-academy">
-            <SEO title="RizQara Tech Academy | Courses and Learning Resources"
-                description="Explore courses and downloadable learning resources from RizQara Tech Academy."
-                canonical="https://www.rizqara.tech/academy" />
+            <SEO title="RizQara Tech Academy | AI, Coding, Marketing and Design Courses"
+                description="Explore 16 courses in AI, web development, digital marketing, SEO and design, explained in Bangla and English, and join our WhatsApp group for free lessons."
+                canonical="https://www.rizqara.tech/academy" image="https://www.rizqara.tech/images/academy/courses/ai-agent-course.jpg" />
             <header className="rq-academy-hero">
                 <div>
-                    <h1>RizQara Tech Academy</h1>
-                    <p>{bn ? 'ধাপে ধাপে একটি রেসপনসিভ ওয়েবসাইট তৈরি করুন এবং কাজটি আপনার পোর্টফোলিওতে যোগ করুন।' : 'Build a responsive website step by step and finish with a project you can show in your portfolio.'}</p>
+                    <p className="rq-academy-brand">RizQara Tech Academy</p>
+                    <h1>{bn ? 'কাজে লাগে এমন দক্ষতা শিখুন' : 'Learn skills you can put to work'}</h1>
+                    <p>{bn ? 'এআই, কোডিং, মার্কেটিং ও ডিজাইনের ১৬টি কোর্স। প্রতিটি কোর্সের শেষে নিজের একটি প্রজেক্ট তৈরি হবে।' : '16 courses in AI, coding, marketing and design. You finish each one with a project of your own.'}</p>
                     <div className="rq-academy-actions">
-                        <Link className="rq-academy-button" to={samplePath}>{bn ? 'উন্মুক্ত পাঠ শুরু করুন' : 'Start a free lesson'} <ArrowRight size={17} aria-hidden="true" /></Link>
-                        <a className="rq-academy-card-action" href="#academy-catalog-title">{bn ? 'কোর্স দেখুন' : 'Browse courses'}</a>
+                        <a className="rq-academy-button" href="#academy-catalog-title">{bn ? 'কোর্স দেখুন' : 'Browse courses'} <ArrowRight size={17} aria-hidden="true" /></a>
+                        <Link className="rq-academy-card-action" to={samplePath}>{bn ? 'একটি ফ্রি লেসন পড়ুন' : 'Read a free lesson'}</Link>
                     </div>
                 </div>
-                <img className="rq-academy-preview" src="/images/academy/responsive-web-sample.jpg" width="1080" height="1080" alt={bn ? 'রেসপনসিভ ওয়েবসাইটের নমুনা' : 'Preview of the responsive web design lesson'} />
-            </header>
-            <section className="rq-academy-path" aria-labelledby="academy-path-title">
-                <div>
-                    <h2 id="academy-path-title">{bn ? 'রেসপনসিভ ওয়েব ডেভেলপমেন্ট' : 'Responsive Web Development'}</h2>
-                    <p>{bn ? 'একটি ছোট ব্যবসার জন্য সার্ভিস পেজ তৈরি করুন।' : 'Build a service landing page for a small business.'}</p>
-                    {courses?.some(item => item.id === featuredCourseId) && <Link className="rq-academy-card-action" to={coursePath(featuredCourseId)}>
-                        {bn ? 'কোর্সের বিস্তারিত' : 'View course details'} <ArrowRight size={17} aria-hidden="true" />
-                    </Link>}
+                <div className="rq-academy-fan" aria-hidden="true">
+                    {['ai-agent-course', 'digital-marketing-course', 'full-stack-development-course'].map(slug => <img key={slug} src={courseCover(slug)} alt="" width="800" height="450" />)}
                 </div>
-                <ol>{projectSteps.map(step => <li key={step}>{step}</li>)}</ol>
-            </section>
+            </header>
+            <FreeLessons bn={bn} />
             <section aria-labelledby="academy-catalog-title" className="rq-academy-catalog">
-                <h2 id="academy-catalog-title">{bn ? 'কোর্স ক্যাটালগ' : 'Course catalog'}</h2>
-                {error ? <div className="rq-academy-state" role="alert">
-                    <p>{bn ? 'কোর্স লোড করা যায়নি।' : 'The course catalog could not load.'}</p>
-                    <button className="rq-academy-button" type="button" onClick={() => setAttempt(value => value + 1)}>{bn ? 'আবার চেষ্টা করুন' : 'Try again'}</button>
-                </div> : !courses ? <p role="status" className="rq-academy-state">{bn ? 'কোর্স লোড হচ্ছে…' : 'Loading courses…'}</p>
-                    : !courses.length ? <p className="rq-academy-state">{bn ? 'নতুন কোর্স প্রকাশ হলে এখানে দেখা যাবে।' : 'New courses will appear here when published.'}</p>
-                        : <>
-                            {onlySampleCourse && <button className="rq-academy-card-action" type="button" onClick={() => setOnlySampleCourse(false)}>
-                                {bn ? 'সব কোর্স দেখুন' : 'Show all courses'}
-                            </button>}
-                            <div className="rq-academy-filters">
-                                <label><Search size={17} aria-hidden="true" /><input type="search" value={query}
-                                    aria-label={bn ? 'কোর্স খুঁজুন' : 'Search courses'} placeholder={bn ? 'কোর্স খুঁজুন' : 'Search courses'}
-                                    onChange={event => setQuery(event.target.value)} /></label>
-                                <select aria-label={bn ? 'কোর্সের বিভাগ' : 'Course category'} value={category} onChange={event => setCategory(event.target.value)}>
-                                    <option value="">{bn ? 'সব বিভাগ' : 'All categories'}</option>
-                                    {categories.map(item => <option key={item}>{item}</option>)}
-                                </select>
-                            </div>
-                            {visible.length ? <ul className="rq-academy-grid">
-                                {visible.map(course => (
-                                    <li key={course.id} className="rq-academy-card">
-                                        <div className="rq-academy-cover">
-                                            {course.image ? <img src={course.image} alt="" width="640" height="360" loading="lazy" />
-                                                : <BookOpen size={42} strokeWidth={1.3} aria-hidden="true" />}
-                                        </div>
-                                        <div className="rq-academy-card-body">
-                                            <p className="rq-academy-meta">{course.category} · {course.level}</p>
-                                            <h3>{course.title}</h3>
-                                            <p>{course.description}</p>
-                                            <Link className="rq-academy-card-action" to={coursePath(course.id)}>
-                                                {bn ? 'কোর্সের বিস্তারিত' : 'View course details'} <ArrowRight size={17} aria-hidden="true" />
-                                            </Link>
-                                            <button className="rq-academy-card-action" type="button" onClick={() => setSelected(course)}>
-                                                {bn ? 'কোর্স ডাউনলোড করুন' : 'Get course materials'} <ArrowRight size={17} aria-hidden="true" />
-                                            </button>
-                                        </div>
-                                    </li>
-                                ))}
-                            </ul> : <p role="status" className="rq-academy-state">{bn ? 'কোনো কোর্স পাওয়া যায়নি।' : 'No courses match your filters.'}</p>}
-                        </>}
+                <h2 id="academy-catalog-title" className="rq-title"><TwoTone text={bn ? 'আপনার কোর্স বেছে নিন' : 'Choose your course'} /></h2>
+                <div className="rq-academy-filters">
+                    <div role="group" aria-label={bn ? 'কোর্সের বিভাগ' : 'Course category'}>
+                        {[['', { en: 'All', bn: 'সব' }] as const, ...Object.entries(courseGroups)].map(([id, name]) => (
+                            <button key={id} type="button" aria-pressed={group === id} onClick={() => setGroup(id)}>{bn ? name.bn : name.en}</button>
+                        ))}
+                    </div>
+                    <label><Search size={17} aria-hidden="true" /><input type="search" value={query}
+                        aria-label={bn ? 'কোর্স খুঁজুন' : 'Search courses'} placeholder={bn ? 'কোর্স খুঁজুন' : 'Search courses'}
+                        onChange={event => setQuery(event.target.value)} /></label>
+                </div>
+                {visible.length ? <ul className="rq-academy-grid">{visible.map(item => <CourseCard key={item.slug} course={item} bn={bn} />)}</ul>
+                    : <p role="status" className="rq-academy-state">{bn ? 'কোনো কোর্স পাওয়া যায়নি।' : 'No courses match your search.'}</p>}
             </section>
+            {(error || !courses || courses.length > 0) && <section aria-labelledby="academy-packs-title" className="rq-academy-catalog">
+                <h2 id="academy-packs-title" className="rq-title"><TwoTone text={bn ? 'এখনই শুরু করুন ফ্রি উপকরণ দিয়ে' : 'Start now with free materials'} /></h2>
+                {error ? <div className="rq-academy-state" role="alert">
+                    <p>{bn ? 'উপকরণ লোড করা যায়নি।' : 'The materials could not load.'}</p>
+                    <button className="rq-academy-button" type="button" onClick={() => setAttempt(value => value + 1)}>{bn ? 'আবার চেষ্টা করুন' : 'Try again'}</button>
+                </div> : !courses ? <p role="status" className="rq-academy-state">{bn ? 'লোড হচ্ছে…' : 'Loading…'}</p>
+                    : <ul className="rq-academy-packs">
+                        {courses.map(item => (
+                            <li key={item.id}>
+                                {item.image && !item.image.startsWith('/images/services/') && <img src={item.image} alt="" width="640" height="360" loading="lazy" />}
+                                <p className="rq-academy-meta">{item.category} · {item.level}</p>
+                                <h3><Link to={coursePath(item.id)}>{item.title}</Link></h3>
+                                <p>{item.description}</p>
+                                <button className="rq-academy-card-action" type="button" onClick={() => setSelected(item)}><Download size={17} aria-hidden="true" /> {bn ? 'উপকরণ ডাউনলোড করুন' : 'Get the materials'}</button>
+                            </li>
+                        ))}
+                    </ul>}
+            </section>}
             {selected && <CourseDownload key={selected.id} course={selected} bn={bn} close={() => setSelected(null)} />}
         </div>
     );

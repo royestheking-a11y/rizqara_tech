@@ -1,0 +1,41 @@
+/* Comfortable text sizes for the navigation bar and footer. */
+@media (min-width: 1201px) {
+  .rq-premium .rq-navigation .rq-brand { font-size: 23px; }
+  .rq-premium .rq-navigation .rq-nav-links > a { padding-inline: 12px; font-size: 14px; }
+  .rq-premium .rq-navigation .rq-nav-cta { font-size: 14px; }
+}
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .rq-premium .rq-navigation .rq-brand { font-size: 20px; }
+  .rq-premium .rq-navigation .rq-nav-links { gap: 0; }
+  .rq-premium .rq-navigation .rq-nav-links > a { padding-inline: 8px; font-size: 13px; }
+  .rq-premium .rq-navigation .rq-nav-cta { padding-inline: 12px; font-size: 13px; }
+}
+@media (max-width: 1023px) { .rq-premium .rq-navigation .rq-brand { font-size: clamp(19px, 5.6vw, 22px); } }
+
+.rq-footer.rq-footer-premium .rq-footer-intro { font-size: 12px; color: #7d5566; }
+.rq-footer.rq-footer-premium .rq-footer-intro > a { font-size: 14px; }
+.rq-footer.rq-footer-premium .rq-footer-cta span { font-size: 12px; }
+.rq-footer.rq-footer-premium .rq-footer-cta > a { font-size: 14px; }
+.rq-footer.rq-footer-premium .rq-footer-columns h2 { font-size: 27px; }
+.rq-footer.rq-footer-premium .rq-footer-columns h3 { font-size: 13px; letter-spacing: .09em; color: #6f4f4f; }
+.rq-footer.rq-footer-premium .rq-footer-columns :is(p, ul) { font-size: 14px; }
+.rq-footer.rq-footer-premium .rq-footer-columns p { color: #6d5862; }
+.rq-footer.rq-footer-premium .rq-footer-columns h4:not(.rq-newsletter-title) { font-size: 12.5px; letter-spacing: .06em; color: #6f4f4f; }
+.rq-footer.rq-footer-premium .rq-footer-extra > a { font-size: 13.5px; overflow-wrap: anywhere; }
+.rq-footer.rq-footer-premium .rq-footer-location > span { font-size: 11.5px; letter-spacing: .06em; color: #7d5566; }
+.rq-footer.rq-footer-premium .rq-footer-location p { font-size: 13.5px; }
+.rq-footer.rq-footer-premium .rq-newsletter-card form :is(input, button) { font-size: 14px; }
+.rq-footer.rq-footer-premium .rq-footer-capabilities > span { font-size: 12px; color: #7d5566; }
+.rq-footer.rq-footer-premium .rq-footer-capabilities a { font-size: 13px; }
+.rq-footer.rq-footer-premium :is(.rq-footer-bottom, .rq-footer-bottom > div) { font-size: 13px; color: #7a626d; }
+.rq-footer.rq-footer-premium .rq-footer-profile-card strong { font-size: 15px; }
+.rq-footer.rq-footer-premium .rq-footer-profile-card small { font-size: 13.5px; }
+
+/* The examples inside the message form stay faint so they are not mistaken for typed text. */
+.rq-contact-field :is(#contact-name, #contact-email)::placeholder { color: #6b5a5a; opacity: .5; }
+/* Keep each email address on one line in the narrow phone column. */
+@media (max-width: 600px) { .rq-footer.rq-footer-premium .rq-footer-extra > a[href^="mailto:"] { font-size: clamp(10.5px, 3.2vw, 13.5px); letter-spacing: -.02em; } .rq-footer.rq-footer-premium .rq-footer-columns { column-gap: 14px; } }
+
+/* Drawn gallery posters carry words, so they are shown whole and all the same size. */
+.rq-premium .rq-gallery-grid > div:has(> div > img[src$=".svg"]) { grid-column: auto !important; }
+.rq-premium .rq-gallery-grid > div > div:first-child:has(> img[src$=".svg"]) { height: auto !important; aspect-ratio: 900 / 680; }

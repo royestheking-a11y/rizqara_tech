@@ -15,7 +15,6 @@ import './styles/mobile-navigation.css';
 import './styles/admin-login.css';
 import { ProjectPathfinder } from './components/studio/ProjectPathfinder';
 import { AcademySample } from './components/pages/AcademySample';
-import { AcademyPage } from './components/pages/AcademyPage';
 import { ClientDelivery } from './components/editorial/ClientDelivery';
 
 import { EditorialSection, TechnologyExperience } from './components/editorial/HomeEditorial';
@@ -25,7 +24,8 @@ import { DocumentedWork, RESTAURANT_CASE } from './components/projects/Documente
 import { ConceptDetail } from './components/projects/ConceptDetail';
 import { ProjectShowcase } from './components/projects/ProjectShowcase';
 import { ServiceCategoryPreview, ServiceCatalogPage } from './components/services/ServiceCatalog';
-import { PremiumExperience, EngineeringExperience } from './components/experience/PremiumExperience';
+import { PremiumExperience } from './components/experience/PremiumExperience';
+import { ProcessJourney } from './components/studio/ProcessJourney';
 import React, { useState, useEffect, useLayoutEffect, lazy, Suspense } from 'react';
 import {
     X, ChevronRight, Check,
@@ -45,6 +45,7 @@ import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation,
 import { Toaster, toast } from 'sonner';
 import { DataProvider, useData, Project } from './context/DataContext';
 import { ADMIN_SESSION_ENDED, ApiError, apiRequest } from './utils/api';
+const AcademyPage = lazy(() => import('./components/pages/AcademyPage').then(module => ({ default: module.AcademyPage })));
 const AgentLandingPage = lazy(() => import('./components/pages/AgentLandingPage').then(module => ({ default: module.AgentLandingPage })));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard').then(module => ({ default: module.AdminDashboard })));
 import { GalleryPage } from './components/pages/GalleryPage';
@@ -56,6 +57,8 @@ import serviceSeo from '../shared/service-seo.json';
 import { ClientStories } from './components/trust/ClientStories';
 import { HIDDEN_CASE_STUDY_IDS, HIDDEN_CASE_STUDY_SLUGS } from './data/hidden-content';
 import './styles/trust.css';
+import './styles/readable-chrome.css';
+import { serviceImage } from './utils/service-art';
 import {
     StatsCounter,
     JourneyRoadmap,
@@ -457,8 +460,8 @@ const ServiceDetail = () => {
     if (service.catalogKey === 'ai-sales-agent') return <Navigate to="/ai-agent" replace />;
 
     const demoImages = service.gallery && service.gallery.length > 0
-        ? [service.image, ...service.gallery]
-        : [service.image || "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop"];
+        ? [serviceImage(service.image, service.categoryId), ...service.gallery]
+        : [serviceImage(service.image, service.categoryId) || "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop"];
 
     const title = language === 'bn' ? (service.title_bn || service.title) : service.title;
     const description = language === 'bn' ? (service.description_bn || service.description) : service.description;
@@ -1204,6 +1207,7 @@ const Home = () => {
         else if (page === 'FeatureDetail' && identifier) navigate(`/feature/${identifier}`);
         else if (page === 'BlogDetail' && identifier) navigate(`/blog/${identifier}`);
         else if (page === 'Services') navigate('/services');
+        else if (page === 'Academy') navigate('/academy');
         else if (page === 'Projects') navigate('/projects');
         else if (page === 'Blog') navigate('/blog');
         else if (page === 'Build') navigate('/build');
@@ -1268,37 +1272,7 @@ const Home = () => {
                     <div className="rq-home-heading text-center max-w-3xl mx-auto">
                         <SectionTitle title={t('ourProcess')} subtitle={t('processSubtitle')} center />
                     </div>
-                    <EngineeringExperience />
-                    <div className="rq-home-card-grid">
-                        {[
-                            { 
-                                step: '01', 
-                                title: language==='bn'?'ডিফাইন এবং আর্কিটেক্ট':'Define & Architect', 
-                                desc: language==='bn'?'লক্ষ্য নির্ধারণ করুন, সিস্টেম ম্যাপ করুন এবং স্কেলেবল কোডের ভিত্তি স্থাপন করুন।':'Define goals, map systems, and set the foundation for scalable code.' 
-                            },
-                            { 
-                                step: '02', 
-                                title: language==='bn'?'বিল্ড এবং ডেভেলপ':'Build & Develop', 
-                                desc: language==='bn'?'নিখুঁত UI এবং শক্তিশালী API-এর সাথে পরিষ্কার, মডুলার কোড লিখুন।':'Write clean, modular code with seamless UI and robust APIs.' 
-                            },
-                            { 
-                                step: '03', 
-                                title: language==='bn'?'ডিপ্লয় এবং সাপোর্ট':'Deploy & Support', 
-                                desc: language==='bn'?'প্রোডাক্ট দ্রুত এবং নির্ভরযোগ্য রাখতে ডিপ্লয়, মনিটর এবং অপ্টিমাইজ করুন।':'Deploy, monitor, and optimize to keep products fast and reliable.' 
-                            },
-                        ].map((item, idx) => (
-                            <div key={idx} data-rq-tilt className="rq-process-card bg-[#500000] rounded-3xl p-8 md:p-10 relative overflow-hidden flex flex-col justify-end min-h-[360px] shadow-2xl hover:-translate-y-2 transition-transform duration-500 group">
-                                <div style={{ fontSize: '12rem', lineHeight: 0.8 }} className="absolute -top-4 -left-4 font-black text-white opacity-10 group-hover:opacity-20 transition-opacity tracking-tighter select-none pointer-events-none">
-                                    {item.step}
-                                </div>
-                                <div className="relative z-10 mt-auto pt-32">
-                                    <h4 className="text-2xl font-bold text-white mb-4">{item.title}</h4>
-                                    <p className="text-white/80 leading-relaxed text-sm md:text-base">{item.desc}</p>
-                                </div>
-                            </div>
-                        ))}
-                        
-                    </div>
+                    <ProcessJourney bn={language === 'bn'} />
 
                     <div className="rq-process-booking">
                         <p>
@@ -1677,8 +1651,8 @@ const MainContent = () => {
                     </>} />
                     <Route path="/founder" element={<FounderPage />} />
                     <Route path="/team" element={<TeamPage />} />
-                    <Route path="/academy" element={<AcademyPage />} />
-                    <Route path="/academy/courses/:courseId" element={<AcademyPage />} />
+                    <Route path="/academy" element={<Suspense fallback={<div className="min-h-screen bg-white" />}><AcademyPage /></Suspense>} />
+                    <Route path="/academy/courses/:courseId" element={<Suspense fallback={<div className="min-h-screen bg-white" />}><AcademyPage /></Suspense>} />
                     <Route path="/academy/responsive-web-sample" element={<AcademySample />} />
                     {teamRoster.map(({ slug }) => <Route key={slug} path={`/${slug}`} element={<TeamProfile key={slug} slug={slug} />} />)}
                     <Route path="/updates" element={<InstagramUpdates />} />
