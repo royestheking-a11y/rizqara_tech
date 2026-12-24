@@ -1,3 +1,5 @@
+import { TwoTone } from './components/TwoTone';
+import './styles/section-title.css';
 import internationalPages from '../shared/international-pages.json';
 import { InternationalPage } from './components/pages/InternationalPage';
 import { HotPlateWalkthrough } from './components/case-studies/HotPlateWalkthrough';
@@ -1234,7 +1236,7 @@ const Home = () => {
 
             {/* 3. CLIENTS WE'VE BUILT FOR */}
             <section data-rq-reveal className="rq-clients container mx-auto px-6" aria-labelledby="rq-clients-heading">
-                <h2 id="rq-clients-heading" className="rq-clients-heading">{language === 'bn' ? 'যেসব ব্যবসার জন্য আমরা কাজ করেছি' : "Some of the businesses we've built for"}</h2>
+                <h2 id="rq-clients-heading" className="rq-clients-heading"><TwoTone text={language === 'bn' ? 'যেসব ব্যবসার জন্য আমরা কাজ করেছি' : "Some of the businesses we've built for"} /></h2>
                 <div className="rq-clients-marquee">
                     {/* The second copy only makes the loop seamless, so it is hidden from screen readers and the keyboard. */}
                     {[false, true].map(copy => (
@@ -1357,7 +1359,7 @@ const Home = () => {
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] invert"></div>
                 <div className="container mx-auto px-6 relative z-10">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-black text-[#500000] mb-4">{language === 'bn' ? "আমাদের গ্লোবাল প্রভাব" : "Our Global Impact"}</h2>
+                        <h2 className="rq-title mb-4"><TwoTone text={language === 'bn' ? "আমাদের গ্লোবাল প্রভাব" : "Our Global Impact"} /></h2>
                         <p className="text-gray-600 max-w-2xl mx-auto">{language === 'bn' ? "মহাদেশ এবং শিল্প জুড়ে শ্রেষ্ঠত্ব প্রদান।" : "Delivering excellence across continents and industries."}</p>
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">

@@ -37,7 +37,7 @@ export class VoiceLine {
     private playing = new Set<AudioBufferSourceNode>();
     private nextSound = 0;
     private details: Record<string, string> = {};
-    private pass?: { call: string; secret: string; minutes: number };
+    private pass?: { call: string; secret: string; minutes: number; greeting?: string };
     private agentTurn: VoiceSnapshot['lines'][number] | null = null;
     private timers: ReturnType<typeof setInterval>[] = [];
     private began = 0;
@@ -158,7 +158,7 @@ export class VoiceLine {
             if (this.view.muted || new Int16Array(event.data).some(Boolean)) this.lastSound = Date.now();
             this.send({ realtimeInput: { audio: { data: pack(event.data), mimeType: 'audio/pcm;rate=16000' } } });
         };
-        this.tell('Note from the phone system: the call has started. Greet the caller now.');
+        this.tell(`Note from the phone system: the call has started. Greet the caller now${this.pass?.greeting ? `, in Bangla, with exactly these words: ${this.pass.greeting}` : '.'}`);
         this.timers.push(setInterval(() => this.tick(), 1000));
         this.publish();
     }

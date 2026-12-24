@@ -1,3 +1,4 @@
+import { TwoTone } from '../TwoTone';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus, HelpCircle, MessageCircle, ChevronDown } from 'lucide-react';
@@ -54,8 +55,8 @@ export const FAQSection = () => {
                     <span className="w-8 h-[2px] bg-[#500000]"></span>
                     <span>{language === 'bn' ? 'সাপোর্ট ও তথ্য' : 'Support & Info'}</span>
                 </div>
-                <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6 leading-tight">
-                    {language === 'bn' ? <>প্রায়শই <br/> জিজ্ঞাসিত <span className="text-[#500000]">প্রশ্নাবলী</span></> : <>Frequently <br/> Asked <span className="text-[#500000]">Questions</span></>}
+                <h2 className="rq-title mb-6">
+                    <TwoTone text={language === 'bn' ? 'প্রায়শই জিজ্ঞাসিত প্রশ্নাবলী' : 'Frequently Asked Questions'} />
                 </h2>
                 <p className="text-lg text-gray-600 leading-relaxed font-light">
                     {language === 'bn' ? 'আমাদের পরিষেবা, মূল্য এবং প্রযুক্তিগত সক্ষমতা সম্পর্কে আপনার যা জানা দরকার। আপনি যা খুঁজছেন তা খুঁজে পাচ্ছেন না?' : "Everything you need to know about our services, pricing, and technical capabilities. Can't find what you're looking for?"}

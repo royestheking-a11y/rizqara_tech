@@ -1,3 +1,4 @@
+import { TwoTone } from '../TwoTone';
 import { SEO } from '../SEO';
 import { trackGrowth } from '../../utils/growthAnalytics';
 import { useDialog } from '../../utils/useDialog';
@@ -54,9 +55,9 @@ export const SectionTitle = ({ title, subtitle, center = false, className = "mb-
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-black text-[#500000] mb-6 leading-tight"
+            className="rq-title mb-6"
         >
-            {title}
+            <TwoTone text={title} />
         </motion.h2>
         <span className="rq-title-accent" data-center={center} aria-hidden="true"><i /><i /><i /></span>
         {subtitle && (
@@ -1204,7 +1205,7 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
 
                             {/* Vertical Title (when not hovered/collapsed) */}
                             <div 
-                                className={`absolute inset-0 flex flex-col justify-end p-4 md:p-8 transition-opacity duration-500 ${isActive ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+                                className={`rq-hero-label absolute inset-0 flex flex-col justify-end p-4 md:p-8 transition-opacity duration-500 ${isActive ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
                             >
                                 <p
                                     style={{
@@ -1237,15 +1238,6 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                     );
                 })}
             </div>
-            {slides.length > 1 && (
-                <div className="rq-hero-dots">
-                    {slides.map((slide, idx) => (
-                        <button type="button" key={slide.id || idx} aria-current={hoveredIndex === idx ? 'true' : undefined}
-                            aria-label={`${idx + 1}. ${language === 'bn' ? (slide.title_bn || slide.title) : slide.title}`}
-                            onClick={() => setHoveredIndex(idx)} />
-                    ))}
-                </div>
-            )}
         </section>
     );
 };
@@ -1596,7 +1588,7 @@ export const ContactFormWithMap = () => {
     return (
         <div className="rq-contact rq-contact-layout">
             <header className="rq-contact-intro">
-                <h2>{language === 'bn' ? 'আপনার প্রকল্প নিয়ে কথা বলি' : 'Let’s talk about your project'}</h2>
+                <h2 className="rq-title"><TwoTone text={language === 'bn' ? 'আপনার প্রকল্প নিয়ে কথা বলি' : 'Let’s talk about your project'} /></h2>
                 <p>{language === 'bn' ? 'কী তৈরি করতে চান এবং কবে শুরু করতে চান, আমাদের জানান।' : 'Tell us what you’d like to build and when you’d like to start.'}</p>
             </header>
             <div className="rq-contact-main">

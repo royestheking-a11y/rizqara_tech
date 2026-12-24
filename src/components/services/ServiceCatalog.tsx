@@ -1,3 +1,4 @@
+import { TwoTone } from '../TwoTone';
 import restaurant from '../../../shared/restaurant-service.json';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -31,7 +32,7 @@ export function ServiceCategoryPreview() {
   const { language } = useData();
   const bn = language === 'bn';
   return <section data-rq-reveal className="rq-catalog rq-catalog-preview container mx-auto px-6">
-    <div className="rq-catalog-heading"><div><span className="rq-catalog-eyebrow">{bn ? 'আমাদের দক্ষতা' : 'OUR EXPERTISE'}</span><h2>{bn ? 'আপনার পরবর্তী লক্ষ্য। আমাদের দক্ষতা।' : 'Your next ambition. Our expertise.'}</h2><p>{bn ? `৭টি বিভাগে ${toBnDigits(totalOfferings)}টি সেবা—একটি সংযুক্ত প্রযুক্তি সহযোগী।` : `${totalOfferings} core offerings. Seven disciplines. One connected technology partner.`}</p></div><Link className="rq-catalog-link" to="/services">{bn ? 'সব সেবা দেখুন' : 'Explore all services'} <ArrowRight size={18}/></Link></div>
+    <div className="rq-catalog-heading"><div><span className="rq-catalog-eyebrow">{bn ? 'আমাদের দক্ষতা' : 'OUR EXPERTISE'}</span><h2 className="rq-title"><TwoTone text={bn ? 'আপনার পরবর্তী লক্ষ্য। আমাদের দক্ষতা।' : 'Your next ambition. Our expertise.'} /></h2><p>{bn ? `৭টি বিভাগে ${toBnDigits(totalOfferings)}টি সেবা—একটি সংযুক্ত প্রযুক্তি সহযোগী।` : `${totalOfferings} core offerings. Seven disciplines. One connected technology partner.`}</p></div><Link className="rq-catalog-link" to="/services">{bn ? 'সব সেবা দেখুন' : 'Explore all services'} <ArrowRight size={18}/></Link></div>
     <div className="rq-category-grid">{catalog.categories.map(c => <Link to={`/services#${c.id}`} key={c.id} className="rq-category-card">
       <div className="rq-category-art"><Artwork category={c} small/><span className="rq-category-number">0{c.order}</span></div>
       <div className="rq-category-copy"><span className="rq-catalog-eyebrow">{c.offerings.length} {bn ? 'টি সেবা' : 'CORE OFFERINGS'}</span><h3>{bn ? c.title_bn : c.title}</h3><p>{bn ? c.description_bn : c.description}</p><ul>{c.offerings.slice(0,3).map(o=><li key={o.key}>{bn ? o.title_bn : o.title}</li>)}</ul><span className="rq-category-explore">{bn ? 'বিভাগটি দেখুন' : 'Explore this discipline'} <ArrowRight size={16}/></span></div>
