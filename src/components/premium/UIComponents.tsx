@@ -4,7 +4,9 @@ import { useDialog } from '../../utils/useDialog';
 import { AssistantCharacter, StudioProcess } from '../studio/StudioDetails';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { TeamAvatar, teamMembers } from '../pages/TeamProfiles';
+import { TeamAvatar } from '../pages/TeamProfiles';
+import { apiRequest } from '../../utils/api';
+import { CallScreen } from '../assistant/CallScreen';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import {
     ArrowRight, ChevronLeft, ChevronRight, Check, X,
@@ -168,7 +170,7 @@ export const LiveStatusWidget = ({ projectsCount }: { projectsCount: number }) =
                     <p>&gt; {language === 'bn' ? 'নিরাপদ সার্ভারে সংযোগ করা হচ্ছে...' : 'Connecting to secure servers...'}</p>
                     <p>&gt; [OK] {language === 'bn' ? 'ডাটাবেস সংযোগ স্থাপিত' : 'Database connection established'}</p>
                     <p>&gt; {language === 'bn' ? `${projectsCount}টি সক্রিয় প্রকল্প পর্যবেক্ষণ করা হচ্ছে` : `Monitoring ${projectsCount} active projects`}</p>
-                    <p>&gt; {language === 'bn' ? 'RizqAI বট: অনলাইন' : 'RizqAI Bot: Online'}</p>
+                    <p>&gt; {language === 'bn' ? 'রিজকিয়া: অনলাইন' : 'Rizqia: Online'}</p>
                     <p>&gt; {language === 'bn' ? 'রিয়েল-টাইম অ্যানালিটিক্স: সক্রিয়' : 'Real-time analytics: Active'}</p>
                     <motion.p
                         animate={{ opacity: [0, 1, 0] }}
@@ -1511,7 +1513,7 @@ export const BuildPage = ({ onNavigate, initialConfig }: { onNavigate: (page: st
 
 // --- NEW: Contact Form + Real Map (Professional Redesign) ---
 export const ContactFormWithMap = () => {
-    const { addMessage, language } = useData();
+    const { addMessage, language, teamMembers } = useData();
     const [status, setStatus] = useState<'idle' | 'sending' | 'success'>('idle');
     const [initialSubject, setInitialSubject] = useState('');
     const [initialMessage, setInitialMessage] = useState('');
@@ -1733,15 +1735,24 @@ export const ContactFormWithMap = () => {
     );
 };
 
-// --- RizqAI Chatbot ---
+// --- Rizqia Chatbot ---
 export const RizqAIBot = () => {
     const [isOpen, setIsOpen] = useState(false);
-    const assistantDialog = useDialog(isOpen, () => setIsOpen(false));
+    const [mode, setMode] = useState<'call' | 'chat'>('call');
+    const [callsReady, setCallsReady] = useState<boolean | null>(null); // null until the server answers
+    const closeAssistant = () => setIsOpen(false);
+    const assistantDialog = useDialog(isOpen && mode === 'chat', closeAssistant);
+    useEffect(() => {
+        if (!isOpen || callsReady !== null) return;
+        let active = true;
+        apiRequest('voice/status').then(response => response.json()).then(status => { if (active) setCallsReady(status.ready === true); }).catch(() => { if (active) setCallsReady(false); });
+        return () => { active = false; };
+    }, [isOpen, callsReady]);
     const dataContext = useData();
     const { language, addMessage } = dataContext;
     
     const [messages, setMessages] = useState<{ id: number, text: string, sender: 'user' | 'bot', type?: 'text' | 'button' | 'link' | 'summary' | 'whatsapp_btn', actionLink?: string, actionLabel?: string }[]>([
-        { id: 1, text: language === 'bn' ? 'হ্যালো! আমি RizqAI। আজ আমি আপনাকে কিভাবে সাহায্য করতে পারি?' : "Hello! I'm RizqAI. How can I help you build your digital product today?", sender: 'bot', type: 'text' }
+        { id: 1, text: language === 'bn' ? 'হ্যালো! আমি রিজকিয়া। আজ আমি আপনাকে কিভাবে সাহায্য করতে পারি?' : "Hello! I'm Rizqia. How can I help you build your digital product today?", sender: 'bot', type: 'text' }
     ]);
     const [inputText, setInputText] = useState('');
     const [isTyping, setIsTyping] = useState(false);
@@ -1765,7 +1776,7 @@ export const RizqAIBot = () => {
         if (isOpen) {
             scrollToBottom();
         }
-    }, [messages, isOpen, isTyping]);
+    }, [messages, isOpen, isTyping, mode]);
 
     const simulateAIResponse = (userText: string) => {
         setIsTyping(true);
@@ -1814,7 +1825,7 @@ export const RizqAIBot = () => {
         await addMessage({
             name: leadData.name,
             email: leadData.email,
-            subject: 'New Lead from RizqAI',
+            subject: 'New Lead from Rizqia',
             message: `Requirements: ${leadData.requirements}\nPhone: ${leadData.phone}\nOffer: 20% Discount VIP Lead`,
             type: 'Order'
         });
@@ -1831,30 +1842,34 @@ export const RizqAIBot = () => {
 
     return (
         <div className="rq-assistant fixed bottom-6 right-6 z-[9999]">
+            {isOpen && mode === 'call' && <CallScreen language={language} ready={callsReady !== false} onClose={closeAssistant} onMessage={() => setMode('chat')} />}
             <AnimatePresence>
-                {isOpen && (
+                {isOpen && mode === 'chat' && (
                     <motion.div
                         initial={{ opacity: 0, y: 20, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 20, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        ref={assistantDialog} role="dialog" aria-modal="true" aria-label="RizqAI assistant" className="rq-assistant-panel mb-4 bg-white rounded-3xl shadow-2xl border border-gray-100 w-[90vw] md:w-96 overflow-hidden flex flex-col ring-1 ring-black/5"
+                        ref={assistantDialog} role="dialog" aria-modal="true" aria-label="Rizqia assistant" className="rq-assistant-panel mb-4 bg-white rounded-3xl shadow-2xl border border-gray-100 w-[90vw] md:w-96 overflow-hidden flex flex-col ring-1 ring-black/5"
                     >
                         {/* Header */}
                         <div className="bg-white p-4 border-b border-gray-100 flex justify-between items-center shrink-0">
                             <div className="flex items-center gap-3">
+                                <button type="button" className="p-2" aria-label={language === 'bn' ? 'কলে ফিরে যান' : 'Back to the call screen'}
+                                    onClick={() => setMode('call')}><ChevronLeft size={20} /></button>
                                 <div className="w-10 h-10 bg-[#500000] rounded-full flex items-center justify-center">
                                     <AssistantCharacter />
                                 </div>
                                 <div>
-                                    <span className="font-bold text-gray-900 text-lg block leading-none">RizqAI</span>
+                                    <span className="font-bold text-gray-900 text-lg block leading-none">Rizqia</span>
                                     <span className="text-xs text-green-500 font-medium flex items-center gap-1 mt-1">
                                         <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" /> Your product guide
                                     </span>
                                 </div>
                             </div>
                             <button
-                                onClick={() => setIsOpen(false)}
+                                onClick={closeAssistant}
+                                aria-label={language === 'bn' ? 'বন্ধ করুন' : 'Close'}
                                 className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-400 hover:text-gray-900"
                             >
                                 <X size={20} />
@@ -1924,7 +1939,7 @@ export const RizqAIBot = () => {
                                     )}
 
                                     <span className="text-[10px] text-gray-300 mt-1 px-1 font-medium">
-                                        {msg.sender === 'bot' ? 'RizqAI guide' : 'You'}
+                                        {msg.sender === 'bot' ? 'Rizqia guide' : 'You'}
                                     </span>
                                 </motion.div>
                             ))}
@@ -1945,7 +1960,7 @@ export const RizqAIBot = () => {
 
                         {/* Input Area */}
                         <form onSubmit={handleSend} className="p-4 bg-white border-t border-gray-100 flex gap-3 shrink-0 items-center">
-                            <input aria-label="Message RizqAI"
+                            <input aria-label="Message Rizqia"
                                 value={inputText}
                                 onChange={(e) => setInputText(e.target.value)}
                                 placeholder={language === 'bn' ? 'বার্তা লিখুন...' : "Type your message..."}
@@ -1964,12 +1979,12 @@ export const RizqAIBot = () => {
             </AnimatePresence>
 
             {/* Floating Trigger Button */}
-            <div role="button" aria-label={isOpen ? "Close RizqAI assistant" : "Open RizqAI assistant"} aria-expanded={isOpen} tabIndex={0} onKeyDown={event => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.click(); } }}
-                onClick={() => setIsOpen(!isOpen)}
+            <div role="button" aria-label={isOpen ? "Close Rizqia assistant" : "Open Rizqia assistant"} aria-expanded={isOpen} tabIndex={0} onKeyDown={event => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.click(); } }}
+                onClick={() => { if (isOpen) closeAssistant(); else { setMode('call'); setIsOpen(true); } }}
                 className="w-14 h-14 bg-[#500000] text-white rounded-full flex items-center justify-center cursor-pointer z-50 relative"
             >
                 {isOpen ? (
-                    <MessageSquare size={24} />
+                    <X size={24} />
                 ) : (
                     <AssistantCharacter />
                 )}
@@ -2258,7 +2273,7 @@ export const ContactSkeleton = () => (
 
 // --- 11. ABOUT HERO ---
 export const AboutHero = () => {
-    const { t, language } = useData();
+    const { t, language, teamMembers } = useData();
     return (
         <section className="rq-about-hero relative overflow-hidden bg-white">
             {/* Background Accents */}

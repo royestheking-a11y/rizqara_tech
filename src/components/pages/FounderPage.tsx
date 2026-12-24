@@ -1,11 +1,10 @@
 import { ArrowRight, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
-import { TeamAvatar, teamMembers } from './TeamProfiles';
+import { TeamAvatar } from './TeamProfiles';
 import { SEO } from '../SEO';
 import '../../styles/founder-page.css';
 
-const founder = teamMembers[0];
 const site = 'https://www.rizqara.tech';
 
 const copy = {
@@ -48,19 +47,22 @@ const copy = {
 };
 
 const FounderPage = () => {
-    const bn = useData().language === 'bn';
+    const { language, teamMembers } = useData();
+    const bn = language === 'bn';
+    const founder = teamMembers.find(member => member.story === '/founder') ?? teamMembers[0];
     const content = bn ? copy.bn : copy.en;
     const portrait = founder.image;
-    const name = bn ? 'মোঃ মিজানুর রহমান' : founder.name;
+    const portraitUrl = portrait && new URL(portrait, site).href;
+    const name = bn && founder.name === 'Md Mizanur Rahman' ? 'মোঃ মিজানুর রহমান' : founder.name;
 
     return (
         <div className="rq-founder container mx-auto px-6">
             <SEO title={`${name} | ${content.role}`} description={content.intro}
-                canonical={site + '/founder'} image={portrait ? site + portrait : undefined}
+                canonical={site + '/founder'} image={portraitUrl}
                 schema={{
                     '@context': 'https://schema.org', '@type': 'ProfilePage',
                     mainEntity: { '@type': 'Person', name: founder.name, jobTitle: 'Founder',
-                        url: `${site}/${founder.slug}`, ...(portrait ? { image: site + portrait } : {}),
+                        url: `${site}/${founder.slug}`, ...(portraitUrl ? { image: portraitUrl } : {}),
                         worksFor: { '@type': 'Organization', name: 'RizQara Tech', url: site } },
                 }} />
 

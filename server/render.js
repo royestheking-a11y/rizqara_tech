@@ -15,7 +15,7 @@ const serviceEntries = catalog.categories.flatMap(category => category.offerings
 })));
 const editorialFallback = { blog: require('../src/data/blogs.json'), videos: require('../src/data/videos.json') };
 const bundled = { services: serviceEntries, projects: selectedConcepts, 'case-studies': caseStudies };
-const teamMembers = require('../src/data/team-members.json');
+const { roster, findMember } = require('./team');
 const SITE_URL = 'https://www.rizqara.tech';
 const pages = {
     '/': [siteSeo.home.title, siteSeo.home.description],
@@ -50,14 +50,14 @@ async function renderPage(file, pathname, ready) {
     let detail = null;
     const regionalPage = internationalPages.find(item => item.path === pathname);
     let page = regionalPage ? [regionalPage.title + ' | RizQara Tech', regionalPage.description] : pages[pathname], status = 200, canonicalPath = pathname, image = `${SITE_URL}/images/brand/share-card.png`;
-    const member = teamMembers.find(item => pathname === '/' + item.slug);
+    const member = await findMember(pathname.slice(1), ready);
     if (member && !page) {
         page = [member.name + ' — ' + member.role + ' | RizQara Tech', member.bio];
-        if (member.image) image = SITE_URL + member.image;
+        if (member.image) image = new URL(member.image, SITE_URL).href;
     }
     if (pathname === '/founder') {
-        const founder = teamMembers.find(item => item.story === '/founder');
-        if (founder?.image) image = SITE_URL + founder.image;
+        const founder = await findMember(roster.find(item => item.story === '/founder')?.slug, ready);
+        if (founder?.image) image = new URL(founder.image, SITE_URL).href;
     }
     if (pathname === restaurant.path) image = restaurant.cover;
     if (pathname === '/estimate') image = SITE_URL + '/images/projects/selected/pocketstock.webp';

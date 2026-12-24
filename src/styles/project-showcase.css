@@ -168,3 +168,8 @@
   .rq-work-search { width: 100%; }
   .rq-work-search input { font-size: 16px; }
 }
+
+/* A single documented project fills its row instead of leaving half of it empty. */
+@media (min-width: 761px) {
+    .rq-portfolio-evidence .rq-work-card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 32px; }
+}

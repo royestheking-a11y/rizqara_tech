@@ -12,6 +12,8 @@ const initialProjectConcepts = [...selectedConcepts, ...legacyProjectConcepts.fi
 import initialReviews from '../data/reviews.json';
 import initialBlogs from '../data/blogs.json';
 import initialVideos from '../data/videos.json';
+import roster from '../data/team-members.json';
+const initialTeam: TeamMember[] = roster.map(member => ({ ...member, id: member.slug }));
 
 // --- Types ---
 
@@ -270,7 +272,44 @@ export type GalleryItem = {
   description_bn?: string;
 };
 
+export type TeamMember = {
+  id: string;
+  __v?: number;
+  slug: string;
+  name: string;
+  role: string;
+  roleBn?: string;
+  bio: string;
+  bioBn?: string;
+  focus: string[];
+  image?: string;
+  linkedin?: string;
+  email?: string;
+  phone?: string;
+  story?: string;
+};
+
+export type VoiceCallRecord = {
+  id: string;
+  __v?: number;
+  createdAt: string;
+  seconds: number;
+  lines: { who: 'caller' | 'agent'; text: string }[];
+  name?: string;
+  phone?: string;
+  whatsapp?: string;
+  email?: string;
+  need?: string;
+  bestTime?: string;
+  mayContact?: '' | 'yes' | 'no';
+  summary?: string;
+  nextStep?: string;
+  status: 'New' | 'Contacted' | 'Closed';
+};
+
 export type DataContextType = {
+  voiceCalls: VoiceCallRecord[];
+  teamMembers: TeamMember[];
   services: Service[];
   projects: Project[];
   courses: Course[];
@@ -492,6 +531,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [promotion, setPromotion] = useState<Promotion>(INITIAL_PROMOTION);
   const [notices, setNotices] = useState<Notice[]>(INITIAL_NOTICES);
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
+  const [voiceCalls, setVoiceCalls] = useState<VoiceCallRecord[]>([]);
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>(initialTeam);
   const [language, setLanguage] = useState<Language>(() => {
     const savedLanguage = window.localStorage.getItem('rizqara_language');
     if (savedLanguage === 'en' || savedLanguage === 'bn') return savedLanguage;
@@ -510,6 +551,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     reviews: initialReviews as Review[],
     blogs: initialBlogs as unknown as BlogPost[],
     videos: initialVideos as Video[],
+    teamMembers: initialTeam,
   });
   const pendingWrites = useRef(new Set<string>());
   const setters: Record<string, (data: any) => void> = {
@@ -560,6 +602,13 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     promotion: data => setPromotion(data[0] || INITIAL_PROMOTION),
     notice: setNotices,
     galleryItems: setGalleryItems,
+    voiceCalls: setVoiceCalls,
+    teamMembers: (data: TeamMember[]) => {
+      const saved = new Map(data.map(member => [member.id, member]));
+      const merged = initialTeam.map(member => ({ ...member, ...saved.get(member.id) }));
+      snapshots.current.teamMembers = merged;
+      setTeamMembers(merged);
+    },
     courses: setCourses,
   };
   const commit = (key: string, items: any[]) => { snapshots.current[key] = items; setters[key]?.(items); };
@@ -597,7 +646,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     const critical = loadGroup(['services', 'projects', 'carousel', 'promotion', 'notice', 'buildOptions'], () => setLoading(false));
-    const secondary = loadGroup(['reviews', 'blogs', 'jobs', 'videos', 'caseStudies', 'galleryItems'], () => setSecondaryLoading(false));
+    const secondary = loadGroup(['reviews', 'blogs', 'jobs', 'videos', 'caseStudies', 'galleryItems', 'teamMembers'], () => setSecondaryLoading(false));
     
     // Fast dismissal safeguard: never block user for more than 1.5s if server takes time to respond
     const initialDismissTimer = setTimeout(() => {
@@ -632,7 +681,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [loadAttempt]);
   const fetchCourses = async () => { commit('courses', await getCollection('courses')); };
   const fetchAdminData = async () => {
-    const results = await Promise.allSettled(['messages', 'careerApplications'].map(async key => commit(key, await getCollection(key))));
+    const results = await Promise.allSettled(['messages', 'careerApplications', 'voiceCalls'].map(async key => commit(key, await getCollection(key))));
     if (results.some(result => result.status === 'rejected')) throw new Error('Unable to load private documents. Please sign in again.');
   };
   const updateData = async (key: string, data: any, silent = false) => {
@@ -694,7 +743,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <DataContext.Provider value={{ services, projects, courses, fetchCourses, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, promotion, notices, galleryItems, language, setLanguage, t, updateData, resetData, addMessage, addCareerApplication, addVideoComment, deleteData, deleteMessage, markMessageRead, loading, secondaryLoading, loadErrors, retryLoad, fetchAdminData }}>
+    <DataContext.Provider value={{ services, projects, courses, fetchCourses, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, promotion, notices, galleryItems, teamMembers, voiceCalls, language, setLanguage, t, updateData, resetData, addMessage, addCareerApplication, addVideoComment, deleteData, deleteMessage, markMessageRead, loading, secondaryLoading, loadErrors, retryLoad, fetchAdminData }}>
       {children}
     </DataContext.Provider>
   );

@@ -1,42 +1,24 @@
 import { useState } from 'react';
 import { ArrowLeft, BriefcaseBusiness, Linkedin, Mail, MessageSquare, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useData } from '../../context/DataContext';
-import roster from '../../data/team-members.json';
+import { useData, type TeamMember } from '../../context/DataContext';
 import { SEO } from '../SEO';
 import '../../styles/team-profiles.css';
 
-type TeamMember = {
-    slug: string;
-    name: string;
-    role: string;
-    roleBn: string;
-    bio: string;
-    bioBn: string;
-    focus: string[];
-    image?: string;
-    linkedin?: string;
-    email?: string;
-    phone?: string;
-    story?: string;
-};
-
-export const teamMembers: TeamMember[] = roster;
-
 export function TeamAvatar({ member }: { member: TeamMember }) {
-    const [failed, setFailed] = useState(false);
+    const [failed, setFailed] = useState('');
     const initials = member.name.split(' ').slice(0, 2).map(part => part[0]).join('');
     return (
         <span className="rq-team-avatar" aria-hidden="true">
-            {member.image && !failed
-                ? <img src={member.image} alt="" width="120" height="120" loading="lazy" onError={() => setFailed(true)} />
+            {member.image && failed !== member.image
+                ? <img src={member.image} alt="" width="120" height="120" loading="lazy" onError={() => setFailed(member.image!)} />
                 : initials}
         </span>
     );
 }
 
 export function TeamSection() {
-    const { language } = useData();
+    const { language, teamMembers } = useData();
     const bn = language === 'bn';
     return (
         <ul className="rq-team-grid">
@@ -47,8 +29,8 @@ export function TeamSection() {
                             <TeamAvatar member={member} />
                         </div>
                         <h3>{member.name}</h3>
-                        <span className="rq-team-role">{bn ? member.roleBn : member.role}</span>
-                        <p>{bn ? member.bioBn : member.bio}</p>
+                        <span className="rq-team-role">{(bn && member.roleBn) || member.role}</span>
+                        <p>{(bn && member.bioBn) || member.bio}</p>
                     </Link>
                 </li>
             ))}
@@ -71,22 +53,23 @@ export function TeamPage() {
     );
 }
 
-export function TeamProfile({ member }: { member: TeamMember }) {
-    const { language } = useData();
+export function TeamProfile({ slug }: { slug: string }) {
+    const { language, teamMembers } = useData();
+    const member = teamMembers.find(item => item.slug === slug)!;
     const bn = language === 'bn';
-    const role = bn ? member.roleBn : member.role;
-    const bio = bn ? member.bioBn : member.bio;
+    const role = (bn && member.roleBn) || member.role;
+    const bio = (bn && member.bioBn) || member.bio;
     const url = `https://www.rizqara.tech/${member.slug}`;
     const companyEmail = 'rizqaratech@gmail.com';
     const officePhone = '+8801343042761';
     const email = member.email || companyEmail;
-    const phone = member.phone || officePhone;
+    const phone = (member.phone || officePhone).replace(/[^+\d]/g, '');
     const displayedPhone = member.phone || '+880 1343-042761';
 
     return (
         <article className="rq-team-profile">
             <SEO title={`${member.name} — ${member.role} | RizQara Tech`} description={bio} canonical={url}
-                image={member.image ? `https://www.rizqara.tech${member.image}` : undefined}
+                image={member.image ? new URL(member.image, 'https://www.rizqara.tech').href : undefined}
                 schema={{ '@context': 'https://schema.org', '@type': 'Person', name: member.name, jobTitle: member.role, url,
                     worksFor: { '@type': 'Organization', name: 'RizQara Tech', url: 'https://www.rizqara.tech' },
                     ...(member.linkedin ? { sameAs: [member.linkedin] } : {}) }} />
@@ -104,11 +87,13 @@ export function TeamProfile({ member }: { member: TeamMember }) {
             <div className="rq-profile-layout">
                 <div className="rq-profile-panel">
                     <h2>{bn ? 'পরিচিতি' : 'About'}</h2>
-                    <p>{bio}</p>
+                    <p className="rq-profile-bio">{bio}</p>
                     <h2>{bn ? 'বর্তমান ভূমিকা' : 'Current role'}</h2>
                     <div className="rq-profile-current"><BriefcaseBusiness size={18} aria-hidden="true" /><div><strong>{role}</strong><p>RizQara Tech</p></div></div>
-                    <h2>{bn ? 'কাজের ক্ষেত্র' : 'Areas of focus'}</h2>
-                    <ul className="rq-profile-focus">{member.focus.map(item => <li key={item}>{item}</li>)}</ul>
+                    {member.focus.length > 0 && <>
+                        <h2>{bn ? 'কাজের ক্ষেত্র' : 'Areas of focus'}</h2>
+                        <ul className="rq-profile-focus">{member.focus.map(item => <li key={item}>{item}</li>)}</ul>
+                    </>}
                     {member.story && <Link to={member.story} className="rq-profile-back">{bn ? 'আরও পড়ুন' : 'Read the founder’s story'}</Link>}
                 </div>
                 <aside className="rq-profile-panel rq-profile-contact">

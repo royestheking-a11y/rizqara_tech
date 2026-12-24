@@ -45,3 +45,7 @@
 .rq-about-team-title { font-size: clamp(32px, 5vw, 57px); font-weight: 750; color: #2c2121; letter-spacing: -.045em; line-height: 1.1; margin: 0 0 12px; }
 .rq-about-team-intro { color: #4d3a3a; font-size: clamp(17px, 2.3vw, 23px); font-weight: 600; line-height: 1.5; margin-bottom: 12px; }
 .rq-about-team-caption { color: #634958; font-size: 15px; line-height: 1.65; margin-bottom: 20px; }
+
+.rq-profile-bio { white-space: pre-line; }
+.rq-profile-contact small { display: block; font-weight: 500; overflow-wrap: anywhere; }
+.rq-profile-contact a { padding: 6px 0; }

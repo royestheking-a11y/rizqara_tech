@@ -175,8 +175,8 @@ export class RizqAIEngine {
         if (lowerText.match(/\b(hi|hello|hey|greetings|start|hola|হ্যালো|হাই)\b/)) {
             return {
                 text: isBn
-                    ? "হ্যালো! RizqAI-এ স্বাগতম। আপনি কি আপনার ব্যবসার জন্য একটি হাই-এন্ড ওয়েবসাইট বা অ্যাপ তৈরির কথা ভাবছেন? আমি আপনাকে সাহায্য করতে পারি।"
-                    : "Welcome to Rizqara Tech! I'm RizqAI. Are you ready to scale your business with a premium website or application?",
+                    ? "হ্যালো! রিজকারা টেকে স্বাগতম, আমি রিজকিয়া। আপনি কি আপনার ব্যবসার জন্য একটি হাই-এন্ড ওয়েবসাইট বা অ্যাপ তৈরির কথা ভাবছেন? আমি আপনাকে সাহায্য করতে পারি।"
+                    : "Welcome to Rizqara Tech! I'm Rizqia. Are you ready to scale your business with a premium website or application?",
             };
         }
 

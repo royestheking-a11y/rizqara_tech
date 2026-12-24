@@ -57,11 +57,13 @@ export const PrivacyPolicy = () => {
                   <li><strong>ব্যক্তিগত সনাক্তকরণ ডেটা:</strong> নাম, ইমেল ঠিকানা, ফোন নম্বর, চাকরির শিরোনাম এবং কোম্পানির নাম।</li>
                   <li><strong>প্রকল্পের বিবরণ:</strong> স্পেসিফিকেশন, ডিজাইন ফাইল, ব্যবসায়িক প্রয়োজনীয়তা এবং বাজেট সীমাবদ্ধতা।</li>
                   <li><strong>প্রযুক্তিগত ডেটা:</strong> আইপি ঠিকানা, ব্রাউজার টাইপ এবং অপারেটিং সিস্টেম।</li>
+                  <li><strong>এআই ভয়েস কল:</strong> আমাদের এআই সহকারীকে কল করলে উত্তর দেওয়ার জন্য Google আপনার কণ্ঠ প্রক্রিয়া করে। আমরা কথোপকথনের লিখিত কপি ও আপনার দেওয়া যোগাযোগের তথ্য রাখি, অডিও নয়।</li>
                 </>
               ) : (
                 <>
                   <li><strong>Personal Identification Data:</strong> Name, email address, phone number, job title, and company name.</li>
                   <li><strong>Project Details:</strong> Specifications, design files, business requirements, and budget constraints provided for project estimation.</li>
+                  <li><strong>AI voice calls:</strong> If you call our AI assistant, Google processes your voice to answer you. We keep a written copy of the conversation and any contact details you give, not the audio.</li>
                   <li><strong>Technical Data:</strong> IP address, browser type, and operating system when you visit our website.</li>
                 </>
               )}
