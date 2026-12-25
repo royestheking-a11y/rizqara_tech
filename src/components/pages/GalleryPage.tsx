@@ -1,5 +1,5 @@
 import { useDialog } from '../../utils/useDialog';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useData } from '../../context/DataContext';
@@ -10,9 +10,12 @@ import {
     ChevronLeft, ChevronRight, Eye, Image as ImageIcon
 } from 'lucide-react';
 import { toast } from 'sonner';
+import '../../styles/gallery-viewer.css';
 
 export const GalleryPage = () => {
     const { galleryItems, language } = useData();
+    const bn = language === 'bn';
+    const swipeStart = useRef<number | null>(null);
     const [selectedImage, setSelectedImage] = useState<any>(null);
     const galleryDialog = useDialog(!!selectedImage, () => setSelectedImage(null));
     const [likedItems, setLikedItems] = useState<Set<string>>(new Set());
@@ -273,33 +276,6 @@ export const GalleryPage = () => {
                                                 <ZoomIn size={24} />
                                             </div>
                                         </div>
-
-                                        {/* Category Badge */}
-                                        <div className="absolute top-4 left-4 z-10 pointer-events-none">
-                                            <span 
-                                                style={{
-                                                    display: 'inline-flex',
-                                                    alignItems: 'center',
-                                                    justifyContent: 'center',
-                                                    padding: '6px 16px',
-                                                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                                                    backdropFilter: 'blur(8px)',
-                                                    WebkitBackdropFilter: 'blur(8px)',
-                                                    borderRadius: '9999px',
-                                                    fontSize: '11px',
-                                                    fontWeight: 800,
-                                                    textTransform: 'uppercase',
-                                                    letterSpacing: '0.08em',
-                                                    color: '#500000',
-                                                    lineHeight: 1,
-                                                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
-                                                    border: '1px solid rgba(255, 255, 255, 0.9)',
-                                                    userSelect: 'none'
-                                                }}
-                                            >
-                                                {language === 'bn' ? item.category_bn || item.category : item.category}
-                                            </span>
-                                        </div>
                                     </div>
 
                                     {/* Details Area */}
@@ -313,6 +289,7 @@ export const GalleryPage = () => {
                                                         day: 'numeric',
                                                         year: 'numeric'
                                                     })}
+                                                    {' · '}{(bn && item.category_bn) || item.category}
                                                 </span>
                                             </div>
 
@@ -405,198 +382,39 @@ export const GalleryPage = () => {
             </div>
 
 
-            {/* ── 5. LIGHTBOX / MODAL VIEW — rendered via Portal on document.body to escape stacking contexts ── */}
+            {/* Rendered on document.body so no parent can clip it. */}
             {createPortal(
                 <AnimatePresence>
                     {selectedImage && (
-                        <motion.div
-                            key="gallery-modal" ref={galleryDialog} role="dialog" aria-modal="true" aria-label="Gallery image viewer"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', backgroundColor: 'rgba(15,15,20,0.55)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' }}
-                            onClick={() => setSelectedImage(null)}
-                        >
-                            {/* Close button */}
-                            <button aria-label="Close"
-                                style={{ position: 'absolute', top: 24, right: 24, zIndex: 10000, padding: 12, background: 'rgba(255,255,255,0.12)', border: 'none', borderRadius: '50%', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                                onClick={() => setSelectedImage(null)}
-                            >
-                                <X size={24} />
-                            </button>
-
-                            {/* Prev Arrow */}
-                            <button aria-label="Previous"
-                                onClick={(e) => { e.stopPropagation(); navigateModal('prev'); }}
-                                style={{ position: 'absolute', left: 24, top: '50%', transform: 'translateY(-50%)', zIndex: 10000, width: 48, height: 48, borderRadius: '50%', background: 'rgba(255,255,255,0.12)', border: 'none', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                            >
-                                <ChevronLeft size={24} />
-                            </button>
-
-                            {/* Next Arrow */}
-                            <button aria-label="Next"
-                                onClick={(e) => { e.stopPropagation(); navigateModal('next'); }}
-                                style={{ position: 'absolute', right: 24, top: '50%', transform: 'translateY(-50%)', zIndex: 10000, width: 48, height: 48, borderRadius: '50%', background: 'rgba(255,255,255,0.12)', border: 'none', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                            >
-                                <ChevronRight size={24} />
-                            </button>
-
-                            <motion.div
-                                initial={{ scale: 0.95, y: 20, opacity: 0 }}
-                                animate={{ scale: 1, y: 0, opacity: 1 }}
-                                exit={{ scale: 0.95, y: 20, opacity: 0 }}
-                                style={{
-                                    width: '90vw',
-                                    maxWidth: 900,
-                                    height: '85vh',
-                                    maxHeight: 580,
-                                    display: 'flex',
-                                    flexDirection: 'row',
-                                    borderRadius: 20,
-                                    overflow: 'hidden',
-                                    boxShadow: '0 40px 100px rgba(0,0,0,0.6)',
-                                    background: '#fff'
-                                }}
-                                onClick={(e) => e.stopPropagation()}
-                            >
-                                {/* Photo Viewer — fills its half completely */}
-                                <div style={{
-                                    flex: '0 0 55%',
-                                    position: 'relative',
-                                    overflow: 'hidden',
-                                    background: '#0d0d0d'
-                                }}>
-                                    <img
-                                        src={selectedImage.image}
-                                        alt={language === 'bn' ? selectedImage.title_bn || selectedImage.title : selectedImage.title}
-                                        style={{
-                                            position: 'absolute',
-                                            inset: 0,
-                                            width: '100%',
-                                            height: '100%',
-                                            objectFit: 'cover'
-                                        }}
-                                    />
-                                    {/* Category overlay badge on photo */}
-                                    <div style={{ position: 'absolute', top: 16, left: 16, zIndex: 10, pointerEvents: 'none' }}>
-                                        <span 
-                                            style={{
-                                                display: 'inline-flex',
-                                                alignItems: 'center',
-                                                justifyContent: 'center',
-                                                padding: '6px 16px',
-                                                backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                                                backdropFilter: 'blur(8px)',
-                                                WebkitBackdropFilter: 'blur(8px)',
-                                                borderRadius: '9999px',
-                                                fontSize: '11px',
-                                                fontWeight: 800,
-                                                textTransform: 'uppercase',
-                                                letterSpacing: '0.08em',
-                                                color: '#500000',
-                                                lineHeight: 1,
-                                                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
-                                                border: '1px solid rgba(255, 255, 255, 0.9)',
-                                                userSelect: 'none'
-                                            }}
-                                        >
-                                            {language === 'bn' ? selectedImage.category_bn || selectedImage.category : selectedImage.category}
-                                        </span>
+                        <motion.div key="gallery-modal" ref={galleryDialog} className="rq-viewer" role="dialog" aria-modal="true"
+                            aria-label={bn ? 'গ্যালারির ছবি' : 'Gallery picture'} tabIndex={-1}
+                            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
+                            onClick={() => setSelectedImage(null)}>
+                            <figure onClick={event => event.stopPropagation()}>
+                                <button type="button" className="rq-viewer-close" aria-label={bn ? 'বন্ধ করুন' : 'Close'} onClick={() => setSelectedImage(null)}><X size={20} /></button>
+                                <img key={selectedImage.id} className="rq-viewer-picture" src={selectedImage.image} draggable={false}
+                                    alt={(bn && selectedImage.title_bn) || selectedImage.title}
+                                    onTouchStart={event => { swipeStart.current = event.touches.length === 1 ? event.touches[0].clientX : null; }}
+                                    onTouchEnd={event => {
+                                        if (swipeStart.current === null) return;
+                                        const moved = event.changedTouches[0].clientX - swipeStart.current;
+                                        swipeStart.current = null;
+                                        if (Math.abs(moved) > 50) navigateModal(moved < 0 ? 'next' : 'prev');
+                                    }} />
+                                <figcaption>
+                                    <h2>{(bn && selectedImage.title_bn) || selectedImage.title}</h2>
+                                    {selectedImage.description && <p>{(bn && selectedImage.description_bn) || selectedImage.description}</p>}
+                                    <div className="rq-viewer-bar">
+                                        <small>{(bn && selectedImage.category_bn) || selectedImage.category} · {new Date(selectedImage.date).toLocaleDateString(bn ? 'bn-BD' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</small>
+                                        <button type="button" aria-label={bn ? 'পছন্দ' : 'Favorite'} aria-pressed={likedItems.has(selectedImage.id)} onClick={event => handleLike(event, selectedImage.id)}><Heart size={18} /></button>
+                                        <button type="button" aria-label={bn ? 'শেয়ার' : 'Share'} onClick={event => handleShare(event, selectedImage)}>{sharedId === selectedImage.id ? <Check size={18} /> : <Share2 size={18} />}</button>
+                                        {filteredItems.length > 1 && <>
+                                            <button type="button" aria-label={bn ? 'আগের ছবি' : 'Previous picture'} onClick={() => navigateModal('prev')}><ChevronLeft size={20} /></button>
+                                            <button type="button" aria-label={bn ? 'পরের ছবি' : 'Next picture'} onClick={() => navigateModal('next')}><ChevronRight size={20} /></button>
+                                        </>}
                                     </div>
-                                </div>
-
-                                {/* Info Panel */}
-                                <div style={{
-                                    flex: '0 0 45%',
-                                    background: '#fff',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    justifyContent: 'space-between',
-                                    overflowY: 'auto',
-                                    padding: '28px 28px 24px 28px'
-                                }}>
-                                    <div>
-                                        {/* Brand header */}
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20, paddingBottom: 20, borderBottom: '1px solid #f3f4f6' }}>
-                                            <div style={{ width: 44, height: 44, borderRadius: 14, background: '#fff', border: '1px solid #f3f4f6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, overflow: 'hidden', boxShadow: '0 1px 4px rgba(0,0,0,0.08)' }}>
-                                                <img
-                                                    src="/rizqaratechlogo.png"
-                                                    alt="RizQara Tech"
-                                                    style={{ width: 36, height: 36, objectFit: 'contain' }}
-                                                />
-                                            </div>
-                                            <div>
-                                                <div style={{ fontWeight: 700, color: '#111827', fontSize: 15 }}>RizQara Tech</div>
-                                                <div style={{ fontSize: 12, color: '#9ca3af', fontWeight: 500 }}>Software & Innovation Studio</div>
-                                            </div>
-                                        </div>
-
-                                        {/* Title */}
-                                        <h2 style={{ fontSize: 20, fontWeight: 900, color: '#111827', lineHeight: 1.3, marginBottom: 10 }}>
-                                            {language === 'bn' ? selectedImage.title_bn || selectedImage.title : selectedImage.title}
-                                        </h2>
-
-                                        {/* Date */}
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: '#6b7280', marginBottom: 14 }}>
-                                            <Calendar size={14} color="#500000" />
-                                            <span>
-                                                {new Date(selectedImage.date).toLocaleDateString(language === 'bn' ? 'bn-BD' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-                                            </span>
-                                        </div>
-
-                                        {/* Description */}
-                                        <p style={{ fontSize: 13, color: '#4b5563', lineHeight: 1.7, paddingTop: 14, borderTop: '1px solid #f3f4f6', marginBottom: 18 }}>
-                                            {language === 'bn'
-                                                ? (selectedImage.description_bn || selectedImage.description || 'এই মুহূর্তটি আমাদের টিমের ক্রমাগত সাধনা, সৃজনশীলতা এবং শ্রেষ্ঠত্ব অর্জনের প্রতিশ্রুতির প্রতীক।')
-                                                : (selectedImage.description || 'This moment reflects our shared passion for technology, collaborative problem solving, and building memorable milestones together.')}
-                                        </p>
-
-                                        {/* Metadata */}
-                                        <div style={{ background: '#f9fafb', borderRadius: 14, padding: '12px 16px', border: '1px solid #f3f4f6' }}>
-                                            {[
-                                                { 
-                                                    label: language === 'bn' ? 'লোকেশন' : 'Location', 
-                                                    value: (language === 'bn' ? (selectedImage.location_bn || selectedImage.location) : selectedImage.location) || 'Dhaka HQ, Bangladesh' 
-                                                },
-                                                { 
-                                                    label: language === 'bn' ? 'ক্যাটাগরি' : 'Category', 
-                                                    value: (language === 'bn' ? (selectedImage.category_bn || selectedImage.category) : selectedImage.category) || 'Event' 
-                                                },
-                                                { label: 'Item ID', value: selectedImage.id }
-                                            ].map(({ label, value }) => (
-                                                <div key={label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#6b7280', marginBottom: 6 }}>
-                                                    <span style={{ fontWeight: 600, color: '#9ca3af' }}>{label}:</span>
-                                                    <span style={{ fontWeight: 700, color: '#111827' }}>{value}</span>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                    {/* Engagement Bar */}
-                                    <div style={{ paddingTop: 20, borderTop: '1px solid #f3f4f6', display: 'flex', alignItems: 'center', gap: 10, marginTop: 18 }}>
-                                        <button
-                                            onClick={(e) => handleLike(e, selectedImage.id)}
-                                            style={{
-                                                flex: 1,
-                                                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                                                padding: '10px 16px', borderRadius: 12, fontWeight: 700, fontSize: 13, cursor: 'pointer', border: '1px solid',
-                                                background: likedItems.has(selectedImage.id) ? '#fff1f2' : '#f3f4f6',
-                                                color: likedItems.has(selectedImage.id) ? '#ef4444' : '#374151',
-                                                borderColor: likedItems.has(selectedImage.id) ? '#eddede' : 'transparent'
-                                            }}
-                                        >
-                                            <Heart size={16} style={{ fill: likedItems.has(selectedImage.id) ? '#ef4444' : 'none' }} />
-                                            <span>{likedItems.has(selectedImage.id) ? 'Favorited' : 'Favorite'}</span>
-                                        </button>
-                                        <button
-                                            onClick={(e) => handleShare(e, selectedImage)}
-                                            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '10px 16px', borderRadius: 12, fontWeight: 700, fontSize: 13, cursor: 'pointer', background: '#f3f4f6', color: '#374151', border: 'none' }}
-                                        >
-                                            {sharedId === selectedImage.id ? <Check size={16} color="#16a34a" /> : <Share2 size={16} />}
-                                        </button>
-                                    </div>
-                                </div>
-                            </motion.div>
+                                </figcaption>
+                            </figure>
                         </motion.div>
                     )}
                 </AnimatePresence>,
