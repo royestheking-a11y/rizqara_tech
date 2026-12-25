@@ -21,7 +21,8 @@ require('./analytics')(router);
 const ready = (req, res, next) => mongoose.connection.readyState === 1 ? next() : res.status(503).json({ error: 'Database is unavailable. Please try again later.' });
 const { mountInstagram, shareNewArticle } = require('./instagram');
 mountInstagram(router, ready);
-require('./voice-agent').mountVoiceAgent(router, ready);
+const { mountVoiceAgent, REACHABLE } = require('./voice-agent');
+mountVoiceAgent(router, ready);
 function modelFor(req, res, next) {
     if (!Object.hasOwn(models, req.params.collection)) return res.status(404).json({ error: 'Collection not found' });
     req.model = models[req.params.collection]; next();
@@ -223,7 +224,7 @@ router.get('/:collection', async (req, res) => {
     const limit = Number(req.query.limit ?? 100);
     const offset = Number(req.query.offset ?? 0);
     if (!Number.isInteger(limit) || limit < 1 || limit > 100 || !Number.isInteger(offset) || offset < 0 || offset > 1000000) return res.status(400).json({ error: 'Invalid pagination parameters' });
-    const items = await req.model.find().select('-cvKey').sort({ createdAt: ['services', 'buildOptions'].includes(collection) ? 1 : -1, _id: 1 }).skip(offset).limit(limit + 1);
+    const items = await req.model.find(collection === 'voiceCalls' ? REACHABLE : {}).select('-cvKey').sort({ createdAt: ['services', 'buildOptions'].includes(collection) ? 1 : -1, _id: 1 }).skip(offset).limit(limit + 1);
     res.set({ 'X-Has-More': String(items.length > limit), 'Access-Control-Expose-Headers': 'X-Has-More' });
     if (privateCollections.has(collection)) res.set('Cache-Control', 'no-store');
     res.json(items.slice(0, limit).map(item => publicRecord(item, collection)));
