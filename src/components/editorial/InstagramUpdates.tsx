@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Instagram, Play } from 'lucide-react';
+import { Facebook, Instagram, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { apiRequest } from '../../utils/api';
 import { officialSocialLinks } from '../../data/social-links';
@@ -14,6 +14,7 @@ export type InstagramPost = {
     permalink: string;
     type: 'IMAGE' | 'VIDEO' | 'CAROUSEL_ALBUM';
     timestamp: string;
+    source?: 'instagram' | 'facebook';
 };
 
 export function InstagramUpdates({ preview = false }: { preview?: boolean }) {
@@ -40,7 +41,9 @@ export function InstagramUpdates({ preview = false }: { preview?: boolean }) {
                 canonical="https://www.rizqara.tech/updates" />}
             <header>
                 <div>
-                    <Heading>{bn ? 'ইনস্টাগ্রামের সর্বশেষ পোস্ট' : 'Latest from Instagram'}</Heading>
+                    <Heading>{posts.some(post => post.source === 'facebook')
+                        ? (bn ? 'ইনস্টাগ্রাম ও ফেসবুকের পোস্ট' : 'Latest from Instagram and Facebook')
+                        : (bn ? 'ইনস্টাগ্রামের সর্বশেষ পোস্ট' : 'Latest from Instagram')}</Heading>
                     <p>{bn ? 'রিজকারা টেকের প্রজেক্ট, একাডেমি ও টিমের খবর।' : 'Project highlights, Academy updates, and news from the RizQara Tech team.'}</p>
                 </div>
                 {preview ? <Link to="/updates"> {bn ? 'সব আপডেট' : 'All updates'}</Link>
@@ -50,7 +53,7 @@ export function InstagramUpdates({ preview = false }: { preview?: boolean }) {
                 {(preview ? posts.slice(0, 3) : posts).map(post => (
                     <a key={post.id} className="rq-instagram-card" href={post.permalink} target="_blank" rel="noopener noreferrer">
                         <div className="rq-instagram-media">
-                            <Instagram size={28} aria-hidden="true" />
+                            {post.source === 'facebook' ? <Facebook size={28} aria-hidden="true" /> : <Instagram size={28} aria-hidden="true" />}
                             {post.image && <img src={post.image} alt="" loading="lazy" decoding="async"
                                 referrerPolicy="no-referrer" onError={event => { event.currentTarget.style.display = 'none'; }} />}
                             {post.type === 'VIDEO' && <span><Play size={17} aria-hidden="true" /></span>}
@@ -58,7 +61,7 @@ export function InstagramUpdates({ preview = false }: { preview?: boolean }) {
                         <div className="rq-instagram-copy">
                             <time dateTime={post.timestamp}>{new Intl.DateTimeFormat(bn ? 'bn-BD' : 'en', { dateStyle: 'medium', timeZone: 'Asia/Dhaka' }).format(new Date(post.timestamp))}</time>
                             {post.caption && <p>{post.caption}</p>}
-                            <strong>{bn ? 'ইনস্টাগ্রামে দেখুন' : 'View on Instagram'}</strong>
+                            <strong>{post.source === 'facebook' ? (bn ? 'ফেসবুকে দেখুন' : 'View on Facebook') : (bn ? 'ইনস্টাগ্রামে দেখুন' : 'View on Instagram')}</strong>
                         </div>
                     </a>
                 ))}

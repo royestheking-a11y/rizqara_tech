@@ -91,6 +91,6 @@ See [the original audit](docs/PROJECT_AUDIT.md) and [the fix-by-fix status](docs
 
 ### Instagram Updates
 
-The public feed displays recent photos, carousel covers, and video thumbnails from the RizQara Tech professional account. Configure the Render backend's private environment with `INSTAGRAM_ACCESS_TOKEN` (a long-lived Instagram user access token for `@rizqaratech` with `instagram_business_basic`) and `INSTAGRAM_API_VERSION` (a supported version selected in the Meta app dashboard, such as `v27.0` when available for the app). Keep the token out of Vite variables, Git, and chat. Replace the token before it expires.
+The public feed displays recent photos, carousel covers, and video thumbnails from the RizQara Tech professional account. Configure the Render backend's private environment with `INSTAGRAM_ACCESS_TOKEN` (a Meta system user token with `instagram_basic`, `pages_show_list` and `pages_read_engagement`, whose system user is assigned `@rizqaratech` and the RizQara Tech Page; it reads both. An older Instagram Login token with `instagram_business_basic` still works, for Instagram only) and `INSTAGRAM_API_VERSION` (a supported version selected in the Meta app dashboard, such as `v27.0` when available for the app). Keep the token out of Vite variables, Git, and chat. Replace the token before it expires.
 
 The server syncs on startup and every 15 minutes while running. The Instagram admin tab can trigger a sync and hide posts independently of Instagram. Failed refreshes keep the last successful snapshot.
