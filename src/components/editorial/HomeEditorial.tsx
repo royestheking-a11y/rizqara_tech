@@ -7,40 +7,39 @@ import { useData } from '../../context/DataContext';
 import { getSlug } from '../../utils/content';
 import { techStack } from '../../data/techStack';
 import '../../styles/home-editorial.css';
+import '../../styles/home-trust.css';
 export function EditorialSection({ kind }: { kind: 'videos' | 'blogs' }) {
  const { videos, language, secondaryLoading } = useData();
  const bn = language === 'bn';
  if (kind === 'blogs') return <BlogJournal preview />;
 
  return (
-  <section className="rq-editorial rq-editorial-film container mx-auto px-6" id="latest-insights">
+  <section className="rq-motion container mx-auto px-6" id="latest-insights">
    <header>
     <div>
-     <span className="rq-ed-eyebrow">RIZQARA / IN MOTION</span>
-     <h2 className="rq-title"><TwoTone text={bn ? 'প্রযুক্তি, নতুন দৃষ্টিতে।' : 'Ideas worth seeing in action.'} /></h2>
-     <p>{bn ? 'আমাদের কাজ, প্রযুক্তি ও প্রোডাক্টের গল্প।' : 'Latest Insights — a closer look at the products, ideas, and technology behind our work.'}</p>
+     <span className="rq-motion-eyebrow">{bn ? 'রিজকারা ভিডিও' : 'RIZQARA IN MOTION'}</span>
+     <h2 className="rq-title"><TwoTone text={bn ? 'আমাদের কাজ চলতে দেখুন।' : 'Watch our work in action.'} /></h2>
+     <p>{bn ? 'ছোট ভিডিওতে দেখুন আমাদের বানানো অ্যাপ আর ওয়েবসাইট কীভাবে চলে।' : 'Short videos of the apps and websites we have made.'}</p>
     </div>
-    <Link to="/videos">{bn ? 'সব দেখুন' : 'Explore the screening room'}</Link>
+    <Link to="/videos">{bn ? 'সব ভিডিও' : 'All videos'} <ArrowRight size={15} aria-hidden="true" /></Link>
    </header>
-   {videos.length ? <div className="rq-ed-grid">
-    {videos.slice(0, 3).map((video, index) => {
-     const title = (bn && video.title_bn) || video.title;
+   {videos.length ? <div className="rq-motion-grid">
+    {videos.slice(0, 6).map(video => {
+     // Titles come from YouTube, where the company name is added at the end.
+     const title = ((bn && video.title_bn) || video.title).replace(/\s*[-|–]\s*(rizqara tech|রিজকারা? টেক)\s*$/i, '').trim();
      return (
-      <Link className={`rq-ed-card rq-ed-card-${index}`} key={video.id} to={`/videos/${getSlug(video)}`}>
-       <div className="rq-ed-art">
-        <img src={video.thumbnail} alt={title} width="1200" height="800" loading="lazy" />
-        <span className="rq-ed-play"><Play size={22} fill="currentColor" /></span>
-       </div>
-       <div className="rq-ed-copy">
-        <div className="rq-ed-meta"><span>{(bn && video.category_bn) || video.category || 'SHOWCASE'}</span><span>WATCH THE STORY</span></div>
-        <h3>{title}</h3>
-        <p>{(bn && video.description_bn) || video.description}</p>
-        <span className="rq-ed-read">{bn ? 'বিস্তারিত দেখুন' : 'Watch the showcase'} <ArrowRight size={15} /></span>
-       </div>
+      <Link className="rq-motion-card" key={video.id} to={`/videos/${getSlug(video)}`}>
+       <span className="rq-motion-screen">
+        <img src={video.thumbnail} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+        <span className="rq-motion-play"><Play fill="currentColor" aria-hidden="true" /></span>
+       </span>
+       <span className="rq-motion-kind">{((bn && video.category_bn) || video.category || (bn ? 'ভিডিও' : 'Video')).trim()}</span>
+       <h3>{title}</h3>
+       <span className="rq-motion-more">{bn ? 'ভিডিও দেখুন' : 'Watch this video'}</span>
       </Link>
      );
     })}
-   </div> : <p role="status">{secondaryLoading ? 'Loading stories…' : 'New stories are coming soon.'}</p>}
+   </div> : <p role="status">{secondaryLoading ? (bn ? 'ভিডিও লোড হচ্ছে…' : 'Loading videos…') : (bn ? 'শীঘ্রই নতুন ভিডিও আসছে।' : 'New videos are coming soon.')}</p>}
   </section>
  );
 }

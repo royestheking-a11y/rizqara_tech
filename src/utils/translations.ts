@@ -29,13 +29,7 @@ export const translations = {
     
     // Trust & Process
     trustGuarantee: "The RizQara Guarantee",
-    trustSubtitle: "Built on Transparency, Secured by Law",
-    nda: "Strict NDAs & Legal Protection",
-    ndaDesc: "Your intellectual property is protected by ironclad non-disclosure agreements.",
-    milestones: "Milestone-Based Payments",
-    milestonesDesc: "Zero upfront risk. You only pay as we deliver verified results.",
-    customCode: "100% Custom Engineering",
-    customCodeDesc: "No cheap templates. We build bespoke architectures tailored to your exact business logic.",
+    trustSubtitle: "What we promise, and what costs extra. All of it is written down before we start.",
     ourProcess: "Our Custom Engineering Process",
     processSubtitle: "Five clear steps, from the first conversation to support after launch.",
     meetFounder: "Meet The Founder",
@@ -120,13 +114,7 @@ export const translations = {
     
     // Trust & Process
     trustGuarantee: "রিজকারা গ্যারান্টি",
-    trustSubtitle: "স্বচ্ছতার উপর নির্মিত, আইন দ্বারা সুরক্ষিত",
-    nda: "কঠোর এনডিএ এবং আইনি সুরক্ষা",
-    ndaDesc: "আপনার বুদ্ধিবৃত্তিক সম্পত্তি শক্ত নন-ডিসক্লোজার চুক্তি দ্বারা সুরক্ষিত।",
-    milestones: "মাইলস্টোন-ভিত্তিক পেমেন্ট",
-    milestonesDesc: "কোনো অগ্রিম ঝুঁকি নেই। আমরা ফলাফল সরবরাহ করলেই আপনি অর্থ প্রদান করবেন।",
-    customCode: "১০০% কাস্টম ইঞ্জিনিয়ারিং",
-    customCodeDesc: "কোন সস্তা টেমপ্লেট নয়। আমরা আপনার ব্যবসার জন্য কাস্টম আর্কিটেকচার তৈরি করি।",
+    trustSubtitle: "আমরা কী কথা দিচ্ছি আর কোথায় বাড়তি খরচ আছে, শুরুর আগেই সব লেখা থাকে।",
     ourProcess: "আমাদের কাস্টম ইঞ্জিনিয়ারিং প্রক্রিয়া",
     processSubtitle: "প্রথম আলোচনা থেকে লাইভের পরের সাপোর্ট পর্যন্ত পাঁচটি সহজ ধাপ।",
     meetFounder: "প্রতিষ্ঠাতার সাথে পরিচিত হন",

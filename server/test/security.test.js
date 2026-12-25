@@ -561,7 +561,7 @@ test('the first journal moves to the archive and its old links open the new one'
     assert.equal(await Blog.exists({ id }), null);
     assert.equal((await Blog.db.collection('blogs_archive').findOne({ id })).content, 'Old words');
     assert.ok(await Blog.exists({ id: 'written-in-admin' }));
-    assert.equal(await Blog.countDocuments({ id: { $in: articles.map(article => article.id) } }), 15);
+    assert.equal(await Blog.countDocuments({ id: { $in: articles.map(article => article.id) } }), articles.length);
     for (const article of articles) for (const type of ['svg', 'jpg']) assert.ok(require('node:fs').existsSync(path.join(__dirname, '../../public/images/journal', `${article.slug}.${type}`)));
     await Blog.deleteMany({ id: 'written-in-admin' });
 });

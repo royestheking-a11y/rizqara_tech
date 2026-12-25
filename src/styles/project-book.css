@@ -91,16 +91,19 @@ button.rq-book-cover { cursor: pointer; }
     .rq-book .rq-book-contents h3 { margin-top: 0; }
     .rq-book-fill p { line-height: 1.5; }
     .rq-book h4 { margin: 9px 0 5px; font-size: 12px; }
-    .rq-book-face ul { gap: 5px; }
+    /* Items that do not fit wrap into a second column outside the page, so the last visible one is always whole. */
+    .rq-book-face :is(.rq-book-overview ul, .rq-book-contents ol) { display: flex; flex: 1 1 0; flex-flow: column wrap; min-height: 0; overflow: hidden; }
+    .rq-book-overview ul { gap: 5px 24px; }
+    .rq-book-face :is(.rq-book-overview, .rq-book-contents) li { flex: none; width: 100%; }
     .rq-book-face li { padding-left: 7px; font-size: 10.5px; line-height: 1.35; -webkit-line-clamp: 2; }
     .rq-book .rq-book-overview .rq-book-picture { flex: none; aspect-ratio: 3 / 2; border-radius: 5px; }
     .rq-book-facts { gap: 3px; margin: 7px 0 10px; padding-top: 6px; font-size: 10px; }
-    .rq-book-facts > div { display: block; }
+    .rq-book-facts > div { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
     .rq-book-facts :is(dt, dd) { display: inline; margin-right: 4px; }
     .rq-book-folio { right: 11px; bottom: 6px; font-size: 10px; }
     .rq-book-intro > img { width: 32px; height: 32px; padding: 3px; border-radius: 8px; }
     .rq-book-face .rq-book-more { margin-top: 8px; padding: 8px 10px; border-radius: 7px; font-size: 11px; gap: 5px; }
-    .rq-book-contents ol { grid-auto-rows: 34px; overflow-y: auto; overscroll-behavior: contain; }
+    .rq-book-contents li { height: 27px; }
     .rq-book-contents button { grid-template-columns: minmax(0, 1fr) 18px; gap: 4px; }
     .rq-book-contents :is(span, b) { font-size: 11px; }
     .rq-book-cover img { width: 40px; height: 40px; padding: 5px; border-radius: 9px; }

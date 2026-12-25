@@ -29,7 +29,7 @@ const pages = {
     '/case-studies': ['Client Case Studies | RizQara Tech', 'How RizQara Tech helped businesses: e-commerce order automation, restaurant POS and inventory, school, coaching centre and office management systems.'],
     '/careers': ['Careers at RizQara Tech', 'Explore open roles and submit your application.'],
     '/updates': ['Instagram Updates | RizQara Tech', 'Latest updates and project highlights from RizQara Tech on Instagram.'],
-    '/blog': ['RizQara Journal | Our Work, AI Agents and AI in 2027', 'What we build for shops, restaurants and schools, how AI agents work, and what AI may change in 2027. Articles from RizQara Tech in Bangla and English.'],
+    '/blog': ['RizQara Journal | Software Costs, Business Guides and AI', 'What websites, POS, apps and ERP cost in Bangladesh, how to sell online, and how AI agents work. Practical guides from RizQara Tech in Bangla and English.'],
     '/videos': ['RizQara Tech Videos', 'Project showcases, technology videos and tutorials.'],
     '/academy/responsive-web-sample': ['Build a Responsive Card Grid | RizQara Tech Academy', 'A free Responsive Website Studio sample lesson on CSS Grid and testing layouts at three screen widths.'],
     '/academy': ['RizQara Tech Academy | AI, Coding, Marketing and Design Courses', 'Explore 16 courses in AI, web development, digital marketing, SEO and design, explained in Bangla and English, and join our WhatsApp group for free lessons.'],
