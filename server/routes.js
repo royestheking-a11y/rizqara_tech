@@ -19,7 +19,8 @@ const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 *
 mountAuth(router);
 require('./analytics')(router);
 const ready = (req, res, next) => mongoose.connection.readyState === 1 ? next() : res.status(503).json({ error: 'Database is unavailable. Please try again later.' });
-require('./instagram').mountInstagram(router, ready);
+const { mountInstagram, shareNewArticle } = require('./instagram');
+mountInstagram(router, ready);
 require('./voice-agent').mountVoiceAgent(router, ready);
 function modelFor(req, res, next) {
     if (!Object.hasOwn(models, req.params.collection)) return res.status(404).json({ error: 'Collection not found' });
@@ -240,6 +241,7 @@ router.post('/:collection', async (req, res) => {
     const id = crypto.randomUUID();
     if (data.title && req.model.schema.path('slug')) data.slug = `${slugify(data.title)}-${id.slice(0, 8)}`;
     const item = await req.model.create({ ...data, id });
+    if (req.params.collection === 'blogs') shareNewArticle(item.toObject());
     res.status(201).json(publicRecord(item, req.params.collection));
 });
 router.put('/:collection', (req, res) => res.status(405).set('Allow', 'GET, POST').json({ error: 'Bulk replacement is disabled. Update individual records.' }));

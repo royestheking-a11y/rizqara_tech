@@ -1,5 +1,7 @@
 const mongoose = require('mongoose');
 const { requireAdmin, rateLimit } = require('./security');
+const { Blog } = require('./models/Schemas');
+const { shareArticle, recentShares, hasShare } = require('./social-share');
 
 const postSchema = new mongoose.Schema({
     id: String,
@@ -105,24 +107,68 @@ async function instagramLoginPosts(config, options) {
     return instagramMedia(base, account.user_id, options);
 }
 
+async function assignedInstagram(base, options) {
+    const { data } = await readJson(base + '/me/assigned_instagram_accounts?fields=id,username', options);
+    const account = Array.isArray(data) && data.find(item => item.username?.toLowerCase() === feedId);
+    if (!account || !/^\d{1,30}$/.test(String(account.id))) throw new Error('Instagram account is not assigned');
+    return account.id;
+}
+
+async function pageToken(base, options) {
+    const page = await readJson(`${base}/${facebookPageId}?fields=access_token`, options);
+    if (typeof page.access_token !== 'string') throw new Error('Facebook Page is not assigned');
+    return page.access_token;
+}
+
+// Posting needs the system user token; without it articles are simply not shared.
+function publisher() {
+    const config = configuration();
+    if (!config?.token.startsWith('EAA')) return null;
+    const base = `https://graph.facebook.com/${config.version}`;
+    const as = token => ({ headers: { Authorization: `Bearer ${token}` }, redirect: 'error', signal: AbortSignal.timeout(30000) });
+    const send = async (path, token, body) => {
+        const options = as(token);
+        const { id } = await readJson(`${base}/${path}`, {
+            ...options, method: 'POST', headers: { ...options.headers, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+        });
+        if (typeof id !== 'string') throw new Error('Meta did not confirm the post');
+        return id;
+    };
+    return {
+        postToPage: async body => send(`${facebookPageId}/feed`, await pageToken(base, as(config.token)), body),
+        postToInstagram: async body => {
+            const account = await assignedInstagram(base, as(config.token));
+            const container = await send(`${account}/media`, config.token, body);
+            for (let attempt = 0; attempt < 20; attempt++) {
+                const { status_code: status } = await readJson(`${base}/${container}?fields=status_code`, as(config.token));
+                if (status === 'FINISHED') return send(`${account}/media_publish`, config.token, { creation_id: container });
+                if (status !== 'IN_PROGRESS') throw new Error('Instagram could not use the picture');
+                await new Promise(resolve => setTimeout(resolve, 3000));
+            }
+            throw new Error('Instagram took too long to prepare the picture');
+        },
+    };
+}
+
+function shareNewArticle(article) {
+    const meta = publisher();
+    if (!meta) return;
+    void shareArticle(article, meta)
+        .then(refreshFeed)
+        .catch(error => console.error('Sharing a new article failed:', error.message));
+}
+
 // Newer apps: one system user token from Meta reads both the Instagram account and the Facebook Page.
 function metaSources(config, options) {
     const base = `https://graph.facebook.com/${config.version}`;
-    const instagram = async () => {
-        const { data } = await readJson(base + '/me/assigned_instagram_accounts?fields=id,username', options);
-        const account = Array.isArray(data) && data.find(item => item.username?.toLowerCase() === feedId);
-        if (!account || !/^\d{1,30}$/.test(String(account.id))) throw new Error('Instagram account is not assigned');
-        return instagramMedia(base, account.id, options);
-    };
+    const instagram = async () => instagramMedia(base, await assignedInstagram(base, options), options);
     const facebook = async () => {
-        const page = await readJson(`${base}/${facebookPageId}?fields=access_token`, options);
-        if (typeof page.access_token !== 'string') throw new Error('Facebook Page is not assigned');
         const query = new URLSearchParams({
             fields: 'id,message,created_time,permalink_url,full_picture,status_type',
             limit: '24',
         });
         const { data } = await readJson(`${base}/${facebookPageId}/published_posts?${query}`,
-            { ...options, headers: { Authorization: `Bearer ${page.access_token}` } });
+            { ...options, headers: { Authorization: `Bearer ${await pageToken(base, options)}` } });
         return readPosts(data, normalizeFacebookPost);
     };
     return [instagram(), facebook()];
@@ -184,6 +230,8 @@ function mountInstagram(router, ready) {
             configured: Boolean(configuration()),
             syncFailed,
             syncedAt: feed?.syncedAt ?? null,
+            sharing: Boolean(publisher()),
+            shares: await recentShares(),
             posts: (feed?.posts ?? []).map(post => ({ ...post, hidden: hidden.has(post.id) })),
         });
     });
@@ -198,6 +246,16 @@ function mountInstagram(router, ready) {
         }
     });
 
+    // Tries again only where an earlier attempt failed.
+    router.post('/instagram/admin/share/:id', requireAdmin, rateLimit('social-share', 5, 60000), ready, async (req, res) => {
+        const meta = publisher();
+        if (!meta) return res.status(503).json({ error: 'Connect Facebook and Instagram in the server environment first.' });
+        const article = await hasShare(req.params.id) && await Blog.findOne({ id: req.params.id }).lean();
+        if (!article) return res.status(404).json({ error: 'This article is not waiting to be shared.' });
+        await shareArticle(article, meta);
+        res.sendStatus(204);
+    });
+
     router.patch('/instagram/admin/:id', requireAdmin, ready, async (req, res) => {
         const { id } = req.params;
         const { hidden } = req.body ?? {};
@@ -209,4 +267,4 @@ function mountInstagram(router, ready) {
     });
 }
 
-module.exports = { mountInstagram, startInstagramSync };
+module.exports = { mountInstagram, startInstagramSync, shareNewArticle };

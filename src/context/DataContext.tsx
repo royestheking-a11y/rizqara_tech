@@ -153,6 +153,10 @@ export type Video = {
   comments: VideoComment[];
 };
 
+// Services come first, then projects, then courses, then anything else.
+const slideOrder = ['View Services', 'View Projects', 'View Courses'];
+const slideRank = (slide: CarouselSlide) => (slideOrder.indexOf(slide.cta) + slideOrder.length + 1) % (slideOrder.length + 1);
+
 export type CarouselSlide = {
   id: string;
   slug?: string;
@@ -589,7 +593,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const slides = items.map(slide => {
         const fresh = untouched.get(`${slide.image} ${slide.title}`);
         return fresh ? { ...slide, ...fresh } : slide;
-      });
+      }).sort((a, b) => slideRank(a) - slideRank(b));
       snapshots.current.carousel = slides;
       setCarouselSlides(slides);
     },

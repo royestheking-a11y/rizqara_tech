@@ -425,6 +425,63 @@ test('One Meta token fills the feed from Instagram and the Facebook Page', async
     }
 });
 
+test('A new article is posted once to Facebook and Instagram, and only failures are retried', async () => {
+    const fetchOriginal = global.fetch;
+    const previous = [process.env.INSTAGRAM_ACCESS_TOKEN, process.env.INSTAGRAM_API_VERSION];
+    const article = { title: 'Shared article', title_bn: 'নতুন লেখা', excerpt: 'Summary', content: 'Text', date: '2026-12-25', category: 'Guides',
+        image: 'https://res.cloudinary.com/demo/image/upload/v1/rizqaratech/uploads/a.png' };
+    const add = body => request('/blogs', { admin: true, method: 'POST', headers: json(), body: JSON.stringify(body) });
+    const sent = [];
+    let instagramDown = true;
+    global.fetch = async (url, options = {}) => {
+        const address = String(url);
+        if (!address.startsWith('https://graph.facebook.com/')) return fetchOriginal(url, options);
+        if (options.method === 'POST') {
+            const place = address.split('/').pop();
+            if (place === 'media' && instagramDown) return new Response(null, { status: 500 });
+            sent.push([place, options.headers.Authorization, JSON.parse(options.body)]);
+            return Response.json({ id: place + '-id' });
+        }
+        if (address.includes('/me/assigned_instagram_accounts?')) return Response.json({ data: [{ id: '999', username: 'rizqaratech' }] });
+        if (address.includes('?fields=access_token')) return Response.json({ access_token: 'page-fixture' });
+        if (address.includes('?fields=status_code')) return Response.json({ status_code: 'FINISHED' });
+        return Response.json({ data: [] });
+    };
+    const state = async () => (await (await request('/instagram/admin', { admin: true })).json()).shares;
+    const settle = async check => { for (let i = 0; i < 100; i++) { const [share] = await state(); if (share && check(share)) return share; await new Promise(r => setTimeout(r, 20)); } assert.fail('Sharing did not finish'); };
+    try {
+        delete process.env.INSTAGRAM_ACCESS_TOKEN;
+        assert.equal((await add({ ...article, title: 'Not connected' })).status, 201);
+        process.env.INSTAGRAM_ACCESS_TOKEN = 'EAA-test-fixture-only';
+        process.env.INSTAGRAM_API_VERSION = 'v27.0';
+        assert.equal((await add({ ...article, title: '' })).status >= 400, true);
+        const created = await add(article);
+        assert.equal(created.status, 201);
+        const { id, slug } = await created.json();
+        await settle(share => share.facebook.status === 'posted' && share.instagram.status === 'failed');
+        assert.equal((await state()).length, 1);
+        const retry = target => request('/instagram/admin/share/' + target, { admin: true, method: 'POST' });
+        assert.equal((await request('/instagram/admin/share/' + id, { method: 'POST' })).status, 401);
+        assert.equal((await retry('unknown')).status, 404);
+        instagramDown = false;
+        assert.equal((await retry(id)).status, 204);
+        assert.equal((await retry(id)).status, 204);
+        await settle(share => share.instagram.status === 'posted');
+        assert.deepEqual(sent.map(item => item[0]), ['feed', 'media', 'media_publish']);
+        assert.equal(sent[0][1], 'Bearer page-fixture');
+        assert.equal(sent[0][2].link, 'https://www.rizqara.tech/blog/' + slug);
+        assert.match(sent[0][2].message, /নতুন লেখা/);
+        assert.match(sent[1][2].image_url, /upload\/ar_3:2,c_fill,w_1200,f_jpg\/v1/);
+        assert.equal(sent[2][2].creation_id, 'media-id');
+    } finally {
+        global.fetch = fetchOriginal;
+        for (const [index, key] of ['INSTAGRAM_ACCESS_TOKEN', 'INSTAGRAM_API_VERSION'].entries()) {
+            if (previous[index] === undefined) delete process.env[key];
+            else process.env[key] = previous[index];
+        }
+    }
+});
+
 test('Academy drafts stay private and downloads require confirmation', async () => {
     const course = {
         title: 'Academy test course', description: 'A local test resource.', category: 'Software',
