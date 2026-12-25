@@ -36,7 +36,7 @@ import {
     ShieldCheck,
     Lock, Mail, Eye, EyeOff, ArrowLeft, ExternalLink, Share2,
     Cpu, Activity, Image as ImageIcon,
-    Building2
+    Building2, ChevronDown
 } from 'lucide-react';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation, useParams, Navigate } from 'react-router-dom';
@@ -59,6 +59,7 @@ import { Guarantee } from './components/trust/Guarantee';
 import { HIDDEN_CASE_STUDY_IDS, HIDDEN_CASE_STUDY_SLUGS } from './data/hidden-content';
 import './styles/trust.css';
 import './styles/readable-chrome.css';
+import './styles/phone-compact.css';
 import { serviceImage } from './utils/service-art';
 import {
     StatsCounter,
@@ -950,6 +951,18 @@ const Navbar = () => {
 
 // --- Footer ---
 
+/** A footer list. On phones only its title shows until it is tapped; on wider screens it is always open. */
+const FooterFold = ({ title, className, heading: Heading = 'h3', headingClass, children }: { title: string; className?: string; heading?: 'h3' | 'h4'; headingClass?: string; children: React.ReactNode }) => {
+    const [open, setOpen] = useState(false);
+    return (
+        <div className={`rq-fold ${className || ''}`} data-open={open}>
+            <Heading className={`rq-fold-title ${headingClass || ''}`}>{title}</Heading>
+            <button type="button" className="rq-fold-button" aria-expanded={open} onClick={() => setOpen(value => !value)}>{title}<ChevronDown size={18} aria-hidden="true" /></button>
+            <div className="rq-fold-body">{children}</div>
+        </div>
+    );
+};
+
 const Footer = () => {
     const { language, t, addMessage } = useData();
 
@@ -1050,7 +1063,7 @@ const Footer = () => {
 
                     {/* Company Column */}
                     <div className="self-start">
-                        <h3 className="text-gray-900 font-bold mb-6 text-base uppercase tracking-wider">{t('company')}</h3>
+                        <FooterFold title={t('company')} headingClass="text-gray-900 font-bold mb-6 text-base uppercase tracking-wider">
                         <ul className="space-y-3 text-sm text-gray-600">
                             {[
                                 { key: 'home', path: '/' },
@@ -1071,7 +1084,8 @@ const Footer = () => {
                                 </li>
                             ))}
                         </ul>
-                        <div className="rq-footer-extra">
+                        </FooterFold>
+                        <div className="rq-footer-extra rq-footer-contact">
                             <h4>{language === 'bn' ? 'যোগাযোগ করুন' : 'Direct contact'}</h4>
                             <a href="tel:+8801343042761">+880 1343-042761</a>
                             <a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a>
@@ -1083,7 +1097,7 @@ const Footer = () => {
 
                     {/* Solutions Column */}
                     <div className="self-start">
-                        <h3 className="text-gray-900 font-bold mb-6 text-base uppercase tracking-wider">{t('solutions')}</h3>
+                        <FooterFold title={t('solutions')} headingClass="text-gray-900 font-bold mb-6 text-base uppercase tracking-wider">
                         <ul className="space-y-3 text-sm text-gray-600">
                             {[
                                 { key: 'services', path: '/services' },
@@ -1102,8 +1116,8 @@ const Footer = () => {
                                 </li>
                             ))}
                         </ul>
-                        <div className="rq-footer-extra">
-                            <h4>{language === 'bn' ? 'আমাদের দক্ষতা' : 'Our expertise'}</h4>
+                        </FooterFold>
+                        <FooterFold className="rq-footer-extra" heading="h4" title={language === 'bn' ? 'আমাদের দক্ষতা' : 'Our expertise'}>
                             {[
                                 ['software-web-development', 'Software & Web', 'সফটওয়্যার ও ওয়েব'],
                                 ['business-management-solutions', 'Business systems', 'ব্যবসা পরিচালনা'],
@@ -1113,7 +1127,7 @@ const Footer = () => {
                                 ['digital-marketing-growth', 'Marketing & Growth', 'মার্কেটিং ও প্রবৃদ্ধি'],
                                 ['enterprise-custom-solutions', 'Enterprise solutions', 'এন্টারপ্রাইজ সমাধান']
                             ].map(([id,en,bn]) => <Link key={id} to={`/services#${id}`}>{language === 'bn' ? bn : en}</Link>)}
-                        </div>
+                        </FooterFold>
 
 
                     </div>

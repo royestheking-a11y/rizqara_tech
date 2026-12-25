@@ -21,7 +21,7 @@
 .rq-footer.rq-footer-premium .rq-footer-columns :is(p, ul) { font-size: 14px; }
 .rq-footer.rq-footer-premium .rq-footer-columns p { color: #6d5862; }
 .rq-footer.rq-footer-premium .rq-footer-columns h4:not(.rq-newsletter-title) { font-size: 12.5px; letter-spacing: .06em; color: #6f4f4f; }
-.rq-footer.rq-footer-premium .rq-footer-extra > a { font-size: 13.5px; overflow-wrap: anywhere; }
+.rq-footer.rq-footer-premium .rq-footer-extra a { font-size: 13.5px; overflow-wrap: anywhere; }
 .rq-footer.rq-footer-premium .rq-footer-location > span { font-size: 11.5px; letter-spacing: .06em; color: #7d5566; }
 .rq-footer.rq-footer-premium .rq-footer-location p { font-size: 13.5px; }
 .rq-footer.rq-footer-premium .rq-newsletter-card form :is(input, button) { font-size: 14px; }
@@ -34,7 +34,7 @@
 /* The examples inside the message form stay faint so they are not mistaken for typed text. */
 .rq-contact-field :is(#contact-name, #contact-email)::placeholder { color: #6b5a5a; opacity: .5; }
 /* Keep each email address on one line in the narrow phone column. */
-@media (max-width: 600px) { .rq-footer.rq-footer-premium .rq-footer-extra > a[href^="mailto:"] { font-size: clamp(10.5px, 3.2vw, 13.5px); letter-spacing: -.02em; } .rq-footer.rq-footer-premium .rq-footer-columns { column-gap: 14px; } }
+@media (max-width: 600px) { .rq-footer.rq-footer-premium .rq-footer-extra a[href^="mailto:"] { font-size: clamp(10.5px, 3.2vw, 13.5px); letter-spacing: -.02em; } .rq-footer.rq-footer-premium .rq-footer-columns { column-gap: 14px; } }
 
 /* Drawn gallery posters carry words, so they are shown whole and all the same size. */
 .rq-premium .rq-gallery-grid > div:has(> div > img[src$=".svg"]) { grid-column: auto !important; }
