@@ -126,6 +126,12 @@ async function syncDatabase() {
         );
       }
     }
+    // Each service lives at its catalog address. Older numbered addresses stay on record so they can redirect.
+    for (const { _id, slug, catalogKey } of await Service.find({ catalogKey: { $type: 'string' } }).select('slug catalogKey').lean()) {
+      if (slug === catalogKey || await Service.exists({ slug: catalogKey })) continue;
+      await Service.updateOne({ _id }, { $set: { slug: catalogKey }, ...(slug && { $addToSet: { previousSlugs: slug } }) });
+      serviceChanges++;
+    }
     summary.services = { total: (await Service.countDocuments()), syncedChanges: serviceChanges };
   }
 

@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const { checkOrigin } = require('./security');
 const { renderPage } = require('./render');
+const { Service } = require('./models/Schemas');
 mongoose.set('bufferCommands', false);
 function createApp() {
     const app = express();
@@ -52,6 +53,16 @@ function createApp() {
     // Retired pages: the self-ranked "Top 20" list and the admin sign-in write-up.
     const retired = { '/blog/top-software-companies-in-bangladesh': '/blog', '/case-studies/rizqara-admin-sign-in': '/case-studies', '/services/ai-sales-agent': '/ai-agent' };
     app.get(Object.keys(retired), (req, res) => res.redirect(301, retired[req.path]));
+    app.get('/services/:slug', async (req, res, next) => {
+        if (mongoose.connection.readyState !== 1) return next();
+        const { slug } = req.params;
+        try {
+            if (await Service.exists({ slug })) return next();
+            const moved = await Service.findOne({ $or: [{ previousSlugs: slug }, { id: slug }] }).select('slug').lean();
+            if (moved?.slug) res.redirect(301, `/services/${encodeURIComponent(moved.slug)}`);
+            else next();
+        } catch (error) { next(error); }
+    });
     app.use(express.static(distPath, { index: false }));
     app.use(async (req, res, next) => {
         if (req.method !== 'GET' || path.extname(req.path)) return res.status(404).send('Not found');
