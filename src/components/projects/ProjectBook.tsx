@@ -28,17 +28,23 @@ function Face({ side, open, className = '', children }: { side: 'front' | 'back'
   return <div ref={ref} className={`rq-book-face is-${side} ${className}`}>{children}</div>;
 }
 
-/** Fills the space left on a page: the largest size that fits, or a clean cut at the last whole line. */
+/** Fills the space left on a page: the largest size that fits, or as many whole sentences as fit. */
 function FillText({ text, small }: { text: string; small: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const box = ref.current;
     const copy = box?.firstElementChild as HTMLElement | null;
     if (!box || !copy) return;
+    const sentences = text.match(/[\s\S]*?[.।!?](?=\s|$)\s*|[\s\S]+$/g) || [text];
     const fit = () => {
+      copy.textContent = text;
       copy.style.webkitLineClamp = 'none';
       for (const size of small ? [13, 12, 11, 10.5] : [20, 19, 18, 17, 16, 15]) {
         copy.style.fontSize = `${size}px`;
+        if (copy.scrollHeight <= box.clientHeight) return;
+      }
+      for (let count = sentences.length - 1; count > 0; count--) {
+        copy.textContent = sentences.slice(0, count).join('').trim();
         if (copy.scrollHeight <= box.clientHeight) return;
       }
       const line = parseFloat(getComputedStyle(copy).lineHeight);
@@ -83,7 +89,7 @@ export function ProjectBook({ projects, bn }: { projects: BookProject[]; bn: boo
       <FillText text={project.story} small={narrow} />
       {(project.tech.length > 0 || project.status) && <dl className="rq-book-facts">
         {project.status && <div><dt>{bn ? 'অবস্থা' : 'Status'}</dt><dd>{project.status}</dd></div>}
-        {project.tech.length > 0 && <div><dt>{bn ? 'প্রযুক্তি' : 'Built with'}</dt><dd>{project.tech.slice(0, 8).join(', ')}</dd></div>}
+        {project.tech.length > 0 && <div><dt>{bn ? 'প্রযুক্তি' : 'Built with'}</dt><dd>{project.tech.slice(0, narrow ? 3 : 8).join(', ')}</dd></div>}
       </dl>}
       {!narrow && <Link to={project.path} className="rq-book-more" aria-label={`${bn ? 'বিস্তারিত দেখুন' : 'More details'}: ${project.title}`}>
         {bn ? 'বিস্তারিত দেখুন' : 'More details'} <ArrowRight size={17} aria-hidden="true" />

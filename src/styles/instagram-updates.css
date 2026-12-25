@@ -29,3 +29,10 @@
 .rq-instagram-admin [role="alert"] { margin: 12px 0; color: #500000; }
 @media (max-width: 860px) { .rq-instagram-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .rq-instagram-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.rq-instagram-sources { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.rq-instagram-sources button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 16px; border-radius: 12px; font-size: 15px; font-weight: 700; transition: background-color .2s, color .2s; }
+.rq-instagram-sources .is-instagram { background: #fbe0ea; color: #9b1c50; }
+.rq-instagram-sources .is-facebook { background: #dceafe; color: #1a4fae; }
+.rq-instagram-sources .is-instagram[aria-pressed='true'] { background: #b32660; color: #fff; }
+.rq-instagram-sources .is-facebook[aria-pressed='true'] { background: #1a5fd0; color: #fff; }

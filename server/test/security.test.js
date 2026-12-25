@@ -382,6 +382,49 @@ test('Instagram refresh and visibility preserve the last good public feed', asyn
     }
 });
 
+test('One Meta token fills the feed from Instagram and the Facebook Page', async () => {
+    const fetchOriginal = global.fetch;
+    const previous = [process.env.INSTAGRAM_ACCESS_TOKEN, process.env.INSTAGRAM_API_VERSION];
+    process.env.INSTAGRAM_ACCESS_TOKEN = 'EAA-test-fixture-only';
+    process.env.INSTAGRAM_API_VERSION = 'v27.0';
+    let pageDown = false;
+    const timestamp = '2026-12-01T07:00:00Z';
+    const pagePost = (id, message) => ({ id: '234436593089879_' + id, message, created_time: timestamp,
+        permalink_url: 'https://www.facebook.com/234436593089879/posts/' + id,
+        full_picture: 'https://scontent.xx.fbcdn.net/sample.jpg' });
+    global.fetch = async (url, options) => {
+        const address = String(url);
+        if (!address.startsWith('https://graph.facebook.com/v27.0/')) return fetchOriginal(url, options);
+        const paged = address.includes('/published_posts?');
+        assert.equal(options.headers.Authorization, paged ? 'Bearer page-fixture' : 'Bearer EAA-test-fixture-only');
+        if (address.includes('/me/assigned_instagram_accounts?')) return Response.json({ data: [{ id: '1', username: 'someone' }, { id: '999', username: 'rizqaratech' }] });
+        if (address.includes('/999/media?')) return Response.json({ data: [{ id: '789', caption: 'Shared to both', media_type: 'IMAGE',
+            media_url: 'https://scontent.cdninstagram.com/sample.jpg', permalink: 'https://www.instagram.com/p/Both/', timestamp }] });
+        if (pageDown) return new Response(null, { status: 503 });
+        return Response.json(paged ? { data: [pagePost('1', 'Shared to  both'), pagePost('2', 'Only on Facebook')] } : { access_token: 'page-fixture' });
+    };
+    const sync = () => request('/instagram/admin/sync', { admin: true, method: 'POST' });
+    const read = async () => (await (await request('/instagram/feed')).json()).posts;
+    try {
+        assert.equal((await sync()).status, 204);
+        const posts = await read();
+        assert.deepEqual(posts.map(post => post.source).sort(), ['facebook', 'facebook', 'instagram']);
+        assert.ok(posts.every(post => post.image));
+        pageDown = true;
+        assert.equal((await sync()).status, 502);
+        assert.equal((await read()).length, 3);
+        const hide = await request('/instagram/admin/234436593089879_2', { admin: true, method: 'PATCH', headers: json(), body: '{"hidden":true}' });
+        assert.equal(hide.status, 204);
+        assert.deepEqual((await read()).map(post => post.id).sort(), ['234436593089879_1', '789']);
+    } finally {
+        global.fetch = fetchOriginal;
+        for (const [index, key] of ['INSTAGRAM_ACCESS_TOKEN', 'INSTAGRAM_API_VERSION'].entries()) {
+            if (previous[index] === undefined) delete process.env[key];
+            else process.env[key] = previous[index];
+        }
+    }
+});
+
 test('Academy drafts stay private and downloads require confirmation', async () => {
     const course = {
         title: 'Academy test course', description: 'A local test resource.', category: 'Software',
@@ -561,7 +604,7 @@ test('the first journal moves to the archive and its old links open the new one'
     assert.equal(await Blog.exists({ id }), null);
     assert.equal((await Blog.db.collection('blogs_archive').findOne({ id })).content, 'Old words');
     assert.ok(await Blog.exists({ id: 'written-in-admin' }));
-    assert.equal(await Blog.countDocuments({ id: { $in: articles.map(article => article.id) } }), 15);
+    assert.equal(await Blog.countDocuments({ id: { $in: articles.map(article => article.id) } }), articles.length);
     for (const article of articles) for (const type of ['svg', 'jpg']) assert.ok(require('node:fs').existsSync(path.join(__dirname, '../../public/images/journal', `${article.slug}.${type}`)));
     await Blog.deleteMany({ id: 'written-in-admin' });
 });

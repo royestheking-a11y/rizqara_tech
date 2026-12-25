@@ -50,7 +50,7 @@ export function BlogJournal({ preview = false }: { preview?: boolean }) {
             <header>
                 <div>
                     <Heading className="rq-title"><TwoTone text={bn ? 'রিজকারা জার্নাল' : 'RizQara Journal'} /></Heading>
-                    <p>{bn ? 'আমরা কী বানাই, এআই এজেন্ট কীভাবে কাজ করে, আর ২০২৭ সালে কী আসছে।' : 'What we build, how AI agents work, and what 2027 may bring.'}</p>
+                    <p>{bn ? 'কোন কাজে কত খরচ, অনলাইনে ব্যবসা কীভাবে করবেন, আর এআই কোথায় কাজে লাগে।' : 'What software costs, how to sell online, and where AI really helps.'}</p>
                 </div>
                 {preview && <Link to="/blog">{bn ? 'সব নিবন্ধ' : 'All articles'}</Link>}
             </header>

@@ -125,8 +125,8 @@ const ApplicationModal = ({ job, onClose, onSubmit }: any) => {
 
 export const BlogPage = () => (
     <>
-        <SEO title="RizQara Journal | Our Work, AI Agents and AI in 2027"
-            description="What we build for shops, restaurants and schools, how AI agents work, and what AI may change in 2027. Articles from RizQara Tech in Bangla and English."
+        <SEO title="RizQara Journal | Software Costs, Business Guides and AI"
+            description="What websites, POS, apps and ERP cost in Bangladesh, how to sell online, and how AI agents work. Practical guides from RizQara Tech in Bangla and English."
             canonical="https://www.rizqara.tech/blog" />
         <BlogJournal />
     </>
@@ -238,7 +238,7 @@ export const BlogDetail = () => {
     };
 
     return (
-        <div className="container mx-auto px-6 py-32 min-h-screen">
+        <div className="rq-article container mx-auto px-6 min-h-screen">
             <SEO 
                 title={`${title} | RizQara Journal`}
                 description={excerpt}
@@ -247,28 +247,24 @@ export const BlogDetail = () => {
                 type="article"
                 image={shareImage}
             />
-            <div className="flex justify-between items-center mb-12">
-                <button onClick={() => navigate('/blog')} className="flex items-center text-gray-500 hover:text-[#500000] transition-colors group">
-                    <div className="p-2 rounded-full bg-gray-100 group-hover:bg-gray-200 mr-4 transition-colors">
-                        <ArrowRight className="rotate-180" size={20} />
-                    </div>
-                    <span className="text-sm uppercase tracking-widest font-bold">{language === 'bn' ? 'জার্নালে ফিরে যান' : 'Back to the journal'}</span>
+            <div className="rq-article-bar">
+                <button onClick={() => navigate('/blog')}>
+                    <ArrowRight className="rotate-180" size={18} aria-hidden="true" />
+                    <span>{language === 'bn' ? 'জার্নালে ফিরে যান' : 'Back to the journal'}</span>
                 </button>
-                <button onClick={handleShare} className="flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 hover:bg-[#500000] hover:text-white hover:border-[#500000] transition-all text-sm font-bold text-gray-600">
-                    <Share2 size={16} /> {language === 'bn' ? 'শেয়ার করুন' : 'Share'}
+                <button onClick={handleShare}>
+                    <Share2 size={16} aria-hidden="true" /> {language === 'bn' ? 'শেয়ার করুন' : 'Share'}
                 </button>
             </div>
 
             <div className="max-w-4xl mx-auto">
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                    <div className="aspect-[3/2] rounded-3xl overflow-hidden mb-12 border border-gray-200 shadow-2xl">
-                        <img src={blog.image} alt={title} className="w-full h-full object-cover" />
-                    </div>
-                    <div className="flex items-center gap-6 mb-8">
+                    <img src={blog.image} alt={title} width="900" height="600" className="rq-article-picture" />
+                    <div className="rq-article-meta">
                         <span className="bg-[#500000] text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md">{category}</span>
                         <span className="text-gray-500 flex items-center gap-2 text-sm"><Calendar size={16} /> {articleDate(blog.date, language === 'bn')}</span>
                     </div>
-                    <h1 className="text-4xl md:text-6xl font-black text-gray-900 mb-8 leading-tight">{title}</h1>
+                    <h1 className="text-3xl md:text-5xl font-black text-gray-900 mb-6 leading-tight">{title}</h1>
                     <BlogContent content={content} />
                 </motion.div>
 

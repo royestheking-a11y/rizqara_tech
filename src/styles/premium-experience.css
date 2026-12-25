@@ -1816,3 +1816,9 @@ body:has(.rq-language-widget .goog-te-combo) iframe:is(.goog-te-banner-frame, .V
   .rq-hero-content p { margin-bottom: 16px; font-size: 14px; line-height: 1.5; }
 }
 @media (prefers-reduced-motion: reduce) { .rq-hero-shot, .rq-hero-panel[data-active="true"] .rq-hero-content { transition: none; } }
+
+/* Phones: main already clears the fixed header, so inner pages start close below it. */
+@media (max-width: 640px) {
+  #rq-main-content.pt-24 :is(.container.py-32, .container.pt-32, .rq-catalog-page, .rq-concept-detail, .rq-stories-page, .rq-journal-page, .rq-instagram-page, .rq-about-hero > .container) { padding-top: 26px; }
+  #rq-main-content.pt-24 .rqa-hero { padding-top: 34px; }
+}

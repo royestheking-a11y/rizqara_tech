@@ -36,7 +36,7 @@ import {
     ShieldCheck,
     Lock, Mail, Eye, EyeOff, ArrowLeft, ExternalLink, Share2,
     Cpu, Activity, Image as ImageIcon,
-    FileSignature, Scale, Building2
+    Building2
 } from 'lucide-react';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation, useParams, Navigate } from 'react-router-dom';
@@ -55,6 +55,7 @@ import { clients, ClientWordmark } from './data/partners';
 import siteSeo from '../shared/site-seo.json';
 import serviceSeo from '../shared/service-seo.json';
 import { ClientStories } from './components/trust/ClientStories';
+import { Guarantee } from './components/trust/Guarantee';
 import { HIDDEN_CASE_STUDY_IDS, HIDDEN_CASE_STUDY_SLUGS } from './data/hidden-content';
 import './styles/trust.css';
 import './styles/readable-chrome.css';
@@ -1056,7 +1057,8 @@ const Footer = () => {
                                 { key: 'about', path: '/about' },
                                 { key: 'careers', path: '/careers' },
                                 { key: 'contact', path: '/contact' },
-                                { key: language === 'bn' ? 'ইনস্টাগ্রাম আপডেট' : 'Instagram updates', path: '/updates' }
+                                { key: language === 'bn' ? 'আমাদের ইনস্টাগ্রাম' : 'Our Instagram', path: '/updates' },
+                                { key: language === 'bn' ? 'আমাদের ফেসবুক' : 'Our Facebook', path: '/updates?show=facebook' }
                             ].map(item => (
                                 <li key={item.key}>
                                     <Link
@@ -1289,43 +1291,20 @@ const Home = () => {
                 <div className="rq-home-heading text-center max-w-3xl mx-auto">
                     <SectionTitle title={t('trustGuarantee')} subtitle={t('trustSubtitle')} center />
                 </div>
-                <div className="rq-home-card-grid">
-                    <div data-rq-tilt className="rq-guarantee-card bg-white border border-gray-100 rounded-3xl p-8 hover:shadow-2xl transition-all duration-300 group hover:-translate-y-2">
-                        <div className="w-16 h-16 bg-red-50 text-[#500000] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                            <FileSignature size={32} />
-                        </div>
-                        <h3 className="text-2xl font-bold text-gray-900 mb-4">{t('nda')}</h3>
-                        <p className="text-gray-600 leading-relaxed">{t('ndaDesc')}</p>
-                    </div>
-                    <div data-rq-tilt className="rq-guarantee-card bg-white border border-gray-100 rounded-3xl p-8 hover:shadow-2xl transition-all duration-300 group hover:-translate-y-2">
-                        <div className="w-16 h-16 bg-red-50 text-[#500000] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                            <Scale size={32} />
-                        </div>
-                        <h3 className="text-2xl font-bold text-gray-900 mb-4">{t('milestones')}</h3>
-                        <p className="text-gray-600 leading-relaxed">{t('milestonesDesc')}</p>
-                    </div>
-                    <div data-rq-tilt className="rq-guarantee-card rq-dark-card bg-[#500000] rounded-3xl p-8 shadow-2xl transition-all duration-300 group hover:-translate-y-2 text-white">
-                        <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                            <Code2 size={32} />
-                        </div>
-                        <h3 className="text-2xl font-bold mb-4">{t('customCode')}</h3>
-                        <p className="text-white/80 leading-relaxed">{t('customCodeDesc')}</p>
-                    </div>
-                </div>
+                <Guarantee bn={language === 'bn'} />
             </section>
 
             {/* 7. WHY RIZQARA (Redesigned) */}
             <section id="why-choose-us" data-rq-reveal className="container mx-auto px-6">
                 <SectionTitle
                     title={language === 'bn' ? "কেন আমাদের নির্বাচন করবেন" : "Why Choose Us"}
-                    subtitle={language === 'bn' ? "আমরা আপনার ব্যবসার জন্য সর্বোত্তম সমাধান প্রদান করি।" : "See how we plan, build, and support your software."}
+                    subtitle={language === 'bn' ? "আমাদের সঙ্গে কাজ করলে চারটা জিনিস আলাদা লাগবে।" : "Four things you will notice when you work with us."}
                 />
                 <PremiumComparison />
             </section>
 
             <EditorialSection kind="videos" />
             <EditorialSection kind="blogs" />
-            <InstagramUpdates preview />
 
             {/* 11. IMPACT (Stats) - Separated */}
             <section data-rq-reveal className="rq-home-impact bg-gradient-to-br from-white to-gray-50 relative overflow-hidden border border-gray-200 rounded-3xl">
@@ -1340,7 +1319,7 @@ const Home = () => {
                             <StatsCounter value={120 + projects.length} label={language === 'bn' ? "প্রকল্প বিতরণ" : "Projects Delivered"} />
                         </div>
                         <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
-                            <StatsCounter value={100} label={language === 'bn' ? "গ্রাহক সন্তুষ্টি" : "Client Satisfaction"} suffix="%" />
+                            <StatsCounter value={95} label={language === 'bn' ? "গ্রাহক সন্তুষ্টি" : "Client Satisfaction"} suffix="%" />
                         </div>
                         <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
                             <StatsCounter value={10} label={language === 'bn' ? "দেশ সেবা করা হয়েছে" : "Countries Served"} suffix="+" />

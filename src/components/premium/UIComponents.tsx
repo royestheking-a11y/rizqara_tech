@@ -148,8 +148,8 @@ export const StatsCounter = ({ value, label, suffix = "" }: { value: number, lab
 
     return (
         <div ref={ref} className="text-center">
-            <div className="text-5xl font-black text-[#500000] mb-2">{count}{suffix}</div>
-            <div className="text-gray-500 text-sm uppercase tracking-widest font-bold">{label}</div>
+            <div className="rq-stat-value">{count}{suffix}</div>
+            <div className="rq-stat-label">{label}</div>
         </div>
     );
 };
@@ -1019,8 +1019,8 @@ export const TestimonialSlider = () => {
 const features = [
     {
         id: 'end-to-end', icon: Briefcase,
-        title: ['From idea to launch', 'ধারণা থেকে লঞ্চ'],
-        summary: ['Plan, design, and build your website or app with one team.', 'একটি দলের সঙ্গে ওয়েবসাইট বা অ্যাপের পরিকল্পনা, ডিজাইন ও নির্মাণ করুন।'],
+        title: ['One team for everything', 'সবকিছুর জন্য এক টিম'],
+        summary: ['Website, app, POS, AI, design and marketing. You never have to explain the same thing to five companies.', 'ওয়েবসাইট, অ্যাপ, পিওএস, এআই, ডিজাইন, মার্কেটিং। একই কথা পাঁচ কোম্পানিকে বোঝাতে হয় না।'],
         points: [
             ['Define the first release around your users, budget, and timeline.', 'ব্যবহারকারী, বাজেট ও সময় অনুযায়ী প্রথম সংস্করণের পরিধি ঠিক করুন।'],
             ['Review the main screens and workflows before development.', 'উন্নয়নের আগে প্রধান স্ক্রিন ও কর্মপ্রবাহ পর্যালোচনা করুন।'],
@@ -1029,8 +1029,8 @@ const features = [
     },
     {
         id: 'performance', icon: Rocket,
-        title: ['Performance and security', 'পারফরম্যান্স ও নিরাপত্তা'],
-        summary: ['Set practical targets for speed, access, and reliability before launch.', 'লঞ্চের আগে গতি, প্রবেশাধিকার ও নির্ভরযোগ্যতার লক্ষ্য ঠিক করুন।'],
+        title: ['Speed and safety, planned early', 'গতি আর নিরাপত্তা শুরু থেকেই'],
+        summary: ['We decide who can see what, and how fast each screen should open, before launch.', 'কে কোন তথ্য দেখবে আর কোন স্ক্রিন কত দ্রুত খুলবে, লাইভের আগেই ঠিক করি।'],
         points: [
             ['Identify pages and workflows where speed matters most.', 'যেসব পেজ ও কর্মপ্রবাহে গতি সবচেয়ে গুরুত্বপূর্ণ তা চিহ্নিত করুন।'],
             ['Define user roles and who can access sensitive actions or records.', 'ব্যবহারকারীর ভূমিকা ও সংবেদনশীল তথ্যের প্রবেশাধিকার ঠিক করুন।'],
@@ -1039,8 +1039,8 @@ const features = [
     },
     {
         id: 'transparency', icon: Users,
-        title: ['Clear project communication', 'পরিষ্কার প্রকল্প যোগাযোগ'],
-        summary: ['Know what’s ready to review, what’s next, and who makes decisions.', 'কী পর্যালোচনার জন্য প্রস্তুত, পরের ধাপ কী এবং কে সিদ্ধান্ত নেবেন তা জানুন।'],
+        title: ['You always know what is happening', 'কাজ কোথায় আছে, সবসময় জানেন'],
+        summary: ['One contact person, a demo at every stage, and answers in Bangla or English.', 'কথা বলার একজন মানুষ, প্রতি ধাপে ডেমো, আর উত্তর বাংলায় বা ইংরেজিতে।'],
         points: [
             ['Choose a point of contact and agree on a review schedule.', 'যোগাযোগের দায়িত্বপ্রাপ্ত ব্যক্তি ও পর্যালোচনার সময়সূচি ঠিক করুন।'],
             ['Review demos at milestones and keep feedback in one place.', 'মাইলফলকে ডেমো দেখুন এবং মতামত এক জায়গায় রাখুন।'],
@@ -1049,8 +1049,8 @@ const features = [
     },
     {
         id: 'partnership', icon: Clock,
-        title: ['Support after launch', 'লঞ্চের পর সহায়তা'],
-        summary: ['Plan the handover and agree on the maintenance your software needs.', 'হস্তান্তরের পরিকল্পনা করুন এবং সফটওয়্যারের রক্ষণাবেক্ষণের প্রয়োজন ঠিক করুন।'],
+        title: ['We stay after launch', 'লাইভের পরেও পাশে থাকি'],
+        summary: ['We hand everything over, show your team how to use it, and look after it for about a year free.', 'সব বুঝিয়ে দিই, আপনার টিমকে চালানো দেখাই, আর প্রায় এক বছর ফ্রি দেখাশোনা করি।'],
         points: [
             ['Agree on access, documentation, and ownership before handover.', 'হস্তান্তরের আগে প্রবেশাধিকার, নথি ও মালিকানা ঠিক করুন।'],
             ['Define how to report issues and what launch support includes.', 'সমস্যা জানানোর পদ্ধতি ও লঞ্চ সহায়তার পরিধি ঠিক করুন।'],
@@ -1064,13 +1064,21 @@ export const PremiumComparison = () => {
     const locale = language === 'bn' ? 1 : 0;
 
     return (
-        <div className="rq-feature-grid">
+        <div className="rq-why">
+            <div className="rq-why-picture">
+                <img src="/images/home/team.svg" alt="" width="900" height="600" loading="lazy" decoding="async" />
+                <dl>
+                    {[[7, 'services in one team', 'সেবা, এক টিমে'], [2, 'languages, Bangla and English', 'ভাষা, বাংলা ও ইংরেজি'], [5, 'clear steps', 'সহজ ধাপ']].map(([value, en, bn]) => (
+                        <div key={en}><dt>{locale ? bn : en}</dt><dd>{Number(value).toLocaleString(locale ? 'bn-BD' : 'en-US')}</dd></div>
+                    ))}
+                </dl>
+            </div>
             {features.map(feature => (
-                <Link key={feature.id} to={`/feature/${feature.id}`} className="rq-feature-link">
-                    <span className="rq-feature-icon"><feature.icon size={22} aria-hidden="true" /></span>
+                <Link key={feature.id} to={`/feature/${feature.id}`} className="rq-why-card">
+                    <span className="rq-why-icon"><feature.icon aria-hidden="true" /></span>
                     <h3>{feature.title[locale]}</h3>
                     <p>{feature.summary[locale]}</p>
-                    <span className="rq-feature-action">{locale ? 'বিস্তারিত দেখুন' : 'View details'}</span>
+                    <span className="rq-why-more">{locale ? 'বিস্তারিত দেখুন' : 'See how'} <ArrowRight aria-hidden="true" /></span>
                 </Link>
             ))}
         </div>
