@@ -648,6 +648,27 @@ test('records an admin deletes stay deleted when the server restarts', async () 
     assert.equal(await Video.exists({ id: video.id }), null);
 });
 
+test('each service has one address and its older ones redirect there', async () => {
+    const { syncDatabase } = require('../syncDatabase');
+    const { Service } = require('../models/Schemas');
+    const site = base.replace(/\/api$/, '');
+    const open = route => fetch(site + route, { redirect: 'manual' });
+    await syncDatabase();
+    await Service.updateOne({ catalogKey: 'web-applications' }, { $set: { slug: 'web-app-development-2', previousSlugs: ['web-applications'] } });
+    await syncDatabase();
+    const saved = await Service.findOne({ catalogKey: 'web-applications' }).lean();
+    assert.equal(saved.slug, 'web-applications');
+    assert.ok(saved.previousSlugs.includes('web-app-development-2'));
+    const old = await open('/services/web-app-development-2');
+    assert.equal(old.status, 301);
+    assert.equal(old.headers.get('location'), '/services/web-applications');
+    assert.notEqual((await open('/services/web-applications')).status, 301);
+    assert.notEqual((await open('/services/no-such-service')).status, 301);
+    const xml = await require('../sitemap').sitemap();
+    assert.ok(xml.includes('/services/web-applications</loc>'));
+    assert.ok(!xml.includes('web-app-development-2'));
+});
+
 test('the first journal moves to the archive and its old links open the new one', async () => {
     const { syncDatabase } = require('../syncDatabase');
     const { Blog } = require('../models/Schemas');
