@@ -408,14 +408,14 @@ test('One Meta token fills the feed from Instagram and the Facebook Page', async
     try {
         assert.equal((await sync()).status, 204);
         const posts = await read();
-        assert.deepEqual(posts.map(post => post.source).sort(), ['facebook', 'instagram']);
+        assert.deepEqual(posts.map(post => post.source).sort(), ['facebook', 'facebook', 'instagram']);
         assert.ok(posts.every(post => post.image));
         pageDown = true;
         assert.equal((await sync()).status, 502);
-        assert.equal((await read()).length, 2);
+        assert.equal((await read()).length, 3);
         const hide = await request('/instagram/admin/234436593089879_2', { admin: true, method: 'PATCH', headers: json(), body: '{"hidden":true}' });
         assert.equal(hide.status, 204);
-        assert.deepEqual((await read()).map(post => post.id), ['789']);
+        assert.deepEqual((await read()).map(post => post.id).sort(), ['234436593089879_1', '789']);
     } finally {
         global.fetch = fetchOriginal;
         for (const [index, key] of ['INSTAGRAM_ACCESS_TOKEN', 'INSTAGRAM_API_VERSION'].entries()) {

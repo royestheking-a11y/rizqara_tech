@@ -61,11 +61,6 @@ function normalizePost(item) {
     };
 }
 
-// The same post is often shared to both places; the opening words tell.
-function captionKey(post) {
-    return post.caption.toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 80);
-}
-
 function normalizeFacebookPost(item) {
     if (!item || typeof item.id !== 'string' || !/^\d{1,30}_\d{1,30}$/.test(item.id)) return null;
     const permalink = safeUrl(item.permalink_url, host => host === 'www.facebook.com' || host === 'facebook.com');
@@ -151,9 +146,8 @@ async function refreshFeed() {
             // A source that failed this time keeps the posts it had.
             const [instagram, facebook = []] = results.map((result, index) => result.status === 'fulfilled' ? result.value
                 : previous.filter(post => (post.source === 'facebook') === (index === 1)));
-            const seen = new Set(instagram.map(captionKey).filter(Boolean));
-            const posts = [...instagram, ...facebook.filter(post => !seen.has(captionKey(post)))]
-                .sort((a, b) => b.timestamp - a.timestamp).slice(0, 24);
+            const newest = list => [...list].sort((a, b) => b.timestamp - a.timestamp).slice(0, 24);
+            const posts = newest(instagram).concat(newest(facebook)).sort((a, b) => b.timestamp - a.timestamp);
             await Feed.updateOne({ _id: feedId }, { $set: { posts, syncedAt: new Date() } }, { upsert: true });
             if (results.some(result => result.status === 'rejected')) throw new Error('One source could not be read');
             syncFailed = false;

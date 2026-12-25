@@ -1057,7 +1057,8 @@ const Footer = () => {
                                 { key: 'about', path: '/about' },
                                 { key: 'careers', path: '/careers' },
                                 { key: 'contact', path: '/contact' },
-                                { key: language === 'bn' ? 'ইনস্টাগ্রাম আপডেট' : 'Instagram updates', path: '/updates' }
+                                { key: language === 'bn' ? 'আমাদের ইনস্টাগ্রাম' : 'Our Instagram', path: '/updates' },
+                                { key: language === 'bn' ? 'আমাদের ফেসবুক' : 'Our Facebook', path: '/updates?show=facebook' }
                             ].map(item => (
                                 <li key={item.key}>
                                     <Link
@@ -1304,7 +1305,6 @@ const Home = () => {
 
             <EditorialSection kind="videos" />
             <EditorialSection kind="blogs" />
-            <InstagramUpdates preview />
 
             {/* 11. IMPACT (Stats) - Separated */}
             <section data-rq-reveal className="rq-home-impact bg-gradient-to-br from-white to-gray-50 relative overflow-hidden border border-gray-200 rounded-3xl">
