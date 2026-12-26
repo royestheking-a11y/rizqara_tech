@@ -503,8 +503,8 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         }
     };
 
-    // A call becomes a lead once the caller has said something or left a contact detail.
-    const callLeads = voiceCalls.filter(call => call.name || call.phone || call.whatsapp || call.email || call.lines.some(line => line.who === 'caller'));
+    // The server sends only calls with a name and a way to reach the caller.
+    const callLeads = voiceCalls;
     const newLeads = callLeads.filter(call => call.status === 'New').length;
     const knownLeads = useRef<Set<string> | null>(null);
     useEffect(() => {

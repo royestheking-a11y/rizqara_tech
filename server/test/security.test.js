@@ -235,6 +235,7 @@ test('voice calls keep the key and transcripts private and close after hanging u
     const send = (step, body) => request('/voice/' + step, { method: 'POST', headers: json(), body: JSON.stringify(body) });
     const originalFetch = global.fetch, originalKey = process.env.GEMINI_API_KEY;
     const google = [];
+    let contact = {};
     try {
         delete process.env.GEMINI_API_KEY;
         assert.deepEqual(await (await request('/voice/status')).json(), { ready: false });
@@ -244,7 +245,7 @@ test('voice calls keep the key and transcripts private and close after hanging u
             if (!String(url).startsWith('https://generativelanguage.googleapis.com')) return originalFetch(url, options);
             google.push({ url: String(url), body: JSON.parse(options.body) });
             return Response.json(String(url).includes('auth_tokens') ? { name: 'auth_tokens/one-call' }
-                : { candidates: [{ content: { parts: [{ text: JSON.stringify({ summary: 'Wants a POS.', next_step: 'Send a quote.' }) }] } }] });
+                : { candidates: [{ content: { parts: [{ text: JSON.stringify({ summary: 'Wants a POS.', next_step: 'Send a quote.', ...contact }) }] } }] });
         };
         assert.equal((await send('start', {})).status, 400);
         const response = await send('start', { agreed: true, language: 'bn', page: '/' });
@@ -270,15 +271,26 @@ test('voice calls keep the key and transcripts private and close after hanging u
         assert.equal(saved.email, '');
         assert.equal(saved.seconds, 360);
         assert.equal(saved.secretHash, undefined);
-        // A page that closes without ending its call still becomes a finished lead.
+        // A page that closes without ending its call is still finished, and contact details missed during the call are filled in.
         const lost = await (await send('start', { agreed: true })).json();
-        await send('save', { call: lost.call, secret: lost.secret, lines: [{ who: 'caller', text: 'Hello' }] });
+        await send('save', { call: lost.call, secret: lost.secret, lines: [{ who: 'caller', text: 'I am Rahim, 01711 111111' }] });
         await require('../voice-agent').finishCalls();
         const find = async () => (await (await request('/voiceCalls', { admin: true })).json()).find(call => call.id === lost.call);
-        assert.equal((await find()).endedAt, null);
+        assert.equal(await find(), undefined);
+        contact = { name: 'Rahim', phone: '01711 111111', email: 'rizqaratech@gmail.com' };
         await require('../voice-agent').finishCalls(Date.now() + 8 * 60000);
         assert.ok((await find()).endedAt);
+        assert.equal((await find()).phone, '01711 111111');
+        assert.equal((await find()).email, '');
+        contact = {};
         assert.equal((await find()).summary, 'Wants a POS.');
+        // Only a name together with a phone, WhatsApp number or email reaches the admin.
+        for (const [details, listed] of [[{}, false], [{ name: 'Karim' }, false], [{ phone: '01722222222' }, false], [{ name: 'Karim', phone: 'later' }, false], [{ name: 'Karim', whatsapp: '01722222222' }, true], [{ name: 'Karim', email: 'karim@example.com' }, true]]) {
+            const next = await (await send('start', { agreed: true })).json();
+            assert.equal((await send('save', { call: next.call, secret: next.secret, lines: [{ who: 'caller', text: 'Hi, hello' }], details, end: true })).status, 200);
+            const list = await (await request('/voiceCalls', { admin: true })).json();
+            assert.equal(list.some(call => call.id === next.call), listed, JSON.stringify(details));
+        }
         assert.equal((await request('/voiceCalls/' + saved.id, { admin: true, method: 'PUT', headers: json(), body: JSON.stringify({ status: 'Contacted', __v: saved.__v }) })).status, 200);
         assert.equal((await request('/voiceCalls/' + saved.id, { admin: true, method: 'PUT', headers: json(), body: JSON.stringify({ phone: '1', __v: saved.__v + 1 }) })).status, 400);
     } finally {
