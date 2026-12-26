@@ -36,7 +36,7 @@ import {
     ShieldCheck,
     Lock, Mail, Eye, EyeOff, ArrowLeft, ExternalLink, Share2,
     Cpu, Activity, Image as ImageIcon,
-    Building2, ChevronDown
+    Building2, ChevronDown, Phone
 } from 'lucide-react';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation, useParams, Navigate } from 'react-router-dom';
@@ -61,6 +61,7 @@ import './styles/trust.css';
 import './styles/readable-chrome.css';
 import './styles/phone-compact.css';
 import { serviceImage } from './utils/service-art';
+import { openRizqia } from './components/assistant/openRizqia';
 import {
     StatsCounter,
     JourneyRoadmap,
@@ -939,7 +940,7 @@ const Navbar = () => {
                         <header><Link to="/" onClick={()=>setMobileMenuOpen(false)}>RIZQARA TECH</Link><button className="rq-menu-close" aria-label="Close navigation" onClick={()=>setMobileMenuOpen(false)}><X size={20}/></button></header>
                         <div className="rq-mobile-menu-body">
                         <nav aria-label="Mobile navigation">{links.map(link=><Link key={link.path} to={link.path} aria-current={isActive(link.path)?'page':undefined} onClick={()=>setMobileMenuOpen(false)}>{link.name}</Link>)}</nav>
-                        <div className="rq-mobile-contact"><span>{language==='bn'?'নতুন কিছু তৈরি করি':'LET’S MAKE SOMETHING GREAT'}</span><a href={bookingUrl} target="_blank" rel="noopener noreferrer" onClick={()=>{trackGrowth('booking_clicked');setMobileMenuOpen(false);}}>{t('freeAudit')}</a><a className="rq-mobile-email" href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a></div>
+                        <div className="rq-mobile-contact"><span>{language==='bn'?'নতুন কিছু তৈরি করি':'LET’S MAKE SOMETHING GREAT'}</span><a href={bookingUrl} target="_blank" rel="noopener noreferrer" onClick={()=>{trackGrowth('booking_clicked');setMobileMenuOpen(false);}}>{t('freeAudit')}</a><button type="button" onClick={()=>{setMobileMenuOpen(false);openRizqia({mode:'call'});}}><Phone size={17} aria-hidden="true" />{language==='bn'?'এখনই কল করুন':'Call now'}</button><a className="rq-mobile-email" href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a></div>
                         </div><footer><span>Dhaka · Barisal</span><span>Ideas beyond borders</span></footer>
                     </motion.div>
                 </motion.div>}
@@ -1180,7 +1181,7 @@ const Footer = () => {
                         <span className="rq-footer-profile-mark"><img src="/clutch.png" width="900" height="500" alt="" loading="lazy" /></span>
                         <span>
                             <strong>{language === 'bn' ? 'Clutch প্রোফাইল' : 'Clutch profile'}</strong>
-                            <small>{language === 'bn' ? 'Clutch-এ RizQara Tech দেখুন' : 'View RizQara Tech on Clutch'}</small>
+                            <small>{language === 'bn' ? 'Clutch-এ আমাদের দেখুন' : 'See us on Clutch'}</small>
                         </span>
                     </a>
                 </div>
