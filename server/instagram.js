@@ -166,7 +166,7 @@ async function shareShippedArticles(articles = require('../src/data/blogs.json')
         if (await hasShare(article.id) || !await Blog.exists({ id: article.id })) continue;
         // The article and its picture come from two hosts, and either may still be putting this version online.
         const ready = async (url, type) => {
-            const answer = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(10000) }).catch(() => null);
+            const answer = await fetch(url, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(10000) }).catch(() => null);
             return Boolean(answer?.ok && answer.headers.get('content-type')?.startsWith(type));
         };
         for (let attempt = 0; attempt < 20; attempt++) {
