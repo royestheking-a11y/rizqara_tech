@@ -1,3 +1,4 @@
+import type { Offer } from '../utils/offers';
 import React, { useState, useEffect, useRef, createContext, useContext } from 'react';
 import { toast } from "sonner";
 import { translations, Language } from '../utils/translations';
@@ -239,16 +240,6 @@ export type CaseStudy = {
   growthAfter?: string;  // e.g. "85% Monthly"
 };
 
-export type Promotion = {
-  isActive: boolean;
-  offerRate: string;
-  serviceName: string;
-  serviceName_bn?: string;
-  expiryDate: string;
-  description: string;
-  description_bn?: string;
-};
-
 export type Notice = {
   id: string;
   slug?: string;
@@ -328,7 +319,7 @@ export type DataContextType = {
   messages: Message[];
   careerApplications: CareerApplication[];
   caseStudies: CaseStudy[];
-  promotion: Promotion;
+  offers: Offer[];
   notices: Notice[];
   galleryItems: GalleryItem[];
   language: Language;
@@ -490,16 +481,6 @@ export function mergeProjects(baseline: Project[], dbProjects: any[]): Project[]
   return [...map.values()];
 }
 
-const INITIAL_PROMOTION: Promotion = {
-  isActive: false,
-  offerRate: '30',
-  serviceName: 'Web App Development',
-  serviceName_bn: 'ওয়েব অ্যাপ ডেভেলপমেন্ট',
-  expiryDate: '2026-01-29',
-  description: 'Get a premium discount on your first enterprise solution.',
-  description_bn: 'আপনার প্রথম এন্টারপ্রাইজ সমাধানে প্রিমিয়াম ছাড় পান।'
-};
-
 const INITIAL_NOTICES: Notice[] = [];
 
 const DEFAULT_BUILD_OPTIONS: BuildOption[] = [
@@ -534,7 +515,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [messages, setMessages] = useState<Message[]>([]);
   const [careerApplications, setCareerApplications] = useState<CareerApplication[]>([]);
   const [caseStudies, setCaseStudies] = useState<CaseStudy[]>(initialCaseStudies as CaseStudy[]);
-  const [promotion, setPromotion] = useState<Promotion>(INITIAL_PROMOTION);
+  const [offers, setOffers] = useState<Offer[]>([]);
   const [notices, setNotices] = useState<Notice[]>(INITIAL_NOTICES);
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
   const [voiceCalls, setVoiceCalls] = useState<VoiceCallRecord[]>([]);
@@ -605,7 +586,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       snapshots.current.caseStudies = merged;
       setCaseStudies(merged);
     },
-    promotion: data => setPromotion(data[0] || INITIAL_PROMOTION),
+    offers: setOffers,
     notice: setNotices,
     galleryItems: setGalleryItems,
     voiceCalls: setVoiceCalls,
@@ -651,7 +632,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (active) done();
     };
 
-    const critical = loadGroup(['services', 'projects', 'carousel', 'promotion', 'notice', 'buildOptions'], () => setLoading(false));
+    const critical = loadGroup(['services', 'projects', 'carousel', 'notice', 'buildOptions'], () => setLoading(false));
     const secondary = loadGroup(['reviews', 'blogs', 'jobs', 'videos', 'caseStudies', 'galleryItems', 'teamMembers'], () => setSecondaryLoading(false));
     
     // Fast dismissal safeguard: never block user for more than 1.5s if server takes time to respond
@@ -687,7 +668,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [loadAttempt]);
   const fetchCourses = async () => { commit('courses', await getCollection('courses')); };
   const fetchAdminData = async () => {
-    const results = await Promise.allSettled(['messages', 'careerApplications', 'voiceCalls'].map(async key => commit(key, await getCollection(key))));
+    const results = await Promise.allSettled(['messages', 'careerApplications', 'voiceCalls', 'offers'].map(async key => commit(key, await getCollection(key))));
     if (results.some(result => result.status === 'rejected')) throw new Error('Unable to load private documents. Please sign in again.');
   };
   // Brings in new messages and call leads while the admin is open. It never replaces a list that is being edited.
@@ -758,7 +739,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <DataContext.Provider value={{ services, projects, courses, fetchCourses, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, promotion, notices, galleryItems, teamMembers, voiceCalls, language, setLanguage, t, updateData, resetData, addMessage, addCareerApplication, addVideoComment, deleteData, deleteMessage, markMessageRead, loading, secondaryLoading, loadErrors, retryLoad, fetchAdminData, refreshLeads }}>
+    <DataContext.Provider value={{ services, projects, courses, fetchCourses, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, offers, notices, galleryItems, teamMembers, voiceCalls, language, setLanguage, t, updateData, resetData, addMessage, addCareerApplication, addVideoComment, deleteData, deleteMessage, markMessageRead, loading, secondaryLoading, loadErrors, retryLoad, fetchAdminData, refreshLeads }}>
       {children}
     </DataContext.Provider>
   );

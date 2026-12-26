@@ -78,7 +78,9 @@ import teamRoster from './data/team-members.json';
 import FounderPage from './components/pages/FounderPage';
 import { Vision2030Page } from './components/pages/Vision2030Page';
 import { PrivacyPolicy, TermsOfService } from './components/LegalPages';
-import { PromotionOverlay } from './components/premium/PromotionOverlay';
+import { OfferPopup } from './components/offers/OfferPopup';
+import { OffersPage } from './components/offers/OffersPage';
+import { noteSource, useOffers } from './utils/offers';
 import { CookieConsent } from './components/premium/CookieConsent';
 import { FAQSection } from './components/premium/FAQSection';
 import { NoticeBar } from './components/premium/NoticeBar';
@@ -949,6 +951,9 @@ const Navbar = () => {
 // --- Home Page Components ---
 
 
+// Read before any page changes the address.
+noteSource();
+
 // --- Footer ---
 
 /** A footer list. On phones only its title shows until it is tapped; on wider screens it is always open. */
@@ -965,7 +970,7 @@ const FooterFold = ({ title, className, heading: Heading = 'h3', headingClass, c
 
 const Footer = () => {
     const { language, t, addMessage } = useData();
-
+    const { offers } = useOffers();
 
     return (
         <footer className="rq-footer rq-footer-premium bg-gray-50 text-gray-900 pt-20 pb-8 mt-32 border-t border-gray-200 relative overflow-hidden">
@@ -1103,7 +1108,8 @@ const Footer = () => {
                                 { key: 'services', path: '/services' },
                                 { key: 'projects', path: '/projects' },
                                 { key: 'caseStudies', path: '/case-studies' },
-                                { key: 'team', path: '/team' }
+                                { key: 'team', path: '/team' },
+                                ...(offers.length ? [{ key: language === 'bn' ? 'অফার' : 'Offers', path: '/offers' }] : [])
                             ].map(item => (
                                 <li key={item.key}>
                                     <Link
@@ -1647,6 +1653,8 @@ const MainContent = () => {
                     <Route path="/academy/courses/:courseId" element={<Suspense fallback={<div className="min-h-screen bg-white" />}><AcademyPage /></Suspense>} />
                     <Route path="/academy/responsive-web-sample" element={<AcademySample />} />
                     {teamRoster.map(({ slug }) => <Route key={slug} path={`/${slug}`} element={<TeamProfile key={slug} slug={slug} />} />)}
+                    <Route path="/offers" element={<OffersPage />} />
+                    <Route path="/offers/:slug" element={<OffersPage />} />
                     <Route path="/updates" element={<InstagramUpdates />} />
                     <Route path="/blog" element={<BlogPage />} />
                     <Route path="/blog/:id" element={<BlogDetail />} />
@@ -1708,7 +1716,7 @@ const MainContent = () => {
             {!location.pathname.startsWith('/admin') && <Footer />}
 
             {!location.pathname.startsWith('/admin') && <RizqAIBot />}
-            {!location.pathname.startsWith('/admin') && <PromotionOverlay />}
+            {!location.pathname.startsWith('/admin') && <OfferPopup />}
             {!location.pathname.startsWith('/admin') && <CookieConsent />}
         </div>
     );

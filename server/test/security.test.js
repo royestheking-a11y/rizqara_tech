@@ -106,6 +106,35 @@ test('public messages persist with server-owned identity/status and private resp
     const privateResponse = await request('/messages', { admin: true }); assert.equal(privateResponse.status,200); assert.equal(privateResponse.headers.get('cache-control'),'no-store');
     assert.equal((await request('/messages', { method: 'POST', headers: json(), body: '{"email":"bad"}' })).status,400);
 });
+test('offers show only while they run, and count where people came from', async () => {
+    const day = shift => new Date(Date.now() + 6 * 3600000 + shift * 86400000).toISOString().slice(0, 10);
+    const save = body => request('/offers', { admin: true, method: 'POST', headers: json(), body: JSON.stringify({ title: 'Business website', badge: '20% off', description: 'Test offer', endsOn: day(3), isActive: true, ...body }) });
+    const [running, last] = [await (await save({ includes: 'Five pages\n<b>Hosting</b>' })).json(), await (await save({ title: 'Last day', endsOn: day(0) })).json()];
+    for (const hidden of [{ endsOn: day(-1) }, { startsOn: day(1) }, { isActive: false }]) assert.equal((await save({ title: 'Hidden', ...hidden })).status, 201);
+    assert.equal((await save({ endsOn: '' })).status, 400);
+    assert.equal((await save({ endsOn: 'soon' })).status, 400);
+    assert.equal((await request('/offers')).status, 401);
+    assert.equal((await request('/offers/results')).status, 401);
+    assert.equal((await request('/offers', { method: 'POST', headers: json(), body: '{}' })).status, 401);
+    const live = await (await request('/offers/live')).json();
+    assert.deepEqual(live.map(offer => offer.title), ['Last day', 'Business website']);
+    assert.equal(live[0].isActive, undefined);
+    const count = (id, body) => request(`/offers/${id}/count`, { method: 'POST', headers: json(), body: JSON.stringify(body) });
+    const answers = await Promise.all([count(running.id, { source: 'facebook', action: 'view' }), count(running.id, { source: 'facebook', action: 'view' }), count(running.id, { source: 'facebook', action: 'claim' })]);
+    assert.ok(answers.every(answer => answer.status === 204));
+    assert.equal((await count(running.id, { source: 'elsewhere', action: 'view' })).status, 400);
+    assert.equal((await count('missing', { source: 'facebook', action: 'view' })).status, 404);
+    assert.deepEqual(await (await request('/offers/results', { admin: true })).json(), [{ offer: running.id, source: 'facebook', views: 2, claims: 1 }]);
+    const { renderPage } = require('../render'), page = path.join(__dirname, '../../index.html');
+    const shared = await renderPage(page, '/offers/' + running.slug, true);
+    assert.equal(shared.status, 200);
+    assert.match(shared.html, /<title>Business website: 20% off \| RizQara Tech<\/title>/);
+    assert.ok(shared.html.includes('&lt;b&gt;Hosting') && !shared.html.includes('<b>Hosting'));
+    assert.match((await renderPage(page, '/offers/ended-one', true)).html, /rel="canonical" href="https:\/\/www\.rizqara\.tech\/offers"/);
+    assert.ok((await require('../sitemap').sitemap()).includes('/offers/' + running.slug + '</loc>'));
+    await require('../models/Schemas').Offer.deleteMany({});
+    assert.ok(!(await require('../sitemap').sitemap()).includes('/offers'));
+});
 test('public comments append atomically without replacing other videos', async () => {
     await Video.create({ id: 'video', title: 'Video', thumbnail: '/logo.png', url: 'https://example.invalid/video', category: 'Test' });
     const responses = await Promise.all(['First','Second'].map(text => request('/videos/video/comments', { method: 'POST', headers: json(), body: JSON.stringify({user:'Tester',text}) })));
