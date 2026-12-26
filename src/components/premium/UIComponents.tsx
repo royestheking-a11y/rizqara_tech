@@ -1066,7 +1066,7 @@ export const PremiumComparison = () => {
     return (
         <div className="rq-why">
             <div className="rq-why-picture">
-                <img src="/images/home/team.svg" alt="" width="900" height="600" loading="lazy" decoding="async" />
+                <img src="/images/home/services.svg" alt="" width="900" height="600" loading="lazy" decoding="async" />
                 <dl>
                     {[[7, 'services in one team', 'সেবা, এক টিমে'], [2, 'languages, Bangla and English', 'ভাষা, বাংলা ও ইংরেজি'], [5, 'clear steps', 'সহজ ধাপ']].map(([value, en, bn]) => (
                         <div key={en}><dt>{locale ? bn : en}</dt><dd>{Number(value).toLocaleString(locale ? 'bn-BD' : 'en-US')}</dd></div>
