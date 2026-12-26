@@ -1301,7 +1301,7 @@ const Home = () => {
                                 {language === 'bn' ? 'কল বুক করুন' : 'Book a call'}
                             </a>
                         </div>
-                        <img src="/images/process/book-a-call.svg" alt="" width="520" height="300" loading="lazy" decoding="async" />
+                        <img src="/images/real/call.webp" alt="" width="1000" height="690" loading="lazy" decoding="async" />
                     </div>
                 </div>
             </section>

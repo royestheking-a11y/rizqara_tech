@@ -23,7 +23,7 @@ export function ProcessJourney({ bn }: { bn: boolean }) {
     <ol className="rq-journey" ref={ref} data-seen={seen || undefined}>
       {steps.map(step => (
         <li key={step.image}>
-          <div className="rq-journey-picture"><img src={`/images/process/${step.image}.svg`} alt="" width="400" height="300" loading="lazy" decoding="async" /></div>
+          <div className="rq-journey-picture"><img src={`/images/real/step-${step.image}.webp`} alt="" width="800" height="600" loading="lazy" decoding="async" /></div>
           <div className="rq-journey-copy">
             <h3>{bn ? step.bn : step.title}</h3>
             <p>{bn ? step.textBn : step.text}</p>

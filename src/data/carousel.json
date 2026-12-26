@@ -5,11 +5,11 @@
     "title_bn": "যে এআই এজেন্ট আপনার হয়ে বিক্রি করে।",
     "subtitle": "RizQara Agent answers customers on Messenger, Instagram and WhatsApp, and takes their orders.",
     "subtitle_bn": "মেসেঞ্জার, ইনস্টাগ্রাম ও হোয়াটসঅ্যাপে গ্রাহকের উত্তর দেয়, অর্ডারও নেয়।",
-    "image": "/images/carousel/service-ai-agent.svg",
+    "image": "/images/real/slide-agent.webp",
     "cta": "View Services",
     "cta_bn": "সেবাসমূহ দেখুন",
-    "previousImage": "/images/carousel/product-launch.webp",
-    "previousTitle": "Launch something remarkable."
+    "previousImage": "/images/carousel/service-ai-agent.svg",
+    "previousTitle": "Meet the AI agent that sells for you."
   },
   {
     "id": "ayi3qrui3",
@@ -17,11 +17,11 @@
     "title_bn": "গোফ্রেশ: সহজে খাবার অর্ডার।",
     "subtitle": "Menu, checkout and live order tracking in one app. See how we designed it.",
     "subtitle_bn": "মেনু, পেমেন্ট আর অর্ডার ট্র্যাকিং এক অ্যাপেই। আমাদের কাজটি দেখুন।",
-    "image": "/images/carousel/project-gofresh.svg",
+    "image": "/images/real/slide-gofresh.webp",
     "cta": "View Projects",
     "cta_bn": "প্রকল্প দেখুন",
-    "previousImage": "/images/carousel/workflow-automation.webp",
-    "previousTitle": "Give busywork to AI."
+    "previousImage": "/images/carousel/project-gofresh.svg",
+    "previousTitle": "GoFresh: food ordering made simple."
   },
   {
     "id": "hvgmvfh3w",
@@ -29,10 +29,10 @@
     "title_bn": "ফুল-স্ট্যাক ডেভেলপার হয়ে উঠুন।",
     "subtitle": "Learn to build complete web apps, step by step, at RizQara Tech Academy.",
     "subtitle_bn": "রিজকারা টেক একাডেমিতে ধাপে ধাপে সম্পূর্ণ ওয়েব অ্যাপ বানানো শিখুন।",
-    "image": "/images/carousel/course-full-stack.svg",
+    "image": "/images/real/slide-course.webp",
     "cta": "View Courses",
     "cta_bn": "কোর্স দেখুন",
-    "previousImage": "/images/carousel/brand-design.webp",
-    "previousTitle": "Make your brand hard to ignore."
+    "previousImage": "/images/carousel/course-full-stack.svg",
+    "previousTitle": "Become a full-stack developer."
   }
 ]
