@@ -58,13 +58,21 @@ const blank: Offer = { id: 'new', title: '', badge: '', description: '', endsOn:
 
 export function OfferFields({ offer, bn, onUploadStart, onUploadEnd }: { offer: Offer | null; bn: boolean; onUploadStart: () => void; onUploadEnd: () => void }) {
     const [draft, setDraft] = useState<Offer>(offer || blank);
+    const [missing, setMissing] = useState('');
     const root = useRef<HTMLDivElement>(null);
     const read = () => {
+        setMissing('');
         const form = root.current?.closest('form');
         if (form) setDraft(current => ({ ...current, ...Object.fromEntries([...new FormData(form)].filter(([key, value]) => key !== 'image' && typeof value === 'string')) }));
     };
+    // The browser points at one empty field in small print; this names every one that stopped the save.
+    const explain = () => {
+        const names = [...(root.current?.querySelectorAll<HTMLInputElement>('input:invalid, textarea:invalid') || [])].map(field => field.labels?.[0]?.textContent?.trim() || field.name);
+        setMissing(names.join(', '));
+    };
     return (
-        <div className="rq-offer-form" ref={root} onInput={read}>
+        <div className="rq-offer-form" ref={root} onInput={read} onInvalidCapture={explain}>
+            {missing && <p className="rq-offer-missing" role="alert">{bn ? 'সেভ হয়নি। এই ঘরগুলো পূরণ করুন: ' : 'Not saved. Please fill in: '}{missing}</p>}
             <div>
                 <div className="rq-offer-pair">
                     <AdminInput name="title" label={bn ? 'অফারের নাম (ইংরেজি)' : 'Offer name'} defaultValue={offer?.title} maxLength={140} placeholder="Business website" required />
