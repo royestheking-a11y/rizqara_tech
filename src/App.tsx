@@ -17,7 +17,7 @@ import { AskRizqia } from './components/assistant/AskRizqia';
 import { AcademySample } from './components/pages/AcademySample';
 import { ClientDelivery } from './components/editorial/ClientDelivery';
 
-import { EditorialSection, TechnologyExperience } from './components/editorial/HomeEditorial';
+import { TechnologyExperience } from './components/editorial/HomeEditorial';
 import './styles/footer-experience.css';
 import { CaseStudyExperience } from './components/case-studies/CaseStudyExperience';
 import { DocumentedWork, RESTAURANT_CASE } from './components/projects/DocumentedWork';
@@ -60,6 +60,7 @@ import { HIDDEN_CASE_STUDY_IDS, HIDDEN_CASE_STUDY_SLUGS } from './data/hidden-co
 import './styles/trust.css';
 import './styles/readable-chrome.css';
 import './styles/phone-compact.css';
+import { BlogJournal } from './components/editorial/BlogJournal';
 import { serviceImage } from './utils/service-art';
 import { openRizqia } from './components/assistant/openRizqia';
 import {
@@ -1110,6 +1111,7 @@ const Footer = () => {
                                 { key: 'projects', path: '/projects' },
                                 { key: 'caseStudies', path: '/case-studies' },
                                 { key: 'team', path: '/team' },
+                                { key: language === 'bn' ? 'ভিডিও' : 'Videos', path: '/videos' },
                                 ...(offers.length ? [{ key: language === 'bn' ? 'অফার' : 'Offers', path: '/offers' }] : [])
                             ].map(item => (
                                 <li key={item.key}>
@@ -1324,8 +1326,7 @@ const Home = () => {
                 <PremiumComparison />
             </section>
 
-            <EditorialSection kind="videos" />
-            <EditorialSection kind="blogs" />
+            <BlogJournal preview />
 
             {/* 11. IMPACT (Stats) - Separated */}
             <section data-rq-reveal className="rq-home-impact bg-gradient-to-br from-white to-gray-50 relative overflow-hidden border border-gray-200 rounded-3xl">

@@ -1,48 +1,10 @@
 import { TwoTone } from '../TwoTone';
-import { BlogJournal } from './BlogJournal';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Play, Pause, ArrowRight } from 'lucide-react';
+import { Play, Pause } from 'lucide-react';
 import { useData } from '../../context/DataContext';
-import { getSlug } from '../../utils/content';
 import { techStack } from '../../data/techStack';
 import '../../styles/home-editorial.css';
-import '../../styles/home-trust.css';
-export function EditorialSection({ kind }: { kind: 'videos' | 'blogs' }) {
- const { videos, language, secondaryLoading } = useData();
- const bn = language === 'bn';
- if (kind === 'blogs') return <BlogJournal preview />;
-
- return (
-  <section className="rq-motion container mx-auto px-6" id="latest-insights">
-   <header>
-    <div>
-     <span className="rq-motion-eyebrow">{bn ? 'রিজকারা ভিডিও' : 'RIZQARA IN MOTION'}</span>
-     <h2 className="rq-title"><TwoTone text={bn ? 'আমাদের কাজ চলতে দেখুন।' : 'Watch our work in action.'} /></h2>
-     <p>{bn ? 'ছোট ভিডিওতে দেখুন আমাদের বানানো অ্যাপ আর ওয়েবসাইট কীভাবে চলে।' : 'Short videos of the apps and websites we have made.'}</p>
-    </div>
-    <Link to="/videos">{bn ? 'সব ভিডিও' : 'All videos'} <ArrowRight size={15} aria-hidden="true" /></Link>
-   </header>
-   {videos.length ? <div className="rq-motion-grid">
-    {videos.slice(0, 6).map(video => {
-     // Titles come from YouTube, where the company name is added at the end.
-     const title = ((bn && video.title_bn) || video.title).replace(/\s*[-|–]\s*(rizqara tech|রিজকারা? টেক)\s*$/i, '').trim();
-     return (
-      <Link className="rq-motion-card" key={video.id} to={`/videos/${getSlug(video)}`}>
-       <span className="rq-motion-screen">
-        <img src={video.thumbnail} alt="" width="1280" height="720" loading="lazy" decoding="async" />
-        <span className="rq-motion-play"><Play fill="currentColor" aria-hidden="true" /></span>
-       </span>
-       <span className="rq-motion-kind">{((bn && video.category_bn) || video.category || (bn ? 'ভিডিও' : 'Video')).trim()}</span>
-       <h3>{title}</h3>
-       <span className="rq-motion-more">{bn ? 'ভিডিও দেখুন' : 'Watch this video'}</span>
-      </Link>
-     );
-    })}
-   </div> : <p role="status">{secondaryLoading ? (bn ? 'ভিডিও লোড হচ্ছে…' : 'Loading videos…') : (bn ? 'শীঘ্রই নতুন ভিডিও আসছে।' : 'New videos are coming soon.')}</p>}
-  </section>
- );
-}
 const groups=[{label:'All',start:0,end:100},{label:'Design',start:0,end:4},{label:'Engineering',start:4,end:15},{label:'Cloud & AI',start:15,end:100}];
 export function TechnologyExperience(){const {language}=useData();const bn=language==='bn';const [group,setGroup]=useState(0),[paused,setPaused]=useState(false),[visible,setVisible]=useState(false),[allTools,setAllTools]=useState(false);const root=useRef<HTMLElement>(null);
  useEffect(()=>{const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:.1});if(root.current)observer.observe(root.current);return()=>observer.disconnect();},[]);
