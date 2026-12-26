@@ -8,3 +8,11 @@
 .rq-mobile-panel nav>a{min-height:52px;padding:13px 15px}
 .rq-mobile-panel footer{padding:16px 24px calc(16px + env(safe-area-inset-bottom));background:#fff}
 @media(max-height:700px){.rq-mobile-menu-body{padding:18px 20px}.rq-mobile-panel nav{gap:4px}.rq-mobile-panel nav>a{min-height:45px;padding:10px 13px}.rq-mobile-contact{margin-top:18px;padding-top:16px}}
+.rq-mobile-contact > button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 9px; padding: 14px 17px; border-radius: 12px; background: #500000; color: #fff; font-size: 13px; font-weight: 650; }
+.rq-mobile-contact > button:hover { background: #3a0000; }
+.rq-mobile-contact > button:focus-visible { outline: 3px solid #500000; outline-offset: 2px; }
+/* Short rows, so both call buttons show without scrolling. */
+.rq-mobile-panel .rq-mobile-menu-body { padding-block: 12px; }
+.rq-mobile-panel .rq-mobile-menu-body nav { gap: 0; }
+.rq-mobile-panel .rq-mobile-menu-body nav a { min-height: 44px; padding-block: 8px; }
+.rq-mobile-panel .rq-mobile-contact { margin-top: 10px; padding-top: 12px; }

@@ -21,6 +21,11 @@
       "result": {
         "en": "The owner no longer handles orders by hand, spends that time on marketing, and ends each month with good sales.",
         "bn": "এখন মালিককে আর হাতে অর্ডার সামলাতে হয় না। সেই সময়টা মার্কেটিংয়ে দেন, আর মাস শেষে ভালো বিক্রি হয়।"
+      },
+      "picture": "/images/real/story-phone.webp",
+      "pictureAlt": {
+        "en": "An online shop’s order list on a laptop and a phone",
+        "bn": "ল্যাপটপ ও ফোনে অনলাইন শপের অর্ডারের তালিকা"
       }
     },
     {
@@ -44,6 +49,11 @@
       "result": {
         "en": "Delivered within the week, ready for the opening.",
         "bn": "এক সপ্তাহের মধ্যেই ডেলিভারি, উদ্বোধনের জন্য প্রস্তুত।"
+      },
+      "picture": "/images/real/story-restaurant.webp",
+      "pictureAlt": {
+        "en": "A restaurant website on a laptop and a phone",
+        "bn": "ল্যাপটপ ও ফোনে রেস্তোরাঁর ওয়েবসাইট"
       }
     },
     {
@@ -67,6 +77,11 @@
       "result": {
         "en": "Everything is managed from one place.",
         "bn": "সবকিছু এক জায়গা থেকে পরিচালনা করা যায়।"
+      },
+      "picture": "/images/real/story-pos.webp",
+      "pictureAlt": {
+        "en": "A restaurant POS on a counter, with a barcode scanner",
+        "bn": "কাউন্টারে রেস্তোরাঁর পিওএস, পাশে বারকোড স্ক্যানার"
       }
     },
     {
@@ -90,6 +105,11 @@
       "result": {
         "en": "The owner now runs the business from their phone.",
         "bn": "এখন মালিক ফোন থেকেই ব্যবসা পরিচালনা করেন।"
+      },
+      "picture": "/images/real/story-mobile.webp",
+      "pictureAlt": {
+        "en": "An online shop and its order list on two phones",
+        "bn": "দুটি ফোনে অনলাইন শপ ও তার অর্ডারের তালিকা"
       }
     },
     {
@@ -109,6 +129,11 @@
       "built": {
         "en": "We built an office management system for the whole team.",
         "bn": "পুরো দলের জন্য একটি অফিস ম্যানেজমেন্ট সিস্টেম তৈরি করেছি।"
+      },
+      "picture": "/images/real/story-office.webp",
+      "pictureAlt": {
+        "en": "An office task list on a monitor",
+        "bn": "মনিটরে অফিসের কাজের তালিকা"
       }
     },
     {
@@ -128,6 +153,11 @@
       "built": {
         "en": "We built a complete student and teacher management system.",
         "bn": "পূর্ণাঙ্গ শিক্ষার্থী ও শিক্ষক ম্যানেজমেন্ট সিস্টেম তৈরি করেছি।"
+      },
+      "picture": "/images/real/story-school.webp",
+      "pictureAlt": {
+        "en": "A school attendance screen on a laptop",
+        "bn": "ল্যাপটপে স্কুলের হাজিরার স্ক্রিন"
       }
     },
     {
@@ -147,6 +177,11 @@
       "built": {
         "en": "We built a management system for the centre.",
         "bn": "সেন্টারটির জন্য একটি ম্যানেজমেন্ট সিস্টেম তৈরি করেছি।"
+      },
+      "picture": "/images/real/story-coaching.webp",
+      "pictureAlt": {
+        "en": "A coaching centre’s batch list on a laptop",
+        "bn": "ল্যাপটপে কোচিং সেন্টারের ব্যাচের তালিকা"
       }
     }
   ],

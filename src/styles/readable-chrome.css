@@ -28,6 +28,7 @@
 .rq-footer.rq-footer-premium .rq-footer-capabilities > span { font-size: 12px; color: #7d5566; }
 .rq-footer.rq-footer-premium .rq-footer-capabilities a { font-size: 13px; }
 .rq-footer.rq-footer-premium :is(.rq-footer-bottom, .rq-footer-bottom > div) { font-size: 13px; color: #7a626d; }
+.rq-footer.rq-footer-premium .rq-footer-recognition { align-items: stretch; }
 .rq-footer.rq-footer-premium .rq-footer-profile-card strong { font-size: 15px; }
 .rq-footer.rq-footer-premium .rq-footer-profile-card small { font-size: 13.5px; }
 

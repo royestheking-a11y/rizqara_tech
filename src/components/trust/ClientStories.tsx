@@ -2,7 +2,6 @@ import { TwoTone } from '../TwoTone';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { useData } from '../../context/DataContext';
-import { StoryArt } from './StoryArt';
 import { clientStories, workingPrinciples } from '../../data/client-stories';
 
 export function ClientStories({ page = false }: { page?: boolean }) {
@@ -28,8 +27,10 @@ export function ClientStories({ page = false }: { page?: boolean }) {
       <div className="rq-stories-grid">
         {list.map(story => (
           <article key={story.id} id={story.id} className="rq-story">
-            {story.screenshot ? <div className="rq-story-visual"><img src={story.screenshot} alt={story.screenshotAlt ? t(story.screenshotAlt) : t(story.title)} width="1200" height="800" loading="lazy" decoding="async" /></div>
-              : <StoryArt id={story.id} labels={bn ? ['সমস্যা', 'সমাধান'] : ['The problem', 'What we built']} />}
+            <div className="rq-story-visual">
+              <img src={story.screenshot ?? story.picture} alt={t(story.screenshot ? story.screenshotAlt ?? story.title : story.pictureAlt)} width="1200" height="800" loading="lazy" decoding="async" />
+              {!story.screenshot && <span>{bn ? 'নমুনা স্ক্রিন' : 'Example screen'}</span>}
+            </div>
             <div className="rq-story-body">
               <div className="rq-story-lead">
               <span className="rq-story-industry">{story.client?.name ? `${story.client.name} · ` : ''}{t(story.industry)}</span>
