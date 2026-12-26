@@ -499,7 +499,7 @@ test('A new article is posted once to Facebook and Instagram, and only failures 
         const created = await add(article);
         assert.equal(created.status, 201);
         const { id, slug } = await created.json();
-        await settle(share => share.facebook.status === 'posted' && share.instagram.status === 'failed');
+        await settle(share => share.facebook?.status === 'posted' && share.instagram?.status === 'failed');
         assert.equal((await state()).length, 1);
         const retry = target => request('/instagram/admin/share/' + target, { admin: true, method: 'POST' });
         assert.equal((await request('/instagram/admin/share/' + id, { method: 'POST' })).status, 401);
@@ -507,7 +507,7 @@ test('A new article is posted once to Facebook and Instagram, and only failures 
         instagramDown = false;
         assert.equal((await retry(id)).status, 204);
         assert.equal((await retry(id)).status, 204);
-        await settle(share => share.instagram.status === 'posted');
+        await settle(share => share.instagram?.status === 'posted');
         assert.deepEqual(sent.map(item => item[0]), ['feed', 'media', 'media_publish']);
         assert.equal(sent[0][1], 'Bearer page-fixture');
         assert.equal(sent[0][2].link, 'https://www.rizqara.tech/blog/' + slug);
