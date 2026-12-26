@@ -96,25 +96,24 @@ const art = {
     + g(268, 496, scale(0, 0, .92, worker(VIO, '#2b1a18', 'short', [-8, 78], [16, 80]) + r(-24, 58, 56, 40, W, 6) + lines(-14, 68, [36, 24], '#C9BFEF', 11, 5)), 'nod') + g(450, 500, scale(0, 0, .92, worker('#2E9E8F', '#F0B6B0', 'scarf', null, null)), 'nod', .5) + g(632, 496, scale(0, 0, .92, worker('#E5446D', '#2b1a18', 'long', [-88, 30], null)), 'nod', .9)),
 
   // Homepage slides, 800 x 800. Phones crop them to the middle 550 rows.
-  'carousel/service-ai-agent': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 104 740 696" role="img" aria-label="RizQara Agent answering customers and packing orders while the shop owner enjoys tea"><style>${css}</style><defs><linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="800" y2="800"><stop stop-color="#FFE1C7"/><stop offset=".5" stop-color="#FFC2D4"/><stop offset="1" stop-color="#C9A8FF"/></linearGradient><clipPath id="face"><circle r="27"/></clipPath></defs><rect x="-800" y="-800" width="2400" height="2400" fill="url(#sky)"/>`
+  'carousel/service-ai-agent': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 104 740 696" role="img" aria-label="RizQara Agent answering customers and packing their orders"><style>${css}</style><defs><linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="800" y2="800"><stop stop-color="#FFE1C7"/><stop offset=".5" stop-color="#FFC2D4"/><stop offset="1" stop-color="#C9A8FF"/></linearGradient></defs><rect x="-800" y="-800" width="2400" height="2400" fill="url(#sky)"/>`
     + f('M-800 640Q-400 560 0 610 180 560 400 590T800 570Q1200 520 1600 620V1700H-800Z', '#8A5CF0') + ground(400, 776, 292) + confetti([[70, 250], [96, 520], [730, 420], [716, 170], [60, 390], [744, 300], [360, 90], [500, 104]], ['#E8622C', VIO, GRN, '#E5446D', BLU])
     + shade(170, 160, 460, 420, 16) + r(170, 160, 460, 440, '#8FDCCF', 16) + r(196, 250, 408, 14, '#5FBDAE', 4) + [[214, 46, RED], [248, 32, BLU], [496, 40, GRN], [530, 52, YEL], [566, 30, VIO]].map(([x, h, q]) => r(x, 250 - h, 26, h, q, 6)).join('')
     + r(150, 134, 500, 48, '#5B2BD6', 14) + Array.from({ length: 8 }, (_, i) => f(`M${150 + i * 62.5} 174h62.5v26q-31 36 -62.5 0z`, i % 2 ? W : '#E8622C')).join('')
-    + g(392, 420, scale(0, 0, 1.12, p('M-84 100Q-140 96 -136 40', '#6A3BE0', 26) + c(-136, 34, 18, '#FFF4EE') + p('M84 104Q122 132 96 156', '#6A3BE0', 26) + r(-116, -44, 24, 62, YEL, 12) + r(92, -44, 24, 62, YEL, 12) + p('M-104 -40C-104 -124 104 -124 104 -40', YEL, 9) + robot('#8E72E0', '#7DF0D8') + p('M-104 14Q-100 50 -58 44', YEL, 6) + c(-54, 44, 8, YEL) + c(-52, 12, 9, '#FF8FB4', 'opacity=".8"') + c(52, 12, 9, '#FF8FB4', 'opacity=".8"')), 'nod')
-    + g(590, 462, scale(0, 0, 1.3, person('#1F9E8E', '#2b1a18', 'beard') + f('M-30 40H30L40 120H-40Z', '#FFF4DF') + p('M-22 42L-12 16M22 42L12 16', '#FFF4DF', 6) + g(-50, 46, r(-15, -18, 30, 34, W, 7) + p('M-15 -10q-14 8 0 18', W, 5) + r(-15, -18, 30, 8, '#C98343', 4)) + worker('#1F9E8E', '#2b1a18', 'beard', [-46, 56], null).slice(person('#1F9E8E', '#2b1a18', 'beard').length) + p('M-56 18q-8 -12 0 -22M-42 18q-8 -12 0 -22', '#FFFFFF', 4, 'class="float"')), 'nod', .7)
+    + g(400, 432, scale(0, 0, 1.46, p('M-84 104Q-122 132 -96 156', '#6A3BE0', 26) + p('M84 100Q140 96 134 44', '#6A3BE0', 26) + c(134, 36, 18, '#FFF4EE') + r(-116, -44, 24, 62, YEL, 12) + r(92, -44, 24, 62, YEL, 12) + p('M-104 -40C-104 -124 104 -124 104 -40', YEL, 9) + robot('#8E72E0', '#7DF0D8') + p('M-104 14Q-100 50 -58 44', YEL, 6) + c(-54, 44, 8, YEL) + c(-52, 12, 9, '#FF8FB4', 'opacity=".8"') + c(52, 12, 9, '#FF8FB4', 'opacity=".8"')), 'nod')
     + r(110, 580, 580, 32, '#7A3B00', 14) + r(136, 612, 528, 162, '#C46A24', 0) + r(158, 630, 484, 126, '#D88239', 12) + r(196, 657, 408, 72, '#FFF4DF', 36) + word(400, 705, 'RizQara Agent', 40, '#5B2BD6', 'text-anchor="middle" letter-spacing="-1"')
-    + g(176, 494, box(108, 86, '#C98343', '#F4D9AE') + g(20, -58, box(74, 58, '#E0A05C', '#F9E6C8')) + `<g transform="translate(26 66) scale(.5)">${heart('#E5446D')}</g>`) + g(356, 526, r(0, 0, 92, 54, '#D9935A', 7) + r(38, 0, 16, 54, '#F9E6C8', 2) + tick(74, 40, GRN, 14), 'pulse')
-    + [[92, 232, '#2389C9', '#2b1a18', 'short', [62, 40]], [76, 330, '#E5446D', '#5A1226', 'scarf', [54, 66]], [96, 428, GRN, '#2b1a18', 'long', [66, 34]]].map(([x, y, q, hair, style, w], i) => g(x, y, shade(0, 0, 172, 78, 22) + r(0, 0, 172, 78, W, 22) + f('M140 70l30 22 -8 -34z', W) + c(38, 39, 27, q) + `<g transform="translate(38 39)" clip-path="url(#face)"><g transform="translate(0 12) scale(.42)">${person(YEL, hair, style)}</g></g>` + lines(78, 26, w, '#D9CFF5', 17, 9) + c(152, 14, 11, q, 'class="glow"'), 'float', i * .7)).join('')
-    + g(572, 250, shade(0, 0, 146, 104, 24) + r(0, 0, 146, 104, W, 24) + f('M22 104l-4 0 30 24 10 -26z', W) + p('M22 28h13l11 34h32l10 -24h-46', '#5B2BD6', 7) + c(50, 76, 6, '#5B2BD6') + c(74, 76, 6, '#5B2BD6') + tick(112, 46, GRN, 20), 'float', 1.2)
+    + g(176, 494, box(108, 86, '#C98343', '#F4D9AE') + g(20, -58, box(74, 58, '#E0A05C', '#F9E6C8')) + `<g transform="translate(26 66) scale(.5)">${heart('#E5446D')}</g>`) + g(506, 526, r(0, 0, 92, 54, '#D9935A', 7) + r(38, 0, 16, 54, '#F9E6C8', 2) + tick(74, 40, GRN, 14), 'pulse')
+    + [[42, 226, '#2389C9', '<g transform="scale(.62)">' + f('M0 -30C-22 -30 -36 -16 -36 2 -36 13 -31 21 -23 27V40L-10 32Q-5 33 0 33C22 33 36 19 36 2S22 -30 0 -30Z', W) + p('M-19 9L-6 -4 5 5 19 -7', '#2389C9', 7) + '</g>', [62, 40]], [32, 326, '#E5446D', r(-14, -14, 28, 28, 'none', 9, 'stroke="#fff" stroke-width="4.5"') + c(0, 0, 6.5, 'none', 'stroke="#fff" stroke-width="4.5"') + c(8.5, -8.5, 2.4, W), [54, 66]], [46, 426, GRN, f('M-17 17L-13 5A16 16 0 1 1 -5 13Z', W) + p('M-5 -6Q-5 5 7 6', GRN, 5), [66, 34]]].map(([x, y, q, mark, w], i) => g(x, y, shade(0, 0, 172, 78, 22) + r(0, 0, 172, 78, W, 22) + f('M140 70l30 22 -8 -34z', W) + g(38, 39, c(0, 0, 27, q) + mark) + lines(78, 26, w, '#D9CFF5', 17, 9) + c(152, 14, 11, q, 'class="glow"'), 'float', i * .7)).join('')
+    + g(604, 236, shade(0, 0, 146, 104, 24) + r(0, 0, 146, 104, W, 24) + f('M22 104l-4 0 30 24 10 -26z', W) + p('M22 28h13l11 34h32l10 -24h-46', '#5B2BD6', 7) + c(50, 76, 6, '#5B2BD6') + c(74, 76, 6, '#5B2BD6') + tick(112, 46, GRN, 20), 'float', 1.2)
     + '</svg>',
 
   'carousel/course-full-stack': async () => {
     const cover = (await readFile(new URL('academy/courses/full-stack-development-course.svg', images), 'utf8')).replace(/<style>[\s\S]*?<\/style>/, '').replace(/^<svg[^>]*>|<\/svg>$/g, '');
-    return picture('A student taking the Full-Stack Development course', 800, 800, '#FFB59C', '#FFD9A8',
-      g(150, 186, r(0, 0, 500, 300, '#3B1420', 20) + `<svg x="14" y="14" width="472" height="266" viewBox="0 0 800 450">${cover}</svg>` + f('M-40 300H540L520 324H-20Z', '#B9ADB0'))
-      + g(400, 640, scale(0, 0, 1.45, worker('#3B74D1', '#2b1a18', 'side', [-78, -14], [70, 34]) + g(0, -88, cap('#3B1420'))), 'nod')
-      + g(206, 580, r(-60, 26, 132, 24, GRN, 6) + r(-50, 2, 118, 24, YEL, 6) + r(-56, -22, 124, 24, VIO, 6)) + g(600, 580, r(-54, -50, 108, 100, W, 18) + tick(0, 0, GRN, 28), 'pulse')
-      + g(660, 176, c(0, 0, 44, YEL) + p('M-13 -14l-14 14 14 14M13 -14l14 14 -14 14', '#3B1420', 7), 'float') + g(140, 176, c(0, 0, 36, '#7DE0C4') + plus(0, 0, '#3B1420'), 'float', .7));
+    return picture('The Full-Stack Development course on a laptop, with books and a graduation cap', 800, 800, '#FFB59C', '#FFD9A8',
+      shade(110, 180, 580, 360) + g(110, 180, r(0, 0, 580, 346, '#3B1420', 22) + `<svg x="15" y="15" width="550" height="309" viewBox="0 0 800 450">${cover}</svg>` + f('M-46 346H626L602 374H-22Z', '#B9ADB0') + r(238, 346, 104, 9, '#8d8185', 4))
+      + g(236, 612, ground(0, 66, 150) + r(-116, 32, 232, 34, GRN, 8) + r(-104, 42, 208, 14, '#FFF4DF', 3) + r(-104, -4, 214, 36, '#3B74D1', 8) + r(-92, 7, 190, 14, '#FFF4DF', 3) + r(-112, -38, 206, 34, VIO, 8) + r(-100, -28, 182, 14, '#FFF4DF', 3) + scale(-6, -66, 1.55, cap('#3B1420')))
+      + g(562, 606, shade(-96, -62, 192, 124) + r(-96, -62, 192, 124, W, 20) + lines(-72, -36, [100, 74, 90], '#F3C9B8', 24, 11) + tick(58, 26, GRN, 25), 'pulse')
+      + g(672, 176, c(0, 0, 50, YEL) + p('M-15 -16l-16 16 16 16M15 -16l16 16 -16 16', '#3B1420', 8), 'float') + g(122, 172, c(0, 0, 40, '#7DE0C4') + plus(0, 0, '#3B1420'), 'float', .7));
   },
 
   'carousel/project-gofresh': async () => {
@@ -123,17 +122,18 @@ const art = {
       g(120, 216, r(0, 0, 560, 340, '#143D2B', 22) + `<svg x="14" y="14" width="532" height="312" viewBox="0 0 532 312"><image href="data:image/jpeg;base64,${shot}" x="-12" width="556" height="313" preserveAspectRatio="xMidYMid slice"/></svg>` + f('M-44 340H604L582 366H-22Z', '#B9ADB0') + r(230, 340, 100, 9, '#8d8185', 4))
       + g(166, 196, c(0, 0, 62, '#D9822B') + c(0, 0, 50, '#FFE08A') + [[-20, -14], [14, -24], [22, 12], [-12, 22]].map(([x, y]) => c(x, y, 10, '#D93A3A')).join('') + c(0, 0, 6, GRN) + c(-30, 8, 5, GRN), 'float')
       + g(626, 190, r(-62, -44, 124, 88, W, 20) + tick(-28, 0, GRN, 20) + lines(4, -14, [42, 28], '#D9E3DB', 18, 9), 'float', .6)
-      + g(400, 634, p('M-230 30H90', '#143D2B', 6, FLOW) + g(-110, 0, c(-46, 18, 18, INK) + c(-46, 18, 7, W) + c(54, 18, 18, INK) + c(54, 18, 7, W) + p('M-46 6h54l26 -46h16', RED, 13) + f('M-62 8h64l-8 -22h-50z', RED) + r(-76, -62, 52, 46, GRN, 8) + p('M50 -40L54 14', RED, 9), 'pulse'))
-      + g(616, 620, scale(0, 0, 1.55, worker('#E5446D', '#2b1a18', 'bun', [-46, 34], null) + g(-50, 12, r(-14, -26, 28, 50, '#143D2B', 6) + r(-10, -21, 20, 38, '#8FE3A8', 3) + c(0, -3, 6, '#E8622C'))), 'nod', .5));
+      + g(400, 640, p('M-260 38H90', '#143D2B', 6, FLOW) + g(-120, 0, scale(0, 0, 1.3, c(-46, 18, 18, INK) + c(-46, 18, 7, W) + c(54, 18, 18, INK) + c(54, 18, 7, W) + p('M-46 6h54l26 -46h16', RED, 13) + f('M-62 8h64l-8 -22h-50z', RED) + r(-76, -62, 52, 46, GRN, 8) + p('M50 -40L54 14', RED, 9)), 'pulse'))
+      + g(536, 412, shade(0, 0, 152, 270, 28) + phone(152, 270, '#143D2B', r(9, 9, 134, 74, '#8FE3A8', 20) + c(76, 58, 34, W) + c(76, 58, 26, '#FFE08A') + [[-9, -7], [9, -4], [0, 11]].map(([x, y]) => c(76 + x, 58 + y, 6, '#D93A3A')).join('') + lines(26, 108, [82, 56], '#CFE3D6', 20, 10) + [YEL, '#E8622C'].map((q, i) => r(26, 152 + i * 28, 20, 20, q, 6) + r(54, 157 + i * 28, 66, 10, '#E1EBE4', 5)).join('') + r(24, 214, 104, 34, '#E8622C', 17) + tick(76, 231, '#E8622C', 14)), 'float', .5));
   },
 };
 
 // The five steps of a project, 400 x 300.
 const step = (label, from, to, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="${label}"><style>${css}</style><defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="400" height="300" fill="url(#sky)"/><circle cx="200" cy="150" r="128" fill="#fff" opacity=".26"/>${body}</svg>`;
 Object.assign(art, {
-  'process/talk': step('Two people talking about an idea', '#B48CFF', '#6A3BE0',
-    g(110, 214, person(YEL, '#2b1a18', 'short'), 'nod') + g(290, 214, person('#FF8FB4', '#3A1696', 'scarf'), 'nod', .6)
-    + g(96, 36, bubble(98, 62, W, lines(18, 20, [62, 40], '#CDBBFA', 16, 8)), 'float') + g(212, 22, r(0, 0, 112, 74, '#7DE0C4', 20) + f('M80 66l14 28 -40 -24z', '#7DE0C4') + `<g transform="translate(56 38) scale(.8)">${heart('#3A1696')}</g>`, 'float', .8)),
+  'process/talk': step('Two chat bubbles sharing an idea', '#B48CFF', '#6A3BE0',
+    g(44, 44, shade(0, 0, 190, 104, 26) + r(0, 0, 190, 104, W, 26) + f('M34 94l-10 36 48 -30z', W) + c(38, 38, 15, VIO) + p('M32 38l5 5 8 -9', W, 4) + lines(64, 28, [98, 66], '#CDBBFA', 22, 11) + r(24, 74, 142, 10, '#E8DFFD', 5), 'float')
+    + g(166, 152, shade(0, 0, 190, 96, 26) + r(0, 0, 190, 96, '#7DE0C4', 26) + f('M156 86l12 34 -50 -28z', '#7DE0C4') + [0, 1, 2].map(i => c(58 + i * 37, 48, 11, ['#3A1696', '#E8622C', W][i], `class="float" style="animation-delay:${i * .25}s"`)).join(''), 'float', .8)
+    + g(304, 82, p('M-52 -4h-12M52 -4h12M0 -56v-12M-37 -41l-8 -8M37 -41l8 -8', '#FFE08A', 6, 'class="glow"') + f('M0 -42C-26 -42 -40 -24 -40 -4 -40 14 -24 20 -20 38H20C24 20 40 14 40 -4 40 -24 26 -42 0 -42Z', YEL) + p('M-10 36V8L0 16 10 8V36', '#B9770E', 5) + r(-18, 40, 36, 9, W, 4) + r(-13, 51, 26, 8, '#E3D8FF', 4), 'pulse')),
   'process/design': step('A screen being designed with a pencil', '#FFC4DA', '#FF6FA3',
     shade(84, 52, 220, 190) + g(84, 52, r(0, 0, 220, 190, W, 18) + r(18, 18, 112, 80, '#FFB58A', 10) + c(100, 42, 13, YEL) + f('M18 98v-14l36 -30 32 26 18 -14 26 20v12z', '#D93A70') + r(144, 18, 58, 36, '#E6DEFC', 9) + c(173, 36, 11, VIO) + r(144, 62, 58, 36, '#D3F0E6', 9) + p('M152 86q12 -24 22 -8t20 -8', GRN, 5) + lines(18, 114, [130, 96], '#F3BDD0', 16, 8) + r(18, 150, 72, 24, '#D93A70', 12) + [RED, YEL, GRN].map((q, i) => c(146 + i * 24, 162, 9, q)).join(''))
     + g(312, 78, `<g transform="rotate(30)">${r(-13, 0, 26, 124, YEL, 0)}${r(-13, -22, 26, 24, '#6B1236', 7)}${f('M-13 124h26L0 156z', '#F6D9B5')}${f('M-5 143h10L0 156z', '#6B1236')}</g>`, 'nod')),
@@ -150,8 +150,9 @@ Object.assign(art, {
 });
 
 // Stands on the coloured "book a call" card below the steps, so it has no background of its own.
-art['process/book-a-call'] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" role="img" aria-label="Two people on a call beside a calendar"><style>${css}</style><circle cx="270" cy="170" r="150" fill="#fff" opacity=".14"/>`
-  + p('M150 120Q270 40 392 120', '#fff', 6, FLOW) + g(112, 212, person(YEL, '#2b1a18', 'short'), 'nod') + g(430, 212, person('#FF8FB4', '#2A1B5E', 'scarf'), 'nod', .6)
+art['process/book-a-call'] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" role="img" aria-label="A phone and a chat beside a calendar"><style>${css}</style><circle cx="270" cy="170" r="150" fill="#fff" opacity=".14"/>`
+  + p('M150 120Q270 40 392 120', '#fff', 6, FLOW) + g(66, 128, shade(0, 0, 88, 158, 20) + r(0, 0, 88, 158, '#2A1B5E', 20) + r(7, 7, 74, 144, '#F3EEFF', 14) + g(44, 56, c(0, 0, 25, GRN) + f('M-11 -13q4 -4 7 0l4 6q2 3 -1 5 3 7 9 9 3 -3 6 -1l5 4q3 3 -1 6 -6 5 -14 1 -13 -7 -17 -20 -1 -7 2 -10z', W), 'pulse') + lines(22, 98, [44, 30], '#CDBBFA', 15, 8) + c(44, 138, 6, '#CDBBFA'), 'nod')
+  + g(434, 196, shade(-46, -46, 92, 92, 26) + r(-46, -46, 92, 92, YEL, 26) + c(0, 0, 27, W) + p('M0 -15V1L11 9', '#2A1B5E', 6), 'float', .5)
   + shade(186, 96, 170, 168) + g(186, 96, r(0, 0, 170, 168, W, 20) + f('M0 44V20Q0 0 20 0H150Q170 0 170 20V44Z', '#E8622C') + r(38, -12, 12, 30, '#2A1B5E', 6) + r(120, -12, 12, 30, '#2A1B5E', 6)
     + Array.from({ length: 12 }, (_, i) => i === 6 ? '' : r(18 + (i % 4) * 36, 60 + Math.floor(i / 4) * 34, 26, 24, ['#EDE7FD', '#FFE9D9', '#E3F6EC'][i % 3], 7)).join('') + g(103, 106, tick(0, 0, GRN, 24), 'pulse'))
   + g(46, 34, r(0, 0, 92, 56, W, 18) + f('M22 48l-8 24 32-20z', W) + lines(16, 18, [58, 38], '#CDBBFA', 15, 7), 'float') + g(388, 26, r(0, 0, 86, 58, '#7DE0C4', 18) + f('M58 50l12 24 -34-20z', '#7DE0C4') + `<g transform="translate(43 30) scale(.7)">${heart('#3A1696')}</g>`, 'float', .8)
@@ -181,12 +182,18 @@ art['gallery/keep-going'] = poster(['Keep going.', 'The view is worth it.'], '#0
 const tile = (x, y, fill, body, wait = 0) => g(x, y, shade(-46, -46, 92, 92, 26) + r(-46, -46, 92, 92, fill, 26) + body, 'float', wait);
 const code = p('M-13 -15l-15 15 15 15M13 -15l15 15 -15 15', W, 8), bars = [24, 40, 56].map((h, i) => r(-34 + i * 25, 28 - h, 18, h, W, 4)).join('');
 const cart = p('M-28 -20h10l10 32h28l9 -22h-40M-6 26v2M18 26v2', W, 7), mail = p('M-26 -18H26V18H-26ZM-26 -18L0 4 26 -18', W, 6);
-art['home/team'] = scene('Three teammates planning a product together', ['#FFE7A3', '#FFB37A'], '#FFF6D9', '#7A1420',
-  confetti([[70, 100], [240, 52], [660, 56], [842, 250], [52, 340], [824, 96]], ['#E5446D', VIO, GRN, BLU])
-  + shade(270, 58, 360, 250) + g(270, 58, r(0, 0, 360, 250, W, 18) + [['#FFD65C', 24, 24, 92], ['#F9A8C4', 134, 24, 92], ['#8FD9C8', 244, 24, 92], ['#B9A5F2', 24, 134, 92], ['#9CCBF5', 134, 134, 92], ['#FFB08A', 244, 134, 92]].map(([q, x, y, w], i) => r(x, y, w, 90, q, 8) + lines(x + 14, y + 22, [[60, 44, 52], [52, 60, 34], [60, 36, 50], [44, 58, 40], [60, 50, 30], [50, 40, 58]][i], '#ffffffcc', 20, 9)).join(''))
-  + g(196, 376, scale(0, 0, 1.42, worker('#2F74D0', '#2a1712', 'beard', null, [84, 12])), 'nod') + g(704, 376, scale(0, 0, 1.42, worker('#1F9E8E', '#2b1a18', 'long', [-84, 12], null)), 'nod', .9)
-  + g(450, 392, scale(0, 0, 1.42, worker('#E5446D', '#4A1D5E', 'scarf', null, null)), 'nod', .5)
-  + r(60, 524, 780, 24, '#A8481E', 10) + g(372, 420, laptop(156, '#2A1B5E', '#F3E9E2') + heart('#E5446D').replace(/^/, '<g transform="translate(78 50) scale(.6)">') + '</g>') + g(610, 488, r(0, 0, 40, 38, '#5B2BD6', 8) + p('M40 10q18 0 18 10t-18 10', '#5B2BD6', 6)) + g(240, 498, r(0, 8, 92, 18, YEL, 4) + r(8, -8, 80, 16, '#1F9E8E', 4)));
+const mark = '<path d="M573 163 801 297V418L574 290 357 420V687L734 911 627 975 249 752V354Z"/><path fill-rule="evenodd" d="M691 390 992 572V771L888 833 988 895V1005H951L505 730V502ZM691 515 614 560V665L802 780 887 730V633Z"/><path d="M933 254h60v61h-60zM869 333h45v47h-45zM933 389h60v60h-60z"/>';
+const brush = p('M22 -24L-4 4', W, 9) + f('M-8 2Q6 8 2 18 -10 30 -28 24 -18 18 -20 8 -16 0 -8 2Z', W);
+const mobile = r(-17, -29, 34, 58, 'none', 8, 'stroke="#fff" stroke-width="7"') + c(0, 18, 3.5, W);
+const agent = r(-27, -17, 54, 40, W, 13) + c(-11, 2, 5.5, '#6A3FD0') + c(11, 2, 5.5, '#6A3FD0') + p('M0 -18V-28', W, 5) + c(0, -31, 5, YEL);
+art['home/services'] = scene('One screen joined to website, app, shop, AI, design and marketing work', ['#FFE7A3', '#FFB37A'], '#FFF6D9', '#7A1420',
+  confetti([[70, 100], [330, 46], [590, 40], [842, 250], [52, 340], [824, 96]], ['#E5446D', VIO, GRN, BLU])
+  + [110, 240, 370].map(y => p(`M256 ${y}Q290 ${y} 312 ${220 + (y - 240) * .4}M644 ${y}Q610 ${y} 588 ${220 + (y - 240) * .4}`, '#C7461A', 6, FLOW)).join('')
+  + r(164, 432, 572, 22, '#A8481E', 11) + r(214, 452, 22, 110, '#8A3A17', 4) + r(664, 452, 22, 110, '#8A3A17', 4) + f('M418 330H482L494 424H406Z', '#D9C9C4') + r(376, 416, 148, 18, '#B9ADB0', 9)
+  + shade(296, 100, 308, 232) + r(296, 100, 308, 232, '#2A0A12', 22) + r(309, 113, 282, 206, '#7A1420', 13) + f('M309 260Q380 210 450 244T591 214V306Q591 319 578 319H322Q309 319 309 306Z', '#94202E')
+  + g(450, 216, `<g transform="scale(.17) translate(-620 -585)" fill="#fff">${mark}</g>`, 'pulse')
+  + [[212, 110, '#2563C9', code], [212, 240, '#0F7A6C', mobile], [212, 370, '#E8622C', cart], [688, 110, '#6A3FD0', agent], [688, 240, '#E5446D', brush], [688, 370, '#2E8B57', bars]].map(([x, y, q, body], i) => tile(x, y, q, body, i * .4)).join('')
+  + g(312, 404, scale(0, 0, .62, plant('#5B2BD6', '#1F7A3E'))) + g(560, 394, r(0, 0, 40, 38, '#5B2BD6', 8) + p('M40 10q18 0 18 10t-18 10', '#5B2BD6', 6) + p('M12 -10q-6 -9 0 -17M26 -10q-6 -9 0 -17', W, 4, 'class="float"')));
 const journal = {
   'why-businesses-choose-rizqara-tech': scene('A shop owner and a developer agreeing on a plan', ['#FFE27A', '#FFB02E'], '#FFF3C4', '#D9730D',
     confetti([[80, 110], [240, 64], [640, 60], [838, 250], [60, 320], [820, 96]], [RED, VIO, GRN, BLU])
