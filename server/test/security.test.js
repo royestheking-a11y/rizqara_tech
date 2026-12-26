@@ -217,6 +217,13 @@ test('production HTML has route-specific metadata, one entry script, and real 40
     assert.ok(blogIndex.html.includes('href="' + articlePath + '"'));
     assert.ok((await require('../sitemap').sitemap()).includes(articlePath));
 });
+test('a page answers a HEAD request with the same status as a GET', async () => {
+    const url = new URL('/blog/software-for-restaurants', base);
+    const [get, head] = await Promise.all(['GET', 'HEAD'].map(method => fetch(url, { method, redirect: 'manual' })));
+    assert.equal(head.status, get.status);
+    assert.equal(await head.text(), '');
+    assert.equal((await fetch(url, { method: 'POST' })).status, 404);
+});
 test('pagination rejects invalid offsets and sizes', async () => {
     for (const query of ['offset=Infinity', 'limit=-1', 'limit=101', 'offset=-1']) assert.equal((await request('/notice?' + query)).status, 400);
 });
