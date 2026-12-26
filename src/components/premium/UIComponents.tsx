@@ -49,16 +49,17 @@ export const WhatsAppLogo = ({ size = 24, className = "" }: { size?: number, cla
     </svg>
 );
 
-export const SectionTitle = ({ title, subtitle, center = false, className = "mb-16" }: { title: string, subtitle?: string, center?: boolean, className?: string }) => (
-    <div className={`rq-section-title ${className} ${center ? 'text-center' : ''}`}>
-        <motion.h2
+export const SectionTitle = ({ title, subtitle, center = false, className = "mb-16", as = 'h2' }: { title: string, subtitle?: string, center?: boolean, className?: string, as?: 'h1' | 'h2' }) => {
+    const Heading = as === 'h1' ? motion.h1 : motion.h2;
+    return <div className={`rq-section-title ${className} ${center ? 'text-center' : ''}`}>
+        <Heading
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="rq-title mb-6"
         >
             <TwoTone text={title} />
-        </motion.h2>
+        </Heading>
         <span className="rq-title-accent" data-center={center} aria-hidden="true"><i /><i /><i /></span>
         {subtitle && (
             <motion.p
@@ -70,8 +71,8 @@ export const SectionTitle = ({ title, subtitle, center = false, className = "mb-
                 {subtitle}
             </motion.p>
         )}
-    </div>
-);
+    </div>;
+};
 
 // --- 1. CAROUSEL (Generic) ---
 export const TiltCard = ({ children, className = "", style, onMouseMove, onMouseLeave, ...props }: { children: React.ReactNode, className?: string } & React.HTMLAttributes<HTMLDivElement>) => {
@@ -191,12 +192,12 @@ export const JourneyRoadmap = () => {
 
     const milestones = [
         {
-            year: language === 'bn' ? '২০২৪ এর শুরুতে' : 'Early 2024',
+            year: language === 'bn' ? 'সেপ্টেম্বর ২০২৩' : 'Sep 2023',
             icon: Users,
             title: language === 'bn' ? 'ফ্রিল্যান্স শিকড়' : 'Freelance Roots',
             subtitle: language === 'bn' ? 'ভিত্তি' : 'The Foundation',
             short: language === 'bn' ? 'ছোট চালিত দল। কোনো নাম নেই। বিশুদ্ধ গুণমান।' : 'Small driven team. No name. Pure quality.',
-            details: language === 'bn' ? 'রিজকারা টেক ২০২৪ সালের শুরুতে একটি ছোট কিন্তু চালিত ফ্রিল্যান্স দল হিসেবে শুরু হয়েছিল—ডেভেলপার এবং ডিজাইনাররা একটি শেয়ার করা মানসিকতা নিয়ে একসাথে কাজ করছে: বাস্তব ফলাফল প্রদান করা। কোনো কোম্পানির নাম বা আনুষ্ঠানিক কাঠামো ছাড়াই, আমরা সম্পূর্ণরূপে গুণমান, সহযোগিতা এবং ক্লায়েন্টদের বিশ্বাস অর্জনের দিকে মনোনিবেশ করেছি। সেই পর্যায়টি আমাদের সংস্কৃতিকে রূপ দিয়েছে এবং পরবর্তীতে যা কিছু হয়েছে তার ভিত্তি স্থাপন করেছে।' : 'RizQara Tech started in early 2024 as a small but driven freelance team—developers and designers working together with one shared mindset: deliver real results. Without a company name or formal structure, we focused purely on quality, collaboration, and earning client trust. That phase shaped our culture and laid the foundation for everything that followed.',
+            details: language === 'bn' ? 'রিজকারা টেক ২০২৩ সালের সেপ্টেম্বরে একটি ছোট কিন্তু চালিত ফ্রিল্যান্স দল হিসেবে শুরু হয়েছিল—ডেভেলপার এবং ডিজাইনাররা একটি শেয়ার করা মানসিকতা নিয়ে একসাথে কাজ করছে: বাস্তব ফলাফল প্রদান করা। কোনো কোম্পানির নাম বা আনুষ্ঠানিক কাঠামো ছাড়াই, আমরা সম্পূর্ণরূপে গুণমান, সহযোগিতা এবং ক্লায়েন্টদের বিশ্বাস অর্জনের দিকে মনোনিবেশ করেছি। সেই পর্যায়টি আমাদের সংস্কৃতিকে রূপ দিয়েছে এবং পরবর্তীতে যা কিছু হয়েছে তার ভিত্তি স্থাপন করেছে।' : 'RizQara Tech started in September 2023 as a small but driven freelance team—developers and designers working together with one shared mindset: deliver real results. Without a company name or formal structure, we focused purely on quality, collaboration, and earning client trust. That phase shaped our culture and laid the foundation for everything that followed.',
             theme: 'white',
             position: 'left'
         },
@@ -1094,14 +1095,14 @@ export const FeatureDetail = ({ id }: { id: string }) => {
         return <article className="rq-feature-detail">
             <SEO title="Feature not found" description="This feature page could not be found." noIndex />
             <h1>{locale ? 'পৃষ্ঠাটি পাওয়া যায়নি' : 'Feature not found'}</h1>
-            <Link to="/#why-choose-us">{locale ? 'ওভারভিউতে ফিরুন' : 'Back to overview'}</Link>
+            <Link to="/why-choose-us">{locale ? 'ওভারভিউতে ফিরুন' : 'Back to overview'}</Link>
         </article>;
     }
 
     return (
         <article className="rq-feature-detail">
             <SEO title={feature.title[0]} description={feature.summary[0]} canonical={`https://www.rizqara.tech/feature/${feature.id}`} />
-            <Link className="rq-feature-action" to="/#why-choose-us">{locale ? 'ওভারভিউতে ফিরুন' : 'Back to overview'}</Link>
+            <Link className="rq-feature-action" to="/why-choose-us">{locale ? 'ওভারভিউতে ফিরুন' : 'Back to overview'}</Link>
             <header>
                 <span className="rq-feature-icon"><feature.icon size={24} aria-hidden="true" /></span>
                 <h1>{feature.title[locale]}</h1>

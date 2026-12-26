@@ -82,7 +82,7 @@ export const translations = {
     freeAudit: "Schedule a Call",
     
     // About Hero
-    aboutHeroTitle: "Founded in 2024, RizQara Tech is a modern software company helping businesses transform ideas into powerful digital products.",
+    aboutHeroTitle: "Founded in 2023, RizQara Tech is a modern software company helping businesses transform ideas into powerful digital products.",
     aboutHeroDesc: "Clients work with a dedicated team of designers, developers, and project managers. Clear timelines, visible progress, honest communication, and structured workflows — no guessing, no chaos, no surprises.",
     transparency: "Transparency",
   },

@@ -10,11 +10,11 @@ const site = 'https://www.rizqara.tech';
 const copy = {
     en: {
         role: 'Founder of RizQara Tech',
-        intro: 'Md Mizanur Rahman founded RizQara Tech in 2024. The team builds websites, apps, and software around the work businesses do every day.',
+        intro: 'Md Mizanur Rahman founded RizQara Tech in 2023. The team builds websites, apps, and software around the work businesses do every day.',
         profile: 'View professional profile',
         contact: 'Discuss your project',
         story: 'How RizQara Tech began',
-        origin: 'Md Mizanur Rahman founded RizQara Tech in Bangladesh in 2024 to build websites, apps, and software for businesses.',
+        origin: 'Md Mizanur Rahman founded RizQara Tech in Bangladesh in 2023 to build websites, apps, and software for businesses.',
         today: 'His focus today is company strategy and product direction. That means deciding which problems are worth solving, defining what a first release should do, and making sure clients know what they will receive at handover.',
         company: 'About RizQara Tech',
         work: 'Explore the work',
@@ -28,11 +28,11 @@ const copy = {
     },
     bn: {
         role: 'রিজকারা টেকের প্রতিষ্ঠাতা',
-        intro: 'মোঃ মিজানুর রহমান ২০২৪ সালে রিজকারা টেক প্রতিষ্ঠা করেন। এই টিম ব্যবসার দৈনন্দিন কাজের জন্য ওয়েবসাইট, অ্যাপ ও সফটওয়্যার তৈরি করে।',
+        intro: 'মোঃ মিজানুর রহমান ২০২৩ সালে রিজকারা টেক প্রতিষ্ঠা করেন। এই টিম ব্যবসার দৈনন্দিন কাজের জন্য ওয়েবসাইট, অ্যাপ ও সফটওয়্যার তৈরি করে।',
         profile: 'পেশাগত প্রোফাইল দেখুন',
         contact: 'প্রজেক্ট নিয়ে আলোচনা করুন',
         story: 'রিজকারা টেকের শুরু',
-        origin: 'মোঃ মিজানুর রহমান ব্যবসার জন্য ওয়েবসাইট, অ্যাপ ও সফটওয়্যার তৈরির উদ্দেশ্যে ২০২৪ সালে বাংলাদেশে রিজকারা টেক প্রতিষ্ঠা করেন।',
+        origin: 'মোঃ মিজানুর রহমান ব্যবসার জন্য ওয়েবসাইট, অ্যাপ ও সফটওয়্যার তৈরির উদ্দেশ্যে ২০২৩ সালে বাংলাদেশে রিজকারা টেক প্রতিষ্ঠা করেন।',
         today: 'এখন তিনি কোম্পানির কৌশল ও পণ্যের দিকনির্দেশনা নিয়ে কাজ করেন। কোন সমস্যার সমাধান দরকার, প্রথম সংস্করণে কী থাকবে এবং হস্তান্তরের সময় ক্লায়েন্ট কী পাবেন, সেসব ঠিক করাই তাঁর কাজ।',
         company: 'রিজকারা টেক সম্পর্কে',
         work: 'আমাদের কাজ দেখুন',
