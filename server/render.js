@@ -34,6 +34,7 @@ const pages = {
     '/academy/responsive-web-sample': ['Build a Responsive Card Grid | RizQara Tech Academy', 'A free Responsive Website Studio sample lesson on CSS Grid and testing layouts at three screen widths.'],
     '/academy': ['RizQara Tech Academy | AI, Coding, Marketing and Design Courses', 'Explore 16 courses in AI, web development, digital marketing, SEO and design, explained in Bangla and English, and join our WhatsApp group for free lessons.'],
     '/team': ['Our Team', 'Meet the RizQara Tech team.'],
+    '/offers': ['Offers on Websites, Software and Marketing | RizQara Tech', 'Current offers from RizQara Tech on websites, software, apps and digital marketing, with what you get and the last date.'],
     '/gallery': ['Gallery', 'Team activities and events at RizQara Tech.'],
     '/founder': ['Md Mizanur Rahman | Founder of RizQara Tech', 'Learn about Md Mizanur Rahman and his role as founder of RizQara Tech.'],
     '/vision-2030': ['Vision 2030', 'Explore the future vision of RizQara Tech.'],
@@ -87,6 +88,17 @@ async function renderPage(file, pathname, ready) {
             page = [course.title + ' | RizQara Tech Academy', course.description];
             canonicalPath = '/academy/courses/' + encodeURIComponent(courseId);
         }
+    }
+
+    const offers = ready && /^\/offers(\/|$)/.test(pathname) ? await require('./offers').liveOffers() : [];
+    if (pathname.startsWith('/offers/')) {
+        // A finished offer's link still opens the offers page.
+        let wanted = pathname.slice(8);
+        try { wanted = decodeURIComponent(wanted); } catch { /* No offer has such an address. */ }
+        const offer = offers.find(item => item.slug === wanted || item.id === wanted);
+        page = offer ? [`${offer.title}: ${offer.badge} | RizQara Tech`, offer.description] : pages['/offers'];
+        canonicalPath = offer ? '/offers/' + encodeURIComponent(offer.slug) : '/offers';
+        if (offer?.image) image = new URL(offer.image, SITE_URL).href;
     }
 
     if (!page) {
@@ -153,6 +165,7 @@ async function renderPage(file, pathname, ready) {
     const isService = pathname.startsWith('/services/') && detail;
     const faq = isService ? serviceSeo[detail.slug]?.faq || [] : [];
     const faqContent = faq.length ? `<section><h2>Common questions</h2>${faq.map(item => `<h3>${escapeHTML(item.q.en)}</h3><p>${escapeHTML(item.a.en)}</p>`).join('')}</section>` : '';
+    const offerContent = offers.map(offer => `<section><h2>${escapeHTML(offer.title)}</h2><p>${escapeHTML(offer.badge)}. ${escapeHTML(offer.description)}</p>${offer.includes ? `<ul>${offer.includes.split('\n').filter(line => line.trim()).map(line => `<li>${escapeHTML(line)}</li>`).join('')}</ul>` : ''}<p>Last date: ${escapeHTML(offer.endsOn)}</p></section>`).join('');
     const agent = pathname === '/ai-agent' && serviceEntries.find(item => item.slug === 'ai-sales-agent');
     const agentContent = agent ? `<section><h2>What RizQara Agent does</h2><ul>${agent.capabilities.map(value => `<li>${escapeHTML(value)}</li>`).join('')}</ul></section>` : '';
     if (isService) html = html.replace('</head>', () => schemaTag({ '@context': 'https://schema.org', '@type': 'Service', name: heading, description, url: canonical, areaServed: 'BD', provider: { '@id': organization['@id'], '@type': 'Organization', name: organization.name, url: organization.url } }) + '</head>');
@@ -177,7 +190,7 @@ async function renderPage(file, pathname, ready) {
             ? `<section><h2>Regional project guides</h2><ul>${internationalPages.map(item => `<li><a href="${item.path}" lang="${item.locale}">${escapeHTML(item.title)}</a></li>`).join('')}</ul></section>`
             : '';
 
-    const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(heading)}</h1><p>${escapeHTML(description)}</p>${academyContent}${agentContent}${storiesContent}${serviceContent}${restaurantContent}${detailContent}${faqContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;
+    const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(heading)}</h1><p>${escapeHTML(description)}</p>${offerContent}${academyContent}${agentContent}${storiesContent}${serviceContent}${restaurantContent}${detailContent}${faqContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;
     const adminBoot = `<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0e0407;color:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased">
         <div style="width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#500000,#7e1735);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(80,0,0,0.55);margin-bottom:20px;border:1px solid rgba(255,255,255,0.12)">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fce4ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>

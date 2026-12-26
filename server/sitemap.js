@@ -27,6 +27,8 @@ async function sitemap(){
   }
   for(const item of byId.values()) if(item.id&&item.title&&!item.archived)paths.push(`/${route}/${item.slug||`${slug(item.title)}-${item.id.slice(0,8)}`}`);
  }
+ const offers=await require('./offers').liveOffers();
+ if(offers.length)paths.push('/offers',...offers.filter(item=>item.slug).map(item=>'/offers/'+item.slug));
  return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...new Set(paths)].filter(p=>!retired.has(p)).map(p=>`<url><loc>${escape(origin+p)}</loc></url>`).join('')+'</urlset>';
 }
 module.exports={sitemap};

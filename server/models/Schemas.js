@@ -184,6 +184,27 @@ const PromotionSchema = new mongoose.Schema({
     description_bn: String
 }, { timestamps: true });
 
+const day = { type: String, match: /^(\d{4}-\d{2}-\d{2})?$/ };
+const OfferSchema = new mongoose.Schema({
+    id: { type: String, required: true, unique: true },
+    slug: { type: String, index: true },
+    title: { type: String, required: true, maxlength: 140 },
+    title_bn: { type: String, maxlength: 140 },
+    badge: { type: String, required: true, maxlength: 24 },
+    badge_bn: { type: String, maxlength: 24 },
+    description: { type: String, required: true, maxlength: 600 },
+    description_bn: { type: String, maxlength: 600 },
+    // One line for each thing the customer gets.
+    includes: { type: String, maxlength: 1500 },
+    includes_bn: { type: String, maxlength: 1500 },
+    image: String,
+    tone: { type: String, enum: ['maroon', 'violet', 'gold', 'blue', 'green', 'rose'], default: 'maroon' },
+    startsOn: day,
+    endsOn: { ...day, required: true },
+    popup: { type: Boolean, default: false },
+    isActive: { type: Boolean, default: false }
+}, { timestamps: true });
+
 const NoticeSchema = new mongoose.Schema({
     id: { type: String, required: true, unique: true },
     text: { type: String, required: true },
@@ -281,6 +302,7 @@ const VoiceCallSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 module.exports = {
+    Offer: mongoose.model('Offer', OfferSchema),
     VoiceCall: mongoose.model('VoiceCall', VoiceCallSchema),
     TeamMember: mongoose.model('TeamMember', TeamMemberSchema),
     Course: mongoose.model('Course', CourseSchema),

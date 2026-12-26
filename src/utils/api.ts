@@ -17,7 +17,7 @@ function reportAdminSessionEnded(response: Response) {
 export async function apiRequest(path: string, options: RequestInit = {}) {
   const route = path.replace(/^\//, '').split('?')[0];
   const publicSubmission = options.method === 'POST' && /^(messages|careerApplications)$/.test(route);
-  const privateRoute = !publicSubmission && /^(analytics\/summary|instagram\/admin|courses|messages|careerApplications|voiceCalls|applications|auth\/(session|logout))(\/|$)/.test(route);
+  const privateRoute = !publicSubmission && /^(analytics\/summary|instagram\/admin|courses|messages|careerApplications|voiceCalls|offers(?!\/live)|applications|auth\/(session|logout))(\/|$)/.test(route);
   const response = await fetch(`${API_URL}/${path.replace(/^\//, '')}`, {
     ...options,
     credentials: 'include',
@@ -33,7 +33,7 @@ export async function apiRequest(path: string, options: RequestInit = {}) {
 }
 export async function getCollection(collection: string, signal?: AbortSignal) {
   const items: any[] = [];
-  const privateCollection = collection === 'messages' || collection === 'careerApplications' || collection === 'courses' || collection === 'voiceCalls';
+  const privateCollection = collection === 'messages' || collection === 'careerApplications' || collection === 'courses' || collection === 'voiceCalls' || collection === 'offers';
   for (let offset = 0; ; offset += 100) {
     let response: Response | undefined;
     for (let attempt = 0; attempt < 3; attempt++) {

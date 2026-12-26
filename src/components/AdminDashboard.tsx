@@ -18,7 +18,7 @@ import {
 import { ImageUploader } from './admin/ImageUploader';
 import { UserInteractionAnalytics } from './admin/UserInteractionAnalytics';
 import { getYoutubeId } from './premium/UIComponents';
-import { PromotionCard } from './premium/PromotionOverlay';
+import { OfferFields, OfferRow, useOfferCounts } from './admin/OffersAdmin';
 
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
@@ -49,7 +49,7 @@ const AdminClock = ({ language }: { language: string }) => {
 };
 
 export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
-    const { services, projects, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, promotion, notices, galleryItems, teamMembers, voiceCalls, courses, fetchCourses, updateData, resetData, language, deleteData, fetchAdminData, markMessageRead, refreshLeads } = useData();
+    const { services, projects, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, offers, notices, galleryItems, teamMembers, voiceCalls, courses, fetchCourses, updateData, resetData, language, deleteData, fetchAdminData, markMessageRead, refreshLeads } = useData();
 
     const [privateStatus, setPrivateStatus] = useState<'loading' | 'ready' | 'error'>('loading');
     const [privateAttempt, setPrivateAttempt] = useState(0);
@@ -80,7 +80,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
     const [editingItem, setEditingItem] = useState<any>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const dialogRef = useDialog(isModalOpen, () => setIsModalOpen(false));
-    const [modalType, setModalType] = useState<'service' | 'project' | 'review' | 'blog' | 'job' | 'video' | 'carousel' | 'caseStudy' | 'notice' | 'galleryItem' | 'course' | 'teamMember'>('service');
+    const [modalType, setModalType] = useState<'service' | 'project' | 'review' | 'blog' | 'job' | 'video' | 'carousel' | 'caseStudy' | 'notice' | 'offer' | 'galleryItem' | 'course' | 'teamMember'>('service');
     const [menuOpen, setMenuOpen] = useState(false);
     const menuRef = useDialog(menuOpen, () => setMenuOpen(false));
     const [searchTerm, setSearchTerm] = useState('');
@@ -93,13 +93,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
     const [uploadingCount, setUploadingCount] = useState(0);
     const isUploadingImage = uploadingCount > 0;
 
-    // Local state for live preview in Admin
-    const [localPromotion, setLocalPromotion] = useState(promotion);
-
-    // Sync local promotion state if global promotion changes (e.g. on initial load)
-    React.useEffect(() => {
-        setLocalPromotion(promotion);
-    }, [promotion]);
+    const offerCounts = useOfferCounts(activeTab === 'offers');
 
     // --- Handlers ---
 
@@ -119,6 +113,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         if (type === 'carousel') await deleteData('carousel', id);
         if (type === 'caseStudy') await deleteData('caseStudies', id);
         if (type === 'notice') await deleteData('notice', id);
+        if (type === 'offer') await deleteData('offers', id);
         if (type === 'galleryItem') await deleteData('galleryItems', id);
         if (type === 'course') await deleteData('courses', id);
         } catch (error) { toast.error(error instanceof Error ? error.message : 'Delete failed'); }
@@ -224,6 +219,8 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
             for (const key of ['image', 'companyUrl', 'sourceUrl']) data[key] = String(data[key] || '').trim() || undefined;
         }
 
+        if (modalType === 'offer') { data.isActive = data.isActive === 'on'; data.popup = data.popup === 'on'; }
+
         if (modalType === 'notice') {
             const newItem = {
                 id: editingItem ? editingItem.id : generateId(),
@@ -256,6 +253,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         if (modalType === 'caseStudy') await updateData('caseStudies', editingItem ? caseStudies.map(c => c.id === editingItem.id ? newItem : c) : [...caseStudies, newItem]);
         if (modalType === 'teamMember') await updateData('teamMembers', newItem);
         if (modalType === 'course') await updateData('courses', newItem);
+        if (modalType === 'offer') await updateData('offers', newItem);
         if (modalType === 'galleryItem') await updateData('galleryItems', editingItem ? galleryItems.map(g => g.id === editingItem.id ? newItem : g) : [...galleryItems, newItem]);
 
         setIsModalOpen(false);
@@ -526,7 +524,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         { id: 'dashboard', icon: LayoutDashboard, label: language === 'bn' ? 'ড্যাশবোর্ড' : 'Dashboard' },
         { id: 'inbox', icon: Inbox, label: language === 'bn' ? 'বার্তা' : 'Messages', count: messages.filter(m => !m.read).length },
         { id: 'calls', icon: PhoneCall, label: language === 'bn' ? 'কল লিড' : 'Call Leads', count: newLeads },
-        { id: 'promotions', icon: Tag, label: language === 'bn' ? 'প্রমোশন' : 'Promotions' },
+        { id: 'offers', icon: Tag, label: language === 'bn' ? 'অফার' : 'Offers' },
         { id: 'carousel', icon: Image, label: language === 'bn' ? 'হিরো ক্যারোজেল' : 'Hero Carousel' },
         { id: 'services', icon: Briefcase, label: language === 'bn' ? 'সেবাসমূহ' : 'Services' },
         { id: 'projects', icon: LayoutDashboard, label: language === 'bn' ? 'প্রকল্প' : 'Projects' },
@@ -547,7 +545,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         { title: '', ids: ['dashboard'] },
         { title: language === 'bn' ? 'লিড ও আবেদন' : 'Leads', ids: ['inbox', 'calls', 'applications'] },
         { title: language === 'bn' ? 'কাজ ও সেবা' : 'Work', ids: ['services', 'projects', 'caseStudies', 'reviews'] },
-        { title: language === 'bn' ? 'কনটেন্ট' : 'Content', ids: ['carousel', 'promotions', 'notice', 'blogs', 'videos', 'gallery', 'instagram'] },
+        { title: language === 'bn' ? 'কনটেন্ট' : 'Content', ids: ['carousel', 'offers', 'notice', 'blogs', 'videos', 'gallery', 'instagram'] },
         { title: language === 'bn' ? 'টিম ও শেখা' : 'People', ids: ['team', 'jobs', 'academy'] },
     ];
 
@@ -634,169 +632,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                         </div>
                     ))}
 
-                    {activeTab === 'promotions' && (
-                        <div className="rq-admin-workspace">
-                            <div className="pb-4 border-b border-[#f0e4eb]">
-                                <p className="text-xs text-[#8c6d7a] mt-1">{language === 'bn' ? 'গ্লোবাল ওয়েবসাইট পপআপ প্রচারাভিযান পরিচালনা করুন।' : 'Configure promotional banners, discount rates, and live overlay rules.'}</p>
-                            </div>
-
-                            <div className="rq-admin-campaign-grid">
-                                {/* Settings Form */}
-                                <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-6 sm:p-8 shadow-xs border border-[#ebdce3]">
-                                    <div className="flex items-center gap-2.5 mb-6 pb-4 border-b border-[#f0e4eb]">
-                                        <div className="w-8 h-8 rounded-lg bg-[#500000]/10 text-[#500000] flex items-center justify-center">
-                                            <Tag size={18} />
-                                        </div>
-                                        <h3 className="text-base font-bold text-[#230711]">Campaign Settings</h3>
-                                    </div>
-
-                                    <form onSubmit={(event) => {
-                                        event.preventDefault();
-                                        void updateData('promotion', localPromotion).catch(() => {});
-                                    }}>
-                                        <div className="space-y-6">
-                                            <label className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-200 hover:border-[#500000]/30 transition-colors cursor-pointer">
-                                                <div className="relative flex items-center">
-                                                    <input
-                                                        type="checkbox"
-                                                        id="isActive"
-                                                        name="isActive"
-                                                        checked={localPromotion.isActive}
-                                                        onChange={(e) => setLocalPromotion({ ...localPromotion, isActive: e.target.checked })}
-                                                        className="peer sr-only"
-                                                    />
-                                                    <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-[#500000]"></div>
-                                                </div>
-                                                <div className="font-bold text-gray-800 select-none">
-                                                    Enable Popup on Homepage
-                                                    <span className="block text-xs text-gray-400 font-normal">Show this offer to all visitors automatically</span>
-                                                </div>
-                                            </label>
-
-                                            <div className="grid grid-cols-2 gap-4">
-                                                <div>
-                                                    <label className="block text-sm font-bold text-gray-700 mb-2">Offer Rate (%)</label>
-                                                    <input aria-label="offerRate"
-                                                        name="offerRate"
-                                                        value={localPromotion.offerRate}
-                                                        onChange={(e) => setLocalPromotion({ ...localPromotion, offerRate: e.target.value })}
-                                                        className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:border-[#500000] transition-colors"
-                                                    />
-                                                </div>
-                                                <div>
-                                                    <label className="block text-sm font-bold text-gray-700 mb-2">Expiry Date</label>
-                                                    <input aria-label="date"
-                                                        type="date"
-                                                        name="expiryDate"
-                                                        value={localPromotion.expiryDate}
-                                                        onChange={(e) => setLocalPromotion({ ...localPromotion, expiryDate: e.target.value })}
-                                                        className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:border-[#500000] transition-colors"
-                                                    />
-                                                </div>
-                                            </div>
-
-                                            <div>
-                                                <label className="block text-sm font-bold text-gray-700 mb-2">Target Service</label>
-                                                <div className="relative">
-                                                    <select aria-label="serviceName"
-                                                        name="serviceName"
-                                                        value={localPromotion.serviceName}
-                                                        onChange={(e) => setLocalPromotion({ ...localPromotion, serviceName: e.target.value })}
-                                                        className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:border-[#500000] appearance-none cursor-pointer transition-colors"
-                                                    >
-                                                        <option value="All Services">All Services</option>
-                                                        {services.map(s => <option key={s.id} value={s.title}>{s.title}</option>)}
-                                                    </select>
-                                                    <ChevronRight className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 rotate-90" size={16} />
-                                                </div>
-                                            </div>
-
-                                            <div>
-                                                <label className="block text-sm font-bold text-gray-700 mb-2">Description</label>
-                                                <input aria-label="description"
-                                                    name="description"
-                                                    value={localPromotion.description}
-                                                    onChange={(e) => setLocalPromotion({ ...localPromotion, description: e.target.value })}
-                                                    placeholder="Limited time offer..."
-                                                    className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:border-[#500000] transition-colors"
-                                                />
-                                            </div>
-
-                                            <div className="pt-4 border-t border-gray-100">
-                                                <AdminButton type="submit" className="w-full justify-center">
-                                                    <Save size={18} /> Save & Publish Promotion
-                                                </AdminButton>
-                                            </div>
-                                        </div>
-                                    </form>
-                                </div>
-
-                                {/* Preview Section */}
-                                <div>
-                                    <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-                                        <Globe size={18} className="text-gray-400" /> Live Preview
-                                    </h3>
-
-                                    {/* Browser Mockup */}
-                                    <div className="bg-gray-100 rounded-2xl overflow-hidden border border-gray-200 shadow-inner">
-                                        {/* Browser Header */}
-                                        <div className="bg-white px-4 py-3 flex items-center gap-2 border-b border-gray-200">
-                                            <div className="flex gap-1.5">
-                                                <div className="w-3 h-3 rounded-full bg-red-400"></div>
-                                                <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
-                                                <div className="w-3 h-3 rounded-full bg-green-400"></div>
-                                            </div>
-                                            <div className="flex-1 bg-gray-100 rounded-md px-3 py-1 text-xs text-center text-gray-400 font-mono">
-                                                rizqara-tech.com
-                                            </div>
-                                        </div>
-
-                                        {/* Browser Content */}
-                                        <div className="relative h-[500px] bg-gray-50 flex items-center justify-center overflow-hidden">
-                                            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-50"></div>
-
-                                            {/* Mock Page Content Background */}
-                                            <div className="absolute inset-0 opacity-20 pointer-events-none p-8">
-                                                <div className="w-full h-16 bg-gray-900 mb-8 rounded-lg"></div>
-                                                <div className="w-full h-64 bg-gray-300 mb-8 rounded-lg"></div>
-                                                <div className="grid grid-cols-3 gap-4">
-                                                    <div className="h-32 bg-gray-300 rounded-lg"></div>
-                                                    <div className="h-32 bg-gray-300 rounded-lg"></div>
-                                                    <div className="h-32 bg-gray-300 rounded-lg"></div>
-                                                </div>
-                                            </div>
-
-                                            {/* The Overlay Simulation */}
-                                            <div className={`absolute inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-8 transition-opacity duration-300 ${localPromotion.isActive ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
-                                                {/* The Actual Card Component */}
-                                                <div className="scale-90 origin-center transition-all duration-300 shadow-2xl">
-                                                    <PromotionCard
-                                                        offerRate={localPromotion.offerRate}
-                                                        serviceName={localPromotion.serviceName}
-                                                        expiryDate={localPromotion.expiryDate}
-                                                        // No close handler in preview to keep it visible
-                                                        className="shadow-2xl"
-                                                    />
-                                                </div>
-                                            </div>
-
-                                            {!localPromotion.isActive && (
-                                                <div className="absolute inset-0 flex items-center justify-center">
-                                                    <div className="bg-white/90 backdrop-blur px-6 py-4 rounded-xl shadow-lg border border-gray-200 text-center">
-                                                        <p className="font-bold text-gray-500">Popup Disabled</p>
-                                                        <p className="text-xs text-gray-400">Toggle "Enable Popup" to preview</p>
-                                                    </div>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                    <p className="text-center text-xs text-gray-400 mt-2">
-                                        * This is a live simulation. Changes update in real-time.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    )}
+                    {activeTab === 'offers' && renderList(offers, 'offer', item => <OfferRow offer={item} counts={offerCounts} bn={language === 'bn'} />)}
 
                     {activeTab === 'notice' && renderList(notices, 'notice', (item) => (
                         <div className="flex items-start gap-4">
@@ -1499,6 +1335,9 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                         />
                                     </div>
                                 </>}
+
+                                {modalType === 'offer' && <OfferFields key={editingItem?.id || 'new'} offer={editingItem} bn={language === 'bn'}
+                                    onUploadStart={() => setUploadingCount(value => value + 1)} onUploadEnd={() => setUploadingCount(value => value - 1)} />}
 
                                 {modalType === 'notice' && <>
                                     <AdminTextArea label="Notice Text (English)" name="text" defaultValue={editingItem?.text} required />
