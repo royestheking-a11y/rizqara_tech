@@ -297,7 +297,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         return (
             <div className="rq-admin-overview">
                 <div className="rq-admin-kpis">
-                    <StatLink icon={PhoneCall} value={voiceCalls.length} label={bn ? 'কল লিড' : 'Call leads'} note={newNote(newLeads)} onClick={() => openTab('calls')} />
+                    <StatLink icon={PhoneCall} value={voiceCalls.length} label={bn ? 'কল' : 'Calls'} note={newNote(newLeads)} onClick={() => openTab('calls')} />
                     <StatLink icon={Inbox} value={inquiries.length} label={bn ? 'বার্তা' : 'Inquiries'} note={newNote(unread)} onClick={() => openTab('inbox')} />
                     <StatLink icon={FileDown} value={careerApplications.length} label={bn ? 'চাকরির আবেদন' : 'Job applications'} onClick={() => openTab('applications')} />
                     <StatLink icon={Users} value={jobs.length} label={bn ? 'খালি পদ' : 'Open jobs'} onClick={() => openTab('jobs')} />
@@ -501,8 +501,10 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         }
     };
 
-    // The server sends only calls with a name and a way to reach the caller.
-    const callLeads = voiceCalls;
+    // Every call is listed. A lead is one the team can follow up: a name, with a phone, WhatsApp number or email.
+    const callLeads = voiceCalls.filter(call => call.name && (call.phone || call.whatsapp || call.email));
+    const [callView, setCallView] = useState<'all' | 'leads' | 'others'>('all');
+    const shownCalls = callView === 'all' ? voiceCalls : callView === 'leads' ? callLeads : voiceCalls.filter(call => !callLeads.includes(call));
     const newLeads = callLeads.filter(call => call.status === 'New').length;
     const knownLeads = useRef<Set<string> | null>(null);
     useEffect(() => {
@@ -523,7 +525,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
     const navItems: { id: string; icon: typeof Briefcase; label: string; count?: number }[] = [
         { id: 'dashboard', icon: LayoutDashboard, label: language === 'bn' ? 'ড্যাশবোর্ড' : 'Dashboard' },
         { id: 'inbox', icon: Inbox, label: language === 'bn' ? 'বার্তা' : 'Messages', count: messages.filter(m => !m.read).length },
-        { id: 'calls', icon: PhoneCall, label: language === 'bn' ? 'কল লিড' : 'Call Leads', count: newLeads },
+        { id: 'calls', icon: PhoneCall, label: language === 'bn' ? 'কল' : 'Calls', count: newLeads },
         { id: 'offers', icon: Tag, label: language === 'bn' ? 'অফার' : 'Offers' },
         { id: 'carousel', icon: Image, label: language === 'bn' ? 'হিরো ক্যারোজেল' : 'Hero Carousel' },
         { id: 'services', icon: Briefcase, label: language === 'bn' ? 'সেবাসমূহ' : 'Services' },
@@ -670,7 +672,11 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                         </div>
                     ) : <p className="rq-admin-report-state" role="status">{language === 'bn' ? 'কোর্স লোড হচ্ছে…' : 'Loading courses…'}</p>)}
 
-                    {activeTab === 'calls' && (privateStatus === 'ready' ? renderList(callLeads, 'voiceCall', call => (
+                    {activeTab === 'calls' && privateStatus === 'ready' && <div className="rq-admin-call-views" role="group" aria-label={language === 'bn' ? 'কোন কল দেখবেন' : 'Which calls to show'}>
+                        {([['all', 'সব কল', 'All calls', voiceCalls.length], ['leads', 'নাম ও নম্বর আছে', 'Can be contacted', callLeads.length], ['others', 'যোগাযোগের তথ্য নেই', 'No contact details', voiceCalls.length - callLeads.length]] as const).map(([view, bangla, english, count]) =>
+                            <button key={view} type="button" aria-pressed={callView === view} onClick={() => setCallView(view)}>{language === 'bn' ? bangla : english} ({count.toLocaleString(language === 'bn' ? 'bn-BD' : 'en')})</button>)}
+                    </div>}
+                    {activeTab === 'calls' && (privateStatus === 'ready' ? renderList(shownCalls, 'voiceCall', call => (
                         <div className="rq-admin-call">
                             <div className="rq-admin-call-head">
                                 <h3>{call.name || (language === 'bn' ? 'নাম জানা যায়নি' : 'Name not given')}</h3>

@@ -305,7 +305,7 @@ test('voice calls keep the key and transcripts private and close after hanging u
         await send('save', { call: lost.call, secret: lost.secret, lines: [{ who: 'caller', text: 'I am Rahim, 01711 111111' }] });
         await require('../voice-agent').finishCalls();
         const find = async () => (await (await request('/voiceCalls', { admin: true })).json()).find(call => call.id === lost.call);
-        assert.equal(await find(), undefined);
+        assert.equal((await find()).name, '');
         contact = { name: 'Rahim', phone: '01711 111111', email: 'rizqaratech@gmail.com' };
         await require('../voice-agent').finishCalls(Date.now() + 8 * 60000);
         assert.ok((await find()).endedAt);
@@ -313,10 +313,10 @@ test('voice calls keep the key and transcripts private and close after hanging u
         assert.equal((await find()).email, '');
         contact = {};
         assert.equal((await find()).summary, 'Wants a POS.');
-        // Only a name together with a phone, WhatsApp number or email reaches the admin.
-        for (const [details, listed] of [[{}, false], [{ name: 'Karim' }, false], [{ phone: '01722222222' }, false], [{ name: 'Karim', phone: 'later' }, false], [{ name: 'Karim', whatsapp: '01722222222' }, true], [{ name: 'Karim', email: 'karim@example.com' }, true]]) {
+        // Every call with something said reaches the admin, with or without contact details. A silent one does not.
+        for (const [details, listed] of [[{}, true], [{ name: 'Karim' }, true], [{ name: 'Karim', whatsapp: '01722222222' }, true], [{}, false]]) {
             const next = await (await send('start', { agreed: true })).json();
-            assert.equal((await send('save', { call: next.call, secret: next.secret, lines: [{ who: 'caller', text: 'Hi, hello' }], details, end: true })).status, 200);
+            assert.equal((await send('save', { call: next.call, secret: next.secret, lines: [{ who: listed ? 'caller' : 'agent', text: 'Hi, hello' }], details, end: true })).status, 200);
             const list = await (await request('/voiceCalls', { admin: true })).json();
             assert.equal(list.some(call => call.id === next.call), listed, JSON.stringify(details));
         }
@@ -514,6 +514,22 @@ test('A new article is posted once to Facebook and Instagram, and only failures 
         assert.match(sent[0][2].message, /নতুন লেখা/);
         assert.match(sent[1][2].image_url, /upload\/ar_3:2,c_fill,w_1200,f_jpg\/v1/);
         assert.equal(sent[2][2].creation_id, 'media-id');
+        // An article that ships with the site goes out once, in its own words, and never when it has none.
+        const { Blog } = require('../models/Schemas');
+        const { shareShippedArticles } = require('../instagram');
+        const shipped = [{ ...article, id: 'shipped', slug: 'shipped', share: 'আমাদের খবর' }, { ...article, id: 'quiet', slug: 'quiet' }, { ...article, id: 'deleted', slug: 'deleted', share: 'মুছে ফেলা' }];
+        await Blog.create(shipped.slice(0, 2));
+        const offline = global.fetch;
+        global.fetch = async (url, options = {}) => options.method === 'HEAD'
+            ? new Response(null, { headers: { 'content-type': String(url).includes('/blog/') ? 'text/html' : 'image/jpeg' } }) : offline(url, options);
+        sent.length = 0;
+        await shareShippedArticles(shipped);
+        await shareShippedArticles(shipped);
+        assert.deepEqual(sent.map(item => item[0]).sort(), ['feed', 'media', 'media_publish']);
+        const feedPost = sent.find(item => item[0] === 'feed')[2];
+        assert.equal(feedPost.message, 'আমাদের খবর');
+        assert.equal(feedPost.link, 'https://www.rizqara.tech/blog/shipped');
+        await Blog.deleteMany({ id: { $in: ['shipped', 'quiet'] } });
     } finally {
         global.fetch = fetchOriginal;
         for (const [index, key] of ['INSTAGRAM_ACCESS_TOKEN', 'INSTAGRAM_API_VERSION'].entries()) {
@@ -724,7 +740,7 @@ test('the first journal moves to the archive and its old links open the new one'
     assert.equal((await Blog.db.collection('blogs_archive').findOne({ id })).content, 'Old words');
     assert.ok(await Blog.exists({ id: 'written-in-admin' }));
     assert.equal(await Blog.countDocuments({ id: { $in: articles.map(article => article.id) } }), articles.length);
-    for (const article of articles) for (const type of ['svg', 'jpg']) assert.ok(require('node:fs').existsSync(path.join(__dirname, '../../public/images/journal', `${article.slug}.${type}`)));
+    for (const article of articles) for (const image of [article.image, article.image.replace(/\.svg$/, '.jpg')]) assert.ok(require('node:fs').existsSync(path.join(__dirname, '../../public', image)));
     await Blog.deleteMany({ id: 'written-in-admin' });
 });
 

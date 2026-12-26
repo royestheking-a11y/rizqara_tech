@@ -14,6 +14,7 @@ const siteUrl = 'https://www.rizqara.tech';
 const abandonedAfter = 10 * 60 * 1000;
 
 function shareText(article) {
+    if (article.share) return article.share.slice(0, 1900);
     const title = (article.title_bn || article.title).trim();
     const summary = (article.excerpt_bn || article.excerpt || '').trim();
     return `${title}\n\n${summary}`.slice(0, 1900);
@@ -32,7 +33,7 @@ function postTo(place, article, meta) {
     if (place === 'facebook') return meta.postToPage({ message: text, link: `${siteUrl}/blog/${article.slug}` });
     return meta.postToInstagram({
         image_url: shareImage(article.image),
-        caption: `${text}\n\nবিস্তারিত পড়ুন: www.rizqara.tech/blog (লিংক প্রোফাইলে আছে)\n\n#RizQaraTech`,
+        caption: `${text}\n\n${/[\u0980-\u09ff]/.test(text) ? 'বিস্তারিত পড়ুন: www.rizqara.tech/blog (লিংক প্রোফাইলে আছে)' : 'Read more: www.rizqara.tech/blog (link in our profile)'}\n\n#RizQaraTech`,
         alt_text: (article.title_bn || article.title).slice(0, 1000),
     });
 }
