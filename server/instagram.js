@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const { requireAdmin, rateLimit } = require('./security');
 const { Blog } = require('./models/Schemas');
-const { shareArticle, recentShares, hasShare } = require('./social-share');
+const { shareArticle, recentShares, hasShare, shareImage } = require('./social-share');
 
 const postSchema = new mongoose.Schema({
     id: String,
@@ -158,6 +158,28 @@ function shareNewArticle(article) {
         .catch(error => console.error('Sharing a new article failed:', error.message));
 }
 
+// An article that ships with the site is posted once when it carries its own words for social media.
+async function shareShippedArticles(articles = require('../src/data/blogs.json')) {
+    const meta = publisher();
+    if (!meta) return;
+    for (const article of articles.filter(item => item.share)) {
+        if (await hasShare(article.id) || !await Blog.exists({ id: article.id })) continue;
+        // The article and its picture come from two hosts, and either may still be putting this version online.
+        const ready = async (url, type) => {
+            const answer = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(10000) }).catch(() => null);
+            return Boolean(answer?.ok && answer.headers.get('content-type')?.startsWith(type));
+        };
+        for (let attempt = 0; attempt < 20; attempt++) {
+            if (await ready(shareImage(article.image), 'image/') && await ready(`https://www.rizqara.tech/blog/${article.slug}`, 'text/html')) {
+                await shareArticle(article, meta);
+                await refreshFeed();
+                break;
+            }
+            await new Promise(resolve => setTimeout(resolve, 15000));
+        }
+    }
+}
+
 // Newer apps: one system user token from Meta reads both the Instagram account and the Facebook Page.
 function metaSources(config, options) {
     const base = `https://graph.facebook.com/${config.version}`;
@@ -267,4 +289,4 @@ function mountInstagram(router, ready) {
     });
 }
 
-module.exports = { mountInstagram, startInstagramSync, shareNewArticle };
+module.exports = { mountInstagram, startInstagramSync, shareNewArticle, shareShippedArticles };

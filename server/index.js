@@ -113,6 +113,7 @@ async function start() {
     require('./notifications').startNotifications();
     require('./voice-agent').startCallSummaries();
     require('./instagram').startInstagramSync();
+    void require('./instagram').shareShippedArticles().catch(error => console.error('Sharing a shipped article failed:', error.message));
     createApp().listen(Number(process.env.PORT) || 5001, () => console.log(`Server running on port ${Number(process.env.PORT) || 5001}`));
 }
 if (require.main === module) start().catch(err => { console.error(err.message); process.exitCode = 1; });

@@ -192,6 +192,10 @@ textarea.rq-admin-field-control { min-height: 92px; resize: vertical; }
 .rq-admin-team-entry .rq-admin-team-contact { font-size: 12px; overflow-wrap: anywhere; }
 .rq-admin-team-note { margin: 4px 0 16px; padding: 12px 14px; border-radius: 10px; background: #f7efef; color: #500000; font-size: 13px; line-height: 1.55; }
 
+.rq-admin-call-views { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.rq-admin-call-views button { min-height: 38px; padding: 7px 14px; border: 1px solid #e5d4d4; border-radius: 11px; background: #fff; color: #500000; font-size: 13px; font-weight: 700; }
+.rq-admin-call-views button[aria-pressed=true] { background: #500000; border-color: #500000; color: #fff; }
+.rq-admin-call-views button:focus-visible { outline: 3px solid #500000; outline-offset: 3px; }
 .rq-admin-call { display: grid; gap: 8px; color: #4a3535; font-size: 14px; line-height: 1.55; }
 .rq-admin-call-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .rq-admin-call-head h3 { font-weight: 700; color: #230711; }
