@@ -15,14 +15,7 @@
     .rq-home .rq-stories-head { gap: 12px; margin-bottom: 18px; }
     .rq-home .rq-stories-grid { display: flex; align-items: stretch; gap: 12px; margin: 0 -24px; padding: 2px 24px 8px; border: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 24px; scrollbar-width: none; }
     .rq-home .rq-stories-grid::-webkit-scrollbar { display: none; }
-    .rq-home .rq-story { flex: 0 0 88%; min-width: 0; padding: 12px 12px 18px; border: 1px solid #e6dcda; border-radius: 20px; background: #fff; scroll-snap-align: start; }
-    .rq-home .rq-story-art { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
-    .rq-home .rq-story-art figure { padding-top: 32px; border-radius: 13px; }
-    .rq-home .rq-story-art figcaption { top: 7px; left: 7px; padding: 3px 8px; font-size: 12px; }
-    .rq-home .rq-story-body { gap: 12px; padding: 0 4px; }
-    .rq-home .rq-story-body h3 { margin-top: 6px; font-size: 19px; }
-    .rq-home .rq-story dl { gap: 9px; }
-    .rq-home .rq-story dd { font-size: 14.5px; line-height: 1.55; }
+    .rq-home .rq-story { flex: 0 0 88%; min-width: 0; padding: 0; border: 1px solid #e6dcda; border-radius: 20px; background: #fff; scroll-snap-align: start; }
     .rq-home .rq-principles { gap: 0; margin-top: 16px; padding: 4px 16px; border: 1px solid #ede7e7; border-radius: 18px; background: #fcf8f9; }
     .rq-home .rq-principles li { gap: 11px; padding: 11px 0; border: 0; border-radius: 0; background: none; }
     .rq-home .rq-principles li + li { border-top: 1px solid #ede7e7; }
@@ -30,15 +23,15 @@
     .rq-home .rq-principles p { line-height: 1.5; }
 
     /* Guarantee: one promise per row, its icon at the side. */
-    .rq-home .rq-promises { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    .rq-home .rq-promises li { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 12px; padding: 13px 14px; border-radius: 17px; }
-    .rq-home .rq-promises li > * { grid-column: 2; }
-    .rq-home .rq-promises li > .rq-promise-icon { grid-area: 1 / 1 / span 3; width: 38px; height: 38px; margin: 0; }
-    .rq-home .rq-promises h3 { margin-bottom: 2px; font-size: 16.5px; }
-    .rq-home .rq-promises p { margin-bottom: 7px; line-height: 1.45; }
-    .rq-home .rq-promises strong { padding: 0; background: none; }
-    .rq-home .rq-plain-talk { gap: 9px; margin-top: 10px; padding: 15px 16px; }
-    .rq-home .rq-plain-talk ul { gap: 4px; font-size: 14px; line-height: 1.45; }
+    .rq-premium .rq-promises { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .rq-premium .rq-promises li { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 12px; padding: 13px 14px; border-radius: 17px; }
+    .rq-premium .rq-promises li > * { grid-column: 2; }
+    .rq-premium .rq-promises li > .rq-promise-icon { grid-area: 1 / 1 / span 3; width: 38px; height: 38px; margin: 0; }
+    .rq-premium .rq-promises h3 { margin-bottom: 2px; font-size: 16.5px; }
+    .rq-premium .rq-promises p { margin-bottom: 7px; line-height: 1.45; }
+    .rq-premium .rq-promises strong { padding: 0; background: none; }
+    .rq-premium .rq-plain-talk { gap: 9px; margin-top: 10px; padding: 15px 16px; }
+    .rq-premium .rq-plain-talk ul { gap: 4px; font-size: 14px; line-height: 1.45; }
 
     /* Journal: the three newest, picture at the side. */
     .rq-home .rq-journal > header { gap: 10px; margin-bottom: 18px; }

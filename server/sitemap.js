@@ -11,7 +11,7 @@ const retired=new Set(['/case-studies/rizqara-admin-sign-in','/blog/top-software
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const slug=title=>title.toLowerCase().normalize('NFKC').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'item';
 async function sitemap(){
- const paths=['/','/about','/services','/projects','/case-studies','/blog','/videos','/contact','/team','/gallery','/updates','/careers','/founder','/vision-2030','/ai-agent','/registered-company','/privacy-policy','/terms-of-service','/estimate','/academy','/academy/responsive-web-sample'];
+ const paths=['/','/about','/services','/projects','/case-studies','/blog','/videos','/contact','/team','/gallery','/updates','/careers','/founder','/why-choose-us','/guarantee','/vision-2030','/ai-agent','/registered-company','/privacy-policy','/terms-of-service','/estimate','/academy','/academy/responsive-web-sample'];
  const courses = await Course.find({ published: true }).select('id').lean();
  paths.push(...require('../shared/courses.json').map(course => '/academy/courses/' + course.slug));
  paths.push(...courses.map(course => '/academy/courses/' + encodeURIComponent(course.id)));

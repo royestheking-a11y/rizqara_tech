@@ -24,7 +24,7 @@ export function ClientStories({ page = false }: { page?: boolean }) {
         {!page && <Link className="rq-stories-all" to="/case-studies#client-stories">{bn ? 'সব কেস স্টাডি' : 'All case studies'} <ArrowRight size={16} aria-hidden="true" /></Link>}
       </header>
 
-      <div className="rq-stories-grid">
+      <div className={`rq-stories-grid ${page ? '' : 'is-compact'}`}>
         {list.map(story => (
           <article key={story.id} id={story.id} className="rq-story">
             <div className="rq-story-visual">
@@ -34,13 +34,13 @@ export function ClientStories({ page = false }: { page?: boolean }) {
             <div className="rq-story-body">
               <div className="rq-story-lead">
               <span className="rq-story-industry">{story.client?.name ? `${story.client.name} · ` : ''}{t(story.industry)}</span>
-              <h3>{t(story.title)}</h3>
+              <h3>{page ? t(story.title) : <Link to={`/case-studies#${story.id}`}>{t(story.title)}</Link>}</h3>
               </div>
-              <dl>
+              {page ? <dl>
                 <div><dt>{bn ? 'সমস্যা' : 'The problem'}</dt><dd>{t(story.problem)}</dd></div>
                 <div><dt>{bn ? 'আমরা যা তৈরি করেছি' : 'What we built'}</dt><dd>{t(story.built)}</dd></div>
                 {story.result && <div className="is-result"><dt>{bn ? 'ফলাফল' : 'The result'}</dt><dd>{t(story.result)}</dd></div>}
-              </dl>
+              </dl> : <p>{t(story.result ?? story.built)}</p>}
             </div>
           </article>
         ))}

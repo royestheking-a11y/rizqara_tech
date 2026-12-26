@@ -55,7 +55,7 @@ import { clients, ClientWordmark } from './data/partners';
 import siteSeo from '../shared/site-seo.json';
 import serviceSeo from '../shared/service-seo.json';
 import { ClientStories } from './components/trust/ClientStories';
-import { Guarantee } from './components/trust/Guarantee';
+import { GuaranteePage, WhyChooseUsPage } from './components/pages/PromisePages';
 import { HIDDEN_CASE_STUDY_IDS, HIDDEN_CASE_STUDY_SLUGS } from './data/hidden-content';
 import './styles/trust.css';
 import './styles/readable-chrome.css';
@@ -65,10 +65,10 @@ import { serviceImage } from './utils/service-art';
 import { openRizqia } from './components/assistant/openRizqia';
 import {
     StatsCounter,
+    TestimonialSlider, ContactFormWithMap,
     JourneyRoadmap,
     HeroCarousel, BuildPage,
     PricingDetailed,
-    TestimonialSlider, PremiumComparison, ContactFormWithMap,
     RizqAIBot, FeatureDetail, HomeSkeleton,
     AboutSkeleton, ContactSkeleton,
     ServicesSkeleton, ProjectsSkeleton, AboutHero,
@@ -1075,6 +1075,8 @@ const Footer = () => {
                             {[
                                 { key: 'home', path: '/' },
                                 { key: 'about', path: '/about' },
+                                { key: language === 'bn' ? 'কেন আমাদের নির্বাচন করবেন' : 'Why choose us', path: '/why-choose-us' },
+                                { key: language === 'bn' ? 'আমাদের গ্যারান্টি' : 'Our guarantee', path: '/guarantee' },
                                 { key: 'careers', path: '/careers' },
                                 { key: 'contact', path: '/contact' },
                                 { key: language === 'bn' ? 'আমাদের ইনস্টাগ্রাম' : 'Our Instagram', path: '/updates' },
@@ -1210,17 +1212,16 @@ const Footer = () => {
         </footer>
     );
 };
+// RizQara Tech started in September 2023.
+const yearsWorking = Math.floor((Date.now() - Date.UTC(2023, 8, 1)) / (365.25 * 24 * 60 * 60 * 1000));
+
 const Home = () => {
     const navigate = useNavigate();
     const { projects, loading, language, t } = useData();
     const { hash } = useLocation();
 
-    useEffect(() => {
-        if (!loading && hash === '#why-choose-us') {
-            document.getElementById('why-choose-us')?.scrollIntoView();
-        }
-    }, [hash, loading]);
-
+    // The old address of this section, now a page of its own.
+    if (hash === '#why-choose-us') return <Navigate to="/why-choose-us" replace />;
     if (loading) {
         return <HomeSkeleton />;
     }
@@ -1309,23 +1310,6 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* NEW: 3.6. TRUST & GUARANTEE */}
-            <section data-rq-reveal className="container mx-auto px-6">
-                <div className="rq-home-heading text-center max-w-3xl mx-auto">
-                    <SectionTitle title={t('trustGuarantee')} subtitle={t('trustSubtitle')} center />
-                </div>
-                <Guarantee bn={language === 'bn'} />
-            </section>
-
-            {/* 7. WHY RIZQARA (Redesigned) */}
-            <section id="why-choose-us" data-rq-reveal className="container mx-auto px-6">
-                <SectionTitle
-                    title={language === 'bn' ? "কেন আমাদের নির্বাচন করবেন" : "Why Choose Us"}
-                    subtitle={language === 'bn' ? "আমাদের সঙ্গে কাজ করলে চারটা জিনিস আলাদা লাগবে।" : "Four things you will notice when you work with us."}
-                />
-                <PremiumComparison />
-            </section>
-
             <BlogJournal preview />
 
             {/* 11. IMPACT (Stats) - Separated */}
@@ -1347,7 +1331,7 @@ const Home = () => {
                             <StatsCounter value={10} label={language === 'bn' ? "দেশ সেবা করা হয়েছে" : "Countries Served"} suffix="+" />
                         </div>
                         <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
-                            <StatsCounter value={5} label={language === 'bn' ? "বছরের শ্রেষ্ঠত্ব" : "Years Excellence"} suffix="+" />
+                            <StatsCounter value={yearsWorking} label={language === 'bn' ? "বছরের কাজের অভিজ্ঞতা" : "Years of Work"} suffix="+" />
                         </div>
                     </div>
                 </div>
@@ -1650,6 +1634,8 @@ const MainContent = () => {
                         </div>
                     </>} />
                     <Route path="/founder" element={<FounderPage />} />
+                    <Route path="/why-choose-us" element={<WhyChooseUsPage />} />
+                    <Route path="/guarantee" element={<GuaranteePage />} />
                     <Route path="/team" element={<TeamPage />} />
                     <Route path="/academy" element={<Suspense fallback={<div className="min-h-screen bg-white" />}><AcademyPage /></Suspense>} />
                     <Route path="/academy/courses/:courseId" element={<Suspense fallback={<div className="min-h-screen bg-white" />}><AcademyPage /></Suspense>} />

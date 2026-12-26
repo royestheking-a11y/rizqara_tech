@@ -30,6 +30,18 @@
 .rq-story-visual{position:relative;margin-bottom:26px;border-radius:14px;overflow:hidden;background:#f6f3f1}
 .rq-story-visual img{display:block;width:100%;height:auto}
 .rq-story-visual span{position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:8px;background:#fffffff0;color:#4a2a2a;font-size:12.5px;font-weight:650}
+/* Homepage: three small cards in a row, each opening its case study. */
+.rq-stories-grid.is-compact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border:0}
+.is-compact .rq-story{position:relative;overflow:hidden;padding:0;border:1px solid #e6dcda;border-radius:20px;background:#fff;transition:transform .25s}
+.is-compact .rq-story:hover{transform:translateY(-4px)}
+.is-compact .rq-story-visual{margin:0;border-radius:0}
+.is-compact .rq-story-visual img{aspect-ratio:16/10;object-fit:cover}
+.is-compact .rq-story .rq-story-body{display:block;padding:18px 20px 22px}
+.is-compact .rq-story .rq-story-body h3{margin:8px 0;font-size:19px}
+.is-compact .rq-story h3 a::after{content:'';position:absolute;inset:0;border-radius:20px}
+.is-compact .rq-story h3 a:focus-visible{outline:none}
+.is-compact .rq-story:has(a:focus-visible){outline:3px solid #500000;outline-offset:3px}
+.is-compact .rq-story p{margin:0;color:#5c484f;font-size:15px;line-height:1.55}
 .rq-story-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:64px}
 .rq-story-body h3{font-size:clamp(21px,2vw,28px);line-height:1.25;letter-spacing:-.025em;font-weight:700;color:#211a1a;margin:10px 0 0;text-wrap:balance}
 .rq-story dl{display:grid;gap:14px;margin:0}

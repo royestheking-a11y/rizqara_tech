@@ -37,6 +37,8 @@ const pages = {
     '/offers': ['Offers on Websites, Software and Marketing | RizQara Tech', 'Current offers from RizQara Tech on websites, software, apps and digital marketing, with what you get and the last date.'],
     '/gallery': ['Gallery', 'Team activities and events at RizQara Tech.'],
     '/founder': ['Md Mizanur Rahman | Founder of RizQara Tech', 'Learn about Md Mizanur Rahman and his role as founder of RizQara Tech.'],
+    '/why-choose-us': ['Why Choose Us | RizQara Tech', 'Four things you will notice when you work with RizQara Tech: one team, safety planned early, clear updates and support after launch.'],
+    '/guarantee': ['The RizQara Guarantee | RizQara Tech', 'What RizQara Tech promises on every project, and what costs extra. All of it is written down before we start.'],
     '/vision-2030': ['Vision 2030', 'Explore the future vision of RizQara Tech.'],
     '/registered-company': ['Company Information & International Delivery | RizQara Tech', 'Meet RizQara Tech, a Bangladesh-based software team. Find our contact details and learn how we plan, build, and hand over software for local and international clients.'],
     '/estimate': ['Software Project Estimator', 'Get a planning range and suggested first-release scope for a website, app, or business software project.'],
