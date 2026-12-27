@@ -18,13 +18,13 @@
   {
     "slug": "pritomsarker",
     "name": "Pritom Sarker",
-    "role": "Chief Executive Officer",
-    "roleBn": "প্রধান নির্বাহী কর্মকর্তা",
-    "bio": "Driving global strategy and operational excellence.",
-    "bioBn": "গ্লোবাল স্ট্র্যাটেজি এবং অপারেশনাল এক্সেলেন্স পরিচালনা করছেন।",
+    "role": "Full Stack Developer",
+    "roleBn": "ফুল স্ট্যাক ডেভেলপার",
+    "bio": "Full stack developer who works mostly on the backend, the part of the software behind the screens.",
+    "bioBn": "ফুল স্ট্যাক ডেভেলপার, সফটওয়্যারের ভেতরের অংশ অর্থাৎ ব্যাকএন্ডে বেশি কাজ করেন।",
     "focus": [
-      "Business strategy",
-      "Operations"
+      "Backend development",
+      "Full stack development"
     ]
   },
   {
@@ -68,13 +68,13 @@
   {
     "slug": "muhammadsami",
     "name": "Muhammad Sami",
-    "role": "Senior UI/UX Designer",
-    "roleBn": "সিনিয়র ইউআই/ইউএক্স ডিজাইনার",
-    "bio": "Crafting intuitive and aesthetically pleasing user experiences.",
-    "bioBn": "সহজ এবং দৃষ্টিননন্দ ইউজার এক্সপেরিয়েন্স তৈরি করছেন।",
+    "role": "Senior Developer",
+    "roleBn": "সিনিয়র ডেভেলপার",
+    "bio": "Building client software and helping manage projects from day to day.",
+    "bioBn": "ক্লায়েন্টদের সফটওয়্যার তৈরি করেন এবং প্রজেক্ট ম্যানেজমেন্টেও সাহায্য করেন।",
     "focus": [
-      "UI design",
-      "User experience"
+      "Software development",
+      "Project management"
     ],
     "image": "/samii.jpg"
   },
