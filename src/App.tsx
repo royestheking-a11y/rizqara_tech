@@ -26,6 +26,7 @@ import { ProjectShowcase } from './components/projects/ProjectShowcase';
 import { ServiceCategoryPreview, ServiceCatalogPage } from './components/services/ServiceCatalog';
 import { PremiumExperience } from './components/experience/PremiumExperience';
 import { ProcessJourney } from './components/studio/ProcessJourney';
+import { BookingArt } from './components/studio/ProcessArt';
 import React, { useState, useEffect, useLayoutEffect, lazy, Suspense } from 'react';
 import {
     X, ChevronRight, Check,
@@ -1305,7 +1306,7 @@ const Home = () => {
                                 {language === 'bn' ? 'কল বুক করুন' : 'Book a call'}
                             </a>
                         </div>
-                        <img src="/images/real/call.webp" alt="" width="1000" height="690" loading="lazy" decoding="async" />
+                        <BookingArt />
                     </div>
                 </div>
             </section>

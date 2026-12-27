@@ -76,9 +76,12 @@
     .rq-footer.rq-footer-premium .rq-footer-cta h3 { font-size: 22px; }
     .rq-footer.rq-footer-premium .rq-footer-cta > a { padding: 12px 20px; }
     .rq-footer.rq-footer-premium .rq-footer-columns { display: flex; flex-direction: column; gap: 0; margin-bottom: 18px; }
-    .rq-footer.rq-footer-premium .rq-footer-columns > div:first-child { margin-bottom: 18px; }
+    .rq-footer.rq-footer-premium .rq-footer-columns > div:first-child { margin-top: 12px; margin-bottom: 26px; }
     .rq-footer.rq-footer-premium .rq-footer-columns > div:first-child > :is(div, p, a) { margin-bottom: 12px; margin-top: 0; }
-    .rq-footer.rq-footer-premium .rq-footer-columns > div:first-child > .mt-8 { margin-bottom: 0; padding-top: 14px; }
+    .rq-footer.rq-footer-premium .rq-footer-columns > div:first-child > .mt-8 { margin: 24px 0 8px; padding-top: 24px; }
+    .rq-footer.rq-footer-premium .rq-footer-columns > div:first-child > p { margin-bottom: 20px; }
+    .rq-footer.rq-footer-premium .rq-footer-columns > div:first-child > a { margin: 12px 0 0; }
+    .rq-footer.rq-footer-premium .rq-footer-columns > div:first-child h4 { margin-bottom: 16px; }
     .rq-footer.rq-footer-premium .rq-footer-columns > .self-start { display: contents; }
     .rq-footer.rq-footer-premium .rq-fold { order: 1; margin: 0; padding: 0; border-top: 1px solid #e1d8d8; }
     .rq-footer.rq-footer-premium .rq-fold-title { display: none; }
