@@ -17,6 +17,9 @@ export function TeamAvatar({ member }: { member: TeamMember }) {
     );
 }
 
+// The round cards use a close crop; the profile page has room for the whole photo.
+const wholePhoto: Record<string, string> = { '/muhammad-sami.webp': '/muhammad-sami-portrait.webp' };
+
 /** Takes the hidden side out of the tab order. React 18 has no `inert` prop, so it goes on as a plain attribute. */
 const away = (hidden: boolean) => (hidden ? { inert: '' } : {});
 
@@ -79,6 +82,8 @@ export function TeamPage() {
 export function TeamProfile({ slug }: { slug: string }) {
     const { language, teamMembers } = useData();
     const member = teamMembers.find(item => item.slug === slug)!;
+    const [failed, setFailed] = useState('');
+    const photo = member.image && failed !== member.image ? wholePhoto[member.image] || member.image : '';
     const bn = language === 'bn';
     const role = (bn && member.roleBn) || member.role;
     const bio = (bn && member.bioBn) || member.bio;
@@ -97,8 +102,10 @@ export function TeamProfile({ slug }: { slug: string }) {
                     worksFor: { '@type': 'Organization', name: 'RizQara Tech', url: 'https://www.rizqara.tech' },
                     ...(member.linkedin ? { sameAs: [member.linkedin] } : {}) }} />
             <Link to="/team" className="rq-profile-back"><ArrowLeft size={16} aria-hidden="true" />{bn ? 'সব সদস্য' : 'All team members'}</Link>
-            <header className="rq-profile-header">
-                <TeamAvatar member={member} />
+            <header className="rq-profile-header" data-photo={photo ? '' : undefined}>
+                {photo
+                    ? <img className="rq-profile-photo" src={photo} alt={member.name} width="800" height="1000" fetchPriority="high" onError={() => setFailed(member.image!)} />
+                    : <TeamAvatar member={member} />}
                 <div>
                     <h1>{member.name}</h1>
                     <p className="rq-team-role">{role} · RizQara Tech</p>
