@@ -663,6 +663,41 @@
         "Puppeteer"
       ],
       "gallery": []
+    },
+    {
+      "id": "work-auramovies",
+      "slug": "auramovies",
+      "title": "AuraMovies: Movie Website",
+      "title_bn": "অরা মুভিজ: মুভির ওয়েবসাইট",
+      "category": "Website",
+      "category_bn": "ওয়েবসাইট",
+      "status": "Completed",
+      "image": "/images/projects/work/auramovies.webp",
+      "description": "A movie website built for a client's film library. Visitors browse by category, from Bollywood and Hollywood to animation and web series, or search for a title. Each film shows its rating, year, story and trailer.\n\nThe client adds films, changes the featured slides and reads visitor messages from an admin panel.",
+      "description_bn": "একজন ক্লায়েন্টের মুভি সংগ্রহের জন্য বানানো ওয়েবসাইট। বলিউড, হলিউড, অ্যানিমেশন বা ওয়েব সিরিজ, ক্যাটাগরি ধরে দেখা যায়, নাম লিখে খোঁজাও যায়। প্রতিটা মুভির রেটিং, সাল, গল্প আর ট্রেলার থাকে।\n\nমুভি যোগ করা, সামনের স্লাইড বদলানো আর ভিজিটরের মেসেজ পড়া, সবই অ্যাডমিন প্যানেল থেকে হয়।",
+      "features": [
+        "Films sorted by category",
+        "Search by title or genre",
+        "Featured film slides",
+        "Rating, story and trailer",
+        "Contact messages",
+        "Admin panel"
+      ],
+      "features_bn": [
+        "ক্যাটাগরি ধরে সাজানো মুভি",
+        "নাম বা ধরন দিয়ে খোঁজা",
+        "সামনের মুভির স্লাইড",
+        "রেটিং, গল্প আর ট্রেলার",
+        "যোগাযোগের মেসেজ",
+        "অ্যাডমিন প্যানেল"
+      ],
+      "tech": [
+        "React",
+        "Vite",
+        "Express",
+        "MongoDB"
+      ],
+      "gallery": []
     }
   ],
   "newPictures": [

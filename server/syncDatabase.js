@@ -160,8 +160,8 @@ async function syncDatabase() {
     }
     // The first project in the file gets the latest date, because the site lists the newest first.
     const ourWork = JSON.parse(fs.readFileSync(ourWorkPath, 'utf8'));
-    const now = Date.now();
-    projectChanges += await seedOnce(Project, ourWork.projects.map((project, index) => ({ ...project, createdAt: new Date(now - index * 1000) })), true);
+    const listed = Date.UTC(2026, 11, 27); // Fixed, so a project added to the end of the file later stays below the others.
+    projectChanges += await seedOnce(Project, ourWork.projects.map((project, index) => ({ ...project, createdAt: new Date(listed - index * 1000) })), true);
     // A newer picture for projects listed earlier, unless the admin has already chosen another one.
     for (const { id, from, image, keepOld } of ourWork.newPictures) {
       await Project.updateOne({ id, image: from }, { $set: { image }, ...(keepOld && { $addToSet: { gallery: from } }) });
