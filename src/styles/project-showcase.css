@@ -76,6 +76,10 @@
     border-radius: 8px;
 }
 
+/* These pictures already have their own coloured background, so they fill the card. */
+.rq-portfolio-cards .rq-work-card .rq-work-art:has(img[src*="/projects/work/"]) { padding: 0; }
+.rq-portfolio-cards .rq-work-art img[src*="/projects/work/"] { object-fit: cover; border-radius: 0; }
+
 .rq-portfolio .rq-portfolio-cards .rq-work-copy {
     display: flex;
     flex: 1;

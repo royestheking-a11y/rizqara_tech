@@ -85,7 +85,8 @@ export function ProjectShowcase({ preview = false, intro }: { preview?: boolean;
   const restaurant = caseStudies.filter(study => study.id === RESTAURANT_CASE).map(study => ({
     ...study, category: 'Website', status: 'Completed', path: `/case-studies/${getSlug(study)}`,
   }));
-  const all = [...restaurant, ...[...work, ...curated].map(project => ({ ...project, path: `/projects/${getSlug(project)}` }))];
+  const withPath = (list: typeof projects) => list.map(project => ({ ...project, path: `/projects/${getSlug(project)}` }));
+  const all = [...withPath(work), ...restaurant, ...withPath(curated)];
   const categories = [...new Set(all.map(project => project.category))];
   const filtered = all.filter(project =>
     (!filter || project.category === filter) &&
