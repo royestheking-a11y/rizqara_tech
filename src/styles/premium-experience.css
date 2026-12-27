@@ -1824,3 +1824,8 @@ body:has(.rq-language-widget .goog-te-combo) iframe:is(.goog-te-banner-frame, .V
   #rq-main-content.pt-24 :is(.container.py-32, .container.pt-32, .rq-catalog-page, .rq-concept-detail, .rq-stories-page, .rq-journal-page, .rq-instagram-page, .rq-founder, .rq-about-hero > .container) { padding-top: 26px; }
   #rq-main-content.pt-24 .rqa-hero { padding-top: 34px; }
 }
+/* Pages that open with a back button: projects, services, case studies and videos. */
+#rq-main-content.pt-24 :is(.container.py-24.min-h-screen, .container.pt-32:has(> button), .rq-concept-detail) { padding-top: 10px; }
+@media (max-width: 640px) {
+  #rq-main-content.pt-24 :is(.container.py-24.min-h-screen, .container.pt-32:has(> button), .rq-concept-detail) { padding-top: 2px; }
+}
