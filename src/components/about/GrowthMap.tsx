@@ -128,8 +128,8 @@ Outcome: RizQara Tech stands as a global tech leader, not just a vendor`
     }
 ];
 
-/** Each stop owns the stretch of track that leads to the next one. */
-const colours = ['#6d3fe0', '#d6336c', '#e8590c', '#1c9a5f', '#1f6fd6', '#b5179e', '#c28a00', '#0b8f96'];
+/** Each stop owns the stretch of track that leads to the next one. The maroon deepens as the company grows. */
+const colours = ['#bd4c4c', '#ab3a3a', '#992b2b', '#871e1e', '#741212', '#620909', '#500000', '#380000'];
 const track = [
   'M150 74H330L390 44H450', 'M450 44H570L630 74H750', 'M750 74H870L930 44H1050',
   'M1050 44H1136Q1180 44 1180 88V270Q1180 314 1136 314H1050', 'M1050 314H930L870 344H750', 'M750 344H630L570 314H450', 'M450 314H330L270 344H150',
@@ -158,7 +158,7 @@ function Board({ stop, colour, state, bn, wide }: { stop: Milestone; colour: str
   );
 }
 
-/** The company's growth drawn as a metro line: one colour per stretch, solid where we have been, broken where we plan to go. */
+/** The company's growth drawn as a metro line: one shade of maroon per stretch, solid where we have been, broken where we plan to go. */
 export function GrowthMap({ bn }: { bn: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(() => !('IntersectionObserver' in window));

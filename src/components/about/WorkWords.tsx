@@ -3,14 +3,20 @@ import '../../styles/about-page.css';
 
 /** Our own words about how we work. Client quotes belong in the reviews, with their names. */
 const words = [
-  { colour: '#6d3fe0', en: 'We listen first. Then we decide together what to build.', bn: 'আগে শুনি। তারপর একসাথে ঠিক করি, কী বানাবো।' },
-  { colour: '#d6336c', en: 'You see every screen before any code is written.', bn: 'কোড লেখার আগেই আপনি প্রতিটা স্ক্রিন দেখেন।' },
-  { colour: '#d9480f', en: 'We build each project the way the client describes it.', bn: 'ক্লায়েন্ট যেভাবে বলেন, প্রজেক্ট সেভাবেই বানাই।' },
-  { colour: '#a87400', en: 'No guessing, no chaos, no surprises.', bn: 'অনুমান নেই, এলোমেলো নেই, হঠাৎ চমকও নেই।' },
-  { colour: '#17794c', en: 'When you need a new feature, we add it.', bn: 'নতুন ফিচার দরকার হলে, আমরা যোগ করি।' },
-  { colour: '#1f5fc9', en: 'After launch we stay, for fixes, updates and new ideas.', bn: 'লাইভের পরেও থাকি। সমস্যা, আপডেট আর নতুন ভাবনায়।' },
+  { colour: '#bd4c4c', en: 'We listen first. Then we decide together what to build.', bn: 'আগে শুনি। তারপর একসাথে ঠিক করি, কী বানাবো।' },
+  { colour: '#a83737', en: 'You see every screen before any code is written.', bn: 'কোড লেখার আগেই আপনি প্রতিটা স্ক্রিন দেখেন।' },
+  { colour: '#922626', en: 'We build each project the way the client describes it.', bn: 'ক্লায়েন্ট যেভাবে বলেন, প্রজেক্ট সেভাবেই বানাই।' },
+  { colour: '#7a1616', en: 'No guessing, no chaos, no surprises.', bn: 'অনুমান নেই, এলোমেলো নেই, হঠাৎ চমকও নেই।' },
+  { colour: '#630909', en: 'When you need a new feature, we add it.', bn: 'নতুন ফিচার দরকার হলে, আমরা যোগ করি।' },
+  { colour: '#450000', en: 'After launch we stay, for fixes, updates and new ideas.', bn: 'লাইভের পরেও থাকি। সমস্যা, আপডেট আর নতুন ভাবনায়।' },
 ];
 const radius = 200;
+/** One piece of the C, which opens to the right between 50 and 310 degrees. */
+const arc = (index: number) => {
+  const size = 260 / words.length;
+  const point = (degrees: number) => `${(radius * Math.cos(degrees * Math.PI / 180)).toFixed(1)} ${(-radius * Math.sin(degrees * Math.PI / 180)).toFixed(1)}`;
+  return `M${point(50 + index * size)}A${radius} ${radius} 0 0 0 ${point(50 + (index + 1) * size - (index < words.length - 1 ? 2 : 0))}`;
+};
 
 /** Words that ride a large letter C. Scrolling turns the wheel; on a phone they slide sideways instead. */
 export function WorkWords({ bn }: { bn: boolean }) {
@@ -53,8 +59,7 @@ export function WorkWords({ bn }: { bn: boolean }) {
         <h2 id="work-words">{bn ? 'আমরা যেভাবে কাজ করি' : 'How we work, in our words'}</h2>
         <div className="rq-words-c">
           <svg viewBox="-240 -240 480 480" aria-hidden="true" focusable="false">
-            <defs><linearGradient id="rq-c" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#6d3fe0" /><stop offset=".25" stopColor="#d6336c" /><stop offset=".5" stopColor="#f0782c" /><stop offset=".72" stopColor="#f2b632" /><stop offset="1" stopColor="#22a06b" /></linearGradient></defs>
-            <path d="M128.6-153.200A200 200 0 1 0 128.6 153.200" fill="none" stroke="url(#rq-c)" strokeWidth="30" strokeLinecap="round" />
+            {words.map((word, index) => <path key={word.colour} d={arc(index)} fill="none" stroke={word.colour} strokeWidth="30" />)}
           </svg>
           {words.map((word, index) => {
             const angle = 180 - (index - active) * 34;

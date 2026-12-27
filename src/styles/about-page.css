@@ -1,8 +1,8 @@
 /* The founder's name plate: small, but clearly a door to another page. */
-.rq-founder-plate { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; width: min(calc(100% - 48px), 760px); margin: 72px auto 0; padding: 18px 26px 18px 18px; border-radius: 24px; background: linear-gradient(105deg, #3a0000, #7a0c1c 62%, #b3243a); color: #fff; box-shadow: 0 22px 44px -22px #3a0000a6; transition: transform .25s ease, box-shadow .25s ease; }
+.rq-founder-plate { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; width: min(calc(100% - 48px), 760px); margin: 72px auto 0; padding: 18px 26px 18px 18px; border-radius: 24px; background: linear-gradient(105deg, #2b0000, #500000); color: #fff; box-shadow: 0 22px 44px -22px #3a0000a6; transition: transform .25s ease, box-shadow .25s ease; }
 .rq-founder-plate:hover { transform: translateY(-3px); box-shadow: 0 30px 50px -22px #3a0000cc; }
 .rq-founder-plate:focus-visible { outline: 3px solid #f2b632; outline-offset: 4px; }
-.rq-founder-face { padding: 4px; border-radius: 50%; background: conic-gradient(#f2b632, #ff5c8d, #8d68f5, #3b8bff, #22b07d, #f2b632); }
+.rq-founder-face { padding: 4px; border-radius: 50%; background: conic-gradient(#f2b632, #bd4c4c, #ffe2a6, #bd4c4c, #f2b632); }
 .rq-founder-face .rq-team-avatar { display: grid; width: 88px; height: 88px; border: 3px solid #3a0000; border-radius: 50%; background: #fff; }
 .rq-founder-name { display: grid; justify-items: start; gap: 3px; }
 .rq-founder-name em { padding: 3px 11px; border-radius: 99px; background: #f2b632; color: #3a0000; font-size: 13px; font-style: normal; font-weight: 750; }

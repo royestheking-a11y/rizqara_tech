@@ -2,7 +2,7 @@ import { TwoTone } from '../TwoTone';
 import { SEO } from '../SEO';
 import { trackGrowth } from '../../utils/growthAnalytics';
 import { useDialog } from '../../utils/useDialog';
-import { AssistantCharacter, StudioProcess } from '../studio/StudioDetails';
+import { AssistantCharacter } from '../studio/StudioDetails';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { TeamAvatar } from '../pages/TeamProfiles';
@@ -1865,8 +1865,7 @@ export const AboutHero = () => {
                         </div>
                     </motion.div>
                 </div>
-            </div>
-        <StudioProcess /></section>
+            </div></section>
     );
 };
 
