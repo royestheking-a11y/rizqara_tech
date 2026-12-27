@@ -1,4 +1,5 @@
 .rq-team-page, .rq-team-profile { width: min(calc(100% - 32px), 1180px); margin: 0 auto; padding: clamp(28px, 6vw, 72px) 0; color: #2c2121; }
+.rq-team-profile { padding-top: 0; }
 .rq-team-page header { margin-bottom: 26px; }
 .rq-team-page h1, .rq-team-profile h1 { margin: 0 0 8px; font-size: clamp(32px, 5vw, 58px); line-height: 1.08; letter-spacing: -.045em; font-weight: 750; }
 .rq-team-page header p, .rq-profile-panel p { color: #654753; line-height: 1.65; }
