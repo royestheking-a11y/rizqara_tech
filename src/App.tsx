@@ -67,7 +67,6 @@ import { openRizqia } from './components/assistant/openRizqia';
 import {
     StatsCounter,
     TestimonialSlider, ContactFormWithMap,
-    JourneyRoadmap,
     HeroCarousel, BuildPage,
     PricingDetailed,
     RizqAIBot, FeatureDetail, HomeSkeleton,
@@ -76,6 +75,9 @@ import {
     SectionTitle, XLogo, MediumLogo, WhatsAppLogo
 } from './components/premium/UIComponents';
 import { BlogPage, VideosPage, VideoDetail, BlogDetail, CareersPage } from './components/pages/ExtraPages';
+import { GrowthMap } from './components/about/GrowthMap';
+import { FounderCard } from './components/about/FounderCard';
+import { WorkWords } from './components/about/WorkWords';
 import { TeamPage, TeamProfile, TeamSection } from './components/pages/TeamProfiles';
 import teamRoster from './data/team-members.json';
 import FounderPage from './components/pages/FounderPage';
@@ -1616,17 +1618,10 @@ const MainContent = () => {
                             ) : (
                                 <div className="">
                                      <AboutHero />
-                                     {/* Founder Link Banner */}
-                                     <div className="container mx-auto px-6 pt-32 pb-16 text-center max-w-4xl mb-16">
-                                         <h3 className="text-3xl md:text-4xl font-black text-gray-900 mb-6 tracking-tight">Built by a Visionary</h3>
-                                         <p className="text-xl text-gray-500 font-light mb-8 leading-relaxed">RizQara Tech wasn't just built on code; it was built on a singular vision to change a million lives. Discover the story, the struggle, and the relentless drive behind our founder.</p>
-                                         <Link to="/founder" className="rq-about-founder-link">
-                                             {language === 'bn' ? 'মোঃ মিজানুর রহমানের পরিচয়' : 'Meet Md Mizanur Rahman'} <span className="font-bold text-lg leading-none">&rarr;</span>
-                                         </Link>
-                                     </div>
-
-                                    <JourneyRoadmap />
-                                    <div className="mt-32">
+                                     <FounderCard bn={language === 'bn'} />
+                                     <GrowthMap bn={language === 'bn'} />
+                                     <WorkWords bn={language === 'bn'} />
+                                    <div className="rq-about-team">
                                         <SectionTitle title={t('meetOurTeam')} center />
                                         <TeamSection />
                                     </div>
