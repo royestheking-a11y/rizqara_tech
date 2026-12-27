@@ -667,6 +667,11 @@ test('disconnected database reports not ready and rejects new submissions prompt
 });
 
 
+test('Rizqia knows the founder and the developers, and stays honest about her technology', () => {
+    const text = require('../voice-agent').instructions([]);
+    for (const known of ['about five years', 'Md Sami', 'Pritom Sarker', 'Safayat Hossen Alif', 'existing AI voice model', "Never give out a team member's personal number"]) assert.ok(text.includes(known), known);
+});
+
 test('the voice assistant knows when the office is open', () => {
     const { officeTime } = require('../voice-agent');
     const open = time => officeTime(new Date(time + '+06:00')).endsWith('is open');
