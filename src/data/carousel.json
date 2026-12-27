@@ -5,10 +5,10 @@
     "title_bn": "যে এআই এজেন্ট আপনার হয়ে বিক্রি করে।",
     "subtitle": "RizQara Agent answers customers on Messenger, Instagram and WhatsApp, and takes their orders.",
     "subtitle_bn": "মেসেঞ্জার, ইনস্টাগ্রাম ও হোয়াটসঅ্যাপে গ্রাহকের উত্তর দেয়, অর্ডারও নেয়।",
-    "image": "/images/real/slide-agent.webp",
+    "image": "/images/real/slide-agent-inbox.webp",
     "cta": "View Services",
     "cta_bn": "সেবাসমূহ দেখুন",
-    "previousImage": "/images/carousel/service-ai-agent.svg",
+    "previousImage": "/images/real/slide-agent.webp",
     "previousTitle": "Meet the AI agent that sells for you."
   },
   {
