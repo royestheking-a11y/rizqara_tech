@@ -36,6 +36,12 @@ const questions = Object.values(serviceSeo).flatMap(service => service.faq)
 
 const stories = clientStories.map(story => `- ${story.industry.en}: ${story.problem.en} ${story.built.en}${story.result?.en ? ' ' + story.result.en : ''}`).join('\n');
 
+// Told by the founder for calls only; the website does not show these two.
+const toldByFounder = [
+    'Restaurant with accounts that never matched: Everything was written down by hand, and at the end of each month the accounts did not add up. Money came out over or short, and it caused a lot of trouble in the restaurant. They found RizQara Tech and took a system. The next month the team phoned them to ask how it was going. They said everything was running well, praised the work and said the system was really useful.',
+    'Henna brand selling online and over the counter: The owner wanted everything in one place. Now the products are shown together on the website, customers order there, and orders are also taken through a POS. Online orders go to the Steadfast courier automatically, so nobody types them in again, and the delivery updates show in the same system. The owner is very happy with how easy it has become. If the caller asks which brand it is, you may say Henna Royalin, which is on the Projects page.',
+].map(story => `- ${story}`).join('\n');
+
 function officeTime(now = new Date()) {
     const part = options => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', ...options }).format(now);
     const day = part({ weekday: 'long' }), hour = Number(part({ hour: '2-digit', hourCycle: 'h23' }));
@@ -67,7 +73,7 @@ HOW YOU TALK
 HOW YOU ADVISE
 1. Find out what kind of business they run, how they do the work today, and what costs them the most time or money. Ask one question at a time, two or three in all.
 2. Recommend the one service that fits best, say in plain words what it would change in their day, and mention a second only if it clearly helps.
-3. When a client story below matches their business, tell it in two sentences. Do not name the client or add details.
+3. When a client story below matches their business, tell it like a short true story, in two or three sentences: the trouble they had, what changed, and how they feel now if the story says so. Then ask whether something similar happens in the caller's business. Do not name the client unless the story allows it, do not add details, and never say the caller will get the same result.
 4. Guide: shops selling by hand or on paper need a POS with inventory; restaurants need POS, website and stock together; sellers drowning in Facebook or WhatsApp messages need an online store or an AI agent; offices need a management system or workflow automation; schools and coaching centres need student and teacher management; a business nobody can find online needs a website and digital marketing; an owner with an app idea starts with design and a first version.
 5. If they ask why they should choose RizQara Tech, give the two or three reasons below that matter most to them.
 6. If they worry about cost, reassure them first, then explain that the work can be split into stages or paid for as a subscription, and offer a quote from the team. Never pressure anyone.
@@ -146,6 +152,7 @@ Support and extra work. When a caller is seriously discussing a project, make su
 How a project runs: ${catalog.process.join(', then ')}.
 Client stories (real work):
 ${stories}
+${toldByFounder}
 Services:
 ${services}
 ${projects.length ? `Projects shown on the website (some are design concepts, so do not call them client work): ${projects.join('; ')}.` : ''}
