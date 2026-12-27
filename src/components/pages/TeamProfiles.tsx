@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, BriefcaseBusiness, Linkedin, Mail, MessageSquare, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useData, type TeamMember } from '../../context/DataContext';
@@ -17,13 +17,11 @@ export function TeamAvatar({ member }: { member: TeamMember }) {
     );
 }
 
-const cardColours = ['#5427c4', '#c22a63', '#1f5fc9', '#bf4610', '#17794c', '#8f1d8a'];
-
 /** Takes the hidden side out of the tab order. React 18 has no `inert` prop, so it goes on as a plain attribute. */
 const away = (hidden: boolean) => (hidden ? { inert: '' } : {});
 
 /** One person. The front says who they are, the back says what they do. A mouse turns it by pointing, a finger or key by pressing. */
-function TeamCard({ member, bn, colour }: { member: TeamMember; bn: boolean; colour: string }) {
+function TeamCard({ member, bn }: { member: TeamMember; bn: boolean }) {
     const [open, setOpen] = useState(false);
     const pressed = useRef(false);
     const link = useRef<HTMLAnchorElement>(null);
@@ -32,7 +30,7 @@ function TeamCard({ member, bn, colour }: { member: TeamMember; bn: boolean; col
         pressed.current = false;
     }, [open]);
     return (
-        <li className="rq-flip" data-open={open || undefined} style={{ '--card': colour } as CSSProperties}
+        <li className="rq-flip" data-open={open || undefined}
             onPointerEnter={event => { if (event.pointerType === 'mouse') setOpen(true); }}
             onPointerLeave={event => { if (event.pointerType === 'mouse') setOpen(false); }}
             onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
@@ -58,7 +56,7 @@ export function TeamSection() {
     const { language, teamMembers } = useData();
     return (
         <ul className="rq-team-grid">
-            {teamMembers.map((member, index) => <TeamCard key={member.slug} member={member} bn={language === 'bn'} colour={cardColours[index % cardColours.length]} />)}
+            {teamMembers.map(member => <TeamCard key={member.slug} member={member} bn={language === 'bn'} />)}
         </ul>
     );
 }

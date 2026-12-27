@@ -46,7 +46,7 @@
 .rq-profile-contact a { padding: 6px 0; }
 
 /* Team cards that turn over: who on the front, what they do on the back. */
-.rq-flip { height: 292px; perspective: 1100px; }
+.rq-flip { --card: #500000; height: 292px; perspective: 1100px; }
 .rq-flip-turn { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
 .rq-flip[data-open] .rq-flip-turn { transform: rotateY(180deg); }
 .rq-flip :is(.rq-flip-front, .rq-flip-back) { position: absolute; inset: 0; display: flex; flex-direction: column; width: 100%; padding: 20px; overflow: hidden; border-radius: 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
