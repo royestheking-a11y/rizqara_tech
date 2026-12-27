@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, BriefcaseBusiness, Linkedin, Mail, MessageSquare, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useData, type TeamMember } from '../../context/DataContext';
@@ -9,7 +9,7 @@ export function TeamAvatar({ member }: { member: TeamMember }) {
     const [failed, setFailed] = useState('');
     const initials = member.name.split(' ').slice(0, 2).map(part => part[0]).join('');
     return (
-        <span className="rq-team-avatar" aria-hidden="true">
+        <span className="rq-team-avatar notranslate" translate="no" aria-hidden="true">
             {member.image && failed !== member.image
                 ? <img src={member.image} alt="" width="120" height="120" loading="lazy" onError={() => setFailed(member.image!)} />
                 : initials}
@@ -17,23 +17,46 @@ export function TeamAvatar({ member }: { member: TeamMember }) {
     );
 }
 
+/** Takes the hidden side out of the tab order. React 18 has no `inert` prop, so it goes on as a plain attribute. */
+const away = (hidden: boolean) => (hidden ? { inert: '' } : {});
+
+/** One person. The front says who they are, the back says what they do. A mouse turns it by pointing, a finger or key by pressing. */
+function TeamCard({ member, bn }: { member: TeamMember; bn: boolean }) {
+    const [open, setOpen] = useState(false);
+    const pressed = useRef(false);
+    const link = useRef<HTMLAnchorElement>(null);
+    useEffect(() => {
+        if (open && pressed.current) link.current?.focus({ preventScroll: true });
+        pressed.current = false;
+    }, [open]);
+    return (
+        <li className="rq-flip" data-open={open || undefined}
+            onPointerEnter={event => { if (event.pointerType === 'mouse') setOpen(true); }}
+            onPointerLeave={event => { if (event.pointerType === 'mouse') setOpen(false); }}
+            onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
+            onKeyDown={event => { if (event.key === 'Escape') setOpen(false); }}>
+            <div className="rq-flip-turn">
+                <button type="button" className="rq-flip-front" {...away(open)} aria-expanded={open} onClick={() => { pressed.current = true; setOpen(true); }}>
+                    <TeamAvatar member={member} />
+                    <strong>{member.name}</strong>
+                    <span>{(bn && member.roleBn) || member.role}</span>
+                </button>
+                <div className="rq-flip-back" {...away(!open)} onClick={() => setOpen(false)}>
+                    <h3>{member.name}</h3>
+                    <p>{(bn && member.bioBn) || member.bio}</p>
+                    {member.focus.length > 0 && <ul>{member.focus.slice(0, 3).map(item => <li key={item}>{item}</li>)}</ul>}
+                    <Link ref={link} to={`/${member.slug}`}>{bn ? 'প্রোফাইল দেখুন' : 'View profile'}</Link>
+                </div>
+            </div>
+        </li>
+    );
+}
+
 export function TeamSection() {
     const { language, teamMembers } = useData();
-    const bn = language === 'bn';
     return (
         <ul className="rq-team-grid">
-            {teamMembers.map(member => (
-                <li key={member.slug}>
-                    <Link className="rq-team-card" to={`/${member.slug}`}>
-                        <div className="rq-team-card-top">
-                            <TeamAvatar member={member} />
-                        </div>
-                        <h3>{member.name}</h3>
-                        <span className="rq-team-role">{(bn && member.roleBn) || member.role}</span>
-                        <p>{(bn && member.bioBn) || member.bio}</p>
-                    </Link>
-                </li>
-            ))}
+            {teamMembers.map(member => <TeamCard key={member.slug} member={member} bn={language === 'bn'} />)}
         </ul>
     );
 }
