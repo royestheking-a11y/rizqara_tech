@@ -14,11 +14,9 @@
 .rq-ask-topics button:nth-child(3) { --tone: #741212; } .rq-ask-topics button:nth-child(4) { --tone: #450000; }
 .rq-ask-topics button:hover { background: #ffffff38; }
 .rq-ask-topics button[aria-pressed=true] { background: #fff; color: #500000; }
-.rq-ask-actions { display: flex; align-items: center; gap: 16px; }
-.rq-ask-actions small { max-width: 220px; color: #ffe6e6; font-size: 13.5px; line-height: 1.45; }
-.rq-ask-actions .is-call { position: relative; flex: none; display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 20px 0 17px; border-radius: 14px; background: #f2b632; color: #380000; font-size: 15.5px; font-weight: 750; transition: background-color .2s; }
+.rq-ask-actions .is-call { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-width: 210px; min-height: 54px; padding: 0 26px; border-radius: 16px; background: #f2b632; color: #380000; font-size: 18px; font-weight: 750; transition: background-color .2s; }
 .rq-ask-actions .is-call::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: rq-ask-call 2.8s ease-out infinite; }
-.rq-ask-actions .is-call svg { width: 18px; height: 18px; transform-origin: 50% 60%; animation: rq-ask-ring 3.4s ease-in-out infinite; }
+.rq-ask-actions .is-call svg { width: 21px; height: 21px; transform-origin: 50% 60%; animation: rq-ask-ring 3.4s ease-in-out infinite; }
 .rq-ask-actions .is-call:hover { background: #ffd978; }
 .rq-ask button:focus-visible { outline: 3px solid #f2b632; outline-offset: 3px; }
 
@@ -58,8 +56,7 @@
     .rq-ask-topics { grid-template-columns: auto 1fr; gap: 8px; margin-bottom: 16px; }
     .rq-ask-topics button { min-height: 42px; padding: 5px 12px 5px 6px; gap: 8px; font-size: 13.5px; }
     .rq-ask-topics button > span { width: 30px; height: 30px; }
-    .rq-ask-actions { gap: 13px; }
-    .rq-ask-actions small { font-size: 12.5px; }
+    .rq-ask-actions .is-call { width: 100%; min-height: 52px; font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .rq-ask *, .rq-ask *::before, .rq-ask *::after { animation: none !important; }

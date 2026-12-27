@@ -34,7 +34,6 @@ export function AskRizqia({ bn }: { bn: boolean }) {
                         <button type="button" className="is-call" onClick={() => openRizqia({ mode: 'call', topic })}>
                             <Phone aria-hidden="true" />{bn ? 'এখনই কল করুন' : 'Call now'}
                         </button>
-                        <small>{bn ? 'এই পেজেই কথা হবে, বাংলা বা ইংরেজিতে।' : 'You talk right here on this page, in Bangla or English.'}</small>
                     </div>
                 </div>
                 <div className="rq-ask-stage" aria-hidden="true">
