@@ -1,0 +1,694 @@
+{
+  "projects": [
+    {
+      "id": "work-hushhawk",
+      "slug": "hushhawk",
+      "title": "HushHawk Property Management",
+      "title_bn": "হাশহক প্রপার্টি ম্যানেজমেন্ট",
+      "category": "Web App",
+      "category_bn": "ওয়েব অ্যাপ",
+      "status": "Completed",
+      "image": "/images/projects/work/hushhawk.webp",
+      "description": "HushHawk helps property managers answer every tenant. Calls, texts and emails arrive in one inbox, a reply is drafted, and a repair request becomes a ticket for the maintenance team. A person approves each reply before it goes out.\n\nThe dashboard shows what is unread, what needs approval and which repairs are still open, for one property or the whole portfolio.",
+      "description_bn": "ভাড়াটিয়াদের প্রতিটা কল, মেসেজ আর ইমেইলের উত্তর দিতে প্রপার্টি ম্যানেজারদের সাহায্য করে হাশহক। সব এক ইনবক্সে আসে, উত্তরের খসড়া তৈরি হয়, আর মেরামতের অনুরোধ টিকিট হয়ে মেইনটেন্যান্স টিমের কাছে যায়। পাঠানোর আগে প্রতিটা উত্তর একজন মানুষ দেখে দেন।\n\nকোনটা পড়া হয়নি, কোনটা অনুমোদনের অপেক্ষায় আর কোন মেরামত বাকি, ড্যাশবোর্ডে সব দেখা যায়।",
+      "features": [
+        "One inbox for calls, texts and email",
+        "Drafted replies that a person approves",
+        "Repair requests turned into tickets",
+        "Reminders and automation rules",
+        "Contacts, properties and units",
+        "Tasks, calendar and analytics"
+      ],
+      "features_bn": [
+        "কল, মেসেজ আর ইমেইলের এক ইনবক্স",
+        "উত্তরের খসড়া, মানুষ অনুমোদন করেন",
+        "মেরামতের অনুরোধ থেকে টিকিট",
+        "রিমাইন্ডার আর অটোমেশনের নিয়ম",
+        "যোগাযোগ, প্রপার্টি আর ইউনিটের তালিকা",
+        "কাজের তালিকা, ক্যালেন্ডার আর রিপোর্ট"
+      ],
+      "tech": [],
+      "gallery": [
+        "/images/projects/work/hushhawk-dashboard.webp"
+      ]
+    },
+    {
+      "id": "work-henna-royalin-art",
+      "slug": "henna-royalin-art",
+      "title": "Henna Royalin Art",
+      "title_bn": "হেনা রয়ালিন আর্ট",
+      "category": "E-commerce",
+      "category_bn": "ই-কমার্স",
+      "status": "Live",
+      "image": "/images/projects/work/henna-royalin.webp",
+      "description": "An online shop for organic henna, bridal sets and hair care. Customers choose a product, see the delivery charge, place an order and follow it. Bridal henna service can be requested from the same site.\n\nThe owner manages products, offers, orders and reviews from an admin panel. The shop works in Bangla and English.",
+      "description_bn": "অর্গানিক মেহেদি, ব্রাইডাল সেট আর চুলের যত্নের পণ্যের অনলাইন দোকান। ক্রেতা পণ্য বেছে নেন, ডেলিভারি চার্জ দেখেন, অর্ডার করেন আর অর্ডার কোথায় আছে দেখতে পারেন। একই সাইট থেকে ব্রাইডাল মেহেদি সার্ভিসও চাওয়া যায়।\n\nপণ্য, অফার, অর্ডার আর রিভিউ অ্যাডমিন প্যানেল থেকে চালানো হয়। দোকানটা বাংলা ও ইংরেজিতে চলে।",
+      "features": [
+        "Product shop with cart and checkout",
+        "Order tracking and return requests",
+        "Offers and flash sales",
+        "Bridal service page",
+        "Gallery and customer reviews",
+        "Admin panel"
+      ],
+      "features_bn": [
+        "কার্ট ও চেকআউটসহ পণ্যের দোকান",
+        "অর্ডার ট্র্যাকিং আর ফেরতের অনুরোধ",
+        "অফার আর ফ্ল্যাশ সেল",
+        "ব্রাইডাল সার্ভিসের পেজ",
+        "গ্যালারি আর ক্রেতার রিভিউ",
+        "অ্যাডমিন প্যানেল"
+      ],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Firebase"
+      ],
+      "gallery": [],
+      "link": "https://hennaroyalinn.web.app"
+    },
+    {
+      "id": "work-elite-homes-usa",
+      "slug": "elite-homes-usa",
+      "title": "Elite Homes USA",
+      "title_bn": "এলিট হোমস ইউএসএ",
+      "category": "Website",
+      "category_bn": "ওয়েবসাইট",
+      "status": "Completed",
+      "image": "/images/projects/work/elite-homes.webp",
+      "description": "The website of a home buying company in Jacksonville, Florida. Owners can read how a sale works, ask for a cash offer or simply start a conversation.\n\nEverything on the site can be changed from an admin panel: pages, photos, forms, reviews and search settings. Every form that a visitor sends is saved there as a lead.",
+      "description_bn": "আমেরিকার ফ্লোরিডার জ্যাকসনভিলের একটি বাড়ি কেনাবেচার কোম্পানির ওয়েবসাইট। বাড়ির মালিক এখানে বিক্রির নিয়ম পড়তে পারেন, নগদ দামের প্রস্তাব চাইতে পারেন, অথবা সরাসরি কথা শুরু করতে পারেন।\n\nপেজ, ছবি, ফর্ম, রিভিউ আর সার্চ সেটিংস, সবই অ্যাডমিন প্যানেল থেকে বদলানো যায়। ভিজিটরের পাঠানো প্রতিটা ফর্ম সেখানে লিড হিসেবে জমা হয়।",
+      "features": [
+        "Pages for selling and buying a home",
+        "Cash offer and contact forms",
+        "Leads saved in the admin panel",
+        "Content, media and SEO controls",
+        "Works on phones and computers"
+      ],
+      "features_bn": [
+        "বাড়ি বিক্রি ও কেনার আলাদা পেজ",
+        "নগদ প্রস্তাব আর যোগাযোগের ফর্ম",
+        "অ্যাডমিন প্যানেলে লিড জমা",
+        "লেখা, ছবি আর এসইও নিয়ন্ত্রণ",
+        "ফোন ও কম্পিউটার দুটোতেই চলে"
+      ],
+      "tech": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "PostgreSQL",
+        "Drizzle ORM"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "work-hr-glow",
+      "slug": "hr-glow",
+      "title": "HR Glow: Beauty Shop and POS",
+      "title_bn": "এইচআর গ্লো: বিউটি শপ ও পিওএস",
+      "category": "E-commerce",
+      "category_bn": "ই-কমার্স",
+      "status": "Completed",
+      "image": "/images/projects/work/hr-glow.webp",
+      "description": "A cosmetics brand that sells online and in the shop with one system. Online customers browse by category or brand, save favourites, order and track their parcel, or ask for a beauty consultation.\n\nBehind it is a POS with stock, restocking, label printing, reports and control of what the website shows.",
+      "description_bn": "একটি কসমেটিকস ব্র্যান্ডের অনলাইন দোকান আর শোরুম এক সিস্টেমে চলে। ক্রেতা ক্যাটাগরি বা ব্র্যান্ড ধরে পণ্য দেখেন, পছন্দ জমিয়ে রাখেন, অর্ডার করেন, পার্সেল ট্র্যাক করেন, অথবা বিউটি পরামর্শ চান।\n\nপেছনে আছে পিওএস: স্টক, রিস্টক, লেবেল প্রিন্ট, রিপোর্ট আর ওয়েবসাইটে কী দেখাবে তার নিয়ন্ত্রণ।",
+      "features": [
+        "Online shop with brands and gift sets",
+        "Customer accounts and order tracking",
+        "Beauty consultation requests",
+        "POS with stock and restocking",
+        "Product label printing",
+        "Sales reports"
+      ],
+      "features_bn": [
+        "ব্র্যান্ড ও গিফট সেটসহ অনলাইন দোকান",
+        "ক্রেতার অ্যাকাউন্ট আর অর্ডার ট্র্যাকিং",
+        "বিউটি পরামর্শের অনুরোধ",
+        "স্টক ও রিস্টকসহ পিওএস",
+        "পণ্যের লেবেল প্রিন্ট",
+        "বিক্রির রিপোর্ট"
+      ],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Firebase"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "work-shopno-sonchoy",
+      "slug": "shopno-sonchoy",
+      "title": "Shopno Sonchoy: Savings and Loan Management",
+      "title_bn": "স্বপ্ন সঞ্চয়: সঞ্চয় ও ঋণ ব্যবস্থাপনা",
+      "category": "Business Software",
+      "category_bn": "ব্যবসায়িক সফটওয়্যার",
+      "status": "Completed",
+      "image": "/images/projects/work/shopno-sonchoy.webp",
+      "description": "Software for a savings group that used to need piles of registers. It keeps every member, deposit, loan and instalment in one ledger, so the balance is always clear.\n\nMembers sign in to see their own savings and ask for a deposit to be recorded. Admins approve it, close the month and print reports. It works in Bangla and English.",
+      "description_bn": "সঞ্চয় সমিতির হিসাব রাখার সফটওয়্যার। প্রত্যেক সদস্য, জমা, ঋণ আর কিস্তি এক খাতায় থাকে, তাই হিসাব সবসময় পরিষ্কার।\n\nসদস্যরা লগইন করে নিজের সঞ্চয় দেখেন আর জমার অনুরোধ পাঠান। অ্যাডমিন সেটা অনুমোদন করেন, মাস শেষ করেন আর রিপোর্ট প্রিন্ট করেন। বাংলা ও ইংরেজি দুই ভাষাতেই চলে।",
+      "features": [
+        "Separate admin and member accounts",
+        "Monthly collection and deposit approval",
+        "Loans, interest and instalments",
+        "One ledger for the whole organisation",
+        "Live notifications",
+        "PDF reports",
+        "Bangla and English"
+      ],
+      "features_bn": [
+        "অ্যাডমিন ও সদস্যের আলাদা অ্যাকাউন্ট",
+        "মাসিক আদায় আর জমার অনুমোদন",
+        "ঋণ, সুদ আর কিস্তির হিসাব",
+        "পুরো প্রতিষ্ঠানের এক খাতা",
+        "লাইভ নোটিফিকেশন",
+        "পিডিএফ রিপোর্ট",
+        "বাংলা ও ইংরেজি"
+      ],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Socket.IO"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "work-higher-academy-of-symbols-and-code",
+      "slug": "higher-academy-of-symbols-and-code",
+      "title": "The Higher Academy of Symbols and Code",
+      "title_bn": "দ্য হায়ার একাডেমি অব সিম্বলস অ্যান্ড কোড",
+      "category": "Web App",
+      "category_bn": "ওয়েব অ্যাপ",
+      "status": "Completed",
+      "image": "/images/projects/work/higher-academy.webp",
+      "description": "An online academy for the study of symbols, meaning and cryptography. Students register for lectures, read articles, and use a library and a book store.\n\nEach student has a dashboard. The academy manages lectures, articles, books and orders from its own admin panel.",
+      "description_bn": "প্রতীক, অর্থ আর সংকেতবিদ্যা শেখার অনলাইন একাডেমি। শিক্ষার্থীরা লেকচারে নাম লেখান, নিবন্ধ পড়েন, আর লাইব্রেরি ও বইয়ের দোকান ব্যবহার করেন।\n\nপ্রত্যেক শিক্ষার্থীর নিজের ড্যাশবোর্ড আছে। লেকচার, নিবন্ধ, বই আর অর্ডার একাডেমির অ্যাডমিন প্যানেল থেকে চালানো হয়।",
+      "features": [
+        "Lectures with registration",
+        "Articles and areas of study",
+        "Library and book store with checkout",
+        "Student dashboard",
+        "Admin panel"
+      ],
+      "features_bn": [
+        "নিবন্ধনসহ লেকচার",
+        "নিবন্ধ আর পড়ার বিষয়",
+        "চেকআউটসহ লাইব্রেরি ও বইয়ের দোকান",
+        "শিক্ষার্থীর ড্যাশবোর্ড",
+        "অ্যাডমিন প্যানেল"
+      ],
+      "tech": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Cloudinary"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "work-admission-bondu",
+      "slug": "admission-bondu",
+      "title": "Admission Bondu",
+      "title_bn": "অ্যাডমিশন বন্ধু",
+      "category": "Web App",
+      "category_bn": "ওয়েব অ্যাপ",
+      "status": "Completed",
+      "image": "/images/projects/work/admission-bondu.webp",
+      "description": "A university admission platform for HSC students in Bangladesh. Students find a university by subject and city, compare costs, check whether their GPA fits, and ask for help with the application.\n\nThey follow each step from a dashboard. The site also covers accommodation, tutorials and admission notices.",
+      "description_bn": "বাংলাদেশের এইচএসসি শিক্ষার্থীদের জন্য বিশ্ববিদ্যালয় ভর্তির প্ল্যাটফর্ম। বিষয় আর শহর ধরে বিশ্ববিদ্যালয় খোঁজা, খরচ মেলানো, জিপিএ দিয়ে যোগ্যতা দেখা আর আবেদনে সাহায্য চাওয়া যায়।\n\nপ্রতিটা ধাপ ড্যাশবোর্ডে দেখা যায়। থাকার জায়গা, টিউটোরিয়াল আর ভর্তির নোটিশও আছে।",
+      "features": [
+        "University search and filters",
+        "GPA and cost comparison",
+        "Admission help requests",
+        "Application tracking",
+        "Notice board",
+        "Accommodation and tutorials"
+      ],
+      "features_bn": [
+        "বিশ্ববিদ্যালয় খোঁজা ও বাছাই",
+        "জিপিএ আর খরচের তুলনা",
+        "ভর্তি সহায়তার অনুরোধ",
+        "আবেদনের অবস্থা দেখা",
+        "নোটিশ বোর্ড",
+        "থাকার জায়গা আর টিউটোরিয়াল"
+      ],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Cloudinary"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "work-environmental-shapers-network",
+      "slug": "environmental-shapers-network",
+      "title": "Environmental Shapers Network",
+      "title_bn": "এনভায়রনমেন্টাল শেপার্স নেটওয়ার্ক",
+      "category": "Website",
+      "category_bn": "ওয়েবসাইট",
+      "status": "Completed",
+      "image": "/images/projects/work/shapers-network.webp",
+      "description": "The official website of an environmental organisation. It presents their programmes, projects, research and campaigns, and gives supporters a clear way to help.\n\nThe team updates every section from an admin panel, from the headline and impact numbers to partners and publications, without touching code.",
+      "description_bn": "একটি পরিবেশবাদী সংগঠনের অফিসিয়াল ওয়েবসাইট। তাদের প্রোগ্রাম, প্রজেক্ট, গবেষণা আর ক্যাম্পেইন এখানে দেখানো হয়, আর যারা পাশে দাঁড়াতে চান তাদের জন্য সহজ পথ আছে।\n\nশিরোনাম থেকে পার্টনার আর প্রকাশনা পর্যন্ত সব অংশ টিম নিজেই অ্যাডমিন প্যানেল থেকে বদলাতে পারে, কোড ছুঁতে হয় না।",
+      "features": [
+        "Programmes, projects and campaigns",
+        "Research and publications",
+        "Donation goals",
+        "Partners and testimonials",
+        "Admin panel for every section"
+      ],
+      "features_bn": [
+        "প্রোগ্রাম, প্রজেক্ট আর ক্যাম্পেইন",
+        "গবেষণা আর প্রকাশনা",
+        "দানের লক্ষ্য",
+        "পার্টনার আর মতামত",
+        "প্রতিটা অংশের অ্যাডমিন প্যানেল"
+      ],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Firebase"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "work-youth-climate-network",
+      "slug": "youth-climate-network",
+      "title": "Youth Climate Network",
+      "title_bn": "ইয়ুথ ক্লাইমেট নেটওয়ার্ক",
+      "category": "Website",
+      "category_bn": "ওয়েবসাইট",
+      "status": "Completed",
+      "image": "/images/projects/work/youth-climate.webp",
+      "description": "A website for a youth-led organisation that works on climate change in Bangladesh. Visitors read about the work, follow stories from coastal communities, and join as a volunteer, partner or donor.\n\nEvents, news, photos and impact figures are updated from an admin panel, and the whole site switches between Bangla and English.",
+      "description_bn": "বাংলাদেশে জলবায়ু পরিবর্তন নিয়ে কাজ করা তরুণদের একটি সংগঠনের ওয়েবসাইট। ভিজিটর তাদের কাজ সম্পর্কে জানেন, উপকূলের মানুষের গল্প পড়েন, আর স্বেচ্ছাসেবক, পার্টনার বা দাতা হিসেবে যোগ দেন।\n\nইভেন্ট, খবর, ছবি আর কাজের হিসাব অ্যাডমিন প্যানেল থেকে বদলানো যায়। পুরো সাইট বাংলা ও ইংরেজিতে চলে।",
+      "features": [
+        "Programmes and stories",
+        "Volunteer, partner and donation pages",
+        "Media gallery",
+        "Admin panel for all content",
+        "Bangla and English"
+      ],
+      "features_bn": [
+        "প্রোগ্রাম আর গল্প",
+        "স্বেচ্ছাসেবক, পার্টনার ও দানের পেজ",
+        "ছবির গ্যালারি",
+        "সব লেখার অ্যাডমিন প্যানেল",
+        "বাংলা ও ইংরেজি"
+      ],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Cloudinary"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "work-maa-best-network",
+      "slug": "maa-best-network",
+      "title": "MAA Best Network: ISP Management System",
+      "title_bn": "মা বেস্ট নেটওয়ার্ক: আইএসপি ম্যানেজমেন্ট সিস্টেম",
+      "category": "Business Software",
+      "category_bn": "ব্যবসায়িক সফটওয়্যার",
+      "status": "Completed",
+      "image": "/images/projects/work/maa-network.webp",
+      "description": "A system that runs an internet service provider from one place. The office sees who is online, who owes money and which lines have problems, and can add a new client or send a bKash payment link.\n\nSubscribers get their own app, where they check their package, pay the bill, test their speed and open a support ticket. Both sides work in Bangla and English. Customer details are covered in the pictures.",
+      "description_bn": "এক জায়গা থেকে পুরো ইন্টারনেট সেবার ব্যবসা চালানোর সিস্টেম। কে অনলাইনে আছেন, কার বিল বাকি আর কোন লাইনে সমস্যা, অফিস সব দেখতে পায়। নতুন গ্রাহক যোগ করা আর বিকাশ পেমেন্ট লিংক পাঠানোও এখান থেকেই হয়।\n\nগ্রাহকের জন্য আলাদা অ্যাপ আছে। সেখানে প্যাকেজ দেখা, বিল দেওয়া, স্পিড টেস্ট আর সাপোর্ট টিকিট খোলা যায়। দুই দিকই বাংলা ও ইংরেজিতে চলে। ছবিতে গ্রাহকের তথ্য ঢেকে দেওয়া আছে।",
+      "features": [
+        "Client list with online and due status",
+        "Billing and bKash payments",
+        "Subscriber app for bills and support",
+        "Network map and live monitoring",
+        "MikroTik provisioning",
+        "Revenue reports",
+        "Bangla and English"
+      ],
+      "features_bn": [
+        "অনলাইন ও বকেয়াসহ গ্রাহকের তালিকা",
+        "বিলিং আর বিকাশ পেমেন্ট",
+        "বিল ও সাপোর্টের জন্য গ্রাহক অ্যাপ",
+        "নেটওয়ার্ক ম্যাপ আর লাইভ মনিটরিং",
+        "মাইক্রোটিক প্রভিশনিং",
+        "আয়ের রিপোর্ট",
+        "বাংলা ও ইংরেজি"
+      ],
+      "tech": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Firebase"
+      ],
+      "gallery": [
+        "/images/projects/work/maa-network-customer.webp"
+      ]
+    },
+    {
+      "id": "work-elevatecv",
+      "slug": "elevatecv",
+      "title": "ElevateCV: Resume Builder",
+      "title_bn": "এলিভেটসিভি: সিভি তৈরির অ্যাপ",
+      "category": "Web App",
+      "category_bn": "ওয়েব অ্যাপ",
+      "status": "Live",
+      "image": "/images/projects/work/elevatecv.webp",
+      "description": "A web app for making a CV in the browser. Users start from a ready template, drag any part of the page where they want it, and change fonts and colours.\n\nIt also helps with the words: AI tools improve a resume, write a cover letter and prepare an email to an employer. The CV gets a score with tips to improve it.",
+      "description_bn": "ব্রাউজারে বসেই সিভি বানানোর অ্যাপ। তৈরি টেমপ্লেট থেকে শুরু করে পেজের যেকোনো অংশ টেনে সরানো যায়, ফন্ট আর রং বদলানো যায়।\n\nলেখাতেও সাহায্য করে। এআই টুল সিভির ভাষা ঠিক করে, কভার লেটার লেখে আর চাকরির ইমেইল তৈরি করে। সিভির একটা স্কোর দেখায়, সাথে ভালো করার পরামর্শ।",
+      "features": [
+        "Drag and drop resume editor",
+        "Resume and cover letter templates",
+        "AI help with wording",
+        "Cover letter and job email writer",
+        "Resume score with tips",
+        "Google sign in"
+      ],
+      "features_bn": [
+        "টেনে সাজানোর সিভি এডিটর",
+        "সিভি ও কভার লেটারের টেমপ্লেট",
+        "লেখায় এআইয়ের সাহায্য",
+        "কভার লেটার ও চাকরির ইমেইল লেখা",
+        "পরামর্শসহ সিভির স্কোর",
+        "গুগল দিয়ে লগইন"
+      ],
+      "tech": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Cloudinary"
+      ],
+      "gallery": [
+        "/images/projects/work/elevatecv-score.webp"
+      ],
+      "link": "https://elevatecvs.vercel.app"
+    },
+    {
+      "id": "work-humanity-public-library",
+      "slug": "humanity-public-library",
+      "title": "Humanity Public Library",
+      "title_bn": "হিউম্যানিটি পাবলিক লাইব্রেরি",
+      "category": "Website",
+      "category_bn": "ওয়েবসাইট",
+      "status": "Completed",
+      "image": "/images/projects/work/humanity-library.webp",
+      "description": "A digital library made for everyone, including readers who cannot see well or find ordinary text hard to read. Visitors browse books, join events, volunteer and donate.\n\nThe site has an accessibility menu, a dyslexia friendly font and voice navigation. A Human Library section lets readers meet people who tell their own stories.",
+      "description_bn": "সবার জন্য বানানো ডিজিটাল লাইব্রেরি। যারা চোখে কম দেখেন বা সাধারণ লেখা পড়তে কষ্ট হয়, তাদের কথাও ভাবা হয়েছে। ভিজিটর বই দেখতে, ইভেন্টে যোগ দিতে, স্বেচ্ছাসেবক হতে আর দান করতে পারেন।\n\nসাইটে অ্যাক্সেসিবিলিটি মেনু, ডিসলেক্সিয়া-বান্ধব ফন্ট আর ভয়েস নেভিগেশন আছে। হিউম্যান লাইব্রেরি অংশে পাঠক এমন মানুষদের সাথে পরিচিত হন যারা নিজের গল্প বলেন।",
+      "features": [
+        "Book library with reader accounts",
+        "Accessibility menu and voice navigation",
+        "Human Library section",
+        "Events, blog and volunteering",
+        "Donations",
+        "Admin dashboard",
+        "Bangla and English"
+      ],
+      "features_bn": [
+        "পাঠকের অ্যাকাউন্টসহ বইয়ের লাইব্রেরি",
+        "অ্যাক্সেসিবিলিটি মেনু আর ভয়েস নেভিগেশন",
+        "হিউম্যান লাইব্রেরি অংশ",
+        "ইভেন্ট, ব্লগ আর স্বেচ্ছাসেবা",
+        "দান করার ব্যবস্থা",
+        "অ্যাডমিন ড্যাশবোর্ড",
+        "বাংলা ও ইংরেজি"
+      ],
+      "tech": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Cloudinary"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "work-rizqara-global-education",
+      "slug": "rizqara-global-education",
+      "title": "RizQara Global Education",
+      "title_bn": "রিজকারা গ্লোবাল এডুকেশন",
+      "category": "Web App",
+      "category_bn": "ওয়েব অ্যাপ",
+      "status": "Live",
+      "image": "/images/projects/work/global-education.webp",
+      "description": "A study abroad and scholarship portal. Students search scholarships by country, create an account, upload their documents and follow each application from a dashboard.\n\nThe office checks documents, manages student leads and updates scholarships, blogs and notices from the admin side.",
+      "description_bn": "বিদেশে পড়াশোনা আর স্কলারশিপের পোর্টাল। শিক্ষার্থীরা দেশ ধরে স্কলারশিপ খোঁজেন, অ্যাকাউন্ট খোলেন, কাগজপত্র আপলোড করেন আর ড্যাশবোর্ডে আবেদনের অবস্থা দেখেন।\n\nঅফিস কাগজপত্র যাচাই করে, শিক্ষার্থীদের তথ্য সামলায় আর স্কলারশিপ, ব্লগ ও নোটিশ বদলায় অ্যাডমিন অংশ থেকে।",
+      "features": [
+        "Scholarship search",
+        "Student dashboard",
+        "Document upload and checking",
+        "Application tracking",
+        "Lead management for the office",
+        "Blog and notice board"
+      ],
+      "features_bn": [
+        "স্কলারশিপ খোঁজা",
+        "শিক্ষার্থীর ড্যাশবোর্ড",
+        "কাগজপত্র আপলোড ও যাচাই",
+        "আবেদনের অবস্থা দেখা",
+        "অফিসের জন্য লিড ব্যবস্থাপনা",
+        "ব্লগ আর নোটিশ বোর্ড"
+      ],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Cloudinary"
+      ],
+      "gallery": [],
+      "link": "https://rizqaraglobaleducation.vercel.app"
+    },
+    {
+      "id": "work-imran-hossain",
+      "slug": "imran-hossain",
+      "title": "Imran Hossain: Climate Leadership Website",
+      "title_bn": "ইমরান হোসেন: জলবায়ু নেতৃত্বের ওয়েবসাইট",
+      "category": "Website",
+      "category_bn": "ওয়েবসাইট",
+      "status": "Completed",
+      "image": "/images/projects/work/imran-hossain.webp",
+      "description": "A personal website for climate leader Imran Hossain. It brings his experience, international representation, projects and awards together in a calm, editorial design.\n\nHe can update the content himself from a built-in admin panel.",
+      "description_bn": "জলবায়ু নেতা ইমরান হোসেনের ব্যক্তিগত ওয়েবসাইট। অভিজ্ঞতা, আন্তর্জাতিক প্রতিনিধিত্ব, প্রজেক্ট আর পুরস্কার শান্ত, পরিপাটি এক ডিজাইনে সাজানো।\n\nভেতরের অ্যাডমিন প্যানেল থেকে লেখা নিজেই বদলানো যায়।",
+      "features": [
+        "Biography and experience timeline",
+        "Global representation page",
+        "Projects and awards",
+        "Media and gallery",
+        "Admin panel"
+      ],
+      "features_bn": [
+        "জীবনী আর অভিজ্ঞতার টাইমলাইন",
+        "আন্তর্জাতিক প্রতিনিধিত্বের পেজ",
+        "প্রজেক্ট আর পুরস্কার",
+        "মিডিয়া আর গ্যালারি",
+        "অ্যাডমিন প্যানেল"
+      ],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "work-quakeshield",
+      "slug": "quakeshield",
+      "title": "QuakeShield: Earthquake Safety App",
+      "title_bn": "কোয়েকশিল্ড: ভূমিকম্প নিরাপত্তা অ্যাপ",
+      "category": "Mobile App",
+      "category_bn": "মোবাইল অ্যাপ",
+      "status": "Completed",
+      "image": "/images/projects/work/quakeshield.webp",
+      "description": "An app that helps families prepare for an earthquake and find each other after one. It shows recent earthquakes on a map, sends alerts and points to nearby shelters.\n\nIn an emergency, one tap shares your location with family. A survival guide explains what to do at each moment. It opens in the browser and is designed for phones.",
+      "description_bn": "ভূমিকম্পের আগে প্রস্তুতি আর পরে পরিবারের খোঁজ নিতে সাহায্য করে এই অ্যাপ। সাম্প্রতিক ভূমিকম্প ম্যাপে দেখায়, সতর্কতা পাঠায় আর কাছের আশ্রয়কেন্দ্র দেখায়।\n\nবিপদে এক চাপেই পরিবারের কাছে আপনার অবস্থান চলে যায়। কোন সময় কী করতে হবে, গাইডে লেখা আছে। অ্যাপটা ব্রাউজারে খোলে, ফোনের জন্য বানানো।",
+      "features": [
+        "Earthquake map and alerts",
+        "Shelter finder",
+        "Family safety status",
+        "One tap SOS with location",
+        "Survival guide"
+      ],
+      "features_bn": [
+        "ভূমিকম্পের ম্যাপ আর সতর্কতা",
+        "আশ্রয়কেন্দ্র খোঁজা",
+        "পরিবারের নিরাপত্তার অবস্থা",
+        "অবস্থানসহ এক চাপে এসওএস",
+        "বেঁচে থাকার গাইড"
+      ],
+      "tech": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "work-quickhire",
+      "slug": "quickhire",
+      "title": "QuickHire: Job Board",
+      "title_bn": "কুইকহায়ার: চাকরির বোর্ড",
+      "category": "Web App",
+      "category_bn": "ওয়েব অ্যাপ",
+      "status": "Completed",
+      "image": "/images/projects/work/quickhire.webp",
+      "description": "A job board where people search by title, category or location and apply in one click. A profile works like a CV, so the same details do not have to be typed again for each job.\n\nEmployers' listings, applications and user accounts are managed from an admin dashboard.",
+      "description_bn": "এখানে পদ, ক্যাটাগরি বা জায়গা ধরে চাকরি খোঁজা যায়, আবেদন হয় এক ক্লিকে। প্রোফাইলটাই সিভির কাজ করে, তাই প্রতিটা চাকরিতে একই তথ্য বারবার লিখতে হয় না।\n\nচাকরির বিজ্ঞাপন, আবেদন আর ব্যবহারকারী অ্যাডমিন ড্যাশবোর্ড থেকে চালানো হয়।",
+      "features": [
+        "Job search and filters",
+        "CV style profile",
+        "One click apply",
+        "Saved and applied jobs",
+        "Company pages",
+        "Admin dashboard"
+      ],
+      "features_bn": [
+        "চাকরি খোঁজা ও বাছাই",
+        "সিভির মতো প্রোফাইল",
+        "এক ক্লিকে আবেদন",
+        "সেভ করা ও আবেদন করা চাকরি",
+        "কোম্পানির পেজ",
+        "অ্যাডমিন ড্যাশবোর্ড"
+      ],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "work-pengu-ai",
+      "slug": "pengu-ai",
+      "title": "Pengu AI: Digital Agency Website",
+      "title_bn": "পেঙ্গু এআই: ডিজিটাল এজেন্সির ওয়েবসাইট",
+      "category": "Website",
+      "category_bn": "ওয়েবসাইট",
+      "status": "Completed",
+      "image": "/images/projects/work/pengu-ai.webp",
+      "description": "The website of Pengu's digital services: websites, apps, AI and automation. It presents products, services, a portfolio and a partner programme around a friendly penguin character.\n\nIt can be installed on a phone like an app, and its content is managed from an admin panel.",
+      "description_bn": "পেঙ্গুর ডিজিটাল সার্ভিসের ওয়েবসাইট: ওয়েবসাইট, অ্যাপ, এআই আর অটোমেশন। একটা মজার পেঙ্গুইন চরিত্র ঘিরে পণ্য, সার্ভিস, কাজের নমুনা আর পার্টনার প্রোগ্রাম সাজানো।\n\nফোনে অ্যাপের মতো ইনস্টল করা যায়, আর লেখা অ্যাডমিন প্যানেল থেকে বদলানো যায়।",
+      "features": [
+        "Products and services",
+        "Portfolio",
+        "Partner programme",
+        "Installs like an app",
+        "Light and dark mode",
+        "Admin panel"
+      ],
+      "features_bn": [
+        "পণ্য আর সার্ভিস",
+        "কাজের নমুনা",
+        "পার্টনার প্রোগ্রাম",
+        "অ্যাপের মতো ইনস্টল হয়",
+        "লাইট ও ডার্ক মোড",
+        "অ্যাডমিন প্যানেল"
+      ],
+      "tech": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Cloudinary"
+      ],
+      "gallery": []
+    },
+    {
+      "id": "work-ghost-internet-intelligence",
+      "slug": "ghost-internet-intelligence",
+      "title": "Ghost Internet Intelligence",
+      "title_bn": "ঘোস্ট ইন্টারনেট ইন্টেলিজেন্স",
+      "category": "Web App",
+      "category_bn": "ওয়েব অ্যাপ",
+      "status": "Completed",
+      "image": "/images/projects/work/ghost.webp",
+      "description": "A tool that studies any public website and explains what could be better. Enter an address and it reports the technology in use, the loading time, and missing basics such as analytics or search tags.\n\nIt then suggests what to fix first and prepares an audit report. It also comes as a browser extension.",
+      "description_bn": "যেকোনো পাবলিক ওয়েবসাইট দেখে কোথায় উন্নতি দরকার সেটা জানায় এই টুল। ঠিকানা দিলেই বলে দেয় কোন প্রযুক্তিতে বানানো, খুলতে কত সময় লাগে, আর অ্যানালিটিক্স বা সার্চ ট্যাগের মতো কী কী নেই।\n\nতারপর আগে কোনটা ঠিক করা দরকার সেটা জানায় আর অডিট রিপোর্ট তৈরি করে। ব্রাউজার এক্সটেনশন হিসেবেও আছে।",
+      "features": [
+        "Technology detection",
+        "Loading time and SEO checks",
+        "Improvement plan",
+        "Audit report",
+        "Saved scans",
+        "Browser extension"
+      ],
+      "features_bn": [
+        "প্রযুক্তি শনাক্ত করা",
+        "গতি আর এসইও পরীক্ষা",
+        "উন্নতির পরিকল্পনা",
+        "অডিট রিপোর্ট",
+        "আগের স্ক্যান জমা থাকে",
+        "ব্রাউজার এক্সটেনশন"
+      ],
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "Puppeteer"
+      ],
+      "gallery": []
+    }
+  ],
+  "newPictures": [
+    {
+      "id": "0em2v1ouw",
+      "from": "https://res.cloudinary.com/dhutfywg2/image/upload/v1767792344/rizqaratech/uploads/e7cirynhhu0idiu7qjmg.jpg",
+      "image": "/images/projects/work/voca.webp",
+      "keepOld": true
+    },
+    {
+      "id": "ftexua1vt",
+      "from": "https://res.cloudinary.com/dhutfywg2/image/upload/v1769264744/rizqaratech/uploads/giyjk7z4frdfzwmnqtx2.jpg",
+      "image": "/images/projects/work/get-project.webp",
+      "keepOld": false
+    },
+    {
+      "id": "rl58dtoeu",
+      "from": "https://res.cloudinary.com/dhutfywg2/image/upload/v1773425133/rizqaratech/uploads/pxgaz41clsbqegyox2x6.jpg",
+      "image": "/images/projects/work/pengu.webp",
+      "keepOld": false
+    },
+    {
+      "id": "eygx6tx73",
+      "from": "https://res.cloudinary.com/dhutfywg2/image/upload/v1767773638/rizqaratech/uploads/dtjdlm6xk2tm9khu3uvn.jpg",
+      "image": "/images/projects/work/velvii.webp",
+      "keepOld": true
+    }
+  ]
+}

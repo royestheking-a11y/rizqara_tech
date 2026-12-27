@@ -610,7 +610,7 @@ const ServiceDetail = () => {
 const ProjectDetail = () => {
     const { id } = useParams();
     const navigate = useNavigate();
-    const { projects, language, t, loading } = useData();
+    const { projects, language, t, loading, contentReady } = useData();
 
     const project = projects.find(p =>
         matchesContent(p, id)
@@ -624,7 +624,7 @@ const ProjectDetail = () => {
         }
     }, [id, project, loading, navigate]);
 
-    if (loading && !project) return <DetailSkeleton />;
+    if ((loading || !contentReady) && !project) return <DetailSkeleton />;
 
     if (!project) return <div className="pt-32 text-center text-gray-900 min-h-screen">Project not found</div>;
     if (project.status === 'Concept') return <ConceptDetail project={project} />;
@@ -1217,7 +1217,7 @@ const yearsWorking = Math.floor((Date.now() - Date.UTC(2023, 8, 1)) / (365.25 * 
 
 const Home = () => {
     const navigate = useNavigate();
-    const { projects, loading, language, t } = useData();
+    const { loading, language, t } = useData();
     const { hash } = useLocation();
 
     // The old address of this section, now a page of its own.
@@ -1322,7 +1322,7 @@ const Home = () => {
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
                         <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
-                            <StatsCounter value={120 + projects.length} label={language === 'bn' ? "প্রকল্প বিতরণ" : "Projects Delivered"} />
+                            <StatsCounter value={195} label={language === 'bn' ? "প্রকল্প বিতরণ" : "Projects Delivered"} />
                         </div>
                         <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
                             <StatsCounter value={95} label={language === 'bn' ? "গ্রাহক সন্তুষ্টি" : "Client Satisfaction"} suffix="%" />

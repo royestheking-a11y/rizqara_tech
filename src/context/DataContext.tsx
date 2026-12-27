@@ -334,6 +334,8 @@ export type DataContextType = {
   addVideoComment: (videoId: string, comment: Omit<VideoComment, 'id' | 'date'>) => Promise<void>;
   t: (key: keyof typeof translations['en']) => string;
   loading: boolean;
+  /** True once the server has answered, even when the loading screen was dismissed earlier. */
+  contentReady: boolean;
   secondaryLoading: boolean;
   loadErrors: string[];
   retryLoad: () => void;
@@ -526,6 +528,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return navigator.language.toLowerCase().split('-')[0] === 'bn' ? 'bn' : 'en';
   });
   const [loading, setLoading] = useState(true);
+  const [contentReady, setContentReady] = useState(false);
 
   const [secondaryLoading, setSecondaryLoading] = useState(false);
   const [loadErrors, setLoadErrors] = useState<string[]>([]);
@@ -632,7 +635,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (active) done();
     };
 
-    const critical = loadGroup(['services', 'projects', 'carousel', 'notice', 'buildOptions'], () => setLoading(false));
+    const critical = loadGroup(['services', 'projects', 'carousel', 'notice', 'buildOptions'], () => { setLoading(false); setContentReady(true); });
     const secondary = loadGroup(['reviews', 'blogs', 'jobs', 'videos', 'caseStudies', 'galleryItems', 'teamMembers'], () => setSecondaryLoading(false));
     
     // Fast dismissal safeguard: never block user for more than 1.5s if server takes time to respond
@@ -739,7 +742,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <DataContext.Provider value={{ services, projects, courses, fetchCourses, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, offers, notices, galleryItems, teamMembers, voiceCalls, language, setLanguage, t, updateData, resetData, addMessage, addCareerApplication, addVideoComment, deleteData, deleteMessage, markMessageRead, loading, secondaryLoading, loadErrors, retryLoad, fetchAdminData, refreshLeads }}>
+    <DataContext.Provider value={{ services, projects, courses, fetchCourses, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, offers, notices, galleryItems, teamMembers, voiceCalls, language, setLanguage, t, updateData, resetData, addMessage, addCareerApplication, addVideoComment, deleteData, deleteMessage, markMessageRead, loading, contentReady, secondaryLoading, loadErrors, retryLoad, fetchAdminData, refreshLeads }}>
       {children}
     </DataContext.Provider>
   );

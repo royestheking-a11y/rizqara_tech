@@ -5,6 +5,7 @@ const { Service, Project, Carousel, CaseStudy, GalleryItem, Review, Blog, Video 
 
 const catalogPath = path.join(__dirname, '../shared/service-catalog.json');
 const conceptsPath = path.join(__dirname, '../src/data/project-concepts.json');
+const ourWorkPath = path.join(__dirname, '../src/data/our-work.json');
 const carouselPath = path.join(__dirname, '../src/data/carousel.json');
 const caseStudiesPath = path.join(__dirname, '../src/data/case-studies.json');
 const reviewsPath = path.join(__dirname, '../src/data/reviews.json');
@@ -156,6 +157,14 @@ async function syncDatabase() {
         });
         projectChanges++;
       }
+    }
+    // The first project in the file gets the latest date, because the site lists the newest first.
+    const ourWork = JSON.parse(fs.readFileSync(ourWorkPath, 'utf8'));
+    const now = Date.now();
+    projectChanges += await seedOnce(Project, ourWork.projects.map((project, index) => ({ ...project, createdAt: new Date(now - index * 1000) })), true);
+    // A newer picture for projects listed earlier, unless the admin has already chosen another one.
+    for (const { id, from, image, keepOld } of ourWork.newPictures) {
+      await Project.updateOne({ id, image: from }, { $set: { image }, ...(keepOld && { $addToSet: { gallery: from } }) });
     }
     summary.projects = { total: (await Project.countDocuments()), newlySeeded: projectChanges };
   }
