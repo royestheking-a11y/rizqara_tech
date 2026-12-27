@@ -1,4 +1,5 @@
 .rq-team-page, .rq-team-profile { width: min(calc(100% - 32px), 1180px); margin: 0 auto; padding: clamp(28px, 6vw, 72px) 0; color: #2c2121; }
+.rq-team-profile { padding-top: 0; }
 .rq-team-page header { margin-bottom: 26px; }
 .rq-team-page h1, .rq-team-profile h1 { margin: 0 0 8px; font-size: clamp(32px, 5vw, 58px); line-height: 1.08; letter-spacing: -.045em; font-weight: 750; }
 .rq-team-page header p, .rq-profile-panel p { color: #654753; line-height: 1.65; }
@@ -40,6 +41,19 @@
 .rq-about-team-title { font-size: clamp(32px, 5vw, 57px); font-weight: 750; color: #2c2121; letter-spacing: -.045em; line-height: 1.1; margin: 0 0 12px; }
 .rq-about-team-intro { color: #4d3a3a; font-size: clamp(17px, 2.3vw, 23px); font-weight: 600; line-height: 1.5; margin-bottom: 12px; }
 .rq-about-team-caption { color: #634958; font-size: 15px; line-height: 1.65; margin-bottom: 20px; }
+
+/* A member with a photo: the picture fills one side of the card, as on the founder's page. */
+.rq-profile-header[data-photo] { grid-template: "name photo" 1fr "message photo" auto / minmax(0, 1fr) clamp(280px, 32vw, 380px); gap: 22px 28px; overflow: hidden; padding: 0; }
+.rq-profile-photo { grid-area: photo; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; background: #fff; }
+.rq-profile-header[data-photo] > div { grid-area: name; align-self: end; padding: 38px 0 0 38px; }
+.rq-profile-header[data-photo] .rq-team-role { font-size: 17px; }
+.rq-profile-header[data-photo] .rq-profile-message { grid-area: message; justify-self: start; margin: 0 0 38px 38px; padding: 10px 20px; font-size: 15px; }
+@media (max-width: 700px) {
+    .rq-profile-header[data-photo] { grid-template: "photo" auto "name" auto "message" auto / minmax(0, 1fr); gap: 16px; }
+    .rq-profile-header[data-photo] > div { padding: 4px 20px 0; }
+    .rq-profile-header[data-photo] .rq-team-role { font-size: 15px; }
+    .rq-profile-header[data-photo] .rq-profile-message { justify-self: stretch; margin: 0 20px 20px; }
+}
 
 .rq-profile-bio { white-space: pre-line; }
 .rq-profile-contact small { display: block; font-weight: 500; overflow-wrap: anywhere; }
