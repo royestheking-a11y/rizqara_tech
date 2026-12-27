@@ -5,7 +5,7 @@ const steps = [
   { image: 'talk', title: 'Talk', bn: 'আলোচনা', text: 'We listen to your goal and agree on what to build first.', textBn: 'আপনার লক্ষ্য শুনি, কোনটা আগে বানাবো ঠিক করি।' },
   { image: 'design', title: 'Design', bn: 'ডিজাইন', text: 'You see every screen and approve it before any code.', textBn: 'কোড শুরুর আগেই সব স্ক্রিন দেখে মত দেন।' },
   { image: 'build', title: 'Build', bn: 'তৈরি', text: 'We build it in small parts, so you can follow the progress.', textBn: 'ছোট ছোট ভাগে বানাই, যাতে অগ্রগতি দেখতে পান।' },
-  { image: 'launch', title: 'Launch', bn: 'লাইভ', text: 'We test it on real devices, then put it live.', textBn: 'সত্যিকারের ডিভাইসে পরীক্ষা করে লাইভ করি।' },
+  { image: 'launch-academy', title: 'Launch', bn: 'লাইভ', text: 'We test it on real devices, then put it live.', textBn: 'সত্যিকারের ডিভাইসে পরীক্ষা করে লাইভ করি।' },
   { image: 'support', title: 'Support', bn: 'সাপোর্ট', text: 'We stay in touch for fixes, updates and new ideas.', textBn: 'সমস্যা, আপডেট আর নতুন ভাবনায় পাশে থাকি।' },
 ];
 
