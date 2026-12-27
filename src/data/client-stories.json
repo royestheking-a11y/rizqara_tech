@@ -1,6 +1,134 @@
 {
   "stories": [
     {
+      "id": "hushhawk-property-management",
+      "client": {
+        "name": "HushHawk"
+      },
+      "industry": {
+        "en": "Property management",
+        "bn": "প্রপার্টি ম্যানেজমেন্ট"
+      },
+      "title": {
+        "en": "Every tenant message in one inbox",
+        "bn": "ভাড়াটিয়ার সব মেসেজ এক ইনবক্সে"
+      },
+      "problem": {
+        "en": "Tenants call, text and email. A property manager has to answer them all and remember every repair.",
+        "bn": "ভাড়াটিয়ারা কল, মেসেজ আর ইমেইল করেন। প্রপার্টি ম্যানেজারকে সবার উত্তর দিতে হয়, প্রতিটা মেরামতও মনে রাখতে হয়।"
+      },
+      "built": {
+        "en": "One inbox for calls, texts and email. A reply is drafted, a person approves it, and a repair request becomes a ticket.",
+        "bn": "কল, মেসেজ আর ইমেইলের এক ইনবক্স। উত্তরের খসড়া তৈরি হয়, একজন মানুষ অনুমোদন করেন, আর মেরামতের অনুরোধ টিকিট হয়ে যায়।"
+      },
+      "picture": "/images/real/story-hushhawk.webp",
+      "pictureAlt": {
+        "en": "The HushHawk website on a monitor",
+        "bn": "মনিটরে হাশহকের ওয়েবসাইট"
+      },
+      "screenshot": "/images/real/story-hushhawk.webp",
+      "screenshotAlt": {
+        "en": "The HushHawk website on a monitor",
+        "bn": "মনিটরে হাশহকের ওয়েবসাইট"
+      }
+    },
+    {
+      "id": "pizzora-restaurant-pos",
+      "client": {
+        "name": "Pizzora"
+      },
+      "industry": {
+        "en": "Restaurant, Sylhet",
+        "bn": "রেস্তোরাঁ, সিলেট"
+      },
+      "title": {
+        "en": "Dine in, takeaway and delivery on one till",
+        "bn": "খাওয়া, পার্সেল আর ডেলিভারি এক কাউন্টারে"
+      },
+      "problem": {
+        "en": "Pizzora takes orders at the table, over the counter and for delivery, and each one needs the right bill.",
+        "bn": "পিজোরা টেবিলে, কাউন্টারে আর ডেলিভারিতে অর্ডার নেয়। প্রতিটার বিল ঠিকঠাক হওয়া চাই।"
+      },
+      "built": {
+        "en": "A POS built for their menu. Staff pick the order type, tap the items, take payment and print the receipt. Kitchen orders, tables, stock and the cash register are in the same system.",
+        "bn": "তাদের মেনু অনুযায়ী বানানো পিওএস। কর্মীরা অর্ডারের ধরন বেছে আইটেমে চাপ দেন, টাকা নেন আর রসিদ প্রিন্ট করেন। রান্নাঘরের অর্ডার, টেবিল, স্টক আর ক্যাশ রেজিস্টার একই সিস্টেমে।"
+      },
+      "picture": "/images/real/story-pizzora.webp",
+      "pictureAlt": {
+        "en": "Pizzora's POS on the counter screen, and a receipt it printed",
+        "bn": "কাউন্টারের স্ক্রিনে পিজোরার পিওএস, আর তার প্রিন্ট করা রসিদ"
+      },
+      "screenshot": "/images/real/story-pizzora.webp",
+      "screenshotAlt": {
+        "en": "Pizzora's POS on the counter screen, and a receipt it printed",
+        "bn": "কাউন্টারের স্ক্রিনে পিজোরার পিওএস, আর তার প্রিন্ট করা রসিদ"
+      }
+    },
+    {
+      "id": "hr-glow-shop-and-pos",
+      "client": {
+        "name": "HR Glow"
+      },
+      "industry": {
+        "en": "Beauty and cosmetics",
+        "bn": "বিউটি ও কসমেটিকস"
+      },
+      "title": {
+        "en": "One system for the online shop and the counter",
+        "bn": "অনলাইন দোকান আর কাউন্টার এক সিস্টেমে"
+      },
+      "problem": {
+        "en": "A cosmetics brand sells online and in its shop, and both need the same products and stock.",
+        "bn": "একটি কসমেটিকস ব্র্যান্ড অনলাইনে আর দোকানে বিক্রি করে, দুই জায়গাতেই একই পণ্য আর স্টক দরকার।"
+      },
+      "built": {
+        "en": "An online shop with order tracking, joined to a POS that handles stock, restocking, labels and reports.",
+        "bn": "অর্ডার ট্র্যাকিংসহ অনলাইন দোকান, সাথে পিওএস। স্টক, রিস্টক, লেবেল আর রিপোর্ট সব সেখানেই।"
+      },
+      "picture": "/images/real/story-hr-glow.webp",
+      "pictureAlt": {
+        "en": "The HR Glow online shop on a laptop",
+        "bn": "ল্যাপটপে এইচআর গ্লোর অনলাইন দোকান"
+      },
+      "screenshot": "/images/real/story-hr-glow.webp",
+      "screenshotAlt": {
+        "en": "The HR Glow online shop on a laptop",
+        "bn": "ল্যাপটপে এইচআর গ্লোর অনলাইন দোকান"
+      }
+    },
+    {
+      "id": "shopno-sonchoy-savings",
+      "client": {
+        "name": "Shopno Sonchoy"
+      },
+      "industry": {
+        "en": "Savings group",
+        "bn": "সঞ্চয় সমিতি"
+      },
+      "title": {
+        "en": "A savings group's registers, kept in one ledger",
+        "bn": "সঞ্চয় সমিতির সব হিসাব এক খাতায়"
+      },
+      "problem": {
+        "en": "Deposits, loans and instalments for every member had to be kept straight, month after month.",
+        "bn": "প্রতি মাসে প্রত্যেক সদস্যের জমা, ঋণ আর কিস্তির হিসাব ঠিক রাখতে হতো।"
+      },
+      "built": {
+        "en": "Members see their own savings and send deposits for approval. Admins manage loans, close the month and print reports.",
+        "bn": "সদস্যরা নিজের সঞ্চয় দেখেন আর জমার অনুরোধ পাঠান। অ্যাডমিন ঋণ সামলান, মাস শেষ করেন আর রিপোর্ট প্রিন্ট করেন।"
+      },
+      "picture": "/images/real/story-shopno-sonchoy.webp",
+      "pictureAlt": {
+        "en": "The Shopno Sonchoy sign-in page on a laptop",
+        "bn": "ল্যাপটপে স্বপ্ন সঞ্চয়ের লগইন পেজ"
+      },
+      "screenshot": "/images/real/story-shopno-sonchoy.webp",
+      "screenshotAlt": {
+        "en": "The Shopno Sonchoy sign-in page on a laptop",
+        "bn": "ল্যাপটপে স্বপ্ন সঞ্চয়ের লগইন পেজ"
+      }
+    },
+    {
       "id": "ecommerce-order-automation",
       "industry": {
         "en": "Online retail",

@@ -8,16 +8,20 @@ export type ClientBrand = {
 };
 
 export const clients: ClientBrand[] = [
-    { name: 'HR Glow' },
     { name: 'Henna Royalin' },
-    { name: 'Pizora' },
+    { name: 'Elite Homes USA' },
+    { name: 'HR Glow' },
+    { name: 'Shopno Sonchoy' },
+    { name: 'The Higher Academy' },
+    { name: 'Admission Bondu' },
+    { name: 'Pizzora' },
     { name: 'Elite Society' },
     { name: 'ASSURE' },
     { name: 'Property World' },
     { name: 'YCN' },
     { name: 'ESN Global' },
     { name: 'Voca' },
-    { name: 'ISP System' },
+    { name: 'MAA Best Network' },
     { name: 'FFA Ltd' },
     { name: 'Auraz' },
     { name: 'RizQara Times' },
