@@ -202,6 +202,8 @@ test('production HTML has route-specific metadata, one entry script, and real 40
         assert.ok(rendered.html.includes('<h1>' + heading), route);
         assert.equal((rendered.html.match(/name="description"/g) || []).length, 1, route);
         assert.ok(rendered.html.includes(`rel="canonical" href="https://www.rizqara.tech${route}"`), route);
+        // Google reads the site name from WebSite data, and only on the homepage.
+        assert.equal(rendered.html.includes('"@type":"WebSite"'), route === '/', route);
     }
     const sitemapXml = await require('../sitemap').sitemap();
     assert.ok(sitemapXml.includes('/services/pos-systems</loc>') && sitemapXml.includes('/ai-agent</loc>'));

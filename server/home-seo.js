@@ -1,6 +1,6 @@
 // Search content for the homepage. No database access: the Vite build also uses this,
 // because Vercel serves dist/index.html for "/" without asking the server.
-const { home, organization: base } = require('../shared/site-seo.json');
+const { home, website, organization: base } = require('../shared/site-seo.json');
 const catalog = require('../shared/service-catalog.json');
 const { stories } = require('../src/data/client-stories.json');
 const commitments = require('../shared/commitments.json');
@@ -21,7 +21,7 @@ const homeTags = () => `<!--home-tags-start--><title>${escapeHTML(home.title)}</
 <meta data-rh="true" property="og:url" content="${ORIGIN}/">
 <meta data-rh="true" property="og:image" content="${ORIGIN}/images/brand/share-card.png">
 <meta data-rh="true" name="twitter:card" content="summary_large_image">
-${schemaTag(organization)}<!--home-tags-end-->`;
+${schemaTag([organization, website])}<!--home-tags-end-->`;
 
 const homeMain = () => {
     const services = catalog.categories.map(category => `<article><h3>${escapeHTML(category.title)}</h3><p>${escapeHTML(category.description)}</p><ul>${category.offerings.map(item => `<li><a href="${servicePath(item.key)}">${escapeHTML(item.title)}</a></li>`).join('')}</ul></article>`).join('');

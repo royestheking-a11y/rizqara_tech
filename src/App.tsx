@@ -1639,7 +1639,7 @@ const MainContent = () => {
                     <Route path="/careers" element={<>
                         <SEO
                             title="Careers | Join RizQara Tech | Software Jobs in Bangladesh"
-                            description="Apply for software engineering, design, and marketing roles at RizQara Tech. Build the future with the best software company in Bangladesh."
+                            description="Apply for software engineering, design, and marketing roles at RizQara Tech. See open jobs in Dhaka and how to apply."
                             canonical="https://www.rizqara.tech/careers"
                         />
                         <CareersPage />

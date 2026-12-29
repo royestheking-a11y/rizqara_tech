@@ -127,7 +127,7 @@ export const TermsOfService = () => {
   return (
     <div className="rq-legal-page">
       <SEO 
-        title={language === 'bn' ? 'সেবার শর্তাবলী | RizQara Tech - সেরা সফটওয়্যার কোম্পানি' : 'Terms of Service | RizQara Tech - Best Software Company'}
+        title={language === 'bn' ? 'সেবার শর্তাবলী | RizQara Tech' : 'Terms of Service | RizQara Tech'}
         description={language === 'bn' ? 'রিজকারা টেকের সেবার শর্তাবলী। আমাদের পেশাদার সফটওয়্যার ডেভেলপমেন্ট এবং এআই সমাধান ব্যবহারের নিয়মাবলী জানুন।' : 'Terms of Service for RizQara Tech. Guidelines for using our professional software development, AI solutions, and digital consulting services.'}
         canonical="https://www.rizqara.tech/terms-of-service"
       />
