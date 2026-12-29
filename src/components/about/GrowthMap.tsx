@@ -5,20 +5,20 @@ type Milestone = { year: string; title: string; subtitle: string; short: string;
 
 const milestonesFor = (bn: boolean): Milestone[] => [
     {
-        year: bn ? 'সেপ্টেম্বর ২০২৩' : 'Sep 2023',
+        year: bn ? 'সেপ্টেম্বর ২০২৪' : 'Sep 2024',
         title: bn ? 'ফ্রিল্যান্স শিকড়' : 'Freelance Roots',
         subtitle: bn ? 'ভিত্তি' : 'The Foundation',
         short: bn ? 'ছোট চালিত দল। কোনো নাম নেই। বিশুদ্ধ গুণমান।' : 'Small driven team. No name. Pure quality.',
-        details: bn ? 'রিজকারা টেক ২০২৩ সালের সেপ্টেম্বরে একটি ছোট কিন্তু চালিত ফ্রিল্যান্স দল হিসেবে শুরু হয়েছিল—ডেভেলপার এবং ডিজাইনাররা একটি শেয়ার করা মানসিকতা নিয়ে একসাথে কাজ করছে: বাস্তব ফলাফল প্রদান করা। কোনো কোম্পানির নাম বা আনুষ্ঠানিক কাঠামো ছাড়াই, আমরা সম্পূর্ণরূপে গুণমান, সহযোগিতা এবং ক্লায়েন্টদের বিশ্বাস অর্জনের দিকে মনোনিবেশ করেছি। সেই পর্যায়টি আমাদের সংস্কৃতিকে রূপ দিয়েছে এবং পরবর্তীতে যা কিছু হয়েছে তার ভিত্তি স্থাপন করেছে।' : 'RizQara Tech started in September 2023 as a small but driven freelance team—developers and designers working together with one shared mindset: deliver real results. Without a company name or formal structure, we focused purely on quality, collaboration, and earning client trust. That phase shaped our culture and laid the foundation for everything that followed.'
+        details: bn ? 'রিজকারা টেক ২০২৪ সালের ১২ সেপ্টেম্বর একটি ছোট কিন্তু চালিত ফ্রিল্যান্স দল হিসেবে শুরু হয়েছিল—ডেভেলপার এবং ডিজাইনাররা একটি শেয়ার করা মানসিকতা নিয়ে একসাথে কাজ করছে: বাস্তব ফলাফল প্রদান করা। কোনো কোম্পানির নাম বা আনুষ্ঠানিক কাঠামো ছাড়াই, আমরা সম্পূর্ণরূপে গুণমান, সহযোগিতা এবং ক্লায়েন্টদের বিশ্বাস অর্জনের দিকে মনোনিবেশ করেছি। সেই পর্যায়টি আমাদের সংস্কৃতিকে রূপ দিয়েছে এবং পরবর্তীতে যা কিছু হয়েছে তার ভিত্তি স্থাপন করেছে।' : 'RizQara Tech started on September 12, 2024 as a small but driven freelance team—developers and designers working together with one shared mindset: deliver real results. Without a company name or formal structure, we focused purely on quality, collaboration, and earning client trust. That phase shaped our culture and laid the foundation for everything that followed.'
     },
     {
-        year: bn ? 'জানুয়ারি ২০২৫' : 'Jan 2025',
+        year: bn ? '২০২৪' : '2024',
         title: bn ? 'অফিসিয়াল লঞ্চ' : 'Official Launch',
         subtitle: bn ? 'শুরু' : 'The Beginning',
         short: bn ? '৮ জন মূল সদস্য। অফিসিয়াল নিবন্ধন।' : '8 Core Members. Official Registration.',
         stat: '8',
         statLabel: bn ? 'মূল সদস্য' : 'Core Members',
-        details: bn ? 'ডিসেম্বর ২০২৪-এর মধ্যে, আমাদের ক্রমবর্ধমান কাজের চাপ এবং দৃষ্টিভঙ্গি একটি বিষয় পরিষ্কার করে দিয়েছে—আরও বড় কিছু তৈরি করার সময় এসেছে। ৫ জানুয়ারী, ২০২৫-এ, রিজকারা টেক একটি সফটওয়্যার কোম্পানি হিসেবে আনুষ্ঠানিকভাবে নিবন্ধিত হয়েছে, ৮ জন দক্ষ পেশাদারের একটি মূল দলের সাথে লঞ্চ করছে।' : 'By December 2024, our growing workload and vision made one thing clear—it was time to build something bigger. On January 5, 2025, RizQara Tech was officially registered as a software company, launching with a core team of 8 skilled professionals.'
+        details: bn ? 'আমাদের ক্রমবর্ধমান কাজের চাপ এবং দৃষ্টিভঙ্গি একটি বিষয় পরিষ্কার করে দিয়েছে—আরও বড় কিছু তৈরি করার সময় এসেছে। ২০২৪ সালে রিজকারা টেক একটি সফটওয়্যার কোম্পানি হিসেবে আনুষ্ঠানিকভাবে নিবন্ধিত হয়েছে, ৮ জন দক্ষ পেশাদারের একটি মূল দলের সাথে লঞ্চ করছে।' : 'Our growing workload and vision made one thing clear—it was time to build something bigger. In 2024, RizQara Tech was officially registered as a software company, launching with a core team of 8 skilled professionals.'
     },
     {
         year: bn ? 'প্রথম বছর' : 'First Year',

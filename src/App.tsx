@@ -1215,8 +1215,8 @@ const Footer = () => {
         </footer>
     );
 };
-// RizQara Tech started in September 2023.
-const yearsWorking = Math.floor((Date.now() - Date.UTC(2023, 8, 1)) / (365.25 * 24 * 60 * 60 * 1000));
+// RizQara Tech started on 12 September 2024.
+const yearsWorking = Math.floor((Date.now() - Date.UTC(2024, 8, 12)) / (365.25 * 24 * 60 * 60 * 1000));
 
 const Home = () => {
     const navigate = useNavigate();
