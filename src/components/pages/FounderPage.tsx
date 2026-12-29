@@ -1,4 +1,4 @@
-import { ArrowRight, Linkedin, Mail } from 'lucide-react';
+import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 import { TeamAvatar } from './TeamProfiles';
@@ -6,6 +6,7 @@ import { SEO } from '../SEO';
 import '../../styles/founder-page.css';
 
 const site = 'https://www.rizqara.tech';
+const github = 'https://github.com/royestheking-a11y';
 
 const copy = {
     en: {
@@ -18,6 +19,7 @@ const copy = {
         today: 'His focus today is company strategy and product direction. That means deciding which problems are worth solving, defining what a first release should do, and making sure clients know what they will receive at handover.',
         experience: 'Md Mizanur Rahman has about five years of hands-on software development experience. He leads the AI work at RizQara Tech and is the main person building its AI agents.',
         linkedin: 'LinkedIn profile',
+        github: 'GitHub profile',
         email: 'Email RizQara Tech',
         company: 'About RizQara Tech',
         work: 'Explore the work',
@@ -38,6 +40,7 @@ const copy = {
         today: 'এখন তিনি কোম্পানির কৌশল ও পণ্যের দিকনির্দেশনা নিয়ে কাজ করেন। কোন সমস্যার সমাধান দরকার, প্রথম সংস্করণে কী থাকবে এবং হস্তান্তরের সময় ক্লায়েন্ট কী পাবেন, সেসব ঠিক করাই তাঁর কাজ।',
         experience: 'সফটওয়্যার তৈরিতে মোঃ মিজানুর রহমানের প্রায় পাঁচ বছরের হাতে-কলমে অভিজ্ঞতা আছে। রিজকারা টেকের এআই কাজের নেতৃত্ব তিনি দেন, আর এআই এজেন্ট তৈরির মূল কাজটাও তিনিই করেন।',
         linkedin: 'লিংকডইন প্রোফাইল',
+        github: 'গিটহাব প্রোফাইল',
         email: 'রিজকারা টেককে ইমেইল করুন',
         company: 'রিজকারা টেক সম্পর্কে',
         work: 'আমাদের কাজ দেখুন',
@@ -66,7 +69,7 @@ const FounderPage = () => {
                 schema={{
                     '@context': 'https://schema.org', '@type': 'ProfilePage',
                     mainEntity: { '@type': 'Person', name: founder.name, jobTitle: 'Founder',
-                        ...(founder.linkedin ? { sameAs: [founder.linkedin] } : {}),
+                        sameAs: [founder.linkedin, github].filter(Boolean),
                         url: `${site}/${founder.slug}`, ...(portraitUrl ? { image: portraitUrl } : {}),
                         worksFor: { '@type': 'Organization', name: 'RizQara Tech', url: site } },
                 }} />
@@ -117,6 +120,7 @@ const FounderPage = () => {
                 <div className="rq-founder-actions">
                     <a className="rq-founder-link" href="mailto:rizqaratech@gmail.com"><Mail size={17} aria-hidden="true" /> {content.email}</a>
                     {founder.linkedin && <a className="rq-founder-link" href={founder.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} aria-hidden="true" /> {content.linkedin}</a>}
+                    <a className="rq-founder-link" href={github} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" /> {content.github}</a>
                 </div>
             </section>
         </div>
