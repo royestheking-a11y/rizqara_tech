@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import type { Project } from '../../context/DataContext';
@@ -19,7 +20,7 @@ export function ConceptDetail({project}:{project:Project}) {
          <div className="rq-concept-intro"><p>{project.description}</p></div>
        </header>
        <figure>
-         <img className="rq-concept-cover" src={project.image} alt={project.image === selected.image ? selected.imageAlt : project.title} width="1200" height="800" />
+         <img className="rq-concept-cover" {...picture(project.image, '(max-width: 1000px) 94vw, 900px')} alt={project.image === selected.image ? selected.imageAlt : project.title} width="1200" height="800" />
          <figcaption className="rq-concept-caption">Independent design concept</figcaption>
        </figure>
        <section className="rq-concept-brief">

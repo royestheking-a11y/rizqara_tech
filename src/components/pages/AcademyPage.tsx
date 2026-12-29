@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { officialSocialLinks } from '../../data/social-links';
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
@@ -191,7 +192,7 @@ export function AcademyPage() {
                     </div>
                 </div>
                 <div className="rq-academy-fan" aria-hidden="true">
-                    {['ai-agent-course', 'digital-marketing-course', 'full-stack-development-course'].map(slug => <img key={slug} src={courseCover(slug)} alt="" width="800" height="450" />)}
+                    {['ai-agent-course', 'digital-marketing-course', 'full-stack-development-course'].map(slug => <img key={slug} {...picture(courseCover(slug), '(max-width: 700px) 70vw, 400px')} alt="" width="800" height="450" />)}
                 </div>
             </header>
             <FreeLessons bn={bn} />
@@ -219,7 +220,7 @@ export function AcademyPage() {
                     : <ul className="rq-academy-packs">
                         {courses.map(item => (
                             <li key={item.id}>
-                                {item.image && !item.image.startsWith('/images/services/') && <img src={item.image} alt="" width="640" height="360" loading="lazy" />}
+                                {item.image && !item.image.startsWith('/images/services/') && <img {...picture(item.image, '(max-width: 700px) 92vw, 420px')} alt="" width="640" height="360" loading="lazy" />}
                                 <p className="rq-academy-meta">{item.category} · {item.level}</p>
                                 <h3><Link to={coursePath(item.id)}>{item.title}</Link></h3>
                                 <p>{item.description}</p>

@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Check } from 'lucide-react';
 import { SEO } from '../SEO';
@@ -22,7 +23,7 @@ export function CourseDetail({ course, bn }: { course: CatalogCourse; bn: boolea
           <p className="rq-course-other" lang={bn ? 'en' : 'bn'}>{bn ? course.title.en : course.title.bn}</p>
           <p>{t(course.summary)}</p>
         </div>
-        <img src={courseCover(course.slug)} width="800" height="450" alt={bn ? `${course.title.bn}ের ছবি` : `${course.title.en} illustration`} />
+        <img {...picture(courseCover(course.slug), '(max-width: 1000px) 94vw, 900px')} width="800" height="450" alt={bn ? `${course.title.bn}ের ছবি` : `${course.title.en} illustration`} />
       </header>
 
       <div className="rq-course-body">

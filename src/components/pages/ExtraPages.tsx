@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { BlogJournal, articleDate } from '../editorial/BlogJournal';
 import { useDialog } from '../../utils/useDialog';
 import React, { useState, useRef } from 'react';
@@ -259,7 +260,7 @@ export const BlogDetail = () => {
 
             <div className="max-w-4xl mx-auto">
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-                    <img src={blog.image} alt={title} width="900" height="600" className="rq-article-picture" />
+                    <img {...picture(blog.image, '(max-width: 1000px) 94vw, 900px')} alt={title} width="900" height="600" className="rq-article-picture" />
                     <div className="rq-article-meta">
                         <span className="bg-[#500000] text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-md">{category}</span>
                         <span className="text-gray-500 flex items-center gap-2 text-sm"><Calendar size={16} /> {articleDate(blog.date, language === 'bn')}</span>
@@ -278,7 +279,7 @@ export const BlogDetail = () => {
                             {relatedBlogs.map(post => (
                                 <Link key={post.id} to={`/blog/${getSlug(post)}`} className="group">
                                     <div className="aspect-[16/10] overflow-hidden rounded-xl mb-4 relative shadow-sm border border-gray-100">
-                                        <img src={post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                                        <img {...picture(post.image, '(max-width: 700px) 92vw, 420px')} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                                     </div>
                                     <h4 className="text-lg font-bold text-gray-900 group-hover:text-[#500000] transition-colors line-clamp-2">
                                         {language === 'bn' ? (post.title_bn || post.title) : post.title}

@@ -40,3 +40,6 @@
 /* Drawn gallery posters carry words, so they are shown whole and all the same size. */
 .rq-premium .rq-gallery-grid > div:has(> div > img[src$=".svg"]) { grid-column: auto !important; }
 .rq-premium .rq-gallery-grid > div > div:first-child:has(> img[src$=".svg"]) { height: auto !important; aspect-ratio: 900 / 680; }
+
+/* The chat button would cover "Accept All", so it waits until the cookie choice is made. */
+body:has(.rq-cookie-consent) .rq-assistant { visibility: hidden; }

@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { TwoTone } from '../TwoTone';
 import { SEO } from '../SEO';
 import { trackGrowth } from '../../utils/growthAnalytics';
@@ -529,7 +530,7 @@ export const TestimonialSlider = () => {
                         <blockquote>“{quote}”</blockquote>
                         <figcaption>
                             {photo
-                                ? <img src={photo} alt={name} width="64" height="64" loading="lazy" decoding="async" />
+                                ? <img {...picture(photo, '64px')} alt={name} width="64" height="64" loading="lazy" decoding="async" />
                                 : <span className="rq-testimonial-initial" aria-hidden="true">{name.trim().charAt(0)}</span>}
                             <span>
                                 <strong>{name}</strong>
@@ -603,7 +604,7 @@ export const PremiumComparison = () => {
     return (
         <div className="rq-why">
             <div className="rq-why-picture">
-                <img src="/images/real/why-projects.webp" alt={locale ? 'আমাদের বানানো কয়েকটি ওয়েবসাইট' : 'Some of the websites we built'} width="1100" height="1100" loading="lazy" decoding="async" />
+                <img {...picture('/images/real/why-projects.webp', '(max-width: 1000px) 94vw, 560px')} alt={locale ? 'আমাদের বানানো কয়েকটি ওয়েবসাইট' : 'Some of the websites we built'} width="1100" height="1100" loading="lazy" decoding="async" />
                 <dl>
                     {[[7, 'services in one team', 'সেবা, এক টিমে'], [2, 'languages, Bangla and English', 'ভাষা, বাংলা ও ইংরেজি'], [5, 'clear steps', 'সহজ ধাপ']].map(([value, en, bn]) => (
                         <div key={en}><dt>{locale ? bn : en}</dt><dd>{Number(value).toLocaleString(locale ? 'bn-BD' : 'en-US')}</dd></div>
@@ -744,7 +745,7 @@ export const HeroCarousel = ({ onNavigate }: { onNavigate: (page: string) => voi
                             }}
                         >
                             <figure className="rq-hero-shot" data-drawn={slide.image.endsWith('.svg') || undefined}>
-                                <img src={getProxiedImage(slide.image)} alt="" loading={idx === 0 ? "eager" : "lazy"} />
+                                <img {...picture(getProxiedImage(slide.image), '(max-width: 767px) 94vw, 720px')} alt="" width="1000" height="1000" loading={idx === 0 ? "eager" : "lazy"} fetchPriority={idx === 0 ? "high" : "auto"} />
                             </figure>
 
                             {/* Vertical Title (when not hovered/collapsed) */}
@@ -1010,7 +1011,7 @@ export const BuildPage = ({ onNavigate, initialConfig }: { onNavigate: (page: st
 
                         {relevantProject ? (
                             <>
-                                <img src={relevantProject.image} alt="Preview" className="w-full h-full object-cover transition-all duration-700 hover:scale-105" />
+                                <img {...picture(relevantProject.image, '(max-width: 700px) 92vw, 420px')} alt="Preview" className="w-full h-full object-cover transition-all duration-700 hover:scale-105" />
 
                                 {/* Bottom Info Panel */}
                                 <div className="absolute bottom-6 left-6 right-6 p-6 bg-white/90 backdrop-blur-xl border border-gray-200 rounded-2xl flex flex-col md:flex-row gap-6 items-center justify-between shadow-lg">

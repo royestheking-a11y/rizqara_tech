@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { TwoTone } from '../TwoTone';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
@@ -162,7 +163,7 @@ export function ProjectShowcase({ preview = false, intro }: { preview?: boolean;
         {shown.map(describe).map(({ project, concept, category, title, summary }) => (
             <Link className="rq-work-card" key={project.id} to={project.path}>
               <div className="rq-work-art">
-                <img src={project.image} alt={concept?.imageAlt || title} width="1200" height="800" loading="lazy" decoding="async" />
+                <img {...picture(project.image, '(max-width: 700px) 46vw, 420px')} alt={concept?.imageAlt || title} width="1200" height="800" loading="lazy" decoding="async" />
               </div>
               <div className="rq-work-copy">
                 <div className="rq-portfolio-meta">

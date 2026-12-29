@@ -62,7 +62,7 @@ export function ProjectEstimator() {
 
     return (
         <div className="rq-estimator">
-            <SEO title="Software Project Estimator" description="Plan an initial budget, timeline, and scope for a website, mobile app, or business software project." canonical="https://www.rizqara.tech/estimate" image="https://www.rizqara.tech/images/projects/selected/pocketstock.webp" />
+            <SEO title="Software & Website Cost Estimator for Bangladesh | RizQara Tech" description="Get a planning range for the cost and first release of a website, mobile app or business software project in Bangladesh. Free and takes a few minutes." canonical="https://www.rizqara.tech/estimate" image="https://www.rizqara.tech/images/projects/selected/pocketstock.webp" />
             <h1>{bn ? 'সফটওয়্যার প্রজেক্টের হিসাব' : 'Software project estimator'}</h1>
             <p>{bn ? 'ওয়েবসাইট, মোবাইল অ্যাপ বা ব্যবসার সফটওয়্যারের প্রাথমিক বাজেট ও সময় দেখুন।' : 'Get a planning range and a suggested first release for your website, app, or business software.'}</p>
             <div className="rq-estimator-layout">

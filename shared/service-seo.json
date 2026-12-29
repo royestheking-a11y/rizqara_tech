@@ -15,6 +15,36 @@
       },
       {
         "q": {
+          "en": "What does the POS include?",
+          "bn": "পিওএসে কী কী থাকে?"
+        },
+        "a": {
+          "en": "Billing, discounts, cash and mobile payments, receipts, stock, labels, the cash register and sales reports. You choose what you need, and we build it around the way your counter works.",
+          "bn": "বিলিং, ডিসকাউন্ট, ক্যাশ ও মোবাইল পেমেন্ট, রসিদ, স্টক, লেবেল, ক্যাশ রেজিস্টার আর বিক্রির রিপোর্ট। যা দরকার বেছে নিন, আপনার কাউন্টারের কাজ অনুযায়ী বানিয়ে দিই।"
+        }
+      },
+      {
+        "q": {
+          "en": "Which businesses have you built a POS for?",
+          "bn": "কাদের জন্য পিওএস বানিয়েছেন?"
+        },
+        "a": {
+          "en": "Pizzora, a restaurant in Sylhet, uses one POS for dine-in, takeaway and delivery. HR Glow, a cosmetics brand, has its online shop and its counter joined to the same stock.",
+          "bn": "সিলেটের রেস্টুরেন্ট পিজোরা টেবিল, টেকঅ্যাওয়ে আর ডেলিভারির বিল এক পিওএসে করে। কসমেটিকস ব্র্যান্ড HR Glow-এর অনলাইন দোকান আর কাউন্টার একই স্টকে চলে।"
+        }
+      },
+      {
+        "q": {
+          "en": "Is ready-made POS software enough for my shop?",
+          "bn": "আমার দোকানের জন্য তৈরি পিওএস সফটওয়্যারই কি যথেষ্ট?"
+        },
+        "a": {
+          "en": "Often, yes. If your shop works like most shops, a ready-made POS is cheaper and faster. A custom POS makes sense for several branches, unusual rules, or a website that must share the same stock.",
+          "bn": "অনেক সময় হ্যাঁ। দোকান যদি আর দশটা দোকানের মতো চলে, তৈরি পিওএস সস্তা আর দ্রুত। একাধিক শাখা, আলাদা নিয়ম, বা ওয়েবসাইট আর দোকানের স্টক এক রাখতে হলে নিজের মতো বানানো ভালো।"
+        }
+      },
+      {
+        "q": {
           "en": "Can each staff member have different access?",
           "bn": "প্রত্যেক কর্মীর জন্য আলাদা অনুমতি দেওয়া যাবে?"
         },
@@ -51,6 +81,16 @@
       },
       {
         "q": {
+          "en": "Can the online shop and the physical shop share one stock?",
+          "bn": "অনলাইন আর দোকানের স্টক কি এক রাখা যায়?"
+        },
+        "a": {
+          "en": "Yes. We did this for HR Glow, a cosmetics brand: online orders and counter sales use the same products and stock, with restocking, labels and reports in one place.",
+          "bn": "হ্যাঁ। কসমেটিকস ব্র্যান্ড HR Glow-এর জন্য করেছি: অনলাইন অর্ডার আর কাউন্টারের বিক্রি একই পণ্য ও স্টক থেকে যায়, রিস্টক, লেবেল আর রিপোর্টও এক জায়গায়।"
+        }
+      },
+      {
+        "q": {
           "en": "Can it connect to our POS or website?",
           "bn": "এটি কি আমাদের পিওএস বা ওয়েবসাইটের সঙ্গে যুক্ত হবে?"
         },
@@ -83,6 +123,16 @@
         "a": {
           "en": "Yes. We have combined a POS, the restaurant's website and a full inventory system into one product.",
           "bn": "হ্যাঁ। আমরা পিওএস, রেস্টুরেন্টের ওয়েবসাইট ও সম্পূর্ণ ইনভেন্টরি সিস্টেম এক প্রোডাক্টে এনেছি।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can it handle dine-in, takeaway and delivery together?",
+          "bn": "টেবিল, টেকঅ্যাওয়ে আর ডেলিভারি কি একসঙ্গে সামলানো যায়?"
+        },
+        "a": {
+          "en": "Yes. At Pizzora in Sylhet, staff pick the order type, tap the items, take payment and print the receipt. Kitchen orders, tables, stock and the cash register are in the same system.",
+          "bn": "হ্যাঁ। সিলেটের পিজোরায় কর্মীরা অর্ডারের ধরন বেছে আইটেমে চাপ দেন, টাকা নেন আর রসিদ প্রিন্ট করেন। রান্নাঘরের অর্ডার, টেবিল, স্টক আর ক্যাশ রেজিস্টার একই সিস্টেমে।"
         }
       },
       {
@@ -322,5 +372,120 @@
         }
       }
     ]
+  },
+  "web-applications": {
+    "title": "Web Application Development in Bangladesh",
+    "description": "Custom web applications built in Bangladesh, with user accounts, role-based workflows and the integrations your team needs. Tell us what you want to build.",
+    "faq": []
+  },
+  "saas-platforms": {
+    "title": "SaaS Development Company in Bangladesh",
+    "description": "We build SaaS platforms with customer accounts, subscriptions and billing, an admin panel and reports. Plan your first release with RizQara Tech.",
+    "faq": []
+  },
+  "business-management-systems": {
+    "title": "Business Management Software in Bangladesh",
+    "description": "Business management software for daily operations, records and team work, with role-based dashboards, permissions and reports. Made around how you work.",
+    "faq": []
+  },
+  "kitchen-display-systems": {
+    "title": "Kitchen Display System (KDS) for Restaurants",
+    "description": "A kitchen display system that sends orders to the right station, shows what is ready, and connects to your restaurant POS. Built by RizQara Tech.",
+    "faq": []
+  },
+  "employee-hr-management": {
+    "title": "HR & Attendance Software in Bangladesh",
+    "description": "HR software for employee records, attendance and leave, with access controls, reports and payroll integration. Built by RizQara Tech in Bangladesh.",
+    "faq": []
+  },
+  "booking-appointment-systems": {
+    "title": "Online Booking & Appointment Software",
+    "description": "Online booking software with availability calendars, booking forms, reminders and staff scheduling, connected to the calendar you already use.",
+    "faq": []
+  },
+  "whatsapp-email-automation": {
+    "title": "WhatsApp & Email Automation in Bangladesh",
+    "description": "Automate order updates, reminders and follow-ups on WhatsApp and email through approved integrations, with customer consent and handover to your team.",
+    "faq": []
+  },
+  "api-integrations-webhooks": {
+    "title": "API Integration & Webhook Development",
+    "description": "We connect your apps, payment, courier and business systems with API integrations and webhooks, including retries, monitoring and testing.",
+    "faq": []
+  },
+  "android-applications": {
+    "title": "Android App Development in Bangladesh",
+    "description": "Android app development in Bangladesh: interface design, development, backend connection, testing on real devices and release preparation.",
+    "faq": []
+  },
+  "ios-applications": {
+    "title": "iOS App Development in Bangladesh",
+    "description": "iPhone and iPad app development in Bangladesh: interface design, development, connected services, testing and App Store release preparation.",
+    "faq": []
+  },
+  "cross-platform-applications": {
+    "title": "Cross-Platform App Development in Bangladesh",
+    "description": "One shared codebase for Android and iOS. We design, build and test cross-platform mobile apps that feel right on both kinds of phone.",
+    "faq": []
+  },
+  "business-mobile-applications": {
+    "title": "Business Mobile App Development in Bangladesh",
+    "description": "Mobile apps for employees, customers and field teams, connected to your business system with secure sign-in, role-based access and data sync.",
+    "faq": []
+  },
+  "uiux-research-design": {
+    "title": "UI/UX Design Services in Bangladesh",
+    "description": "UI/UX design for websites, apps and software: user journeys, wireframes, finished screens and a design system your developers can use.",
+    "faq": []
+  },
+  "website-application-redesign": {
+    "title": "Website Redesign Services in Bangladesh",
+    "description": "Redesign an old website or app: we review what is not working, rework the layouts and user flows, and prepare designs ready to build.",
+    "faq": []
+  },
+  "branding-graphic-design": {
+    "title": "Branding & Graphic Design in Bangladesh",
+    "description": "Branding and graphic design for your business: visual direction, social and campaign graphics, and consistent colours, type and layouts.",
+    "faq": []
+  },
+  "logo-visual-identity": {
+    "title": "Logo Design & Visual Identity in Bangladesh",
+    "description": "Logo design with concepts, refinement and a full visual identity: colours, typography, usage guidelines and ready-to-use brand files.",
+    "faq": []
+  },
+  "search-engine-optimization": {
+    "title": "SEO Services in Bangladesh",
+    "description": "SEO services in Bangladesh: we study what your customers search for, improve your pages and metadata, and report on your search visibility.",
+    "faq": []
+  },
+  "technical-seo": {
+    "title": "Technical SEO Services in Bangladesh",
+    "description": "Find and fix what stops Google from reading your website: crawling, indexing, sitemaps, canonical links, structured data and page speed.",
+    "faq": []
+  },
+  "digital-marketing": {
+    "title": "Digital Marketing Services in Bangladesh",
+    "description": "Digital marketing for Bangladeshi businesses: campaign planning, creative work, landing pages, tracking and clear reports on what worked.",
+    "faq": []
+  },
+  "social-media-management": {
+    "title": "Social Media Management in Bangladesh",
+    "description": "Social media management for your brand: content planning, post design, publishing, replies to your community and regular reports.",
+    "faq": []
+  },
+  "performance-marketing": {
+    "title": "Facebook & Google Ads Management in Bangladesh",
+    "description": "Paid ad campaigns with conversion tracking, creative and audience testing, budget monitoring and reports that show what each campaign brings.",
+    "faq": []
+  },
+  "real-estate-technology": {
+    "title": "Real Estate Software in Bangladesh",
+    "description": "Real estate software for property listings, leads, bookings and customers, with management portals and dashboards for your team.",
+    "faq": []
+  },
+  "odoo-implementation": {
+    "title": "Odoo Implementation in Bangladesh",
+    "description": "Odoo setup for your business: we map your processes to modules, configure and customise them, move your data, connect other tools and hand over to your team.",
+    "faq": []
   }
 }

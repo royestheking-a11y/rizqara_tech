@@ -1,3 +1,4 @@
+import { picture as sized } from '../../utils/picture';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode, TouchEvent } from 'react';
 import { Link } from 'react-router-dom';
@@ -73,7 +74,7 @@ export function ProjectBook({ projects, bn }: { projects: BookProject[]; bn: boo
   const go = (next: number) => setPage(Math.min(last, Math.max(0, next)));
 
   const picture = (project: BookProject) => (
-    <div className="rq-book-picture"><img src={project.image} alt={project.imageAlt} width="1200" height="800" loading="lazy" decoding="async" /></div>
+    <div className="rq-book-picture"><img {...sized(project.image, '(max-width: 700px) 60vw, 430px')} alt={project.imageAlt} width="1200" height="800" loading="lazy" decoding="async" /></div>
   );
   const labels = (project: BookProject) => (
     <p className="rq-book-labels"><span>{project.category}</span>{project.concept && <span className="is-concept">{bn ? 'ডিজাইন কনসেপ্ট' : 'Design concept'}</span>}</p>
@@ -105,7 +106,7 @@ export function ProjectBook({ projects, bn }: { projects: BookProject[]; bn: boo
   );
   const intro = (
     <div className="rq-book-intro">
-      <img src="/logo.png" alt="" width="56" height="56" />
+      <img {...sized('/logo.png', '64px')} alt="" width="56" height="56" />
       <h3>{bn ? 'রিজকারা টেকের প্রজেক্ট' : 'Projects by RizQara Tech'}</h3>
       <FillText small={narrow} text={bn
         ? `এই বইয়ে আছে আমাদের ${number(count)}টি কাজ: ওয়েবসাইট, মোবাইল অ্যাপ, ব্যবসার সফটওয়্যার আর এআই টুল।
@@ -139,7 +140,7 @@ Pick a project from the contents, or turn the pages one at a time. "More details
   );
   const cover = (
     <button type="button" className="rq-book-cover" onClick={() => go(1)}>
-      <img src="/logo.png" alt="" width="64" height="64" />
+      <img {...sized('/logo.png', '64px')} alt="" width="64" height="64" />
       <span className="rq-book-cover-title">{bn ? 'আমাদের কাজের বই' : 'The book of our work'}</span>
       <span className="rq-book-cover-name">RizQara Tech</span>
       <span className="rq-book-cover-open">{bn ? 'বইটি খুলুন' : 'Open the book'} <ArrowRight size={17} aria-hidden="true" /></span>

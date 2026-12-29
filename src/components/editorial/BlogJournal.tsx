@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { TwoTone } from '../TwoTone';
 import { useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
@@ -15,7 +16,7 @@ function BlogCard({ post, bn, featured = false }: { post: BlogPost; bn: boolean;
     return (
         <Link className={`rq-ed-card rq-journal-card${featured ? ' rq-journal-feature' : ''}`} to={`/blog/${getSlug(post)}`}>
             <div className="rq-ed-art">
-                <img src={post.image} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+                <img {...picture(post.image, featured ? '(max-width: 1000px) 94vw, 650px' : '(max-width: 700px) 120px, 420px')} alt="" width="1200" height="800" loading="lazy" decoding="async" />
             </div>
             <div className="rq-ed-copy">
                 <div className="rq-ed-meta">

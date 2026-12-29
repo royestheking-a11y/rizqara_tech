@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, BriefcaseBusiness, Linkedin, Mail, MessageSquare, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -11,7 +12,7 @@ export function TeamAvatar({ member }: { member: TeamMember }) {
     return (
         <span className="rq-team-avatar notranslate" translate="no" aria-hidden="true">
             {member.image && failed !== member.image
-                ? <img src={member.image} alt="" width="120" height="120" loading="lazy" onError={() => setFailed(member.image!)} />
+                ? <img {...picture(member.image, '120px')} alt="" width="120" height="120" loading="lazy" onError={() => setFailed(member.image!)} />
                 : initials}
         </span>
     );
@@ -104,7 +105,7 @@ export function TeamProfile({ slug }: { slug: string }) {
             <Link to="/team" className="rq-profile-back"><ArrowLeft size={16} aria-hidden="true" />{bn ? 'সব সদস্য' : 'All team members'}</Link>
             <header className="rq-profile-header" data-photo={photo ? '' : undefined}>
                 {photo
-                    ? <img className="rq-profile-photo" src={photo} alt={member.name} width="800" height="1000" fetchPriority="high" onError={() => setFailed(member.image!)} />
+                    ? <img className="rq-profile-photo" {...picture(photo, '(max-width: 700px) 92vw, 480px')} alt={member.name} width="800" height="1000" fetchPriority="high" onError={() => setFailed(member.image!)} />
                     : <TeamAvatar member={member} />}
                 <div>
                     <h1>{member.name}</h1>
