@@ -24,29 +24,23 @@ const milestonesFor = (bn: boolean): Milestone[] => [
         year: bn ? 'প্রথম বছর' : 'First Year',
         title: bn ? 'দ্রুত বৃদ্ধি' : 'Rapid Growth',
         subtitle: bn ? 'প্রভাব' : 'The Impact',
-        short: bn ? '১২টি প্রকল্প বিতরণ।' : '12 Projects Delivered.',
+        short: bn ? '১২টি প্রকল্প বিতরণ। জায়ান্টদের দ্বারা বিশ্বস্ত।' : '12 Projects Delivered. Trusted by Giants.',
         stat: '12',
         statLabel: bn ? 'প্রকল্প সম্পন্ন' : 'Projects Done',
         details: bn ? 'আমাদের প্রথম বছরের মধ্যে, আমরা সফলভাবে ১২টি সম্পূর্ণ প্রকল্প ডেলিভার করেছি, ৫টি প্রাথমিক এনগেজমেন্ট দিয়ে শুরু করেছি এবং পারফরম্যান্স এবং রেফারেলের মাধ্যমে প্রসারিত করেছি। আমরা গর্বের সাথে গ্রামীণফোন, অ্যাপেক্স, সাউথইস্ট ব্যাংক, দারাজের মতো ব্র্যান্ডের পাশাপাশি রেস্তোরাঁ, কোচিং সেন্টার এবং আন্তর্জাতিক ক্লায়েন্টদের সাথে কাজ করেছি।' : 'Within our first year, we successfully delivered 12 complete projects, starting with 5 initial engagements and expanding through performance and referrals. We’ve proudly worked with brands such as Grameenphone, Apex, Southeast Bank, Daraz, along with restaurants, coaching centers, and international clients.'
     },
     {
         year: '2026',
-        title: bn ? 'স্কেল এবং কর্তৃত্ব' : 'Scale & Authority',
-        subtitle: bn ? 'উচ্চ-মূল্যের প্রকল্প + প্রক্রিয়া পরিপক্কতা' : 'High-value projects + process maturity',
-        short: bn ? '৫টি এন্টারপ্রাইজ-স্তরের প্রকল্প সুরক্ষিত করুন। দল ১৫-১৮ সদস্যে বৃদ্ধি পায়।' : 'Secure 5 enterprise-level projects. Team grows to 15–18 members.',
-        stat: '15+',
-        statLabel: bn ? 'টিম সদস্য' : 'Team Members',
-        details: bn ? `ফোকাস: উচ্চ-মূল্যের প্রকল্প + প্রক্রিয়া পরিপক্কতা\n\n• ৫টি এন্টারপ্রাইজ-স্তর / উচ্চ-বাজেট প্রকল্প সুরক্ষিত করা\n• মূল পরিষেবাগুলি শক্তিশালী করা: ওয়েব অ্যাপস, পিডব্লিউএ, ইউআই/ইউএক্স, সফটওয়্যার ডেভেলপমেন্ট\n• একটি শক্তিশালী প্রকল্প কেস স্টাডি লাইব্রেরি তৈরি করা\n• দল ৮ → ১৫-১৮ সদস্যে প্রসারিত করা\n• কন্টেন্ট-চালিত বৃদ্ধি শুরু করা: ব্লগ, টেক ভিডিও, লিংকডইন উপস্থিতি\n• অভ্যন্তরীণ সিস্টেম উন্নত করা: কিউএ, ডেভঅপস, প্রজেক্ট ট্র্যাকিং\n• আন্তর্জাতিক ক্লায়েন্ট অধিগ্রহণ শুরু করা (আপওয়ার্ক, লিংকডইন, রেফারেল)\n\nফলাফল: একটি গুরুতর, নির্ভরযোগ্য সফটওয়্যার কোম্পানি হিসেবে স্বীকৃত` : `Focus: High-value projects + process maturity
+        title: bn ? 'বড় প্রজেক্টের বছর' : 'Bigger Projects',
+        subtitle: bn ? 'বেশি কাজ, বড় কাজ' : 'More work, larger work',
+        short: bn ? '১০টির বেশি প্রজেক্টে কাজ। আরও কয়েকটি বড় প্রজেক্ট চলছে।' : 'Worked on 10+ projects. More large ones under way.',
+        stat: '10+',
+        statLabel: bn ? 'এ বছরের প্রজেক্ট' : 'Projects This Year',
+        details: bn ? `২০২৬ সালে আমরা ১০টির বেশি প্রজেক্টে কাজ করেছি, যার বেশির ভাগই বড় পরিসরের।\n\n• ব্যবসার জন্য ওয়েবসাইট, ওয়েব অ্যাপ, পিওএস ও ব্যবস্থাপনা সফটওয়্যার তৈরি\n• কয়েকটি অ্যাপের কাজ এখনো চলছে\n• আরও দুই-তিনটি বড় প্রজেক্ট হাতে আছে` : `In 2026 we worked on more than 10 projects, most of them large in scope.
 
-• Secure 5 enterprise-level / high-budget projects
-• Strengthen core services: Web Apps, PWA, UI/UX, Software Development
-• Build a strong project case study library
-• Expand team from 8 → 15–18 members
-• Launch content-driven growth: blogs, tech videos, LinkedIn presence
-• Improve internal systems: QA, DevOps, project tracking
-• Start international client acquisition (Upwork, LinkedIn, referrals)
-
-Outcome: Recognized as a serious, reliable software company`
+• Built websites, web apps, POS and management software for businesses
+• Several apps are still in development
+• Two to three more large projects are under way`
     },
     {
         year: '2027',
@@ -147,7 +141,7 @@ function Board({ stop, colour, state, bn, wide }: { stop: Milestone; colour: str
         <span>{stop.year}</span>
         <h3>{stop.title}</h3>
         {stop.stat && <p><strong>{stop.stat}</strong> {stop.statLabel}</p>}
-        <small>{(bn ? { reached: 'পেরিয়ে এসেছি', now: 'এ বছরের লক্ষ্য', planned: 'পরিকল্পনা' } : { reached: 'Reached', now: 'This year’s goal', planned: 'Planned' })[state]}</small>
+        <small>{(bn ? { reached: 'পেরিয়ে এসেছি', now: 'এ বছর', planned: 'পরিকল্পনা' } : { reached: 'Reached', now: 'This year', planned: 'Planned' })[state]}</small>
       </div>
       <div className="rq-metro-story">
         {lines.filter(line => !line.startsWith('•')).slice(0, 1).map(line => <p key={line}>{line}</p>)}

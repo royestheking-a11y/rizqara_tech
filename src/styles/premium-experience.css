@@ -1758,6 +1758,34 @@ button.rq-cookie-accent:hover { background-color: #3a0000; }
   outline-offset: 2px;
 }
 
+.rq-language-widget .goog-te-gadget {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  font-size: 10px;
+}
+.rq-language-widget .goog-te-combo { margin: 0; }
+
+/* Keep the embedded translation controls inside the announcement bar. */
+.rq-language-widget .goog-te-gadget {
+  color: transparent;
+  font-size: 0;
+  gap: 0;
+}
+
+.rq-language-widget .goog-te-gadget > span {
+  display: none;
+}
+
+body:has(.rq-language-widget .goog-te-combo) {
+  top: 0 !important;
+}
+
+body:has(.rq-language-widget .goog-te-combo) iframe:is(.goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd) {
+  display: none !important;
+}
+
 /* Hero carousel: text and real project image sit side by side */
 .rq-premium .rq-hero-panel { background: #500000; border-color: #500000; border-radius: 18px; box-shadow: none; }
 .rq-premium .rq-hero-panel[data-active="true"] { background: #fff; border-color: #e6dcda; box-shadow: 0 24px 60px -36px #50000066; }

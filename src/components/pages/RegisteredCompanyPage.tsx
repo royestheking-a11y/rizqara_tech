@@ -66,7 +66,7 @@ export const RegisteredCompanyPage = () => {
                         [bn ? 'বিআইএন (ভ্যাট নিবন্ধন নম্বর)' : 'BIN (VAT registration number)', registration.bin],
                         [bn ? 'বিআইএন ইস্যুর তারিখ' : 'BIN issue date', bn ? registration.issued.bn : registration.issued.en],
                         [bn ? 'বিআইএন কার্যকরের তারিখ' : 'BIN effective date', bn ? registration.effective.bn : registration.effective.en],
-                        [bn ? 'ই-টিআইএন' : 'e-TIN', bn ? 'আছে, যাচাইয়ের অনুরোধে দেওয়া হয়' : 'Held, provided for verification on request'],
+                        [bn ? 'ই-টিআইএন' : 'e-TIN', registration.etin],
                         [bn ? 'ঢাকা অফিস' : 'Dhaka office', bn ? 'বাড়ি ৩৪, নিকুঞ্জ ২, ঢাকা, বাংলাদেশ' : 'House 34, Nikunja 2, Dhaka, Bangladesh'],
                         [bn ? 'অফিস সময়' : 'Office hours', bn ? 'রবি–বৃহস্পতি, সকাল ১০টা–বিকেল ৫টা' : 'Sunday to Thursday, 10 am–5 pm'],
                     ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}

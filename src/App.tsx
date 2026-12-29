@@ -91,7 +91,7 @@ import { CookieConsent } from './components/premium/CookieConsent';
 import { FAQSection } from './components/premium/FAQSection';
 import { NoticeBar } from './components/premium/NoticeBar';
 import { RegisteredCompanyPage } from './components/pages/RegisteredCompanyPage';
-import { LanguagePicker } from './components/premium/LanguagePicker';
+import { GoogleTranslate } from './components/premium/GoogleTranslate';
 
 // --- Utils ---
 import { getSlug, matchesContent } from './utils/content';
@@ -898,7 +898,7 @@ const Navbar = () => {
                                 <span>12:12</span> {language === 'bn' ? '১২ ডিসেম্বর ১০% ছাড়' : '10% off on December 12'}
                             </Link>
                         )}
-                        <LanguagePicker />
+                        <GoogleTranslate />
                     </div>
                 </div>
             <nav aria-label="Main navigation" className="rq-navigation">

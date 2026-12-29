@@ -16,8 +16,9 @@ const copy = {
         story: 'How RizQara Tech began',
         origin: 'Md Mizanur Rahman founded RizQara Tech in Bangladesh in 2024 to build websites, apps, and software for businesses.',
         today: 'His focus today is company strategy and product direction. That means deciding which problems are worth solving, defining what a first release should do, and making sure clients know what they will receive at handover.',
-        experience: 'Md Mizanur Rahman works under the name Aurangzeb Sunny, and clients and the team call him Sunny. He has about five years of hands-on software development experience. He leads the AI work at RizQara Tech and is the main person building its AI agents.',
+        experience: 'Md Mizanur Rahman has about five years of hands-on software development experience. He leads the AI work at RizQara Tech and is the main person building its AI agents.',
         linkedin: 'LinkedIn profile',
+        personalEmail: 'Email the founder',
         company: 'About RizQara Tech',
         work: 'Explore the work',
         projects: 'Selected projects',
@@ -36,8 +37,9 @@ const copy = {
         story: 'রিজকারা টেকের শুরু',
         origin: 'মোঃ মিজানুর রহমান ব্যবসার জন্য ওয়েবসাইট, অ্যাপ ও সফটওয়্যার তৈরির উদ্দেশ্যে ২০২৪ সালে বাংলাদেশে রিজকারা টেক প্রতিষ্ঠা করেন।',
         today: 'এখন তিনি কোম্পানির কৌশল ও পণ্যের দিকনির্দেশনা নিয়ে কাজ করেন। কোন সমস্যার সমাধান দরকার, প্রথম সংস্করণে কী থাকবে এবং হস্তান্তরের সময় ক্লায়েন্ট কী পাবেন, সেসব ঠিক করাই তাঁর কাজ।',
-        experience: 'মোঃ মিজানুর রহমান কাজের ক্ষেত্রে আওরঙ্গজেব সানি নাম ব্যবহার করেন, ক্লায়েন্ট ও টিমের সবাই তাঁকে সানি নামে চেনেন। সফটওয়্যার তৈরিতে তাঁর প্রায় পাঁচ বছরের হাতে-কলমে অভিজ্ঞতা আছে। রিজকারা টেকের এআই কাজের নেতৃত্ব তিনি দেন, আর এআই এজেন্ট তৈরির মূল কাজটাও তিনিই করেন।',
+        experience: 'সফটওয়্যার তৈরিতে মোঃ মিজানুর রহমানের প্রায় পাঁচ বছরের হাতে-কলমে অভিজ্ঞতা আছে। রিজকারা টেকের এআই কাজের নেতৃত্ব তিনি দেন, আর এআই এজেন্ট তৈরির মূল কাজটাও তিনিই করেন।',
         linkedin: 'লিংকডইন প্রোফাইল',
+        personalEmail: 'ফাউন্ডারকে ইমেইল করুন',
         company: 'রিজকারা টেক সম্পর্কে',
         work: 'আমাদের কাজ দেখুন',
         projects: 'নির্বাচিত প্রজেক্ট',
@@ -65,7 +67,7 @@ const FounderPage = () => {
                 canonical={site + '/founder'} image={portraitUrl}
                 schema={{
                     '@context': 'https://schema.org', '@type': 'ProfilePage',
-                    mainEntity: { '@type': 'Person', name: founder.name, alternateName: 'Aurangzeb Sunny', jobTitle: 'Founder',
+                    mainEntity: { '@type': 'Person', name: founder.name, jobTitle: 'Founder',
                         ...(founder.linkedin ? { sameAs: [founder.linkedin] } : {}),
                         url: `${site}/${founder.slug}`, ...(portraitUrl ? { image: portraitUrl } : {}),
                         worksFor: { '@type': 'Organization', name: 'RizQara Tech', url: site } },
@@ -80,6 +82,7 @@ const FounderPage = () => {
                         <Link to="/contact" className="rq-founder-primary">{content.contact} <ArrowRight size={18} aria-hidden="true" /></Link>
                         <Link to={`/${founder.slug}`} className="rq-founder-link">{content.profile}</Link>
                         {founder.linkedin && <a href={founder.linkedin} className="rq-founder-link" target="_blank" rel="noopener noreferrer">{content.linkedin}</a>}
+                        {founder.email && <a href={`mailto:${founder.email}`} className="rq-founder-link">{content.personalEmail}</a>}
                     </div>
                 </div>
                 {portrait ? <img className="rq-founder-portrait" src={portrait} alt={name} width="750" height="750" fetchPriority="high" />

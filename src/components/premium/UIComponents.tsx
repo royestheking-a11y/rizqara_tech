@@ -1936,4 +1936,4 @@ export const ThemeMusicPlayer = () => {
     );
 };
 
-export * from './LanguagePicker';
+export * from './GoogleTranslate';
