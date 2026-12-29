@@ -1,17 +1,36 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { apiRequest } from '../../utils/api';
+import { useData } from '../../context/DataContext';
+import { countryName, duration, visitWord } from './visitWords';
 import { Eye, Users, RefreshCw, BarChart3, ShieldCheck } from 'lucide-react';
 
+type Count = { _id: string; count: number };
 type Summary = {
+    from?: Count[]; countries?: Count[]; devices?: Count[]; browsers?: Count[]; languages?: Count[];
     restaurantViews?: number;
     restaurantCampaign?: { _id: { source: string; action: string }; count: number }[];
     actions?: { _id: string; count: number }[];
     totals: { views: number; visitors: number };
     daily: { _id: string; views: number }[];
-    pages: { _id: string; views: number }[];
+    pages: { _id: string; views: number; seconds?: number | null }[];
 };
 
+function Bars({ title, rows, name, note }: { title: string; rows?: Count[]; name: (key: string) => string; note?: string }) {
+    const { language } = useData();
+    const total = (rows || []).reduce((sum, row) => sum + row.count, 0);
+    return (
+        <section className="rq-admin-panel" aria-label={title}>
+            <h3>{title}</h3>
+            {total ? <ul className="rq-admin-bars">
+                {rows!.map(row => <li key={row._id} style={{ '--share': `${Math.max(2, row.count / total * 100)}%` } as CSSProperties}><span>{name(row._id)}</span><strong>{row.count.toLocaleString(language === 'bn' ? 'bn-BD' : 'en-US')}</strong></li>)}
+            </ul> : <p>{language === 'bn' ? 'এখনো কোনো তথ্য আসেনি।' : 'Nothing recorded yet.'}</p>}
+            {note && total ? <p>{note}</p> : null}
+        </section>
+    );
+}
+
 export function VisitorAnalytics() {
+    const bn = useData().language === 'bn';
     const [days, setDays] = useState(7);
     const [refresh, setRefresh] = useState(0);
     const [isRefreshing, setIsRefreshing] = useState(false);
@@ -114,10 +133,15 @@ export function VisitorAnalytics() {
                     </div>
 
                     <div className="rq-admin-panels">
+                    <Bars title={bn ? 'কোথা থেকে এসেছেন' : 'Where visitors came from'} rows={data.from} name={key => visitWord(key, bn)} />
+                    <Bars title={bn ? 'কোন দেশ থেকে' : 'Countries'} rows={data.countries} name={code => countryName(code, bn)} note={bn ? 'ডিভাইসের ঘড়ির সময় অঞ্চল দেখে ধরা, তাই আনুমানিক।' : 'Taken from the time zone of the device, so it is an estimate.'} />
+                    <Bars title={bn ? 'ফোন না কম্পিউটার' : 'Devices'} rows={data.devices} name={key => visitWord(key, bn)} />
+                    <Bars title={bn ? 'কোন ব্রাউজার' : 'Browsers'} rows={data.browsers} name={key => visitWord(key, bn)} />
+                    <Bars title={bn ? 'কোন ভাষায় পড়েছেন' : 'Reading language'} rows={data.languages} name={key => visitWord(key, bn)} />
                     <section aria-label="Growth actions" className="rq-admin-panel">
                         <h3>Growth actions</h3>
                         <div className="rq-admin-figures">
-                            {Object.entries({ estimate_completed: 'Estimates completed', estimate_shared: 'Estimate links copied', booking_clicked: 'Booking clicks', inquiry_sent: 'Inquiries sent', academy_sample_click: 'Sample-to-course clicks' }).map(([key, label]) => (
+                            {Object.entries({ estimate_completed: 'Estimates completed', estimate_shared: 'Estimate links copied', booking_clicked: 'Booking clicks', whatsapp_clicked: 'WhatsApp clicks', phone_clicked: 'Phone number clicks', email_clicked: 'Email clicks', inquiry_sent: 'Inquiries sent', academy_sample_click: 'Sample-to-course clicks' }).map(([key, label]) => (
                                 <div key={key}>
                                     <strong>{data.actions?.find(action => action._id === key)?.count ?? 0}</strong>
                                     <span>{label}</span>
@@ -125,7 +149,7 @@ export function VisitorAnalytics() {
                             ))}
                         </div>
                     </section>
-                    <section aria-label="Restaurant service activity" className="rq-admin-panel">
+                    <section aria-label="Restaurant service activity" className="rq-admin-panel is-wide">
                         <h3>Restaurant service activity</h3>
                         <div className="rq-admin-figures">
                             {[
@@ -201,6 +225,7 @@ export function VisitorAnalytics() {
                                         <thead>
                                             <tr className="border-b border-[#ebdbe3] text-[#8c6d7a] text-[10px] font-bold uppercase tracking-wider">
                                                 <th className="text-left pb-2 font-bold">Page Route</th>
+                                                <th className="text-right pb-2 font-bold">{bn ? 'গড় সময়' : 'Average time'}</th>
                                                 <th className="text-right pb-2 font-bold">Views</th>
                                             </tr>
                                         </thead>
@@ -213,6 +238,7 @@ export function VisitorAnalytics() {
                                                         </span>
                                                         <span>{row._id}</span>
                                                     </td>
+                                                    <td className="py-2.5 pr-3 text-right text-[#75565f] whitespace-nowrap">{row.seconds ? duration(row.seconds, bn) : '–'}</td>
                                                     <td className="py-2.5 text-right font-bold text-[#230711] whitespace-nowrap">
                                                         <span className="px-2 py-0.5 rounded-md bg-[#500000]/10 text-[#500000]">
                                                             {row.views}
@@ -230,7 +256,7 @@ export function VisitorAnalytics() {
                     <div className="mt-6 pt-4 border-t border-[#f0e4eb] flex items-center gap-2 text-[11px] text-[#8c6d7a]">
                         <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
                         <span style={{ fontSize: 13 }}>
-                            Unique browsers are counted using anonymous browser tokens. No IP addresses, query parameters, or personal identities are stored. Excludes admin views.
+                            {bn ? 'শুধু যাঁরা কুকিতে রাজি হয়েছেন, তাঁদের গোনা হয়। আইপি ঠিকানা রাখা হয় না। নাম আর ইমেইল আসে কেবল কেউ নিজে ফর্ম পাঠালে, সেটা বার্তার ঘরে দেখবেন।' : 'Only visitors who accepted analytics are counted. No IP addresses are stored. Names and emails come only from forms people send, which you find under Messages.'}
                         </span>
                     </div>
                 </>

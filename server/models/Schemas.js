@@ -129,6 +129,7 @@ const MessageSchema = new mongoose.Schema({
     type: { type: String, required: true },
     name: { type: String, required: true },
     email: { type: String, required: true, maxlength: 300, match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
+    visitor: String, // Links to PageView, only when the visitor allowed it.
     subject: { type: String, required: true },
     message: { type: String, required: true },
     date: { type: String, required: true },

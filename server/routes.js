@@ -17,7 +17,9 @@ const cvDirectory = path.resolve(process.env.PRIVATE_UPLOAD_DIR || path.join(__d
 cloudinary.config({ cloud_name: process.env.CLOUDINARY_CLOUD_NAME, api_key: process.env.CLOUDINARY_API_KEY, api_secret: process.env.CLOUDINARY_API_SECRET });
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 10, fieldSize: 20000 } });
 mountAuth(router);
-require('./analytics')(router);
+const mountAnalytics = require('./analytics');
+const { isId } = mountAnalytics;
+mountAnalytics(router);
 const ready = (req, res, next) => mongoose.connection.readyState === 1 ? next() : res.status(503).json({ error: 'Database is unavailable. Please try again later.' });
 const { mountInstagram, shareNewArticle } = require('./instagram');
 mountInstagram(router, ready);
@@ -83,6 +85,7 @@ router.post('/translate', requireAdmin, rateLimit('translate', 20), async (req, 
 router.post('/messages', rateLimit('message', 5, 15 * 60000), ready, async (req, res) => {
     const data = publicFields(req.body, ['name', 'email', 'subject', 'message', 'type']);
     if (!['Contact', 'Build', 'Chatbot', 'Newsletter', 'Order', 'Waitlist'].includes(data.type)) return res.status(400).json({ error: 'Invalid message type' });
+    if (isId(req.body.visitor)) data.visitor = req.body.visitor;
     await Message.create({ ...data, id: crypto.randomUUID(), date: new Date().toISOString(), read: false, status: 'Pending' });
     res.status(201).json({ accepted: true });
 });
