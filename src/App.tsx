@@ -1025,7 +1025,7 @@ const Footer = () => {
                             </Link>
                         </div>
                         <p className="text-gray-600 text-sm leading-relaxed mb-6 max-w-sm">
-                            {language === 'bn' ? "ঢাকা ও বরিশাল থেকে এআই এজেন্ট, পিওএস আর ব্যবসার সফটওয়্যার।" : "AI agents, POS and business software, built in Dhaka and Barisal."}
+                            {language === 'bn' ? "রিজকারা টেক একটি প্রিমিয়ার সফটওয়্যার ডেভেলপমেন্ট এজেন্সি যা এন্টারপ্রাইজ-গ্রেড সমাধান প্রদান করে।" : "RizQara Tech is a premier software development company delivering enterprise-grade solutions."}
                         </p>
                         
                         {/* Social Icons */}
@@ -1611,12 +1611,12 @@ const MainContent = () => {
                                 <div className="">
                                      <AboutHero />
                                      <FounderCard bn={language === 'bn'} />
-                                     <GrowthMap bn={language === 'bn'} />
                                      <WorkWords bn={language === 'bn'} />
                                     <div className="rq-about-team">
                                         <SectionTitle title={t('meetOurTeam')} center />
                                         <TeamSection />
                                     </div>
+                                    <GrowthMap bn={language === 'bn'} />
                                 </div>
                             )}
                         </div>

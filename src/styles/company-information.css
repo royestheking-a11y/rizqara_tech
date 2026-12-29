@@ -124,7 +124,38 @@
   .rq-company-letter img { width: 138px; justify-self: end; }
 }
 
-.rq-company-registration { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin: 20px 0 0; }
-.rq-company-registration > div { padding: 16px 18px; border: 1px solid #e6dbdb; border-radius: 14px; background: white; overflow-wrap: anywhere; }
-.rq-company-registration dt { color: #654853; font-size: 13px; }
-.rq-company-registration dd { margin: 4px 0 0; font-weight: 700; }
+/* The registration reads like the company's own certificate: one maroon sheet with the seal pressed into it. */
+.rq-registry {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: clamp(36px, 6vw, 76px);
+  margin-top: clamp(28px, 5vw, 58px);
+  padding: clamp(26px, 5vw, 64px);
+  border-radius: 24px;
+  background: linear-gradient(120deg, #500000 35%, #741212);
+  color: #fff;
+}
+.rq-registry::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: clamp(-210px, -15vw, -110px);
+  width: clamp(300px, 44vw, 560px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  rotate: -12deg;
+  background: #fff;
+  opacity: .09;
+  -webkit-mask: url('/images/brand/rizqara-company-seal.png') center / contain no-repeat;
+  mask: url('/images/brand/rizqara-company-seal.png') center / contain no-repeat;
+}
+.rq-registry-lead { max-width: 640px; }
+.rq-company-info .rq-registry h2 { font-size: clamp(27px, 4vw, 46px); letter-spacing: -.03em; line-height: 1.12; text-wrap: balance; }
+.rq-company-info .rq-registry p { margin-top: 14px; color: #f3dede; font-size: 17px; }
+.rq-registry-numbers { display: flex; flex-wrap: wrap; gap: 28px clamp(32px, 6vw, 84px); margin: 0; }
+.rq-registry-numbers dt { color: #f3dede; font-size: 15px; }
+.rq-registry-numbers dd { margin: 4px 0 0; font-size: clamp(27px, 3.7vw, 44px); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1.15; }
+.rq-registry-numbers .rq-registry-note { margin-top: 8px; color: #f3dede; font-size: 15px; font-weight: 400; letter-spacing: 0; line-height: 1.5; }

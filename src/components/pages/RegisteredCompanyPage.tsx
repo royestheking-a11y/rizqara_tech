@@ -54,22 +54,23 @@ export const RegisteredCompanyPage = () => {
                 </aside>
             </header>
 
-            <section className="rq-company-section" aria-labelledby="company-registration">
-                <h2 id="company-registration">{bn ? 'নিবন্ধনের তথ্য' : 'Registration details'}</h2>
-                <p>{bn ? 'RizQara Tech বাংলাদেশে নিবন্ধিত একটি প্রাইভেট লিমিটেড কোম্পানি।' : 'RizQara Tech is a private limited company registered in Bangladesh.'}</p>
-                <dl className="rq-company-registration">
-                    {[
-                        [bn ? 'কোম্পানির নাম' : 'Company name', 'RizQara Tech'],
-                        [bn ? 'কোম্পানির ধরন' : 'Company type', bn ? registration.type.bn : registration.type.en],
-                        [bn ? 'প্রতিষ্ঠাতা' : 'Founder', 'Md Mizanur Rahman'],
-                        [bn ? 'প্রতিষ্ঠার তারিখ' : 'Founded', bn ? '১২ সেপ্টেম্বর ২০২৪' : '12 September 2024'],
-                        [bn ? 'বিআইএন (ভ্যাট নিবন্ধন নম্বর)' : 'BIN (VAT registration number)', registration.bin],
-                        [bn ? 'বিআইএন ইস্যুর তারিখ' : 'BIN issue date', bn ? registration.issued.bn : registration.issued.en],
-                        [bn ? 'বিআইএন কার্যকরের তারিখ' : 'BIN effective date', bn ? registration.effective.bn : registration.effective.en],
-                        [bn ? 'ই-টিআইএন' : 'e-TIN', registration.etin],
-                        [bn ? 'ঢাকা অফিস' : 'Dhaka office', bn ? 'বাড়ি ৩৪, নিকুঞ্জ ২, ঢাকা, বাংলাদেশ' : 'House 34, Nikunja 2, Dhaka, Bangladesh'],
-                        [bn ? 'অফিস সময়' : 'Office hours', bn ? 'রবি–বৃহস্পতি, সকাল ১০টা–বিকেল ৫টা' : 'Sunday to Thursday, 10 am–5 pm'],
-                    ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            <section className="rq-registry" aria-labelledby="company-registration">
+                <div className="rq-registry-lead">
+                    <h2 id="company-registration">{bn ? 'বাংলাদেশে নিবন্ধিত প্রাইভেট লিমিটেড কোম্পানি' : 'A private limited company, registered in Bangladesh'}</h2>
+                    <p>{bn ? 'মোঃ মিজানুর রহমান ১২ সেপ্টেম্বর ২০২৪ তারিখে RizQara Tech প্রতিষ্ঠা করেন।' : 'Founded by Md Mizanur Rahman on 12 September 2024.'}</p>
+                </div>
+                <dl className="rq-registry-numbers">
+                    <div>
+                        <dt>{bn ? 'বিআইএন, ভ্যাট নিবন্ধন নম্বর' : 'BIN, VAT registration number'}</dt>
+                        <dd>{registration.bin}</dd>
+                        <dd className="rq-registry-note">{bn
+                            ? `ইস্যু ${registration.issued.bn}, কার্যকর ${registration.effective.bn}`
+                            : `Issued ${registration.issued.en}, effective ${registration.effective.en}`}</dd>
+                    </div>
+                    <div>
+                        <dt>{bn ? 'ই-টিআইএন, কর শনাক্তকরণ নম্বর' : 'e-TIN, taxpayer identification number'}</dt>
+                        <dd>{registration.etin}</dd>
+                    </div>
                 </dl>
             </section>
 
