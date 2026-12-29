@@ -5,6 +5,15 @@ import { Helmet } from 'react-helmet-async';
 
 const defaultSchema = { ...siteSeo.organization, sameAs: socialProfiles };
 
+// The same rules as metaDescription and metaTitle in server/render.js.
+const metaDescription = (value: string) => {
+    const text = value.replace(/\s+/g, ' ').trim();
+    if (text.length <= 160) return text;
+    const sentence = text.slice(0, 160).match(/^.{70,}[.!?।](?=\s)/);
+    return sentence ? sentence[0] : text.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:\s–—-]+$/, '') + '…';
+};
+const metaTitle = (value: string) => value.replace(/\s+/g, ' ').trim().replace(/\s*[-–|]\s*rizqara tech\s*(?=\|)/i, ' ');
+
 type SEOProps = {
     title: string;
     description: string;
@@ -18,8 +27,8 @@ type SEOProps = {
 };
 
 export const SEO: React.FC<SEOProps> = ({
-    title,
-    description,
+    title: givenTitle,
+    description: givenDescription,
     keywords,
     canonical,
     image = 'https://www.rizqara.tech/images/brand/share-card.png',
@@ -28,6 +37,8 @@ export const SEO: React.FC<SEOProps> = ({
     noIndex = false,
     alternates = []
 }) => {
+    const title = metaTitle(givenTitle);
+    const description = metaDescription(givenDescription || '');
     const fullTitle = title.includes('|') ? title : `${title} | RizQara Tech`; // Auto-append brand if missing
     
     return (

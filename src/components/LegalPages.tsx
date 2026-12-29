@@ -107,8 +107,8 @@ export const PrivacyPolicy = () => {
             <h2 className="text-xl font-bold text-gray-900 mb-4">{language === 'bn' ? '৫. যোগাযোগ করুন' : '5. Contact Us'}</h2>
             <p className="text-gray-600 leading-relaxed">
               {language === 'bn'
-                ? 'এই নীতি সম্পর্কে আপনার কোন প্রশ্ন বা মন্তব্য থাকলে, আপনি আমাদের ইমেল করতে পারেন privacy@rizqaratech.com এ।'
-                : 'If you have questions or comments about this policy, you may email us at privacy@rizqaratech.com.'}
+                ? 'এই নীতি সম্পর্কে আপনার কোন প্রশ্ন বা মন্তব্য থাকলে, আপনি আমাদের ইমেল করতে পারেন rizqaratech@gmail.com এ।'
+                : 'If you have questions or comments about this policy, you may email us at rizqaratech@gmail.com.'}
             </p>
           </section>
         </div>

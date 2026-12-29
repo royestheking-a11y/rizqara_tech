@@ -62,6 +62,17 @@ const courseSchema = course => ({
 });
 const courseMain = course => `<img src="${courseImage(course)}" alt="${escapeHTML(course.title.en)} illustration" width="1200" height="675"><section><h2>What you will learn</h2><ol>${course.lessons.map(([en]) => `<li>${escapeHTML(en)}</li>`).join('')}</ol><h2>Who it is for</h2><p>${escapeHTML(course.who.en)}</p><h2>What you will make</h2><p>${escapeHTML(course.project.en)}</p><h2>Tools you will use</h2><p>${escapeHTML(course.tools.join(', '))}</p></section><section lang="bn"><h2>${escapeHTML(course.title.bn)}</h2><p>${escapeHTML(course.summary.bn)}</p><ol>${course.lessons.map(([, bn]) => `<li>${escapeHTML(bn)}</li>`).join('')}</ol><p>${escapeHTML(course.who.bn)}</p><p>${escapeHTML(course.project.bn)}</p></section>`;
 const courseList = (title, list) => `<section><h2>${title}</h2><ul>${list.map(course => `<li><a href="/academy/courses/${course.slug}">${escapeHTML(course.title.en)} (${escapeHTML(course.title.bn)})</a><p>${escapeHTML(course.summary.en)}</p></li>`).join('')}</ul></section>`;
+// Search results show one line of about 160 characters, so long texts end at a sentence or a word.
+// src/components/SEO.tsx does the same in the browser.
+const metaDescription = value => {
+    value = String(value || '');
+    const text = value.replace(/\s+/g, ' ').trim();
+    if (text.length <= 160) return text;
+    const sentence = text.slice(0, 160).match(/^.{70,}[.!?।](?=\s)/);
+    return sentence ? sentence[0] : text.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:\s–—-]+$/, '') + '…';
+};
+const metaTitle = value => value.replace(/\s+/g, ' ').trim().replace(/\s*[-–|]\s*rizqara tech\s*(?=\|)/i, ' ');
+
 async function renderPage(file, pathname, ready) {
     if (pathname.length > 1) pathname = pathname.replace(/\/$/, '');
     let detail = null;
@@ -123,14 +134,15 @@ async function renderPage(file, pathname, ready) {
             const records = recordsById.size ? [...recordsById.values()].filter(item => !item.archived) : (editorialFallback[collection] || []);
             const item = records.find(record => [record.id, record.slug, `${slug(record.title)}-${record.id}`, `${slug(record.title)}-${record.id.slice(0, 8)}-${record.id}`, `${slug(record.title)}-${record.id.slice(0, 8)}`, slug(record.title), record.title.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]/g, ''), ...(record.previousSlugs || [])].includes(candidate));
             if (item && mergedPages[collection]?.[item.id]) return { status: 301, redirect: mergedPages[collection][item.id] };
-            if (item) { detail = item; const seo = collection === 'services' && serviceSeo[item.slug]; page = [`${seo ? seo.title : item.title} | RizQara Tech`, seo ? seo.description : (item.description || item.excerpt || item.title)]; canonicalPath = `/${collection}/${item.slug || `${slug(item.title)}-${item.id.slice(0, 8)}`}`; if (item.image?.startsWith('https://')) image = item.image; else if (item.image?.startsWith('/images/') && !item.image.startsWith('//')) image = `${SITE_URL}${item.image.replace(/^(\/images\/journal\/.+)\.svg$/, '$1.jpg')}`; }
+            if (item) { detail = item; const seo = collection === 'services' && serviceSeo[item.slug]; page = [`${seo ? seo.title : item.title}${{ videos: ' | Watch Video', 'case-studies': ' | Case Study' }[collection] || ''} | RizQara Tech`, seo ? seo.description : (item.description || item.excerpt || item.title)]; canonicalPath = `/${collection}/${item.slug || `${slug(item.title)}-${item.id.slice(0, 8)}`}`; if (item.image?.startsWith('https://')) image = item.image; else if (item.image?.startsWith('/images/') && !item.image.startsWith('//')) image = `${SITE_URL}${item.image.replace(/^(\/images\/journal\/.+)\.svg$/, '$1.jpg')}`; }
         }
     }
     if (!page && pathname.startsWith('/feature/')) page = ['Project feature', 'Learn about the selected project capability.'];
     if (!page) { status = ready ? 404 : 503; page = [status === 404 ? 'Page not found' : 'Content temporarily unavailable', 'Please try again or return to the homepage.']; }
-    const [title, description] = page;
+    const title = metaTitle(page[0]);
+    const description = page[1];
     const canonical = `${SITE_URL}${canonicalPath}`;
-    const tags = `<title>${escapeHTML(title)}</title>\n<meta data-rh="true" name="description" content="${escapeHTML(description)}">\n<link data-rh="true" rel="canonical" href="${escapeHTML(canonical)}">\n<meta data-rh="true" property="og:title" content="${escapeHTML(title)}">\n<meta data-rh="true" property="og:description" content="${escapeHTML(description)}">\n<meta data-rh="true" property="og:url" content="${escapeHTML(canonical)}">\n<meta data-rh="true" property="og:image" content="${escapeHTML(image)}">\n<meta data-rh="true" name="twitter:card" content="summary_large_image">\n${pathname === '/admin' || status !== 200 ? '<meta data-rh="true" name="robots" content="noindex">' : ''}`;
+    const tags = `<title>${escapeHTML(title)}</title>\n<meta data-rh="true" name="description" content="${escapeHTML(metaDescription(description))}">\n<link data-rh="true" rel="canonical" href="${escapeHTML(canonical)}">\n<meta data-rh="true" property="og:title" content="${escapeHTML(title)}">\n<meta data-rh="true" property="og:description" content="${escapeHTML(metaDescription(description))}">\n<meta data-rh="true" property="og:url" content="${escapeHTML(canonical)}">\n<meta data-rh="true" property="og:image" content="${escapeHTML(image)}">\n<meta data-rh="true" name="twitter:card" content="summary_large_image">\n${pathname === '/admin' || status !== 200 ? '<meta data-rh="true" name="robots" content="noindex">' : ''}`;
     // The built page already carries the homepage's search content (Vercel serves it directly for "/").
     const build = await loadPages(file);
     let html = stripHome(build?.shell || await fs.readFile(file, 'utf8'));
