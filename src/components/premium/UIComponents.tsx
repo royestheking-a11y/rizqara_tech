@@ -1858,7 +1858,7 @@ export const AboutHero = () => {
                         className="relative"
                     >
                         <div className="rq-about-brand" aria-label="RizQara Tech official brand">
-                            <img src="/images/brand/rizqara-about-burgundy.png" alt="RizQara Tech official logo" width="1254" height="1254" />
+                            <img src="/images/brand/rizqara-about-burgundy.webp" alt="RizQara Tech official logo" width="1254" height="1254" />
                             <div className="rq-about-brand-name">RIZQARA TECH<sup>™</sup></div>
                             <p>{language === 'bn' ? 'ভাবনা থেকে বাস্তবায়ন।' : 'From vision to possibility.'}</p>
                         </div>

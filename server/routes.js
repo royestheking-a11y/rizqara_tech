@@ -119,8 +119,8 @@ router.get('/rss', ready, async (req, res) => {
         const blogs = await Blog.find().sort({ date: -1 }).limit(20);
         const projects = await Project.find().sort({ createdAt: -1 }).limit(10);
 
-        const siteUrl = 'https://rizqara.tech';
-        const logoUrl = 'https://rizqara.tech/logo.png';
+        const siteUrl = 'https://www.rizqara.tech';
+        const logoUrl = 'https://www.rizqara.tech/logo.png';
         
         let rssItems = '';
 

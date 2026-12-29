@@ -118,7 +118,7 @@ export const RegisteredCompanyPage = () => {
                         : 'For independent verification or supplier onboarding, contact us to request the applicable registration documents.'}</p>
                     <p className="rq-company-letter-signoff">{bn ? 'RizQara Tech-এর পক্ষ থেকে' : 'For RizQara Tech'}</p>
                 </div>
-                <img src="/images/brand/rizqara-company-seal.png" width={1254} height={1254} loading="lazy" alt={bn ? 'RizQara Tech-এর কোম্পানি সিল' : 'RizQara Tech company seal'} />
+                <img src="/images/brand/rizqara-company-seal.webp" width={1254} height={1254} loading="lazy" alt={bn ? 'RizQara Tech-এর কোম্পানি সিল' : 'RizQara Tech company seal'} />
             </section>
 
             <section className="rq-company-verification" aria-labelledby="company-documents">

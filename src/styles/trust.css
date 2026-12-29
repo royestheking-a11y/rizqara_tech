@@ -13,10 +13,6 @@
 @media (prefers-reduced-motion:reduce){.rq-clients-marquee{-webkit-mask-image:none;mask-image:none}.rq-clients-row{flex:1;flex-wrap:wrap;justify-content:center;gap:12px 40px;padding:0;animation:none}.rq-clients-row[aria-hidden]{display:none}}
 
 /* Code-drawn service illustrations */
-.rq-mockup{display:block;width:100%;height:100%}
-:is(.rq-category-art,.rq-discipline-image) .rq-mockup{width:100%;height:auto;aspect-ratio:3/2;transition:transform .7s}
-.rq-category-card:hover .rq-mockup{transform:scale(1.03)}
-@media (prefers-reduced-motion:reduce){.rq-mockup{transition:none}.rq-category-card:hover .rq-mockup{transform:none}}
 
 /* Client case studies */
 .rq-stories{scroll-margin-top:110px}
