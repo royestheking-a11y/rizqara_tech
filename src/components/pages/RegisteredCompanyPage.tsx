@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Globe, MapPin } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { SEO } from '../SEO';
+import registration from '../../../shared/company-registration.json';
 import internationalPages from '../../../shared/international-pages.json';
 import '../../styles/company-information.css';
 
@@ -46,7 +47,8 @@ export const RegisteredCompanyPage = () => {
                 <aside className="rq-company-facts">
                     <MapPin size={24} aria-hidden="true" />
                     <h2>{bn ? 'বাংলাদেশ' : 'Based in Bangladesh'}</h2>
-                    <p>{bn ? 'ঢাকা ও বরিশাল · বাংলাদেশ সময় (UTC+6)' : 'Dhaka and Barisal · Bangladesh time (UTC+6)'}</p>
+                    <p>{bn ? 'নিকুঞ্জ ২, ঢাকা ও বরিশাল' : 'Nikunja 2, Dhaka and Barisal'}</p>
+                    <p>{bn ? 'রবি–বৃহস্পতি, সকাল ১০টা–বিকেল ৫টা, বাংলাদেশ সময় (UTC+6)' : 'Sunday to Thursday, 10 am–5 pm, Bangladesh time (UTC+6)'}</p>
                     <a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a>
                     <a href="tel:+8801343042761">+880 1343-042761</a>
                 </aside>
@@ -94,6 +96,12 @@ export const RegisteredCompanyPage = () => {
                     <p>{bn
                         ? 'কোম্পানির পরিচয় যাচাই বা নিবন্ধন নথির অনুরোধের জন্য আমাদের সঙ্গে যোগাযোগ করুন।'
                         : 'For independent verification or supplier onboarding, contact us to request the applicable registration documents.'}</p>
+                    <ul className="rq-company-registration">
+                        <li>{bn ? 'কোম্পানির ধরন' : 'Company type'}: <strong>{bn ? registration.type.bn : registration.type.en}</strong></li>
+                        <li>{bn ? 'বিআইএন (ভ্যাট নিবন্ধন নম্বর)' : 'BIN (VAT registration number)'}: <strong>{registration.bin}</strong></li>
+                        <li>{bn ? 'ইস্যুর তারিখ' : 'Issue date'}: <strong>{bn ? registration.issued.bn : registration.issued.en}</strong></li>
+                        <li>{bn ? 'কার্যকর হওয়ার তারিখ' : 'Effective date'}: <strong>{bn ? registration.effective.bn : registration.effective.en}</strong></li>
+                    </ul>
                     <p className="rq-company-letter-signoff">{bn ? 'RizQara Tech-এর পক্ষ থেকে' : 'For RizQara Tech'}</p>
                 </div>
                 <img src="/images/brand/rizqara-company-seal.png" width={1254} height={1254} loading="lazy" alt={bn ? 'RizQara Tech-এর কোম্পানি সিল' : 'RizQara Tech company seal'} />

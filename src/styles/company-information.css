@@ -123,3 +123,5 @@
   .rq-company-letter { grid-template-columns: minmax(0, 1fr); }
   .rq-company-letter img { width: 138px; justify-self: end; }
 }
+
+.rq-company-registration { display: grid; gap: 6px; margin: 18px 0; padding: 0; list-style: none; overflow-wrap: anywhere; }

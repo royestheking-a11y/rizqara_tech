@@ -15,7 +15,7 @@ export const PrivacyPolicy = () => {
     <div className="rq-legal-page">
       <SEO 
         title={language === 'bn' ? 'গোপনীয়তা নীতি | RizQara Tech - সফটওয়্যার কোম্পানি' : 'Privacy Policy | RizQara Tech - Premium Software Company'}
-        description={language === 'bn' ? 'রিজকারা টেকের গোপনীয়তা নীতি। আমরা কীভাবে আপনার ডেটা রক্ষা করি এবং আমাদের সফটওয়্যার পরিষেবাগুলিতে আপনার গোপনীয়তা নিশ্চিত করি তা জানুন।' : 'Privacy Policy of Rizqara Tech. Learn how we protect your data and ensure privacy across our custom software and AI development services.'}
+        description={language === 'bn' ? 'রিজকারা টেকের গোপনীয়তা নীতি। আমরা কীভাবে আপনার ডেটা রক্ষা করি এবং আমাদের সফটওয়্যার পরিষেবাগুলিতে আপনার গোপনীয়তা নিশ্চিত করি তা জানুন।' : 'Privacy Policy of RizQara Tech. Learn how we protect your data and ensure privacy across our custom software and AI development services.'}
         canonical="https://www.rizqara.tech/privacy-policy"
       />
       <div className="rq-legal-inner">
@@ -40,7 +40,7 @@ export const PrivacyPolicy = () => {
             <p className="text-gray-600 leading-relaxed">
               {language === 'bn' 
                 ? 'রিজকারা টেকে ("কোম্পানি", "আমরা", "আমাদের") স্বাগতম। আমরা আপনার ব্যক্তিগত তথ্য এবং গোপনীয়তার অধিকার রক্ষা করতে প্রতিশ্রুতিবদ্ধ। এই গোপনীয়তা নীতি ব্যাখ্যা করে যে আমরা কীভাবে আপনার তথ্য সংগ্রহ করি, ব্যবহার করি এবং রক্ষা করি যখন আপনি আমাদের ওয়েবসাইট পরিদর্শন করেন বা আমাদের সফটওয়্যার ডেভেলপমেন্ট পরিষেবাগুলির সাথে জড়িত হন।'
-                : 'Welcome to Rizqara Tech ("Company", "we", "our", "us"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or engage with our software development services.'}
+                : 'Welcome to RizQara Tech ("Company", "we", "our", "us"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or engage with our software development services.'}
             </p>
           </section>
 
@@ -128,7 +128,7 @@ export const TermsOfService = () => {
     <div className="rq-legal-page">
       <SEO 
         title={language === 'bn' ? 'সেবার শর্তাবলী | RizQara Tech - সেরা সফটওয়্যার কোম্পানি' : 'Terms of Service | RizQara Tech - Best Software Company'}
-        description={language === 'bn' ? 'রিজকারা টেকের সেবার শর্তাবলী। আমাদের পেশাদার সফটওয়্যার ডেভেলপমেন্ট এবং এআই সমাধান ব্যবহারের নিয়মাবলী জানুন।' : 'Terms of Service for Rizqara Tech. Guidelines for using our professional software development, AI solutions, and digital consulting services.'}
+        description={language === 'bn' ? 'রিজকারা টেকের সেবার শর্তাবলী। আমাদের পেশাদার সফটওয়্যার ডেভেলপমেন্ট এবং এআই সমাধান ব্যবহারের নিয়মাবলী জানুন।' : 'Terms of Service for RizQara Tech. Guidelines for using our professional software development, AI solutions, and digital consulting services.'}
         canonical="https://www.rizqara.tech/terms-of-service"
       />
       <div className="rq-legal-inner">
@@ -153,7 +153,7 @@ export const TermsOfService = () => {
             <p className="text-gray-600 leading-relaxed">
               {language === 'bn'
                 ? 'রিজকারা টেকের ওয়েবসাইট এবং পরিষেবাগুলি অ্যাক্সেস এবং ব্যবহার করে, আপনি এই চুক্তির শর্তাবলী এবং বিধান দ্বারা আবদ্ধ হতে সম্মত হন।'
-                : 'By accessing and using the website and services of Rizqara Tech ("Company", "we", "us"), you accept and agree to be bound by the terms and provision of this agreement.'}
+                : 'By accessing and using the website and services of RizQara Tech ("Company", "we", "us"), you accept and agree to be bound by the terms and provision of this agreement.'}
             </p>
           </section>
 
@@ -162,7 +162,7 @@ export const TermsOfService = () => {
             <p className="text-gray-600 leading-relaxed">
               {language === 'bn'
                 ? 'রিজকারা টেক কাস্টম সফটওয়্যার ডেভেলপমেন্ট, ওয়েব অ্যাপ্লিকেশন ডিজাইন এবং ডিজিটাল পরামর্শ পরিষেবা প্রদান করে। প্রতিটি প্রকল্পের নির্দিষ্ট কাজের পরিধি উভয় পক্ষের স্বাক্ষরিত একটি পৃথক প্রস্তাব বা মাস্টার সার্ভিসেস এগ্রিমেন্ট (MSA) এ সংজ্ঞায়িত করা হয়।'
-                : 'Rizqara Tech provides custom software development, web application design, and digital consulting services. The specific scope of work for each project is defined in a separate proposal or Master Services Agreement (MSA) signed by both parties.'}
+                : 'RizQara Tech provides custom software development, web application design, and digital consulting services. The specific scope of work for each project is defined in a separate proposal or Master Services Agreement (MSA) signed by both parties.'}
             </p>
           </section>
 
@@ -171,12 +171,12 @@ export const TermsOfService = () => {
             <p className="text-gray-600 leading-relaxed mb-4">
               {language === 'bn'
                 ? <strong>আমাদের কন্টেন্ট: এই ওয়েবসাইটের কন্টেন্ট (টেক্সট, গ্রাফিক্স, লোগো, ছবি) রিজকারা টেকের সম্পত্তি এবং কপিরাইট আইন দ্বারা সুরক্ষিত।</strong>
-                : <strong>Our Content: The content on this website (text, graphics, logos, images) is the property of Rizqara Tech and is protected by copyright laws.</strong>}
+                : <strong>Our Content: The content on this website (text, graphics, logos, images) is the property of RizQara Tech and is protected by copyright laws.</strong>}
             </p>
             <p className="text-gray-600 leading-relaxed">
               {language === 'bn'
                 ? <strong>ক্লায়েন্ট প্রকল্প: সমস্ত ফি সম্পূর্ণ অর্থপ্রদানের পরে, রিজকারা টেক ক্লায়েন্টকে ক্লায়েন্টের জন্য বিশেষভাবে তৈরি করা কাস্টম সফটওয়্যার ডেলিভারিবলের সমস্ত অধিকার, শিরোনাম এবং স্বার্থ প্রদান করে, রিজকারা টেকের মালিকানাধীন কোনও ব্যাকগ্রাউন্ড প্রযুক্তি বা পূর্ব-বিদ্যমান মেধা সম্পত্তি ব্যতীত।</strong>
-                : <strong>Client Projects: Upon full payment of all fees, Rizqara Tech assigns to the Client all right, title, and interest in the custom software deliverables created specifically for the Client, excluding any background technology or pre-existing intellectual property owned by Rizqara Tech.</strong>}
+                : <strong>Client Projects: Upon full payment of all fees, RizQara Tech assigns to the Client all right, title, and interest in the custom software deliverables created specifically for the Client, excluding any background technology or pre-existing intellectual property owned by RizQara Tech.</strong>}
             </p>
           </section>
 
@@ -194,7 +194,7 @@ export const TermsOfService = () => {
             <p className="text-gray-600 leading-relaxed">
               {language === 'bn'
                 ? 'রিজকারা টেক কোনও পরোক্ষ, আনুষঙ্গিক, বিশেষ, ফলস্বরূপ বা শাস্তিমূলক ক্ষতির জন্য দায়ী থাকবে না, যার মধ্যে সীমাবদ্ধতা ছাড়াই লাভের ক্ষতি, ডেটা, ব্যবহার, সদিচ্ছা বা অন্যান্য অদম্য ক্ষতি অন্তর্ভুক্ত, যা আপনার পরিষেবাগুলিতে অ্যাক্সেস বা ব্যবহার বা অ্যাক্সেস বা ব্যবহার করতে অক্ষমতা থেকে সৃষ্টি হয়।'
-                : 'In no event shall Rizqara Tech be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the services.'}
+                : 'In no event shall RizQara Tech be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the services.'}
             </p>
           </section>
 
@@ -203,7 +203,7 @@ export const TermsOfService = () => {
             <p className="text-gray-600 leading-relaxed">
               {language === 'bn'
                 ? 'এই শর্তাবলী রিজকারা টেক যে এখতিয়ারে নিবন্ধিত সেই এখতিয়ারের আইন অনুসারে পরিচালিত এবং ব্যাখ্যা করা হবে।'
-                : 'These Terms shall be governed and construed in accordance with the laws of the jurisdiction in which Rizqara Tech is registered, without regard to its conflict of law provisions.'}
+                : 'These Terms shall be governed and construed in accordance with the laws of the jurisdiction in which RizQara Tech is registered, without regard to its conflict of law provisions.'}
             </p>
           </section>
 

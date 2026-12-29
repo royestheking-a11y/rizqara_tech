@@ -17,14 +17,14 @@ const milestonesFor = (bn: boolean): Milestone[] => [
         subtitle: bn ? 'শুরু' : 'The Beginning',
         short: bn ? '৮ জন মূল সদস্য। অফিসিয়াল নিবন্ধন।' : '8 Core Members. Official Registration.',
         stat: '8',
-        statLabel: bn ? 'মূল সদস্য' : 'Core Members',
+        statLabel: bn ? 'শুরুর মূল সদস্য' : 'Core Members at Launch',
         details: bn ? 'আমাদের ক্রমবর্ধমান কাজের চাপ এবং দৃষ্টিভঙ্গি একটি বিষয় পরিষ্কার করে দিয়েছে—আরও বড় কিছু তৈরি করার সময় এসেছে। ২০২৪ সালে রিজকারা টেক একটি সফটওয়্যার কোম্পানি হিসেবে আনুষ্ঠানিকভাবে নিবন্ধিত হয়েছে, ৮ জন দক্ষ পেশাদারের একটি মূল দলের সাথে লঞ্চ করছে।' : 'Our growing workload and vision made one thing clear—it was time to build something bigger. In 2024, RizQara Tech was officially registered as a software company, launching with a core team of 8 skilled professionals.'
     },
     {
         year: bn ? 'প্রথম বছর' : 'First Year',
         title: bn ? 'দ্রুত বৃদ্ধি' : 'Rapid Growth',
         subtitle: bn ? 'প্রভাব' : 'The Impact',
-        short: bn ? '১২টি প্রকল্প বিতরণ। জায়ান্টদের দ্বারা বিশ্বস্ত।' : '12 Projects Delivered. Trusted by Giants.',
+        short: bn ? '১২টি প্রকল্প বিতরণ।' : '12 Projects Delivered.',
         stat: '12',
         statLabel: bn ? 'প্রকল্প সম্পন্ন' : 'Projects Done',
         details: bn ? 'আমাদের প্রথম বছরের মধ্যে, আমরা সফলভাবে ১২টি সম্পূর্ণ প্রকল্প ডেলিভার করেছি, ৫টি প্রাথমিক এনগেজমেন্ট দিয়ে শুরু করেছি এবং পারফরম্যান্স এবং রেফারেলের মাধ্যমে প্রসারিত করেছি। আমরা গর্বের সাথে গ্রামীণফোন, অ্যাপেক্স, সাউথইস্ট ব্যাংক, দারাজের মতো ব্র্যান্ডের পাশাপাশি রেস্তোরাঁ, কোচিং সেন্টার এবং আন্তর্জাতিক ক্লায়েন্টদের সাথে কাজ করেছি।' : 'Within our first year, we successfully delivered 12 complete projects, starting with 5 initial engagements and expanding through performance and referrals. We’ve proudly worked with brands such as Grameenphone, Apex, Southeast Bank, Daraz, along with restaurants, coaching centers, and international clients.'

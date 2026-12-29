@@ -14,6 +14,7 @@
     "description": "Software company in Bangladesh building AI agents, POS and inventory systems, business software, websites and mobile apps.",
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "Nikunja 2",
       "addressLocality": "Dhaka",
       "addressCountry": "BD"
     },
@@ -25,8 +26,31 @@
       "availableLanguage": [
         "en",
         "bn"
-      ]
+      ],
+      "hoursAvailable": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "opens": "10:00",
+        "closes": "17:00"
+      }
     },
+    "foundingDate": "2024-09-12",
+    "telephone": "+8801343042761",
+    "email": "rizqaratech@gmail.com",
+    "founder": {
+      "@type": "Person",
+      "name": "Md Mizanur Rahman",
+      "alternateName": "Aurangzeb Sunny",
+      "jobTitle": "Founder",
+      "url": "https://www.rizqara.tech/founder"
+    },
+    "vatID": "0307646530878",
     "sameAs": []
   }
 }

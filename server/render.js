@@ -2,6 +2,7 @@ const siteSeo = require('../shared/site-seo.json');
 const serviceSeo = require('../shared/service-seo.json');
 const { homeTags, homeMain, stripHome, schemaTag, organization } = require('./home-seo');
 const internationalPages = require('../shared/international-pages.json');
+const registration = require('../shared/company-registration.json');
 const restaurant = require('../shared/restaurant-service.json');
 const fs = require('node:fs/promises');
 const { Service, Project, Blog, CaseStudy, Video, Course } = require('./models/Schemas');
@@ -36,7 +37,7 @@ const pages = {
     '/team': ['Our Team', 'Meet the RizQara Tech team.'],
     '/offers': ['Offers on Websites, Software and Marketing | RizQara Tech', 'Current offers from RizQara Tech on websites, software, apps and digital marketing, with what you get and the last date.'],
     '/gallery': ['Gallery', 'Team activities and events at RizQara Tech.'],
-    '/founder': ['Md Mizanur Rahman | Founder of RizQara Tech', 'Learn about Md Mizanur Rahman and his role as founder of RizQara Tech.'],
+    '/founder': ['Md Mizanur Rahman | Founder of RizQara Tech', 'Md Mizanur Rahman, who works as Aurangzeb Sunny, founded RizQara Tech in September 2024 and leads its AI agent work.'],
     '/why-choose-us': ['Why Choose Us | RizQara Tech', 'Four things you will notice when you work with RizQara Tech: one team, safety planned early, clear updates and support after launch.'],
     '/guarantee': ['The RizQara Guarantee | RizQara Tech', 'What RizQara Tech promises on every project, and what costs extra. All of it is written down before we start.'],
     '/vision-2030': ['Vision 2030', 'Explore the future vision of RizQara Tech.'],
@@ -189,7 +190,7 @@ async function renderPage(file, pathname, ready) {
     const regionalContent = regionalPage
         ? `<section lang="${regionalPage.locale}" dir="${regionalPage.locale === 'ar-AE' ? 'rtl' : 'ltr'}"><h2>${escapeHTML(regionalPage.planningTitle)}</h2><ol>${regionalPage.planning.map(step => `<li>${escapeHTML(step)}</li>`).join('')}</ol><a href="/contact">${escapeHTML(regionalPage.contact)}</a> · <a href="/case-studies">${escapeHTML(regionalPage.work)}</a></section>`
         : pathname === '/registered-company'
-            ? `<section><h2>Regional project guides</h2><ul>${internationalPages.map(item => `<li><a href="${item.path}" lang="${item.locale}">${escapeHTML(item.title)}</a></li>`).join('')}</ul></section>`
+            ? `<section><h2>Company registration</h2><ul><li>Company type: ${escapeHTML(registration.type.en)}</li><li>BIN (VAT registration number): ${escapeHTML(registration.bin)}</li><li>Issue date: ${escapeHTML(registration.issued.en)}</li><li>Effective date: ${escapeHTML(registration.effective.en)}</li></ul></section><section><h2>Regional project guides</h2><ul>${internationalPages.map(item => `<li><a href="${item.path}" lang="${item.locale}">${escapeHTML(item.title)}</a></li>`).join('')}</ul></section>`
             : '';
 
     const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(heading)}</h1><p>${escapeHTML(description)}</p>${offerContent}${academyContent}${agentContent}${storiesContent}${serviceContent}${restaurantContent}${detailContent}${faqContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;

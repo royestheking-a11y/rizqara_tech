@@ -54,6 +54,7 @@ import { GalleryPage } from './components/pages/GalleryPage';
 import { SEO } from './components/SEO';
 import { clients, ClientWordmark } from './data/partners';
 import siteSeo from '../shared/site-seo.json';
+import impact from '../shared/impact.json';
 import serviceSeo from '../shared/service-seo.json';
 import { ClientStories } from './components/trust/ClientStories';
 import { GuaranteePage, WhyChooseUsPage } from './components/pages/PromisePages';
@@ -90,7 +91,7 @@ import { CookieConsent } from './components/premium/CookieConsent';
 import { FAQSection } from './components/premium/FAQSection';
 import { NoticeBar } from './components/premium/NoticeBar';
 import { RegisteredCompanyPage } from './components/pages/RegisteredCompanyPage';
-import { GoogleTranslate } from './components/premium/GoogleTranslate';
+import { LanguagePicker } from './components/premium/LanguagePicker';
 
 // --- Utils ---
 import { getSlug, matchesContent } from './utils/content';
@@ -897,7 +898,7 @@ const Navbar = () => {
                                 <span>12:12</span> {language === 'bn' ? '১২ ডিসেম্বর ১০% ছাড়' : '10% off on December 12'}
                             </Link>
                         )}
-                        <GoogleTranslate />
+                        <LanguagePicker />
                     </div>
                 </div>
             <nav aria-label="Main navigation" className="rq-navigation">
@@ -1023,7 +1024,7 @@ const Footer = () => {
                             </Link>
                         </div>
                         <p className="text-gray-600 text-sm leading-relaxed mb-6 max-w-sm">
-                            {language === 'bn' ? "রিজকারা টেক একটি প্রিমিয়ার সফটওয়্যার ডেভেলপমেন্ট এজেন্সি যা এন্টারপ্রাইজ-গ্রেড সমাধান প্রদান করে।" : "Rizqara Tech is a premier software development company delivering enterprise-grade solutions."}
+                            {language === 'bn' ? "ঢাকা ও বরিশাল থেকে এআই এজেন্ট, পিওএস আর ব্যবসার সফটওয়্যার।" : "AI agents, POS and business software, built in Dhaka and Barisal."}
                         </p>
                         
                         {/* Social Icons */}
@@ -1103,7 +1104,7 @@ const Footer = () => {
                             <a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a>
                             <a href="mailto:rizqarateam@gmail.com">rizqarateam@gmail.com</a>
                             <a href="mailto:info.rizqaratech@gmail.com">info.rizqaratech@gmail.com</a>
-                            <div className="rq-footer-location"><span>{language === 'bn' ? 'আমাদের অবস্থান' : 'OUR LOCATIONS'}</span><p>{language === 'bn' ? 'ঢাকা ও বরিশাল, বাংলাদেশ' : 'Dhaka & Barisal, Bangladesh'}</p></div>
+                            <div className="rq-footer-location"><span>{language === 'bn' ? 'আমাদের অবস্থান' : 'OUR LOCATIONS'}</span><p>{language === 'bn' ? 'নিকুঞ্জ ২, ঢাকা ও বরিশাল, বাংলাদেশ' : 'Nikunja 2, Dhaka & Barisal, Bangladesh'}</p><p>{language === 'bn' ? 'রবি–বৃহস্পতি, সকাল ১০টা–বিকেল ৫টা' : 'Sun–Thu, 10 am–5 pm'}</p></div>
                         </div>
                     </div>
 
@@ -1215,8 +1216,7 @@ const Footer = () => {
         </footer>
     );
 };
-// RizQara Tech started on 12 September 2024.
-const yearsWorking = Math.floor((Date.now() - Date.UTC(2024, 8, 12)) / (365.25 * 24 * 60 * 60 * 1000));
+const yearsSince = (date: string) => Math.floor((Date.now() - Date.parse(date)) / (365.25 * 24 * 60 * 60 * 1000));
 
 const Home = () => {
     const navigate = useNavigate();
@@ -1324,18 +1324,11 @@ const Home = () => {
                         <p className="text-gray-600 max-w-2xl mx-auto">{language === 'bn' ? "মহাদেশ এবং শিল্প জুড়ে শ্রেষ্ঠত্ব প্রদান।" : "Delivering excellence across continents and industries."}</p>
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-                        <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
-                            <StatsCounter value={195} label={language === 'bn' ? "প্রকল্প বিতরণ" : "Projects Delivered"} />
-                        </div>
-                        <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
-                            <StatsCounter value={95} label={language === 'bn' ? "গ্রাহক সন্তুষ্টি" : "Client Satisfaction"} suffix="%" />
-                        </div>
-                        <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
-                            <StatsCounter value={10} label={language === 'bn' ? "দেশ সেবা করা হয়েছে" : "Countries Served"} suffix="+" />
-                        </div>
-                        <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
-                            <StatsCounter value={yearsWorking} label={language === 'bn' ? "বছরের কাজের অভিজ্ঞতা" : "Years of Work"} suffix="+" />
-                        </div>
+                        {impact.map(item => (
+                            <div key={item.en} data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
+                                <StatsCounter value={item.since ? yearsSince(item.since) : item.value ?? 0} label={language === 'bn' ? item.bn : item.en} suffix={item.suffix} />
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>
