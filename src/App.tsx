@@ -55,6 +55,7 @@ import { SEO } from './components/SEO';
 import { clients, ClientWordmark } from './data/partners';
 import siteSeo from '../shared/site-seo.json';
 import impact from '../shared/impact.json';
+import { prerendered } from './utils/prerendered';
 import serviceSeo from '../shared/service-seo.json';
 import { ClientStories } from './components/trust/ClientStories';
 import { GuaranteePage, WhyChooseUsPage } from './components/pages/PromisePages';
@@ -958,7 +959,7 @@ const Navbar = () => {
 
 
 // Read before any page changes the address.
-noteSource();
+if (!import.meta.env.SSR) noteSource();
 
 // --- Footer ---
 
@@ -1223,7 +1224,7 @@ const Home = () => {
 
     // The old address of this section, now a page of its own.
     if (hash === '#why-choose-us') return <Navigate to="/why-choose-us" replace />;
-    if (loading) {
+    if (loading && !prerendered) {
         return <HomeSkeleton />;
     }
 
@@ -1576,7 +1577,7 @@ const MainContent = () => {
                             description="Explore selected mobile, web, and business software projects and independent design concepts from RizQara Tech."
                             canonical="https://www.rizqara.tech/projects"
                         />
-                        {loading ? <ProjectsSkeleton /> : <ProjectsPage />}
+                        {loading && !prerendered ? <ProjectsSkeleton /> : <ProjectsPage />}
                     </>} />
                     <Route path="/projects/:id" element={<ProjectDetail />} />
 
@@ -1589,7 +1590,7 @@ const MainContent = () => {
                                 description="Get in touch with RizQara Tech for custom software development, AI solutions, web apps, and digital transformation services in Bangladesh."
                                 canonical="https://www.rizqara.tech/contact"
                             />
-                            {loading ? (
+                            {loading && !prerendered ? (
                                 <ContactSkeleton />
                             ) : (
                                 <ContactFormWithMap />
@@ -1604,7 +1605,7 @@ const MainContent = () => {
                             canonical="https://www.rizqara.tech/about"
                         />
                         <div className="bg-white">
-                            {loading ? (
+                            {loading && !prerendered ? (
                                 <AboutSkeleton />
                             ) : (
                                 <div className="">
@@ -1704,15 +1705,16 @@ const FeatureDetailWrapper = () => {
     return <FeatureDetail id={id} />;
 };
 
-const App = () => {
-    return (
-        <MotionConfig reducedMotion="user"><Router>
-            <DataProvider>
-                <MainContent />
-                <Toaster />
-            </DataProvider>
-        </Router></MotionConfig>
-    );
-};
+/** Everything inside the router, so the build can render the same pages to HTML. */
+export const AppContent = () => (
+    <MotionConfig reducedMotion="user">
+        <DataProvider>
+            <MainContent />
+            <Toaster />
+        </DataProvider>
+    </MotionConfig>
+);
+
+const App = () => <Router><AppContent /></Router>;
 
 export default App;

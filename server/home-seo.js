@@ -40,4 +40,4 @@ const injectHome = html => stripHome(html)
     .replace(/<title>[\s\S]*?<\/title>/, () => homeTags())
     .replace(/(<\/div>)(\s*<!--app-root-end-->)/, (_, close, end) => homeMain() + close + end);
 
-module.exports = { homeTags, homeMain, stripHome, injectHome, schemaTag, organization };
+module.exports = { homeTags, homeMain, stripHome, injectHome, schemaTag, organization, hidden };

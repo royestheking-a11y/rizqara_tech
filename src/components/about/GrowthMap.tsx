@@ -155,7 +155,7 @@ function Board({ stop, colour, state, bn, wide }: { stop: Milestone; colour: str
 /** The company's growth drawn as a metro line: one shade of maroon per stretch, solid where we have been, broken where we plan to go. */
 export function GrowthMap({ bn }: { bn: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(() => !('IntersectionObserver' in window));
+  const [seen, setSeen] = useState(() => import.meta.env.SSR || !('IntersectionObserver' in window));
   const [active, setActive] = useState(now);
   const stops = milestonesFor(bn);
   useEffect(() => {

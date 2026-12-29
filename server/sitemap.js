@@ -6,13 +6,15 @@ const caseStudies=require('../src/data/case-studies.json');
 const catalog=require('../shared/service-catalog.json');
 const editorialFallback={blog:require('../src/data/blogs.json'),videos:require('../src/data/videos.json')};
 const teamMembers=require('../src/data/team-members.json');
+const mergedPages=require('../shared/merged-pages.json');
+const pageDates=require('../shared/page-dates.json');
 const origin='https://www.rizqara.tech';
 const retired=new Set(['/case-studies/rizqara-admin-sign-in','/blog/top-software-companies-in-bangladesh','/services/ai-sales-agent']);
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const slug=title=>title.toLowerCase().normalize('NFKC').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'item';
 async function sitemap(){
  const paths=['/','/about','/services','/projects','/case-studies','/blog','/videos','/contact','/team','/gallery','/updates','/careers','/founder','/why-choose-us','/guarantee','/vision-2030','/ai-agent','/registered-company','/privacy-policy','/terms-of-service','/estimate','/academy','/academy/responsive-web-sample'];
- const changed=new Map(); // only pages whose last change is recorded carry a date
+ const changed=new Map(Object.entries(pageDates)); // a record's own date replaces these
  const stamp=(path,value)=>{const date=new Date(value);if(value&&!Number.isNaN(date.getTime()))changed.set(path,date.toISOString().slice(0,10));};
  const courses = await Course.find({ published: true }).select('id updatedAt').lean();
  paths.push(...require('../shared/courses.json').map(course => '/academy/courses/' + course.slug));
@@ -28,7 +30,7 @@ async function sitemap(){
   for (const item of (records.length ? records : editorialFallback[route] || [])) {
    if (route !== 'projects' || byId.has(item.id) || !archivedConcepts.has(item.id) || item.status !== 'Concept' || item.__v > 0) byId.set(item.id, item);
   }
-  for(const item of byId.values()) if(item.id&&item.title&&!item.archived){
+  for(const item of byId.values()) if(item.id&&item.title&&!item.archived&&!mergedPages[route]?.[item.id]){
    const path=`/${route}/${item.slug||`${slug(item.title)}-${item.id.slice(0,8)}`}`;
    paths.push(path);
    stamp(path,item.updatedAt||(route==='blog'?item.date:undefined));

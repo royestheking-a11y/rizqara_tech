@@ -79,6 +79,7 @@
     "check": "npm run typecheck && npm test && vite build",
     "seed:public": "node server/scripts/seed-public.js",
     "services:sync": "node server/scripts/sync-service-catalog.js",
+    "sitemap:dates": "node scripts/page-dates.cjs",
     "images:services": "node scripts/prepare-service-images.mjs"
   },
   "engines": {

@@ -48,6 +48,12 @@ The integration suite starts a temporary MongoDB process and uses a uniquely nam
 
 CI runs typechecking, integration tests, production build and dependency audits on pushes and pull requests.
 
+## Page text and sitemap dates
+
+`npm run build` renders the pages listed in `vite.config.ts` to HTML. The homepage text goes into `dist/index.html`; the server sends the other pages from `dist/.pages.json`. Pages that depend on the database get their text from `server/render.js`.
+
+After changing page text, run `npm run sitemap:dates` and commit `shared/page-dates.json`, which holds each fixed page's last change for the sitemap. To merge two pages, add the old record's id to `shared/merged-pages.json`; its address then redirects to the page you keep.
+
 ## Production deployment
 
 Use a single public origin for the website and `/api`. Deploy this repository as a Node service with these build/start commands:

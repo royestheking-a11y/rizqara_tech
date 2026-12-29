@@ -769,3 +769,36 @@ test('homepage slides move to the new default only when nobody edited them', asy
     assert.equal((await Carousel.findOne({ id: first.id })).title, first.title);
     assert.equal((await Carousel.findOne({ id: second.id })).title, 'My own title');
 });
+test('fixed pages arrive with their real text, without leaking the homepage', async () => {
+    const { PAGES_FILE, placePage } = require('../prerendered');
+    const { writeFile, mkdtemp } = require('node:fs/promises');
+    const folder = await mkdtemp(path.join(directory, 'rendered-'));
+    const shell = '<html><head><title>Default</title></head><body><!--app-root-start--><div id="root"><p>Loading</p></div><!--app-root-end--></body></html>';
+    const pages = { '/': '<main><h1>Home text</h1></main>', '/about': '<main><h1>About text</h1></main>', '/projects': '<main><h1>Projects text</h1></main>' };
+    await writeFile(path.join(folder, PAGES_FILE), JSON.stringify({ shell, pages }));
+    const file = path.join(folder, 'index.html');
+    await writeFile(file, placePage(shell, '/', pages['/']));
+    const { renderPage } = require('../render');
+    for (const [route, text] of [['/', 'Home text'], ['/about', 'About text'], ['/about/', 'About text'], ['/projects', 'Projects text']]) {
+        const { html, status } = await renderPage(file, route, true);
+        assert.equal(status, 200, route);
+        assert.equal((html.match(/<h1>/g) || []).length, 1, route);
+        assert.ok(html.includes(`<div id="root" data-prerendered><main><h1>${text}`), route);
+    }
+    const detail = (await renderPage(file, '/services/pos-systems', true)).html;
+    assert.ok(!detail.includes('Home text') && !detail.includes('data-prerendered'));
+});
+test('merged pages redirect to the page that stays and leave the sitemap', async () => {
+    const { projects } = require('../../shared/merged-pages.json');
+    const [id, target] = Object.entries(projects)[0];
+    const Project = mongoose.model('Project');
+    await Project.create({ id, title: 'Merged project', category: 'Website', image: '/logo.png', status: 'Completed', description: 'Old copy', tech: [] });
+    try {
+        const answer = await fetch(new URL('/projects/merged-project-' + id.slice(0, 8), base), { redirect: 'manual' });
+        assert.equal(answer.status, 301);
+        assert.equal(answer.headers.get('location'), target);
+        const xml = await require('../sitemap').sitemap();
+        assert.ok(!xml.includes('merged-project-'));
+        assert.match(xml, /\/about<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+    } finally { await Project.deleteOne({ id }); }
+});
