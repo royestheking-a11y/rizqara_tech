@@ -205,6 +205,14 @@ test('production HTML has route-specific metadata, one entry script, and real 40
         // Google reads the site name from WebSite data, and only on the homepage.
         assert.equal(rendered.html.includes('"@type":"WebSite"'), route === '/', route);
     }
+    // Long, multi-line texts from the database become one short line in search results.
+    const { Project } = require('../models/Schemas');
+    await Project.create({ id: 'long-meta', slug: 'long-meta', title: 'Long text - Rizqara Tech ', category: 'Website', image: '/logo.png', status: 'Completed', description: 'First sentence that says clearly what this project is and who it was made for.\n\n' + 'More words follow here. '.repeat(20), tech: [] });
+    const long = (await renderPage(built, '/projects/long-meta', true)).html;
+    const meta = long.match(/name="description" content="([^"]*)"/)[1];
+    assert.ok(meta.length <= 160 && meta.startsWith('First sentence') && !meta.includes('\n'), meta);
+    assert.ok(long.includes('<title>Long text | RizQara Tech</title>'));
+    await Project.deleteOne({ id: 'long-meta' });
     const sitemapXml = await require('../sitemap').sitemap();
     assert.ok(sitemapXml.includes('/services/pos-systems</loc>') && sitemapXml.includes('/ai-agent</loc>'));
 
