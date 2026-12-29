@@ -43,3 +43,7 @@
 
 /* The chat button would cover "Accept All", so it waits until the cookie choice is made. */
 body:has(.rq-cookie-consent) .rq-assistant { visibility: hidden; }
+
+/* Three cards: one row on a computer, and the review card takes the full second row on a phone. */
+@media (min-width: 900px) { .rq-footer.rq-footer-premium .rq-footer-recognition { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .rq-footer.rq-footer-premium .rq-footer-profile-card:last-child { grid-column: 1 / -1; } }

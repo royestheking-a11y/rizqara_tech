@@ -31,7 +31,8 @@ async function gemini(path, body, timeout = 12000) {
 
 const services = catalog.categories.map(category =>
     `${category.title}: ${category.offerings.map(item => `${item.title} (${item.summary})`).join('; ')}`).join('\n');
-const questions = Object.values(serviceSeo).flatMap(service => service.faq)
+// Questions marked pageOnly are for the website; calls stay quick with the main ones.
+const questions = Object.values(serviceSeo).filter(service => !service.pageOnly).flatMap(service => service.faq)
     .map(item => `- ${item.q.en} ${item.a.en}`).join('\n');
 
 const stories = clientStories.map(story => `- ${story.industry.en}: ${story.problem.en} ${story.built.en}${story.result?.en ? ' ' + story.result.en : ''}`).join('\n');
