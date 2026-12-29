@@ -24,11 +24,11 @@ const SITE_URL = 'https://www.rizqara.tech';
 const pages = {
     '/': [siteSeo.home.title, siteSeo.home.description],
     '/ai-agent': ['RizQara Agent: AI Sales Agent for Messenger, Instagram & WhatsApp | RizQara Tech', 'A hybrid AI sales agent for Bangladeshi brands. It answers in Bangla, finds products from photos, takes orders and screens fake COD orders. Join the waitlist.'],
-    '/about': ['About RizQara Tech | Software Company in Bangladesh', 'Meet our software team and learn about our engineering approach.'],
-    '/contact': ['Contact RizQara Tech', 'Contact RizQara Tech about your software, web, mobile or AI project.'],
+    '/about': ['About RizQara Tech | Software Company in Bangladesh', 'RizQara Tech is a private limited software company in Bangladesh, founded in September 2024. Meet our team and see how we build software and AI products.'],
+    '/contact': ['Contact RizQara Tech | Software Company in Dhaka, Bangladesh', 'Talk to RizQara Tech about a website, app, POS, AI agent or business software. Send a message, call or WhatsApp our team in Bangladesh.'],
     [restaurant.path]: [restaurant.title + ' | RizQara Tech', restaurant.description],
     '/services': ['Software Development Services in Bangladesh | RizQara Tech', 'AI agents, POS and inventory systems, websites, mobile apps, design and digital marketing. Explore every service from RizQara Tech.'],
-    '/projects': ['Software Projects | RizQara Tech', 'Explore selected software projects, including mobile apps, websites, web applications and design concepts.'],
+    '/projects': ['Software Projects | RizQara Tech', 'See software, website and mobile app projects by RizQara Tech for shops, restaurants, schools and growing brands, with screens and what each one does.'],
     '/case-studies': ['Client Case Studies | RizQara Tech', 'How RizQara Tech helped businesses: e-commerce order automation, restaurant POS and inventory, school, coaching centre and office management systems.'],
     '/careers': ['Careers at RizQara Tech', 'Explore open roles and submit your application.'],
     '/updates': ['Instagram and Facebook Updates | RizQara Tech', 'See the latest Instagram and Facebook updates, project highlights, and news from RizQara Tech.'],
@@ -36,7 +36,7 @@ const pages = {
     '/videos': ['RizQara Tech Videos', 'Project showcases, technology videos and tutorials.'],
     '/academy/responsive-web-sample': ['Build a Responsive Card Grid | RizQara Tech Academy', 'A free Responsive Website Studio sample lesson on CSS Grid and testing layouts at three screen widths.'],
     '/academy': ['RizQara Tech Academy | AI, Coding, Marketing and Design Courses', 'Explore 16 courses in AI, web development, digital marketing, SEO and design, explained in Bangla and English, and join our WhatsApp group for free lessons.'],
-    '/team': ['Our Team', 'Meet the RizQara Tech team.'],
+    '/team': ['Our Team | RizQara Tech', 'Meet the people behind RizQara Tech and learn about their roles and areas of focus.'],
     '/offers': ['Offers on Websites, Software and Marketing | RizQara Tech', 'Current offers from RizQara Tech on websites, software, apps and digital marketing, with what you get and the last date.'],
     '/gallery': ['Gallery', 'Team activities and events at RizQara Tech.'],
     '/founder': ['Md Mizanur Rahman | Founder of RizQara Tech', 'Md Mizanur Rahman founded RizQara Tech in September 2024 and leads its AI agent work.'],
@@ -44,7 +44,7 @@ const pages = {
     '/guarantee': ['The RizQara Guarantee | RizQara Tech', 'What RizQara Tech promises on every project, and what costs extra. All of it is written down before we start.'],
     '/vision-2030': ['Vision 2030', 'Explore the future vision of RizQara Tech.'],
     '/registered-company': ['Registered Software Company in Bangladesh | RizQara Tech', 'RizQara Tech is a private limited company registered in Bangladesh. See our BIN, office address, office hours and how we deliver software projects.'],
-    '/estimate': ['Software Project Estimator', 'Get a planning range and suggested first-release scope for a website, app, or business software project.'],
+    '/estimate': ['Software & Website Cost Estimator for Bangladesh | RizQara Tech', 'Get a planning range for the cost and first release of a website, mobile app or business software project in Bangladesh. Free and takes a few minutes.'],
     '/build': ['Plan Your Project', 'Configure your project and contact our team for a quote.'],
     '/packages': ['Software Packages', 'Compare software development packages.'],
     '/privacy-policy': ['Privacy Policy', 'Read our privacy policy.'],
@@ -71,6 +71,9 @@ const metaDescription = value => {
     const sentence = text.slice(0, 160).match(/^.{70,}[.!?।](?=\s)/);
     return sentence ? sentence[0] : text.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:\s–—-]+$/, '') + '…';
 };
+// Says what kind of work it is when the name does not. src/App.tsx does the same in the browser.
+const projectTitle = ({ title, category }) =>
+    category && category !== 'Other' && title.length + category.length < 40 && !title.toLowerCase().includes(category.toLowerCase()) ? `${title} | ${category} Project` : title;
 const metaTitle = value => value.replace(/\s+/g, ' ').trim().replace(/\s*[-–|]\s*rizqara tech\s*(?=\|)/i, ' ');
 
 async function renderPage(file, pathname, ready) {
@@ -134,7 +137,7 @@ async function renderPage(file, pathname, ready) {
             const records = recordsById.size ? [...recordsById.values()].filter(item => !item.archived) : (editorialFallback[collection] || []);
             const item = records.find(record => [record.id, record.slug, `${slug(record.title)}-${record.id}`, `${slug(record.title)}-${record.id.slice(0, 8)}-${record.id}`, `${slug(record.title)}-${record.id.slice(0, 8)}`, slug(record.title), record.title.toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w-]/g, ''), ...(record.previousSlugs || [])].includes(candidate));
             if (item && mergedPages[collection]?.[item.id]) return { status: 301, redirect: mergedPages[collection][item.id] };
-            if (item) { detail = item; const seo = collection === 'services' && serviceSeo[item.slug]; page = [`${seo ? seo.title : item.title}${{ videos: ' | Watch Video', 'case-studies': ' | Case Study' }[collection] || ''} | RizQara Tech`, seo ? seo.description : (item.description || item.excerpt || item.title)]; canonicalPath = `/${collection}/${item.slug || `${slug(item.title)}-${item.id.slice(0, 8)}`}`; if (item.image?.startsWith('https://')) image = item.image; else if (item.image?.startsWith('/images/') && !item.image.startsWith('//')) image = `${SITE_URL}${item.image.replace(/^(\/images\/journal\/.+)\.svg$/, '$1.jpg')}`; }
+            if (item) { detail = item; const seo = collection === 'services' && serviceSeo[item.slug]; page = [`${seo ? seo.title : collection === 'projects' ? projectTitle(item) : item.title}${{ videos: ' | Watch Video', 'case-studies': ' | Case Study' }[collection] || ''} | RizQara Tech`, seo ? seo.description : (item.description || item.excerpt || item.title)]; canonicalPath = `/${collection}/${item.slug || `${slug(item.title)}-${item.id.slice(0, 8)}`}`; if (item.image?.startsWith('https://')) image = item.image; else if (item.image?.startsWith('/images/') && !item.image.startsWith('//')) image = `${SITE_URL}${item.image.replace(/^(\/images\/journal\/.+)\.svg$/, '$1.jpg')}`; }
         }
     }
     if (!page && pathname.startsWith('/feature/')) page = ['Project feature', 'Learn about the selected project capability.'];
@@ -148,7 +151,7 @@ async function renderPage(file, pathname, ready) {
     let html = stripHome(build?.shell || await fs.readFile(file, 'utf8'));
     if (pathname === '/' && build?.pages['/']) return { html: placePage(html.replace(/<title>[\s\S]*?<\/title>/, homeTags()), '/', build.pages['/']), status };
     if (pathname === '/') return { html: html.replace(/<title>[\s\S]*?<\/title>/, homeTags()).replace(/(<\/div>)(\s*<!--app-root-end-->)/, (_, close, end) => homeMain() + close + end), status };
-    const heading = detail?.title || catalogCourse?.title.en || title.replace(/ \| RizQara Tech$/, '');
+    const heading = detail?.title || catalogCourse?.title.en || title.split(' | ')[0];
     if (regionalPage) {
         const alternatives = regionalPage.locale.endsWith('-AE') ? internationalPages.filter(item => item.locale.endsWith('-AE')) : [];
         const links = alternatives.map(item => `<link data-rh="true" rel="alternate" hreflang="${item.locale}" href="${SITE_URL}${item.path}">`).join('\n');

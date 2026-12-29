@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { TwoTone } from '../TwoTone';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -68,7 +69,7 @@ export function CaseStudyExperience({page=false, secondary=false}:{page?:boolean
 
       <div className="rq-study-feature" key={study.id}>
         <Link to={`/case-studies/${getSlug(study)}`} className="rq-study-cover">
-          <img src={study.image} alt={title} width="1200" height="900" />
+          <img {...picture(study.image, '(max-width: 1000px) 94vw, 900px')} alt={title} width="1200" height="900" />
           <span className="rq-study-cover-caption">
             <span>RIZQARA TECH / CASE STUDY</span>
           </span>
@@ -147,7 +148,7 @@ export function CaseStudyExperience({page=false, secondary=false}:{page?:boolean
             {selectedConcepts.flatMap(selected => projects.filter(project => project.id === selected.id && project.status === 'Concept')).map(concept => (
               <Link key={concept.id} to={`/projects/${getSlug(concept)}`} className="rq-study-card group">
                 <div className="rq-study-card-image">
-                  <img src={concept.image} alt={selectedConcepts.find(selected => selected.id === concept.id && selected.image === concept.image)?.imageAlt || concept.title} width="1200" height="800" loading="lazy" />
+                  <img {...picture(concept.image, '(max-width: 700px) 92vw, 420px')} alt={selectedConcepts.find(selected => selected.id === concept.id && selected.image === concept.image)?.imageAlt || concept.title} width="1200" height="800" loading="lazy" />
                 </div>
                 <div className="rq-study-card-body">
                   <span className="rq-study-card-cat">{concept.category}</span>

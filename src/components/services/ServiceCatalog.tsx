@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { TwoTone } from '../TwoTone';
 import restaurant from '../../../shared/restaurant-service.json';
 import { useEffect, useState } from 'react';
@@ -14,7 +15,7 @@ const totalOfferings = catalog.categories.reduce((n, c) => n + c.offerings.lengt
 const toBnDigits = (n: number) => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]);
 
 function Artwork({ category }: { category: typeof catalog.categories[number]; small?: boolean }) {
-  return <img src={serviceArt(category.id)} alt={category.title} width="900" height="600" loading="lazy" decoding="async" />;
+  return <img {...picture(serviceArt(category.id), '(max-width: 700px) 46vw, 400px')} alt={category.title} width="900" height="600" loading="lazy" decoding="async" />;
 }
 
 export function ServiceCategoryPreview() {
@@ -46,7 +47,7 @@ export function ServiceCatalogPage() {
   const ungrouped=services.filter(s=>!catalog.categories.some(c=>c.id===s.categoryId)&&(!q||`${s.title} ${s.description}`.toLowerCase().includes(q)));
   const resultCount=groups.reduce((n,g)=>n+g.items.length,0)+(filter==='all'?ungrouped.length:0);
   return <div className="rq-catalog rq-catalog-page container mx-auto px-6">
-    <header className="rq-catalog-intro"><span className="rq-catalog-eyebrow">RIZQARA TECH / {bn ? 'আমাদের সেবাসমূহ' : 'OUR SERVICES'}</span><h1>{bn ? 'ভাবনা থেকে বাস্তবায়ন।' : <>From possibility<br/>to <em>what’s next.</em></>}</h1><p>{bn ? 'সফটওয়্যার, এআই, ডিজাইন ও প্রবৃদ্ধির জন্য একটি সমন্বিত দল। আপনার প্রয়োজনের সমাধানটি বেছে নিন।' : 'Software, intelligence, design, and growth—built around your business. Find the expertise to move your next idea forward.'}</p><div className="rq-catalog-stats"><span><strong>07</strong> {bn ? 'সেবা বিভাগ' : 'service disciplines'}</span><span><strong>{bn ? toBnDigits(totalOfferings) : totalOfferings}</strong> {bn ? 'মূল সেবা' : 'core offerings'}</span></div></header>
+    <header className="rq-catalog-intro"><span className="rq-catalog-eyebrow">RIZQARA TECH / {bn ? 'আমাদের সেবাসমূহ' : 'OUR SERVICES'}</span><h1>{bn ? 'সফটওয়্যার, এআই ও ডিজাইন সেবা' : <>Software, AI and<br/><em>design services.</em></>}</h1><p>{bn ? 'সফটওয়্যার, এআই, ডিজাইন ও প্রবৃদ্ধির জন্য একটি সমন্বিত দল। আপনার প্রয়োজনের সমাধানটি বেছে নিন।' : 'Software, intelligence, design, and growth—built around your business. Find the expertise to move your next idea forward.'}</p><div className="rq-catalog-stats"><span><strong>07</strong> {bn ? 'সেবা বিভাগ' : 'service disciplines'}</span><span><strong>{bn ? toBnDigits(totalOfferings) : totalOfferings}</strong> {bn ? 'মূল সেবা' : 'core offerings'}</span></div></header>
     <Link to={restaurant.path} className="rq-catalog-link inline-flex mb-6">
       {bn ? restaurant.titleBn : restaurant.title}
     </Link>

@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import restaurant from '../../../shared/restaurant-service.json';
@@ -31,7 +32,7 @@ export function RestaurantWebsiteService() {
                     </a>
                 </div>
                 <figure>
-                    <img src={restaurant.cover} alt={bn ? 'হট প্লেট রেস্তোরাঁর ওয়েবসাইটের স্ক্রিনশট' : 'Screenshot of the Hot Plate Restaurant website'} fetchPriority="high" />
+                    <img {...picture(restaurant.cover, '(max-width: 1000px) 94vw, 900px')} alt={bn ? 'হট প্লেট রেস্তোরাঁর ওয়েবসাইটের স্ক্রিনশট' : 'Screenshot of the Hot Plate Restaurant website'} fetchPriority="high" />
                     <figcaption>{bn ? 'হট প্লেট রেস্তোরাঁ' : 'Hot Plate Restaurant'} <Link to={restaurant.casePath}>{bn ? 'কেস স্টাডি দেখুন' : 'View case study'}</Link></figcaption>
                 </figure>
             </header>

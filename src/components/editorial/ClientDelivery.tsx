@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
@@ -47,7 +48,7 @@ export function ClientDelivery({ bookingUrl }: { bookingUrl: string }) {
                 </div>
                 {study && (
                     <Link className="rq-client-delivery__case" to={`/case-studies/${getSlug(study)}`}>
-                        <img src={study.image} alt="" width="160" height="120" loading="lazy" />
+                        <img {...picture(study.image, '160px')} alt="" width="160" height="120" loading="lazy" />
                         <div>
                             <span>{bn ? 'প্রজেক্টের বিবরণ' : 'Project write-up'}</span>
                             <h3>{bn ? 'হট প্লেট রেস্তোরাঁ' : 'Hot Plate Restaurant'}</h3>

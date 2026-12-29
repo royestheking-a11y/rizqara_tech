@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { Link } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 import { getSlug } from '../../utils/content';
@@ -26,7 +27,7 @@ export function DocumentedWork({ ids = [RESTAURANT_CASE] }: { ids?: string[] }) 
           return (
             <Link className="rq-work-card" key={study.id} to={`/case-studies/${getSlug(study)}`}>
               <div className="rq-work-art">
-                <img src={study.image} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+                <img {...picture(study.image, '(max-width: 700px) 92vw, 420px')} alt="" width="1200" height="800" loading="lazy" decoding="async" />
               </div>
               <div className="rq-work-copy">
                 <div>

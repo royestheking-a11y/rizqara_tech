@@ -1,3 +1,4 @@
+import { picture } from './utils/picture';
 import { TwoTone } from './components/TwoTone';
 import './styles/section-title.css';
 import internationalPages from '../shared/international-pages.json';
@@ -98,6 +99,10 @@ import { GoogleTranslate } from './components/premium/GoogleTranslate';
 // --- Utils ---
 import { getSlug, matchesContent } from './utils/content';
 export { getSlug } from './utils/content';
+
+/** Says what kind of work it is when the name does not. server/render.js does the same. */
+const projectTitle = ({ title, category }: Project) =>
+    category && category !== 'Other' && title.length + category.length < 40 && !title.toLowerCase().includes(category.toLowerCase()) ? `${title} | ${category} Project` : title;
 
 const paymentMethods = [
     { name: 'Visa', logo: 'visa.webp' },
@@ -248,7 +253,7 @@ const CaseStudyDetail = () => {
             </button>
 
             <div className="rounded-3xl overflow-hidden mb-12 border border-gray-200 shadow-2xl bg-gray-50 flex justify-center items-center min-h-[300px] max-h-[70vh]">
-                <img src={study.image} alt={title} className="max-w-full max-h-full object-contain" />
+                <img {...picture(study.image, '(max-width: 1000px) 94vw, 900px')} alt={title} className="max-w-full max-h-full object-contain" />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
@@ -544,7 +549,7 @@ const ServiceDetail = () => {
                 <div className="space-y-6">
                     {/* Main Featured Image */}
                     <div className="h-80 bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden relative group shadow-md flex justify-center items-center">
-                        <img src={demoImages[0]} alt={service.imageAlt || title} className="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-105" />
+                        <img {...picture(demoImages[0], '(max-width: 1000px) 94vw, 900px')} alt={service.imageAlt || title} className="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-105" />
                         <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors pointer-events-none" />
                     </div>
 
@@ -552,11 +557,11 @@ const ServiceDetail = () => {
                     {demoImages.length > 1 && (
                         <div className="grid grid-cols-2 gap-6">
                             <div className={`h-40 bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden relative group shadow-sm flex justify-center items-center ${!demoImages[2] ? 'col-span-2' : ''}`}>
-                                <img src={demoImages[1]} alt="Service Details" className="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-105" />
+                                <img {...picture(demoImages[1], '(max-width: 700px) 92vw, 45vw')} alt="Service Details" className="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-105" />
                             </div>
                             {demoImages[2] && (
                                 <div className="h-40 bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden relative group shadow-sm flex justify-center items-center">
-                                    <img src={demoImages[2]} alt="Tech Stack" className="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-105" />
+                                    <img {...picture(demoImages[2], '(max-width: 700px) 92vw, 45vw')} alt="Tech Stack" className="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-105" />
                                 </div>
                             )}
                         </div>
@@ -578,7 +583,7 @@ const ServiceDetail = () => {
                 </div>
             </div>
 
-            {seo && (
+            {seo && seo.faq.length > 0 && (
                 <section className="rq-service-faq" aria-labelledby="service-faq">
                     <h2 id="service-faq">{language === 'bn' ? 'সাধারণ প্রশ্ন' : 'Common questions'}</h2>
                     <dl>{seo.faq.map(item => <div key={item.q.en}><dt>{item.q[language]}</dt><dd>{item.a[language]}</dd></div>)}</dl>
@@ -597,7 +602,7 @@ const ServiceDetail = () => {
                             {examples.map(project => (
                                 <Link key={project.id} to={`/projects/${getSlug(project)}`} className="rq-work-card">
                                     <div className="rq-work-art">
-                                        <img src={project.image} alt={project.title} width="1200" height="800" loading="lazy" decoding="async" />
+                                        <img {...picture(project.image, '(max-width: 700px) 92vw, 420px')} alt={project.title} width="1200" height="800" loading="lazy" decoding="async" />
                                     </div>
                                     <div className="rq-work-copy">
                                         <div><h3>{project.title}</h3><p>{project.description}</p></div>
@@ -694,7 +699,7 @@ const ProjectDetail = () => {
     return (
         <div className="container mx-auto px-6 py-24 min-h-screen">
             <SEO
-                title={`${title} | RizQara Tech`}
+                title={`${language === 'en' ? projectTitle(project) : title} | RizQara Tech`}
                 description={description}
                 canonical={`https://www.rizqara.tech/projects/${getSlug(project)}`}
                 schema={schema}
@@ -708,7 +713,7 @@ const ProjectDetail = () => {
             </button>
 
             <div className="rounded-3xl overflow-hidden mb-12 border border-gray-200 shadow-2xl bg-gray-50 flex justify-center items-center min-h-[300px] max-h-[70vh]">
-                <img src={project.image} alt={title} className="max-w-full max-h-full object-contain" />
+                <img {...picture(project.image, '(max-width: 1000px) 94vw, 900px')} alt={title} className="max-w-full max-h-full object-contain" />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
@@ -843,7 +848,7 @@ const ProjectDetail = () => {
                                 }}
                             >
                                 <div className="aspect-video overflow-hidden">
-                                    <img src={p.image} alt={p.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                                    <img {...picture(p.image, '(max-width: 700px) 92vw, 420px')} alt={p.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                                 </div>
                                 <div className="p-6">
                                     <h4 className="text-xl font-bold text-gray-900 group-hover:text-[#500000] transition-colors">
@@ -1060,14 +1065,14 @@ const Footer = () => {
                         </Link>
 
                         <div className="mt-8 border-t border-gray-200 pt-6">
-                            <h4 className="text-xs font-black text-[#500000] uppercase tracking-widest mb-3 flex items-center gap-2">
+                            <h3 className="text-xs font-black text-[#500000] uppercase tracking-widest mb-3 flex items-center gap-2">
                                 <Shield size={14} />
                                 {language === 'bn' ? "নিরাপদ পেমেন্ট পদ্ধতি" : "Secure Payment Methods"}
-                            </h4>
+                            </h3>
                             <ul className="rq-payment-marks" role="list">
                                 {paymentMethods.map(({ name, logo }) => (
                                     <li key={logo}>
-                                        <img src={`/images/payments/${logo}`} alt={name} loading="lazy" decoding="async" />
+                                        <img src={`/images/payments/${logo}`} alt={name} width="80" height="28" loading="lazy" decoding="async" />
                                     </li>
                                 ))}
                             </ul>
@@ -1186,7 +1191,7 @@ const Footer = () => {
                         </span>
                     </Link>
                     <a href="https://clutch.co/profile/rizqara-tech" target="_blank" rel="noopener noreferrer" className="rq-footer-profile-card">
-                        <span className="rq-footer-profile-mark"><img src="/clutch.png" width="900" height="500" alt="" loading="lazy" /></span>
+                        <span className="rq-footer-profile-mark"><img {...picture('/clutch.png', '64px')} width="900" height="500" alt="" loading="lazy" /></span>
                         <span>
                             <strong>{language === 'bn' ? 'Clutch প্রোফাইল' : 'Clutch profile'}</strong>
                             <small>{language === 'bn' ? 'Clutch-এ আমাদের দেখুন' : 'See us on Clutch'}</small>
@@ -1574,8 +1579,8 @@ const MainContent = () => {
 
                     <Route path="/projects" element={<>
                         <SEO
-                            title="Selected Projects | RizQara Tech"
-                            description="Explore selected mobile, web, and business software projects and independent design concepts from RizQara Tech."
+                            title="Software Projects | RizQara Tech"
+                            description="See software, website and mobile app projects by RizQara Tech for shops, restaurants, schools and growing brands, with screens and what each one does."
                             canonical="https://www.rizqara.tech/projects"
                         />
                         {loading && !prerendered ? <ProjectsSkeleton /> : <ProjectsPage />}
@@ -1587,8 +1592,8 @@ const MainContent = () => {
                         <div className="rq-contact-page pt-20 container mx-auto px-6">
                             <h1 className="sr-only">Contact RizQara Tech</h1>
                         <SEO
-                                title="Contact Us | RizQara Tech - Software & AI Solutions"
-                                description="Get in touch with RizQara Tech for custom software development, AI solutions, web apps, and digital transformation services in Bangladesh."
+                                title="Contact RizQara Tech | Software Company in Dhaka, Bangladesh"
+                                description="Talk to RizQara Tech about a website, app, POS, AI agent or business software. Send a message, call or WhatsApp our team in Bangladesh."
                                 canonical="https://www.rizqara.tech/contact"
                             />
                             {loading && !prerendered ? (
@@ -1602,7 +1607,7 @@ const MainContent = () => {
                     <Route path="/about" element={<>
                         <SEO
                             title="About RizQara Tech | Software Company in Bangladesh"
-                            description="Learn about RizQara Tech’s journey, mission, and vision to become a global software and AI company from Bangladesh."
+                            description="RizQara Tech is a private limited software company in Bangladesh, founded in September 2024. Meet our team and see how we build software and AI products."
                             canonical="https://www.rizqara.tech/about"
                         />
                         <div className="bg-white">

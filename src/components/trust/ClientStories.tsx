@@ -1,3 +1,4 @@
+import { picture } from '../../utils/picture';
 import { TwoTone } from '../TwoTone';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
@@ -28,7 +29,7 @@ export function ClientStories({ page = false }: { page?: boolean }) {
         {list.map(story => (
           <article key={story.id} id={story.id} className="rq-story">
             <div className="rq-story-visual">
-              <img src={story.screenshot ?? story.picture} alt={t(story.screenshot ? story.screenshotAlt ?? story.title : story.pictureAlt)} width="1200" height="800" loading="lazy" decoding="async" />
+              <img {...picture(story.screenshot ?? story.picture, '(max-width: 700px) 92vw, 420px')} alt={t(story.screenshot ? story.screenshotAlt ?? story.title : story.pictureAlt)} width="1200" height="800" loading="lazy" decoding="async" />
               {!story.screenshot && <span>{bn ? 'নমুনা স্ক্রিন' : 'Example screen'}</span>}
             </div>
             <div className="rq-story-body">
