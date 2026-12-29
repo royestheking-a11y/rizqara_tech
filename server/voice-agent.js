@@ -146,7 +146,7 @@ Why clients choose RizQara Tech:
 - Before launch, acceptance checks, source-code and account handover, documentation and after-launch support are agreed.
 - The team works in Bangla and English, and with clients in other time zones.
 Support and extra work. When a caller is seriously discussing a project, make sure you explain the first two points before the call ends, in your own words:
-- After delivery, about one year of maintenance is free. After that, maintenance is charged. The agreement says exactly what is covered.
+- After delivery, one year of maintenance is free. After that, maintenance is charged. The agreement says exactly what is covered.
 - Once the agreed work is finished, adding a new feature is extra work with an extra payment, agreed with the client before it starts.
 - The office closes in the evening, on Friday and on Saturday, but if a client's software has an urgent problem the team tries to help at any hour, and a developer is usually ready even late at night. Never promise how fast a problem will be fixed.
 - Subscription: clients can pay by subscription instead of one large payment, which makes it easier to start on a small budget. The team arranges a custom package for each client and confirms the price and what is included.

@@ -1,0 +1,61 @@
+/* The long part of the why choose us page. Shades of one maroon, from light to deep. */
+.rq-reasons { display: grid; gap: 92px; margin-top: 92px; color: #2b1a1a; }
+.rq-reasons h2 { max-width: 22ch; margin: 0 0 14px; font-size: clamp(27px, 3.3vw, 40px); font-weight: 770; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.rq-reasons h3 { margin: 0 0 6px; font-size: 20px; font-weight: 750; line-height: 1.3; letter-spacing: -.01em; }
+.rq-reasons p { max-width: 62ch; margin: 0; color: #5f4848; font-size: 16.5px; line-height: 1.65; }
+.rq-reasons a { color: #6b1010; font-weight: 700; }
+.rq-reasons a:focus-visible { outline: 3px solid #500000; outline-offset: 3px; }
+.rq-reasons svg { flex: none; width: 18px; height: 18px; transition: transform .2s; }
+.rq-reasons a:hover > svg { transform: translateX(4px); }
+.rq-reasons .rq-reasons-button { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 10px 20px; border-radius: 12px; background: #500000; color: #fff; }
+
+.rq-reasons-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 34px 0 0; padding: 0; overflow: hidden; border-radius: 26px; list-style: none; }
+.rq-reasons-steps li { padding: 24px 22px 30px; background: var(--shade); }
+.rq-reasons-steps li:nth-child(1) { --shade: #a83737; } .rq-reasons-steps li:nth-child(2) { --shade: #8f2424; } .rq-reasons-steps li:nth-child(3) { --shade: #761515; } .rq-reasons-steps li:nth-child(4) { --shade: #5f0909; } .rq-reasons-steps li:nth-child(5) { --shade: #450000; }
+.rq-reasons-steps b { display: block; margin-bottom: 40px; color: #ffffffd9; font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.rq-reasons-steps h3 { color: #fff; font-size: 22px; }
+.rq-reasons-steps p { color: #fffffff0; font-size: 15.5px; line-height: 1.55; }
+
+.rq-reasons-brand { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 60px; align-items: start; }
+.rq-reasons-brand p + p { margin-top: 14px; }
+.rq-reasons-brand .rq-reasons-button { margin-top: 24px; }
+.rq-reasons-brand ul { margin: 0; padding: 0; border-top: 1px solid #e3cfcf; list-style: none; }
+.rq-reasons-brand li { border-bottom: 1px solid #e3cfcf; }
+.rq-reasons-brand li a { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 17px 12px; transition: background .2s; }
+.rq-reasons-brand li a:hover { background: #faf0ef; }
+.rq-reasons-brand li strong { display: block; color: #500000; font-size: 20px; font-weight: 750; line-height: 1.3; }
+.rq-reasons-brand li small { display: block; margin-top: 3px; color: #5f4848; font-size: 15.5px; font-weight: 450; line-height: 1.5; }
+
+.rq-reasons-care { padding: 46px 48px; border-radius: 28px; background: #f8eaea; }
+.rq-reasons-care > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 26px; }
+.rq-reasons-care strong { display: block; margin-bottom: 10px; color: #7a1414; font-size: clamp(42px, 5.6vw, 70px); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+
+.rq-reasons-people { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px; }
+.rq-reasons-people > section { display: flex; flex-direction: column; padding: 42px; border-radius: 28px; background: #a83737; }
+.rq-reasons-people > section:first-child { background: #450000; }
+.rq-reasons-people h2 { color: #fff; font-size: clamp(25px, 2.7vw, 33px); }
+.rq-reasons-people p { color: #fffffff0; }
+.rq-reasons-people section > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: auto; padding-top: 28px; }
+.rq-reasons-people a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.rq-reasons-people .rq-reasons-button { background: #fff; color: #450000; text-decoration: none; }
+.rq-reasons-people a:focus-visible { outline-color: #fff; }
+
+.rq-reasons-questions > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 60px; margin-top: 28px; }
+
+html[lang="bn"] .rq-reasons :is(h2, h3, strong) { line-height: 1.35; letter-spacing: -.01em; }
+@media (max-width: 1000px) {
+  .rq-reasons-steps { grid-template-columns: 1fr; }
+  .rq-reasons-steps li { display: grid; grid-template-columns: 58px minmax(0, 1fr); padding: 20px 22px; }
+  .rq-reasons-steps b { grid-row: span 2; margin: 0; font-size: 38px; }
+  .rq-reasons-brand, .rq-reasons-people { grid-template-columns: 1fr; }
+  .rq-reasons-brand { gap: 30px; }
+}
+@media (max-width: 640px) {
+  .rq-reasons { gap: 58px; margin-top: 58px; }
+  .rq-reasons p { font-size: 16px; }
+  .rq-reasons-care { padding: 28px 22px; border-radius: 22px; }
+  .rq-reasons-care > div { grid-template-columns: 1fr; gap: 28px; }
+  .rq-reasons-people > section { padding: 28px 22px; border-radius: 22px; }
+  .rq-reasons-questions > div { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .rq-reasons svg, .rq-reasons-brand li a { transition: none; } }
