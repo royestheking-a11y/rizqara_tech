@@ -13,7 +13,7 @@ const steps: { art: ProcessArtName; title: string; bn: string; text: string; tex
 /** The five steps of a project. A line joins them one after another when the section scrolls into view. */
 export function ProcessJourney({ bn }: { bn: boolean }) {
   const ref = useRef<HTMLOListElement>(null);
-  const [seen, setSeen] = useState(() => !('IntersectionObserver' in window));
+  const [seen, setSeen] = useState(() => import.meta.env.SSR || !('IntersectionObserver' in window));
   useEffect(() => {
     if (!ref.current || seen) return;
     const observer = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) setSeen(true); }, { threshold: .15 });

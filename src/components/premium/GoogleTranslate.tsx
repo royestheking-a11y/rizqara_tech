@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useData } from '../../context/DataContext';
 
 type TranslateWidget = new (options: { pageLanguage: string; autoDisplay: boolean }, id: string) => unknown;
-const host = window as Window & {
+const host = (import.meta.env.SSR ? {} : window) as Window & {
   google?: { translate?: { TranslateElement?: TranslateWidget } };
   rizqaraTranslateReady?: () => void;
 };

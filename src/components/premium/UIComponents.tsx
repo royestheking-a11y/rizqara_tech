@@ -122,7 +122,7 @@ export const AutoScrollCarousel = ({ items }: { items: React.ReactNode[] }) => {
 
 // --- 3. STATS COUNTER ---
 export const StatsCounter = ({ value, label, suffix = "" }: { value: number, label: string, suffix?: string }) => {
-    const [count, setCount] = useState(0);
+    const [count, setCount] = useState(value); // the real number is on the page before the animation runs
     const ref = useRef(null);
     const isInView = useInView(ref);
     const reduced = useReducedMotion();
@@ -143,7 +143,7 @@ export const StatsCounter = ({ value, label, suffix = "" }: { value: number, lab
                     setCount(Math.ceil(current));
                 }
             }, stepTime);
-            return () => clearInterval(timer);
+            return () => { clearInterval(timer); setCount(value); };
         }
     }, [isInView, value, reduced]);
 
@@ -1154,7 +1154,7 @@ export const ContactFormWithMap = () => {
                                     type="text"
                                     required
                                     className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-4 pl-12 focus:outline-none focus:border-[#500000] focus:ring-1 focus:ring-[#500000] transition-all placeholder:text-gray-300 font-medium"
-                                    placeholder="RizQara Tech"
+                                    placeholder={language === 'bn' ? 'আপনার নাম' : 'Your name'}
                                 />
                             </div>
                         </div>
@@ -1168,7 +1168,7 @@ export const ContactFormWithMap = () => {
                                     type="email"
                                     required
                                     className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-4 pl-12 focus:outline-none focus:border-[#500000] focus:ring-1 focus:ring-[#500000] transition-all placeholder:text-gray-300 font-medium"
-                                    placeholder="rizqaratech@gmail.com"
+                                    placeholder="you@example.com"
                                 />
                             </div>
                         </div>
@@ -1218,7 +1218,7 @@ export const ContactFormWithMap = () => {
                             <div className="rq-form-guarantee-top">
                                 <span className="rq-form-guarantee-item">
                                     <Clock size={14} />
-                                    <span>{language === 'bn' ? 'গড় প্রতিক্রিয়া: ২–৪ ঘণ্টা' : 'Average response: 2–4 hours'}</span>
+                                    <span>{language === 'bn' ? 'অফিস সময়ে ২–৪ ঘণ্টায় উত্তর (রবি–বৃহস্পতি, ১০টা–৫টা)' : 'Reply within 2–4 office hours (Sun–Thu, 10 am–5 pm)'}</span>
                                 </span>
                                 <span className="rq-form-guarantee-badge">
                                     <ShieldCheck size={13} />
@@ -1230,10 +1230,11 @@ export const ContactFormWithMap = () => {
                 </div>
                 <div className="rq-contact-sidebar">
                     <div className="rq-contact-channels">
-                        <a href="https://www.google.com/maps/search/?api=1&query=Dhaka+Bangladesh" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.google.com/maps/search/?api=1&query=House+34%2C+Nikunja+2%2C+Dhaka%2C+Bangladesh" target="_blank" rel="noopener noreferrer">
                             <MapPin size={19} aria-hidden="true" />
                             <strong>{language === 'bn' ? 'অফিস' : 'Offices'}</strong>
-                            <span>{language === 'bn' ? 'ঢাকা ও বরিশাল, বাংলাদেশ' : 'Dhaka and Barisal, Bangladesh'}</span>
+                            <span>{language === 'bn' ? 'বাড়ি ৩৪, নিকুঞ্জ ২, ঢাকা ও বরিশাল, বাংলাদেশ' : 'House 34, Nikunja 2, Dhaka and Barisal, Bangladesh'}</span>
+                            <span>{language === 'bn' ? 'রবি–বৃহস্পতি, সকাল ১০টা–বিকেল ৫টা' : 'Sunday to Thursday, 10 am–5 pm'}</span>
                         </a>
                         <a href="https://wa.me/message/CSYKXUISDAIVI1" target="_blank" rel="noopener noreferrer">
                             <WhatsAppLogo size={19} />
@@ -1243,9 +1244,7 @@ export const ContactFormWithMap = () => {
                         <div>
                             <Mail size={19} aria-hidden="true" />
                             <strong>{language === 'bn' ? 'ইমেইল' : 'Email'}</strong>
-                            {['rizqaratech@gmail.com', 'rizqarateam@gmail.com', 'info.rizqaratech@gmail.com'].map(email => (
-                                <a key={email} href={`mailto:${email}`}>{email}</a>
-                            ))}
+                            <a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a>
                         </div>
                         <a href="tel:+8801343042761">
                             <Phone size={19} aria-hidden="true" />
@@ -1262,7 +1261,7 @@ export const ContactFormWithMap = () => {
                             allowFullScreen
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
-                            title={language === 'bn' ? 'ঢাকার মানচিত্র' : 'Map of Dhaka'}
+                            title={language === 'bn' ? 'ঢাকা অফিস এলাকার মানচিত্র' : 'Map of the Dhaka office area'}
                         ></iframe>
                     </div>
                 </div>
@@ -1859,7 +1858,7 @@ export const AboutHero = () => {
                         className="relative"
                     >
                         <div className="rq-about-brand" aria-label="RizQara Tech official brand">
-                            <img src="/images/brand/rizqara-about-burgundy.png" alt="RizQara Tech official logo" width="1254" height="1254" />
+                            <img src="/images/brand/rizqara-about-burgundy.webp" alt="RizQara Tech official logo" width="1254" height="1254" />
                             <div className="rq-about-brand-name">RIZQARA TECH<sup>™</sup></div>
                             <p>{language === 'bn' ? 'ভাবনা থেকে বাস্তবায়ন।' : 'From vision to possibility.'}</p>
                         </div>

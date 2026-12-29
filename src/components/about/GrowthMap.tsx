@@ -5,20 +5,20 @@ type Milestone = { year: string; title: string; subtitle: string; short: string;
 
 const milestonesFor = (bn: boolean): Milestone[] => [
     {
-        year: bn ? 'সেপ্টেম্বর ২০২৩' : 'Sep 2023',
+        year: bn ? 'সেপ্টেম্বর ২০২৪' : 'Sep 2024',
         title: bn ? 'ফ্রিল্যান্স শিকড়' : 'Freelance Roots',
         subtitle: bn ? 'ভিত্তি' : 'The Foundation',
         short: bn ? 'ছোট চালিত দল। কোনো নাম নেই। বিশুদ্ধ গুণমান।' : 'Small driven team. No name. Pure quality.',
-        details: bn ? 'রিজকারা টেক ২০২৩ সালের সেপ্টেম্বরে একটি ছোট কিন্তু চালিত ফ্রিল্যান্স দল হিসেবে শুরু হয়েছিল—ডেভেলপার এবং ডিজাইনাররা একটি শেয়ার করা মানসিকতা নিয়ে একসাথে কাজ করছে: বাস্তব ফলাফল প্রদান করা। কোনো কোম্পানির নাম বা আনুষ্ঠানিক কাঠামো ছাড়াই, আমরা সম্পূর্ণরূপে গুণমান, সহযোগিতা এবং ক্লায়েন্টদের বিশ্বাস অর্জনের দিকে মনোনিবেশ করেছি। সেই পর্যায়টি আমাদের সংস্কৃতিকে রূপ দিয়েছে এবং পরবর্তীতে যা কিছু হয়েছে তার ভিত্তি স্থাপন করেছে।' : 'RizQara Tech started in September 2023 as a small but driven freelance team—developers and designers working together with one shared mindset: deliver real results. Without a company name or formal structure, we focused purely on quality, collaboration, and earning client trust. That phase shaped our culture and laid the foundation for everything that followed.'
+        details: bn ? 'রিজকারা টেক ২০২৪ সালের ১২ সেপ্টেম্বর একটি ছোট কিন্তু চালিত ফ্রিল্যান্স দল হিসেবে শুরু হয়েছিল—ডেভেলপার এবং ডিজাইনাররা একটি শেয়ার করা মানসিকতা নিয়ে একসাথে কাজ করছে: বাস্তব ফলাফল প্রদান করা। কোনো কোম্পানির নাম বা আনুষ্ঠানিক কাঠামো ছাড়াই, আমরা সম্পূর্ণরূপে গুণমান, সহযোগিতা এবং ক্লায়েন্টদের বিশ্বাস অর্জনের দিকে মনোনিবেশ করেছি। সেই পর্যায়টি আমাদের সংস্কৃতিকে রূপ দিয়েছে এবং পরবর্তীতে যা কিছু হয়েছে তার ভিত্তি স্থাপন করেছে।' : 'RizQara Tech started on September 12, 2024 as a small but driven freelance team—developers and designers working together with one shared mindset: deliver real results. Without a company name or formal structure, we focused purely on quality, collaboration, and earning client trust. That phase shaped our culture and laid the foundation for everything that followed.'
     },
     {
-        year: bn ? 'জানুয়ারি ২০২৫' : 'Jan 2025',
+        year: bn ? '২০২৪' : '2024',
         title: bn ? 'অফিসিয়াল লঞ্চ' : 'Official Launch',
         subtitle: bn ? 'শুরু' : 'The Beginning',
         short: bn ? '৮ জন মূল সদস্য। অফিসিয়াল নিবন্ধন।' : '8 Core Members. Official Registration.',
         stat: '8',
-        statLabel: bn ? 'মূল সদস্য' : 'Core Members',
-        details: bn ? 'ডিসেম্বর ২০২৪-এর মধ্যে, আমাদের ক্রমবর্ধমান কাজের চাপ এবং দৃষ্টিভঙ্গি একটি বিষয় পরিষ্কার করে দিয়েছে—আরও বড় কিছু তৈরি করার সময় এসেছে। ৫ জানুয়ারী, ২০২৫-এ, রিজকারা টেক একটি সফটওয়্যার কোম্পানি হিসেবে আনুষ্ঠানিকভাবে নিবন্ধিত হয়েছে, ৮ জন দক্ষ পেশাদারের একটি মূল দলের সাথে লঞ্চ করছে।' : 'By December 2024, our growing workload and vision made one thing clear—it was time to build something bigger. On January 5, 2025, RizQara Tech was officially registered as a software company, launching with a core team of 8 skilled professionals.'
+        statLabel: bn ? 'শুরুর মূল সদস্য' : 'Core Members at Launch',
+        details: bn ? 'আমাদের ক্রমবর্ধমান কাজের চাপ এবং দৃষ্টিভঙ্গি একটি বিষয় পরিষ্কার করে দিয়েছে—আরও বড় কিছু তৈরি করার সময় এসেছে। ২০২৪ সালে রিজকারা টেক একটি সফটওয়্যার কোম্পানি হিসেবে আনুষ্ঠানিকভাবে নিবন্ধিত হয়েছে, ৮ জন দক্ষ পেশাদারের একটি মূল দলের সাথে লঞ্চ করছে।' : 'Our growing workload and vision made one thing clear—it was time to build something bigger. In 2024, RizQara Tech was officially registered as a software company, launching with a core team of 8 skilled professionals.'
     },
     {
         year: bn ? 'প্রথম বছর' : 'First Year',
@@ -31,22 +31,16 @@ const milestonesFor = (bn: boolean): Milestone[] => [
     },
     {
         year: '2026',
-        title: bn ? 'স্কেল এবং কর্তৃত্ব' : 'Scale & Authority',
-        subtitle: bn ? 'উচ্চ-মূল্যের প্রকল্প + প্রক্রিয়া পরিপক্কতা' : 'High-value projects + process maturity',
-        short: bn ? '৫টি এন্টারপ্রাইজ-স্তরের প্রকল্প সুরক্ষিত করুন। দল ১৫-১৮ সদস্যে বৃদ্ধি পায়।' : 'Secure 5 enterprise-level projects. Team grows to 15–18 members.',
-        stat: '15+',
-        statLabel: bn ? 'টিম সদস্য' : 'Team Members',
-        details: bn ? `ফোকাস: উচ্চ-মূল্যের প্রকল্প + প্রক্রিয়া পরিপক্কতা\n\n• ৫টি এন্টারপ্রাইজ-স্তর / উচ্চ-বাজেট প্রকল্প সুরক্ষিত করা\n• মূল পরিষেবাগুলি শক্তিশালী করা: ওয়েব অ্যাপস, পিডব্লিউএ, ইউআই/ইউএক্স, সফটওয়্যার ডেভেলপমেন্ট\n• একটি শক্তিশালী প্রকল্প কেস স্টাডি লাইব্রেরি তৈরি করা\n• দল ৮ → ১৫-১৮ সদস্যে প্রসারিত করা\n• কন্টেন্ট-চালিত বৃদ্ধি শুরু করা: ব্লগ, টেক ভিডিও, লিংকডইন উপস্থিতি\n• অভ্যন্তরীণ সিস্টেম উন্নত করা: কিউএ, ডেভঅপস, প্রজেক্ট ট্র্যাকিং\n• আন্তর্জাতিক ক্লায়েন্ট অধিগ্রহণ শুরু করা (আপওয়ার্ক, লিংকডইন, রেফারেল)\n\nফলাফল: একটি গুরুতর, নির্ভরযোগ্য সফটওয়্যার কোম্পানি হিসেবে স্বীকৃত` : `Focus: High-value projects + process maturity
+        title: bn ? 'বড় প্রজেক্টের বছর' : 'Bigger Projects',
+        subtitle: bn ? 'বেশি কাজ, বড় কাজ' : 'More work, larger work',
+        short: bn ? '১০টির বেশি প্রজেক্টে কাজ। আরও কয়েকটি বড় প্রজেক্ট চলছে।' : 'Worked on 10+ projects. More large ones under way.',
+        stat: '10+',
+        statLabel: bn ? 'এ বছরের প্রজেক্ট' : 'Projects This Year',
+        details: bn ? `২০২৬ সালে আমরা ১০টির বেশি প্রজেক্টে কাজ করেছি, যার বেশির ভাগই বড় পরিসরের।\n\n• ব্যবসার জন্য ওয়েবসাইট, ওয়েব অ্যাপ, পিওএস ও ব্যবস্থাপনা সফটওয়্যার তৈরি\n• কয়েকটি অ্যাপের কাজ এখনো চলছে\n• আরও দুই-তিনটি বড় প্রজেক্ট হাতে আছে` : `In 2026 we worked on more than 10 projects, most of them large in scope.
 
-• Secure 5 enterprise-level / high-budget projects
-• Strengthen core services: Web Apps, PWA, UI/UX, Software Development
-• Build a strong project case study library
-• Expand team from 8 → 15–18 members
-• Launch content-driven growth: blogs, tech videos, LinkedIn presence
-• Improve internal systems: QA, DevOps, project tracking
-• Start international client acquisition (Upwork, LinkedIn, referrals)
-
-Outcome: Recognized as a serious, reliable software company`
+• Built websites, web apps, POS and management software for businesses
+• Several apps are still in development
+• Two to three more large projects are under way`
     },
     {
         year: '2027',
@@ -147,7 +141,7 @@ function Board({ stop, colour, state, bn, wide }: { stop: Milestone; colour: str
         <span>{stop.year}</span>
         <h3>{stop.title}</h3>
         {stop.stat && <p><strong>{stop.stat}</strong> {stop.statLabel}</p>}
-        <small>{(bn ? { reached: 'পেরিয়ে এসেছি', now: 'এ বছরের লক্ষ্য', planned: 'পরিকল্পনা' } : { reached: 'Reached', now: 'This year’s goal', planned: 'Planned' })[state]}</small>
+        <small>{(bn ? { reached: 'পেরিয়ে এসেছি', now: 'এ বছর', planned: 'পরিকল্পনা' } : { reached: 'Reached', now: 'This year', planned: 'Planned' })[state]}</small>
       </div>
       <div className="rq-metro-story">
         {lines.filter(line => !line.startsWith('•')).slice(0, 1).map(line => <p key={line}>{line}</p>)}
@@ -161,7 +155,7 @@ function Board({ stop, colour, state, bn, wide }: { stop: Milestone; colour: str
 /** The company's growth drawn as a metro line: one shade of maroon per stretch, solid where we have been, broken where we plan to go. */
 export function GrowthMap({ bn }: { bn: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(() => !('IntersectionObserver' in window));
+  const [seen, setSeen] = useState(() => import.meta.env.SSR || !('IntersectionObserver' in window));
   const [active, setActive] = useState(now);
   const stops = milestonesFor(bn);
   useEffect(() => {

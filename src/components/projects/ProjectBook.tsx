@@ -11,7 +11,7 @@ export type BookProject = {
 
 const useNarrow = () => {
   const query = '(max-width: 640px)';
-  const [narrow, setNarrow] = useState(() => window.matchMedia(query).matches);
+  const [narrow, setNarrow] = useState(() => !import.meta.env.SSR && window.matchMedia(query).matches);
   useEffect(() => {
     const media = window.matchMedia(query);
     const update = () => setNarrow(media.matches);

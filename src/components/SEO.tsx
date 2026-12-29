@@ -56,7 +56,7 @@ export const SEO: React.FC<SEOProps> = ({
 
             {/* Structured Data */}
             <script type="application/ld+json">
-                {JSON.stringify(schema || defaultSchema)}
+                {JSON.stringify(schema || (canonical === siteSeo.website.url ? [defaultSchema, siteSeo.website] : defaultSchema))}
             </script>
         </Helmet>
     );

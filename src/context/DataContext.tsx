@@ -13,8 +13,13 @@ const initialProjectConcepts = [...selectedConcepts, ...legacyProjectConcepts.fi
 import initialReviews from '../data/reviews.json';
 import initialBlogs from '../data/blogs.json';
 import initialVideos from '../data/videos.json';
+import mergedPages from '../../shared/merged-pages.json';
 import roster from '../data/team-members.json';
 const initialTeam: TeamMember[] = roster.map(member => ({ ...member, id: member.slug }));
+
+/** Pages merged into another one leave the public lists. The admin still sees the records. */
+const withoutMerged = <T extends { id: string }>(items: T[], merged: Record<string, string>) =>
+  window.location.pathname.startsWith('/admin') ? items : items.filter(item => !merged[item.id]);
 
 // --- Types ---
 
@@ -523,11 +528,12 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [voiceCalls, setVoiceCalls] = useState<VoiceCallRecord[]>([]);
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>(initialTeam);
   const [language, setLanguage] = useState<Language>(() => {
+    if (import.meta.env.SSR) return 'en';
     const savedLanguage = window.localStorage.getItem('rizqara_language');
     if (savedLanguage === 'en' || savedLanguage === 'bn') return savedLanguage;
     return navigator.language.toLowerCase().split('-')[0] === 'bn' ? 'bn' : 'en';
   });
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!import.meta.env.SSR);
   const [contentReady, setContentReady] = useState(false);
 
   const [secondaryLoading, setSecondaryLoading] = useState(false);
@@ -548,12 +554,12 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     services: data => {
       const merged = mergeServices(initialCatalogServices, data);
       snapshots.current.services = merged;
-      setServices(merged);
+      setServices(withoutMerged(merged, mergedPages.services));
     },
     projects: data => {
       const merged = mergeProjects(initialProjectConcepts as Project[], data);
       snapshots.current.projects = merged;
-      setProjects(merged.filter(project => !project.archived));
+      setProjects(withoutMerged(merged, mergedPages.projects).filter(project => !project.archived));
     },
     reviews: data => {
       const items = Array.isArray(data) && data.length > 0 ? data : (initialReviews as Review[]);

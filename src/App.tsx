@@ -54,6 +54,8 @@ import { GalleryPage } from './components/pages/GalleryPage';
 import { SEO } from './components/SEO';
 import { clients, ClientWordmark } from './data/partners';
 import siteSeo from '../shared/site-seo.json';
+import impact from '../shared/impact.json';
+import { prerendered } from './utils/prerendered';
 import serviceSeo from '../shared/service-seo.json';
 import { ClientStories } from './components/trust/ClientStories';
 import { GuaranteePage, WhyChooseUsPage } from './components/pages/PromisePages';
@@ -957,7 +959,7 @@ const Navbar = () => {
 
 
 // Read before any page changes the address.
-noteSource();
+if (!import.meta.env.SSR) noteSource();
 
 // --- Footer ---
 
@@ -1023,7 +1025,7 @@ const Footer = () => {
                             </Link>
                         </div>
                         <p className="text-gray-600 text-sm leading-relaxed mb-6 max-w-sm">
-                            {language === 'bn' ? "রিজকারা টেক একটি প্রিমিয়ার সফটওয়্যার ডেভেলপমেন্ট এজেন্সি যা এন্টারপ্রাইজ-গ্রেড সমাধান প্রদান করে।" : "Rizqara Tech is a premier software development company delivering enterprise-grade solutions."}
+                            {language === 'bn' ? "রিজকারা টেক একটি প্রিমিয়ার সফটওয়্যার ডেভেলপমেন্ট এজেন্সি যা এন্টারপ্রাইজ-গ্রেড সমাধান প্রদান করে।" : "RizQara Tech is a premier software development company delivering enterprise-grade solutions."}
                         </p>
                         
                         {/* Social Icons */}
@@ -1101,9 +1103,7 @@ const Footer = () => {
                             <h4>{language === 'bn' ? 'যোগাযোগ করুন' : 'Direct contact'}</h4>
                             <a href="tel:+8801343042761">+880 1343-042761</a>
                             <a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a>
-                            <a href="mailto:rizqarateam@gmail.com">rizqarateam@gmail.com</a>
-                            <a href="mailto:info.rizqaratech@gmail.com">info.rizqaratech@gmail.com</a>
-                            <div className="rq-footer-location"><span>{language === 'bn' ? 'আমাদের অবস্থান' : 'OUR LOCATIONS'}</span><p>{language === 'bn' ? 'ঢাকা ও বরিশাল, বাংলাদেশ' : 'Dhaka & Barisal, Bangladesh'}</p></div>
+                            <div className="rq-footer-location"><span>{language === 'bn' ? 'আমাদের অবস্থান' : 'OUR LOCATIONS'}</span><p>{language === 'bn' ? 'বাড়ি ৩৪, নিকুঞ্জ ২, ঢাকা ও বরিশাল, বাংলাদেশ' : 'House 34, Nikunja 2, Dhaka & Barisal, Bangladesh'}</p><p>{language === 'bn' ? 'রবি–বৃহস্পতি, সকাল ১০টা–বিকেল ৫টা' : 'Sun–Thu, 10 am–5 pm'}</p></div>
                         </div>
                     </div>
 
@@ -1180,8 +1180,8 @@ const Footer = () => {
                     <Link to="/registered-company" className="rq-footer-profile-card">
                         <span className="rq-footer-profile-mark"><Building2 size={22} aria-hidden="true" /></span>
                         <span>
-                            <strong>{language === 'bn' ? 'কোম্পানির তথ্য' : 'Company information'}</strong>
-                            <small>{language === 'bn' ? 'নিবন্ধনের বিবরণ' : 'Registration details'}</small>
+                            <strong>{language === 'bn' ? 'নিবন্ধিত কোম্পানি' : 'Registered company'}</strong>
+                            <small>{language === 'bn' ? 'বিআইএন ও নিবন্ধনের বিবরণ' : 'BIN and registration details'}</small>
                         </span>
                     </Link>
                     <a href="https://clutch.co/profile/rizqara-tech" target="_blank" rel="noopener noreferrer" className="rq-footer-profile-card">
@@ -1215,8 +1215,7 @@ const Footer = () => {
         </footer>
     );
 };
-// RizQara Tech started in September 2023.
-const yearsWorking = Math.floor((Date.now() - Date.UTC(2023, 8, 1)) / (365.25 * 24 * 60 * 60 * 1000));
+const yearsSince = (date: string) => Math.floor((Date.now() - Date.parse(date)) / (365.25 * 24 * 60 * 60 * 1000));
 
 const Home = () => {
     const navigate = useNavigate();
@@ -1225,7 +1224,7 @@ const Home = () => {
 
     // The old address of this section, now a page of its own.
     if (hash === '#why-choose-us') return <Navigate to="/why-choose-us" replace />;
-    if (loading) {
+    if (loading && !prerendered) {
         return <HomeSkeleton />;
     }
 
@@ -1324,18 +1323,11 @@ const Home = () => {
                         <p className="text-gray-600 max-w-2xl mx-auto">{language === 'bn' ? "মহাদেশ এবং শিল্প জুড়ে শ্রেষ্ঠত্ব প্রদান।" : "Delivering excellence across continents and industries."}</p>
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-                        <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
-                            <StatsCounter value={195} label={language === 'bn' ? "প্রকল্প বিতরণ" : "Projects Delivered"} />
-                        </div>
-                        <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
-                            <StatsCounter value={95} label={language === 'bn' ? "গ্রাহক সন্তুষ্টি" : "Client Satisfaction"} suffix="%" />
-                        </div>
-                        <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
-                            <StatsCounter value={10} label={language === 'bn' ? "দেশ সেবা করা হয়েছে" : "Countries Served"} suffix="+" />
-                        </div>
-                        <div data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
-                            <StatsCounter value={yearsWorking} label={language === 'bn' ? "বছরের কাজের অভিজ্ঞতা" : "Years of Work"} suffix="+" />
-                        </div>
+                        {impact.map(item => (
+                            <div key={item.en} data-rq-tilt className="rq-stat-card p-8 bg-white border border-gray-200 rounded-3xl shadow-lg hover:-translate-y-2 group transition-all duration-500">
+                                <StatsCounter value={item.since ? yearsSince(item.since) : item.value ?? 0} label={language === 'bn' ? item.bn : item.en} suffix={item.suffix} />
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -1585,7 +1577,7 @@ const MainContent = () => {
                             description="Explore selected mobile, web, and business software projects and independent design concepts from RizQara Tech."
                             canonical="https://www.rizqara.tech/projects"
                         />
-                        {loading ? <ProjectsSkeleton /> : <ProjectsPage />}
+                        {loading && !prerendered ? <ProjectsSkeleton /> : <ProjectsPage />}
                     </>} />
                     <Route path="/projects/:id" element={<ProjectDetail />} />
 
@@ -1598,7 +1590,7 @@ const MainContent = () => {
                                 description="Get in touch with RizQara Tech for custom software development, AI solutions, web apps, and digital transformation services in Bangladesh."
                                 canonical="https://www.rizqara.tech/contact"
                             />
-                            {loading ? (
+                            {loading && !prerendered ? (
                                 <ContactSkeleton />
                             ) : (
                                 <ContactFormWithMap />
@@ -1613,18 +1605,18 @@ const MainContent = () => {
                             canonical="https://www.rizqara.tech/about"
                         />
                         <div className="bg-white">
-                            {loading ? (
+                            {loading && !prerendered ? (
                                 <AboutSkeleton />
                             ) : (
                                 <div className="">
                                      <AboutHero />
                                      <FounderCard bn={language === 'bn'} />
-                                     <GrowthMap bn={language === 'bn'} />
                                      <WorkWords bn={language === 'bn'} />
                                     <div className="rq-about-team">
                                         <SectionTitle title={t('meetOurTeam')} center />
                                         <TeamSection />
                                     </div>
+                                    <GrowthMap bn={language === 'bn'} />
                                 </div>
                             )}
                         </div>
@@ -1647,7 +1639,7 @@ const MainContent = () => {
                     <Route path="/careers" element={<>
                         <SEO
                             title="Careers | Join RizQara Tech | Software Jobs in Bangladesh"
-                            description="Apply for software engineering, design, and marketing roles at RizQara Tech. Build the future with the best software company in Bangladesh."
+                            description="Apply for software engineering, design, and marketing roles at RizQara Tech. See open jobs in Dhaka and how to apply."
                             canonical="https://www.rizqara.tech/careers"
                         />
                         <CareersPage />
@@ -1713,15 +1705,16 @@ const FeatureDetailWrapper = () => {
     return <FeatureDetail id={id} />;
 };
 
-const App = () => {
-    return (
-        <MotionConfig reducedMotion="user"><Router>
-            <DataProvider>
-                <MainContent />
-                <Toaster />
-            </DataProvider>
-        </Router></MotionConfig>
-    );
-};
+/** Everything inside the router, so the build can render the same pages to HTML. */
+export const AppContent = () => (
+    <MotionConfig reducedMotion="user">
+        <DataProvider>
+            <MainContent />
+            <Toaster />
+        </DataProvider>
+    </MotionConfig>
+);
+
+const App = () => <Router><AppContent /></Router>;
 
 export default App;
