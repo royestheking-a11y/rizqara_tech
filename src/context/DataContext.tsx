@@ -677,7 +677,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [loadAttempt]);
   const fetchCourses = async () => { commit('courses', await getCollection('courses')); };
   const fetchAdminData = async () => {
-    const results = await Promise.allSettled(['messages', 'careerApplications', 'voiceCalls', 'offers'].map(async key => commit(key, await getCollection(key))));
+    const results = await Promise.allSettled(['messages', 'careerApplications', 'voiceCalls', 'offers', 'reviews'].map(async key => commit(key, await getCollection(key))));
     if (results.some(result => result.status === 'rejected')) throw new Error('Unable to load private documents. Please sign in again.');
   };
   // Brings in new messages and call leads while the admin is open. It never replaces a list that is being edited.

@@ -6,7 +6,7 @@ const mongoose = require('mongoose');
 const cloudinary = require('cloudinary').v2;
 const multer = require('multer');
 const { getStarterResource } = require('./academy/starter-courses');
-const { requireAdmin, rateLimit, mountAuth } = require('./security');
+const { requireAdmin, hasAdminSession, rateLimit, mountAuth } = require('./security');
 const { Course, Service, Project, Review, Blog, Job, Video, Carousel, BuildOption, Message, Promotion, CareerApplication, CaseStudy, Notice, GalleryItem, TeamMember, VoiceCall, Offer } = require('./models/Schemas');
 const { bundledMembers } = require('./team');
 const router = express.Router();
@@ -225,14 +225,17 @@ router.get('/:collection', async (req, res) => {
     const limit = Number(req.query.limit ?? 100);
     const offset = Number(req.query.offset ?? 0);
     if (!Number.isInteger(limit) || limit < 1 || limit > 100 || !Number.isInteger(offset) || offset < 0 || offset > 1000000) return res.status(400).json({ error: 'Invalid pagination parameters' });
-    const items = await req.model.find(collection === 'voiceCalls' ? SPOKEN : {}).select('-cvKey').sort({ createdAt: ['services', 'buildOptions'].includes(collection) ? 1 : -1, _id: 1 }).skip(offset).limit(limit + 1);
+    // Reviews wait for the client's approval, so only an administrator sees the others.
+    const approvedOnly = collection === 'reviews' && !(await hasAdminSession(req));
+    const items = await req.model.find(collection === 'voiceCalls' ? SPOKEN : approvedOnly ? { published: true } : {}).select('-cvKey').sort({ createdAt: ['services', 'buildOptions'].includes(collection) ? 1 : -1, _id: 1 }).skip(offset).limit(limit + 1);
     res.set({ 'X-Has-More': String(items.length > limit), 'Access-Control-Expose-Headers': 'X-Has-More' });
-    if (privateCollections.has(collection)) res.set('Cache-Control', 'no-store');
+    if (privateCollections.has(collection) || collection === 'reviews') res.set('Cache-Control', 'no-store');
     res.json(items.slice(0, limit).map(item => publicRecord(item, collection)));
 });
 router.get('/:collection/:id', async (req, res) => {
     const item = await req.model.findOne({ id: req.params.id }).select('-cvKey');
-    if (!item || item.archived) return res.status(404).json({ error: 'Record not found' });
+    const unapproved = req.params.collection === 'reviews' && item && !item.published && !(await hasAdminSession(req));
+    if (!item || item.archived || unapproved) return res.status(404).json({ error: 'Record not found' });
     res.json(publicRecord(item, req.params.collection));
 });
 // The roster is fixed: administrators edit profiles, they do not add or remove them here.
