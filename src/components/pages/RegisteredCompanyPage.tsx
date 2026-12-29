@@ -7,8 +7,8 @@ import registration from '../../../shared/company-registration.json';
 import internationalPages from '../../../shared/international-pages.json';
 import '../../styles/company-information.css';
 
-const title = 'Company Information & International Delivery';
-const description = 'Meet RizQara Tech, a Bangladesh-based software team. Find our contact details and learn how we plan, build, and hand over software for local and international clients.';
+const title = 'Registered Software Company in Bangladesh';
+const description = 'RizQara Tech is a private limited company registered in Bangladesh. See our BIN, office address, office hours and how we deliver software projects.';
 
 const markets = [
     { code: 'GB', name: 'United Kingdom', nameBn: 'যুক্তরাজ্য', detail: 'Plan demos during UK mornings and confirm the recurring meeting time when UK clocks change.', detailBn: 'যুক্তরাজ্যের সকাল অনুযায়ী ডেমোর সময় ঠিক করুন এবং ঘড়ির সময় বদলালে নিয়মিত সভার সময় নিশ্চিত করুন।' },
@@ -37,7 +37,7 @@ export const RegisteredCompanyPage = () => {
             <SEO title={title} description={description} canonical="https://www.rizqara.tech/registered-company" />
             <header className="rq-company-hero">
                 <div>
-                    <p className="rq-company-label">{bn ? 'কোম্পানির তথ্য' : 'Company information'}</p>
+                    <p className="rq-company-label">{bn ? 'নিবন্ধিত কোম্পানি' : 'Registered company'}</p>
                     <h1>{bn ? 'RizQara Tech সম্পর্কে' : 'About RizQara Tech'}</h1>
                     <p>{bn
                         ? 'আমরা বাংলাদেশ থেকে স্থানীয় ও আন্তর্জাতিক ব্যবসার জন্য ওয়েবসাইট, মোবাইল অ্যাপ এবং কাস্টম সফটওয়্যার তৈরি করি।'
@@ -47,12 +47,31 @@ export const RegisteredCompanyPage = () => {
                 <aside className="rq-company-facts">
                     <MapPin size={24} aria-hidden="true" />
                     <h2>{bn ? 'বাংলাদেশ' : 'Based in Bangladesh'}</h2>
-                    <p>{bn ? 'নিকুঞ্জ ২, ঢাকা ও বরিশাল' : 'Nikunja 2, Dhaka and Barisal'}</p>
+                    <p>{bn ? 'বাড়ি ৩৪, নিকুঞ্জ ২, ঢাকা ও বরিশাল' : 'House 34, Nikunja 2, Dhaka and Barisal'}</p>
                     <p>{bn ? 'রবি–বৃহস্পতি, সকাল ১০টা–বিকেল ৫টা, বাংলাদেশ সময় (UTC+6)' : 'Sunday to Thursday, 10 am–5 pm, Bangladesh time (UTC+6)'}</p>
                     <a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a>
                     <a href="tel:+8801343042761">+880 1343-042761</a>
                 </aside>
             </header>
+
+            <section className="rq-company-section" aria-labelledby="company-registration">
+                <h2 id="company-registration">{bn ? 'নিবন্ধনের তথ্য' : 'Registration details'}</h2>
+                <p>{bn ? 'RizQara Tech বাংলাদেশে নিবন্ধিত একটি প্রাইভেট লিমিটেড কোম্পানি।' : 'RizQara Tech is a private limited company registered in Bangladesh.'}</p>
+                <dl className="rq-company-registration">
+                    {[
+                        [bn ? 'কোম্পানির নাম' : 'Company name', 'RizQara Tech'],
+                        [bn ? 'কোম্পানির ধরন' : 'Company type', bn ? registration.type.bn : registration.type.en],
+                        [bn ? 'প্রতিষ্ঠাতা' : 'Founder', 'Md Mizanur Rahman'],
+                        [bn ? 'প্রতিষ্ঠার তারিখ' : 'Founded', bn ? '১২ সেপ্টেম্বর ২০২৪' : '12 September 2024'],
+                        [bn ? 'বিআইএন (ভ্যাট নিবন্ধন নম্বর)' : 'BIN (VAT registration number)', registration.bin],
+                        [bn ? 'বিআইএন ইস্যুর তারিখ' : 'BIN issue date', bn ? registration.issued.bn : registration.issued.en],
+                        [bn ? 'বিআইএন কার্যকরের তারিখ' : 'BIN effective date', bn ? registration.effective.bn : registration.effective.en],
+                        [bn ? 'ই-টিআইএন' : 'e-TIN', bn ? 'আছে, যাচাইয়ের অনুরোধে দেওয়া হয়' : 'Held, provided for verification on request'],
+                        [bn ? 'ঢাকা অফিস' : 'Dhaka office', bn ? 'বাড়ি ৩৪, নিকুঞ্জ ২, ঢাকা, বাংলাদেশ' : 'House 34, Nikunja 2, Dhaka, Bangladesh'],
+                        [bn ? 'অফিস সময়' : 'Office hours', bn ? 'রবি–বৃহস্পতি, সকাল ১০টা–বিকেল ৫টা' : 'Sunday to Thursday, 10 am–5 pm'],
+                    ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+                </dl>
+            </section>
 
             <section className="rq-company-section" aria-labelledby="company-markets">
                 <h2 id="company-markets">{bn ? 'আন্তর্জাতিক প্রকল্পে সহযোগিতা' : 'Working together across time zones'}</h2>
@@ -91,17 +110,11 @@ export const RegisteredCompanyPage = () => {
                     <h2 id="company-letter-title">{bn ? 'কোম্পানি পরিচয়পত্র' : 'Company Identity Letter'}</h2>
                     <p>{bn ? 'সংশ্লিষ্ট সকলের অবগতির জন্য,' : 'To whom it may concern,'}</p>
                     <p>{bn
-                        ? 'RizQara Tech বাংলাদেশভিত্তিক একটি সফটওয়্যার দল। আমরা স্থানীয় ও আন্তর্জাতিক প্রতিষ্ঠানের জন্য ওয়েবসাইট, মোবাইল অ্যাপ এবং কাস্টম সফটওয়্যার তৈরি করি।'
-                        : 'RizQara Tech confirms that it operates as a Bangladesh-based software team providing website development, mobile applications, and custom business software for local and international clients.'}</p>
+                        ? 'RizQara Tech বাংলাদেশে নিবন্ধিত একটি প্রাইভেট লিমিটেড সফটওয়্যার কোম্পানি। আমরা স্থানীয় ও আন্তর্জাতিক প্রতিষ্ঠানের জন্য ওয়েবসাইট, মোবাইল অ্যাপ এবং কাস্টম সফটওয়্যার তৈরি করি।'
+                        : 'RizQara Tech confirms that it is a private limited software company registered in Bangladesh, providing website development, mobile applications, and custom business software for local and international clients.'}</p>
                     <p>{bn
                         ? 'কোম্পানির পরিচয় যাচাই বা নিবন্ধন নথির অনুরোধের জন্য আমাদের সঙ্গে যোগাযোগ করুন।'
                         : 'For independent verification or supplier onboarding, contact us to request the applicable registration documents.'}</p>
-                    <ul className="rq-company-registration">
-                        <li>{bn ? 'কোম্পানির ধরন' : 'Company type'}: <strong>{bn ? registration.type.bn : registration.type.en}</strong></li>
-                        <li>{bn ? 'বিআইএন (ভ্যাট নিবন্ধন নম্বর)' : 'BIN (VAT registration number)'}: <strong>{registration.bin}</strong></li>
-                        <li>{bn ? 'ইস্যুর তারিখ' : 'Issue date'}: <strong>{bn ? registration.issued.bn : registration.issued.en}</strong></li>
-                        <li>{bn ? 'কার্যকর হওয়ার তারিখ' : 'Effective date'}: <strong>{bn ? registration.effective.bn : registration.effective.en}</strong></li>
-                    </ul>
                     <p className="rq-company-letter-signoff">{bn ? 'RizQara Tech-এর পক্ষ থেকে' : 'For RizQara Tech'}</p>
                 </div>
                 <img src="/images/brand/rizqara-company-seal.png" width={1254} height={1254} loading="lazy" alt={bn ? 'RizQara Tech-এর কোম্পানি সিল' : 'RizQara Tech company seal'} />

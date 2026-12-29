@@ -41,7 +41,7 @@ const pages = {
     '/why-choose-us': ['Why Choose Us | RizQara Tech', 'Four things you will notice when you work with RizQara Tech: one team, safety planned early, clear updates and support after launch.'],
     '/guarantee': ['The RizQara Guarantee | RizQara Tech', 'What RizQara Tech promises on every project, and what costs extra. All of it is written down before we start.'],
     '/vision-2030': ['Vision 2030', 'Explore the future vision of RizQara Tech.'],
-    '/registered-company': ['Company Information & International Delivery | RizQara Tech', 'Meet RizQara Tech, a Bangladesh-based software team. Find our contact details and learn how we plan, build, and hand over software for local and international clients.'],
+    '/registered-company': ['Registered Software Company in Bangladesh | RizQara Tech', 'RizQara Tech is a private limited company registered in Bangladesh. See our BIN, office address, office hours and how we deliver software projects.'],
     '/estimate': ['Software Project Estimator', 'Get a planning range and suggested first-release scope for a website, app, or business software project.'],
     '/build': ['Plan Your Project', 'Configure your project and contact our team for a quote.'],
     '/packages': ['Software Packages', 'Compare software development packages.'],
@@ -165,6 +165,7 @@ async function renderPage(file, pathname, ready) {
         };
         html = html.replace('</head>', () => `<meta data-rh="true" property="og:type" content="article"><script data-rh="true" type="application/ld+json">${JSON.stringify(articleSchema).replace(/</g, '\\u003c')}</script></head>`);
     }
+    if (['/registered-company', '/about', '/contact'].includes(pathname)) html = html.replace('</head>', () => schemaTag(organization) + '</head>');
     const isService = pathname.startsWith('/services/') && detail;
     const faq = isService ? serviceSeo[detail.slug]?.faq || [] : [];
     const faqContent = faq.length ? `<section><h2>Common questions</h2>${faq.map(item => `<h3>${escapeHTML(item.q.en)}</h3><p>${escapeHTML(item.a.en)}</p>`).join('')}</section>` : '';
@@ -190,7 +191,7 @@ async function renderPage(file, pathname, ready) {
     const regionalContent = regionalPage
         ? `<section lang="${regionalPage.locale}" dir="${regionalPage.locale === 'ar-AE' ? 'rtl' : 'ltr'}"><h2>${escapeHTML(regionalPage.planningTitle)}</h2><ol>${regionalPage.planning.map(step => `<li>${escapeHTML(step)}</li>`).join('')}</ol><a href="/contact">${escapeHTML(regionalPage.contact)}</a> · <a href="/case-studies">${escapeHTML(regionalPage.work)}</a></section>`
         : pathname === '/registered-company'
-            ? `<section><h2>Company registration</h2><ul><li>Company type: ${escapeHTML(registration.type.en)}</li><li>BIN (VAT registration number): ${escapeHTML(registration.bin)}</li><li>Issue date: ${escapeHTML(registration.issued.en)}</li><li>Effective date: ${escapeHTML(registration.effective.en)}</li></ul></section><section><h2>Regional project guides</h2><ul>${internationalPages.map(item => `<li><a href="${item.path}" lang="${item.locale}">${escapeHTML(item.title)}</a></li>`).join('')}</ul></section>`
+            ? `<section><h2>Registration details</h2><p>RizQara Tech is a private limited company registered in Bangladesh.</p><ul><li>Company type: ${escapeHTML(registration.type.en)}</li><li>Founder: Md Mizanur Rahman</li><li>Founded: 12 September 2024</li><li>BIN (VAT registration number): ${escapeHTML(registration.bin)}</li><li>BIN issue date: ${escapeHTML(registration.issued.en)}</li><li>BIN effective date: ${escapeHTML(registration.effective.en)}</li><li>e-TIN: held, provided for verification on request</li><li>Dhaka office: House 34, Nikunja 2, Dhaka, Bangladesh</li><li>Office hours: Sunday to Thursday, 10 am to 5 pm</li></ul></section><section><h2>Regional project guides</h2><ul>${internationalPages.map(item => `<li><a href="${item.path}" lang="${item.locale}">${escapeHTML(item.title)}</a></li>`).join('')}</ul></section>`
             : '';
 
     const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(heading)}</h1><p>${escapeHTML(description)}</p>${offerContent}${academyContent}${agentContent}${storiesContent}${serviceContent}${restaurantContent}${detailContent}${faqContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;

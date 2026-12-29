@@ -124,4 +124,7 @@
   .rq-company-letter img { width: 138px; justify-self: end; }
 }
 
-.rq-company-registration { display: grid; gap: 6px; margin: 18px 0; padding: 0; list-style: none; overflow-wrap: anywhere; }
+.rq-company-registration { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin: 20px 0 0; }
+.rq-company-registration > div { padding: 16px 18px; border: 1px solid #e6dbdb; border-radius: 14px; background: white; overflow-wrap: anywhere; }
+.rq-company-registration dt { color: #654853; font-size: 13px; }
+.rq-company-registration dd { margin: 4px 0 0; font-weight: 700; }

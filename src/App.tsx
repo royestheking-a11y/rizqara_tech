@@ -1102,9 +1102,7 @@ const Footer = () => {
                             <h4>{language === 'bn' ? 'যোগাযোগ করুন' : 'Direct contact'}</h4>
                             <a href="tel:+8801343042761">+880 1343-042761</a>
                             <a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a>
-                            <a href="mailto:rizqarateam@gmail.com">rizqarateam@gmail.com</a>
-                            <a href="mailto:info.rizqaratech@gmail.com">info.rizqaratech@gmail.com</a>
-                            <div className="rq-footer-location"><span>{language === 'bn' ? 'আমাদের অবস্থান' : 'OUR LOCATIONS'}</span><p>{language === 'bn' ? 'নিকুঞ্জ ২, ঢাকা ও বরিশাল, বাংলাদেশ' : 'Nikunja 2, Dhaka & Barisal, Bangladesh'}</p><p>{language === 'bn' ? 'রবি–বৃহস্পতি, সকাল ১০টা–বিকেল ৫টা' : 'Sun–Thu, 10 am–5 pm'}</p></div>
+                            <div className="rq-footer-location"><span>{language === 'bn' ? 'আমাদের অবস্থান' : 'OUR LOCATIONS'}</span><p>{language === 'bn' ? 'বাড়ি ৩৪, নিকুঞ্জ ২, ঢাকা ও বরিশাল, বাংলাদেশ' : 'House 34, Nikunja 2, Dhaka & Barisal, Bangladesh'}</p><p>{language === 'bn' ? 'রবি–বৃহস্পতি, সকাল ১০টা–বিকেল ৫টা' : 'Sun–Thu, 10 am–5 pm'}</p></div>
                         </div>
                     </div>
 
@@ -1181,8 +1179,8 @@ const Footer = () => {
                     <Link to="/registered-company" className="rq-footer-profile-card">
                         <span className="rq-footer-profile-mark"><Building2 size={22} aria-hidden="true" /></span>
                         <span>
-                            <strong>{language === 'bn' ? 'কোম্পানির তথ্য' : 'Company information'}</strong>
-                            <small>{language === 'bn' ? 'নিবন্ধনের বিবরণ' : 'Registration details'}</small>
+                            <strong>{language === 'bn' ? 'নিবন্ধিত কোম্পানি' : 'Registered company'}</strong>
+                            <small>{language === 'bn' ? 'বিআইএন ও নিবন্ধনের বিবরণ' : 'BIN and registration details'}</small>
                         </span>
                     </Link>
                     <a href="https://clutch.co/profile/rizqara-tech" target="_blank" rel="noopener noreferrer" className="rq-footer-profile-card">

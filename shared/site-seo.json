@@ -14,7 +14,7 @@
     "description": "Software company in Bangladesh building AI agents, POS and inventory systems, business software, websites and mobile apps.",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Nikunja 2",
+      "streetAddress": "House 34, Nikunja 2",
       "addressLocality": "Dhaka",
       "addressCountry": "BD"
     },

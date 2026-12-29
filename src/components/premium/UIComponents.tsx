@@ -1230,10 +1230,10 @@ export const ContactFormWithMap = () => {
                 </div>
                 <div className="rq-contact-sidebar">
                     <div className="rq-contact-channels">
-                        <a href="https://www.google.com/maps/search/?api=1&query=Nikunja+2%2C+Dhaka%2C+Bangladesh" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.google.com/maps/search/?api=1&query=House+34%2C+Nikunja+2%2C+Dhaka%2C+Bangladesh" target="_blank" rel="noopener noreferrer">
                             <MapPin size={19} aria-hidden="true" />
                             <strong>{language === 'bn' ? 'অফিস' : 'Offices'}</strong>
-                            <span>{language === 'bn' ? 'নিকুঞ্জ ২, ঢাকা ও বরিশাল, বাংলাদেশ' : 'Nikunja 2, Dhaka and Barisal, Bangladesh'}</span>
+                            <span>{language === 'bn' ? 'বাড়ি ৩৪, নিকুঞ্জ ২, ঢাকা ও বরিশাল, বাংলাদেশ' : 'House 34, Nikunja 2, Dhaka and Barisal, Bangladesh'}</span>
                             <span>{language === 'bn' ? 'রবি–বৃহস্পতি, সকাল ১০টা–বিকেল ৫টা' : 'Sunday to Thursday, 10 am–5 pm'}</span>
                         </a>
                         <a href="https://wa.me/message/CSYKXUISDAIVI1" target="_blank" rel="noopener noreferrer">
@@ -1244,9 +1244,7 @@ export const ContactFormWithMap = () => {
                         <div>
                             <Mail size={19} aria-hidden="true" />
                             <strong>{language === 'bn' ? 'ইমেইল' : 'Email'}</strong>
-                            {['rizqaratech@gmail.com', 'rizqarateam@gmail.com', 'info.rizqaratech@gmail.com'].map(email => (
-                                <a key={email} href={`mailto:${email}`}>{email}</a>
-                            ))}
+                            <a href="mailto:rizqaratech@gmail.com">rizqaratech@gmail.com</a>
                         </div>
                         <a href="tel:+8801343042761">
                             <Phone size={19} aria-hidden="true" />
