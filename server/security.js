@@ -68,6 +68,12 @@ function sessionKey(token) {
         : null;
 }
 
+/** Whether the request carries a live administrator session. Needs a database connection. */
+async function hasAdminSession(req) {
+    const key = sessionKey(getToken(req));
+    return Boolean(key && await AdminSession.exists({ _id: key, expiresAt: { $gt: new Date() } }));
+}
+
 async function requireAdmin(req, res, next) {
     res.set('Cache-Control', 'no-store');
     const key = sessionKey(getToken(req));
@@ -123,4 +129,4 @@ function mountAuth(router) {
         res.clearCookie(cookieName, options).json({ authenticated: false });
     });
 }
-module.exports = { requireAdmin, rateLimit, checkOrigin, mountAuth, allowedOrigins };
+module.exports = { requireAdmin, hasAdminSession, rateLimit, checkOrigin, mountAuth, allowedOrigins };

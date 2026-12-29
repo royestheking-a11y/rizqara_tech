@@ -251,6 +251,18 @@ test('admin forms can persist translated fields and project build options', asyn
         for (const [key, value] of Object.entries(body)) assert.equal(saved[key], value);
     }
 });
+test('only administrators can read reviews that are not approved yet', async () => {
+    const { Review } = require('../models/Schemas');
+    const base = { name: 'Client', role: 'Owner', company: 'Example', content: 'Good work', rating: 5 };
+    await Review.create([{ ...base, id: 'review-waiting', published: false }, { ...base, id: 'review-approved', published: true }]);
+    const ids = async options => (await (await request('/reviews', options)).json()).map(item => item.id);
+    const visitor = await ids();
+    assert.ok(visitor.includes('review-approved') && !visitor.includes('review-waiting'));
+    assert.ok((await ids({ admin: true })).includes('review-waiting'));
+    assert.equal((await request('/reviews/review-waiting')).status, 404);
+    assert.equal((await request('/reviews/review-approved')).status, 200);
+    assert.equal((await request('/reviews/review-waiting', { admin: true })).status, 200);
+});
 test('administrators edit team profiles and the public page uses the saved details', async () => {
     const edit = (body, admin = true) => request('/teamMembers/pritomsarker', { admin, method: 'PUT', headers: json(), body: JSON.stringify(body) });
     const profile = { name: 'Pritom Sarker', role: 'Managing Director', bio: 'An updated biography.', focus: ['Operations'], phone: '+880 1700-000000', email: 'pritom@example.invalid', linkedin: 'https://www.linkedin.com/in/example', image: 'https://res.cloudinary.com/demo/image/upload/a.jpg', __v: 0 };

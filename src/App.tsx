@@ -27,7 +27,7 @@ import { ServiceCategoryPreview, ServiceCatalogPage } from './components/service
 import { PremiumExperience } from './components/experience/PremiumExperience';
 import { ProcessJourney } from './components/studio/ProcessJourney';
 import { BookingArt } from './components/studio/ProcessArt';
-import React, { useState, useEffect, useLayoutEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useLayoutEffect, Suspense } from 'react';
 import {
     X, ChevronRight, Check,
     Code2, Globe,
@@ -46,9 +46,10 @@ import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation,
 import { Toaster, toast } from 'sonner';
 import { DataProvider, useData, Project } from './context/DataContext';
 import { ADMIN_SESSION_ENDED, ApiError, apiRequest } from './utils/api';
-const AcademyPage = lazy(() => import('./components/pages/AcademyPage').then(module => ({ default: module.AcademyPage })));
-const AgentLandingPage = lazy(() => import('./components/pages/AgentLandingPage').then(module => ({ default: module.AgentLandingPage })));
-const AdminDashboard = lazy(() => import('./components/AdminDashboard').then(module => ({ default: module.AdminDashboard })));
+import { lazyPage } from './utils/lazyPage';
+const AcademyPage = lazyPage(() => import('./components/pages/AcademyPage').then(module => ({ default: module.AcademyPage })));
+const AgentLandingPage = lazyPage(() => import('./components/pages/AgentLandingPage').then(module => ({ default: module.AgentLandingPage })));
+const AdminDashboard = lazyPage(() => import('./components/AdminDashboard').then(module => ({ default: module.AdminDashboard })));
 import { GalleryPage } from './components/pages/GalleryPage';
 
 import { SEO } from './components/SEO';
@@ -1581,7 +1582,7 @@ const MainContent = () => {
                     </>} />
                     <Route path="/projects/:id" element={<ProjectDetail />} />
 
-                    <Route path="/packages" element={<div className="container mx-auto px-6 pt-32 pb-32"><SectionTitle title={language === 'bn' ? "প্যাকেজসমূহ" : "Packages"} /><PricingDetailed onNavigate={onNavigate} /></div>} />
+                    <Route path="/packages" element={<div className="container mx-auto px-6 pt-32 pb-32"><SectionTitle title={language === 'bn' ? "প্যাকেজসমূহ" : "Packages"} as="h1" /><PricingDetailed onNavigate={onNavigate} /></div>} />
                     <Route path="/contact" element={
                         <div className="rq-contact-page pt-20 container mx-auto px-6">
                             <h1 className="sr-only">Contact RizQara Tech</h1>
