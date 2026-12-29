@@ -1,9 +1,15 @@
+import { API_URL } from './api';
+
 export type Consent = { essential: true; analytics: boolean; marketing: boolean };
 export function readConsent(): Consent {
   try {
     const value = JSON.parse(localStorage.getItem('rizqara_cookie_preferences') || '{}');
     return { essential: true, analytics: value.analytics === true, marketing: value.marketing === true };
   } catch { return { essential: true, analytics: false, marketing: false }; }
+}
+/** True only for visitors who agreed after the cookie box said that a form is shown together with their visit. */
+export function allowsFormVisit() {
+  try { return readConsent().analytics && JSON.parse(localStorage.getItem('rizqara_cookie_preferences') || '{}').formVisit === true; } catch { return false; }
 }
 function addScript(id: string, src: string, attrs: Record<string, string> = {}) {
   if (document.getElementById(id)) return;
@@ -30,7 +36,7 @@ export function applyConsent(value: Consent) {
 export function saveConsent(value: Consent, choice: string) {
   const previous = readConsent();
   localStorage.setItem('rizqara_cookie_consent', choice);
-  localStorage.setItem('rizqara_cookie_preferences', JSON.stringify(value));
+  localStorage.setItem('rizqara_cookie_preferences', JSON.stringify({ ...value, formVisit: value.analytics }));
   // Reload on revocation: removing a script element cannot undo its running code.
   if ((previous.analytics && !value.analytics) || (previous.marketing && !value.marketing)) {
     for (const cookie of document.cookie.split(';')) {
@@ -40,7 +46,13 @@ export function saveConsent(value: Consent, choice: string) {
         document.cookie = `${name}=; Max-Age=0; path=/; domain=.${location.hostname}`;
       }
     }
-    localStorage.removeItem('rizqara_visitor_id');
+    const visitor = localStorage.getItem('rizqara_visitor_id');
+    if (visitor && !value.analytics) {
+      // What was collected so far is deleted on our server too.
+      void fetch(`${API_URL}/analytics/forget`, { method: 'POST', credentials: 'include', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visitor }) }).catch(() => {});
+      localStorage.removeItem('rizqara_visitor_id');
+      sessionStorage.removeItem('rizqara_arrived');
+    }
     sessionStorage.removeItem('rizqara_hot_plate_source');
     location.reload();
     return;

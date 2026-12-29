@@ -22,7 +22,7 @@ export const PrivacyPolicy = () => {
         <div className="rq-legal-header">
           <div>
             <h1 className="text-4xl font-black text-[#500000] mb-4">{language === 'bn' ? 'গোপনীয়তা নীতি' : 'Privacy Policy'}</h1>
-            <p className="text-gray-500">{language === 'bn' ? 'সর্বশেষ আপডেট: ৪ জানুয়ারী, ২০২৬' : 'Last Updated: January 4, 2026'}</p>
+            <p className="text-gray-500">{language === 'bn' ? 'সর্বশেষ আপডেট: ২৯ ডিসেম্বর, ২০২৬' : 'Last Updated: December 29, 2026'}</p>
           </div>
           <a 
             href="/rizqara_privacy_policy.pdf" 
@@ -104,7 +104,36 @@ export const PrivacyPolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-gray-900 mb-4">{language === 'bn' ? '৫. যোগাযোগ করুন' : '5. Contact Us'}</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-4">{language === 'bn' ? '৫. কুকি ও ভিজিটের তথ্য' : '5. Cookies and Visit Data'}</h2>
+            <p className="text-gray-600 leading-relaxed mb-4">
+              {language === 'bn'
+                ? 'আপনি "অ্যানালিটিক্স" চালু না করলে আমরা আপনার ভিজিটের কোনো হিসাব রাখি না। চালু করলে:'
+                : 'We do not record your visit unless you allow Analytics. If you allow it:'}
+            </p>
+            <ul className="list-disc pl-6 text-gray-600 space-y-2">
+              {(language === 'bn' ? [
+                'আপনার ব্রাউজারে একটা এলোমেলো নম্বর রাখি, যাতে একই ব্রাউজারের ভিজিট চেনা যায়।',
+                'কোন পেজ কতক্ষণ দেখেছেন, কোথা থেকে এসেছেন, কোন বোতাম চেপেছেন, ডিভাইস, ব্রাউজার, ভাষা আর ডিভাইসের সময় অঞ্চল থেকে আনুমানিক দেশ রাখি।',
+                'আপনি কোনো ফর্ম পাঠালে তাতে লেখা নাম ও ইমেইলের সঙ্গে এই ভিজিটটা দেখতে পারি, যাতে উত্তরটা আপনার দরকার অনুযায়ী হয়।',
+                'আমাদের রাখা ভিজিটের তথ্য ৯০ দিন পর মুছে যায়।',
+                'Google Analytics আর Ahrefs-ও চালু হয়। "মার্কেটিং" চালু করলে Google-এর বিজ্ঞাপনও চালু হয়। তারা নিজেদের নীতি অনুযায়ী তথ্য রাখে।',
+              ] : [
+                'We keep a random number in your browser, so we can recognise visits from the same browser.',
+                'We record the pages you view and for how long, where you came from, the buttons you use to contact us, your device, browser and language, and your approximate country from the time zone of your device.',
+                'If you send us a form, we can see this visit together with the name and email you wrote in it, so our answer fits what you need.',
+                'The visit data we keep is deleted after 90 days.',
+                'Google Analytics and Ahrefs are switched on too. If you allow Marketing, Google ads are also switched on. They keep data under their own policies.',
+              ]).map(line => <li key={line}>{line}</li>)}
+            </ul>
+            <p className="text-gray-600 leading-relaxed mt-4">
+              {language === 'bn'
+                ? 'মত বদলালে পেজের নিচের "কুকি সেটিংস" থেকে অ্যানালিটিক্স বন্ধ করুন। তখন আমাদের কাছে থাকা আপনার ভিজিটের তথ্যও মুছে যায়।'
+                : 'You can change your mind under "Cookie Settings" at the bottom of every page. When you turn Analytics off, the visit data we hold about you is deleted too.'}
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold text-gray-900 mb-4">{language === 'bn' ? '৬. যোগাযোগ করুন' : '6. Contact Us'}</h2>
             <p className="text-gray-600 leading-relaxed">
               {language === 'bn'
                 ? 'এই নীতি সম্পর্কে আপনার কোন প্রশ্ন বা মন্তব্য থাকলে, আপনি আমাদের ইমেল করতে পারেন rizqaratech@gmail.com এ।'

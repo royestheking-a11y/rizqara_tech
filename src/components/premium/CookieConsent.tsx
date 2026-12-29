@@ -127,7 +127,7 @@ export const CookieConsent = () => {
                         <div className="flex justify-between items-center mb-1">
                           <h4 className="font-bold text-gray-800 text-sm">{language === 'bn' ? 'অ্যানালিটিক্স' : 'Analytics'}</h4>
                         </div>
-                        <p className="text-xs text-gray-500">{language === 'bn' ? 'আমাদের ওয়েবসাইট আপনি কীভাবে ব্যবহার করেন তা বুঝতে এবং অভিজ্ঞতা উন্নত করতে সাহায্য করুন।' : 'Help us understand how you use our website to improve experience.'}</p>
+                        <p className="text-xs text-gray-500">{language === 'bn' ? 'কোন পেজ কতক্ষণ দেখেছেন, কোথা থেকে এসেছেন, ডিভাইস, ভাষা ও আনুমানিক দেশ। আপনি ফর্ম পাঠালে এই ভিজিটটা বার্তার সঙ্গে দেখি। ৯০ দিন পর মুছে যায়, আর এটা বন্ধ করলে তখনই মুছি।' : 'The pages you view and for how long, where you came from, your device, language and approximate country. If you send us a form, we see this visit with it. Deleted after 90 days, or at once when you turn this off.'}</p>
                       </div>
                       <label className="relative cursor-pointer">
                         <input aria-label="Analytics cookies"
@@ -196,7 +196,7 @@ export const CookieConsent = () => {
                       <span className="md:hidden rq-cookie-ink"><Cookie size={18} /></span>
                     </h3>
                     <p className="text-gray-600 text-sm leading-relaxed max-w-3xl">
-                      {language === 'bn' ? 'আমরা আপনার ব্রাউজিং অভিজ্ঞতা উন্নত করতে, ব্যক্তিগতকৃত বিজ্ঞাপন বা বিষয়বস্তু পরিবেশন করতে এবং আমাদের ট্র্যাফিক বিশ্লেষণ করতে কুকি ব্যবহার করি। "সব গ্রহণ করুন" এ ক্লিক করে, আপনি আমাদের কুকি ব্যবহারে সম্মতি দেন।' : 'We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking "Accept All", you consent to our use of cookies.'}
+                      {language === 'bn' ? 'আমরা আপনার ব্রাউজিং অভিজ্ঞতা উন্নত করতে, ব্যক্তিগতকৃত বিজ্ঞাপন বা বিষয়বস্তু পরিবেশন করতে এবং আমাদের ট্র্যাফিক বিশ্লেষণ করতে কুকি ব্যবহার করি। আপনি রাজি হলে কোন পেজ দেখেছেন, কোথা থেকে এসেছেন, কোন ডিভাইস ও কোন দেশ, তা রাখি। ফর্ম পাঠালে এই ভিজিটটাও আপনার বার্তার সঙ্গে দেখি। "সব গ্রহণ করুন" এ ক্লিক করে, আপনি আমাদের কুকি ব্যবহারে সম্মতি দেন।' : 'We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. If you agree, we record the pages you view, where you came from, your device and your country, and we see that visit next to any form you send us. By clicking "Accept All", you consent to our use of cookies.'}
                       <button type="button" onClick={() => navigate('/privacy-policy')} className="ml-2 rq-cookie-ink underline hover:no-underline font-medium cursor-pointer bg-transparent border-0 p-0 inline">{language === 'bn' ? 'নীতি পড়ুন' : 'Read Policy'}</button>
                     </p>
                   </div>

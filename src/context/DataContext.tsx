@@ -4,6 +4,8 @@ import { toast } from "sonner";
 import { translations, Language } from '../utils/translations';
 
 import { apiRequest, getCollection } from '../utils/api';
+import { allowsFormVisit } from '../utils/consent';
+import { visitorId } from '../utils/visit';
 import catalog from '../../shared/service-catalog.json';
 import initialCaseStudies from '../data/case-studies.json';
 import initialCarouselSlides from '../data/carousel.json';
@@ -190,6 +192,8 @@ export type BuildOption = {
 
 export type Message = {
   id: string;
+  /** Links to the visit, when the visitor allowed it. */
+  visitor?: string;
   slug?: string;
   previousSlugs?: string[];
   __v?: number;
@@ -331,7 +335,7 @@ export type DataContextType = {
   setLanguage: (lang: Language) => void;
   updateData: (key: string, data: any, silent?: boolean) => Promise<void>;
   resetData: () => void;
-  addMessage: (msg: Omit<Message, 'id' | 'date' | 'read' | 'status'>) => Promise<void>;
+  addMessage: (msg: Omit<Message, 'id' | 'date' | 'read' | 'status' | 'visitor'>) => Promise<void>;
   deleteMessage: (id: string) => void;
   markMessageRead: (id: string) => void;
   addCareerApplication: (app: FormData) => Promise<void>;
@@ -721,8 +725,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const remaining = (snapshots.current[key] || []).filter(row => row.id !== id);
     commit(key, result.archived ? [...remaining, { ...previous, archived: true }] : remaining);
   };
-  const addMessage = async (msg: Omit<Message, 'id' | 'date' | 'read' | 'status'>) => {
-    await apiRequest('messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(msg) });
+  const addMessage = async (msg: Omit<Message, 'id' | 'date' | 'read' | 'status' | 'visitor'>) => {
+    await apiRequest('messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...msg, ...(allowsFormVisit() ? { visitor: visitorId() } : {}) }) });
   };
   const addCareerApplication = async (form: FormData) => {
     await apiRequest('careerApplications', { method: 'POST', body: form });

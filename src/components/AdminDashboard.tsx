@@ -2,6 +2,7 @@ import { TeamAvatar } from './pages/TeamProfiles';
 import { InstagramAdmin } from './admin/InstagramAdmin';
 import '../styles/admin-dashboard.css';
 import { VisitorAnalytics } from './admin/VisitorAnalytics';
+import { VisitorJourney } from './admin/VisitorJourney';
 import serviceCatalog from '../../shared/service-catalog.json';
 import { useDialog } from '../utils/useDialog';
 import { apiRequest, API_URL } from '../utils/api';
@@ -628,6 +629,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                             <p className="text-xs text-[#3b1e2a] bg-[#faf6f8] p-3 rounded-xl border border-[#eedfe6] leading-relaxed">
                                 {item.message}
                             </p>
+                            {item.visitor && <VisitorJourney visitor={item.visitor} />}
                             <p className="text-[10px] text-[#8c6d7a]">
                                 Delivery status: <strong className="text-[#500000] font-semibold">{item.notificationStatus || 'Dispatched'}</strong>
                             </p>

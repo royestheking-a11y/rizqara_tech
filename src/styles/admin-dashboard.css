@@ -208,3 +208,20 @@ textarea.rq-admin-field-control { min-height: 92px; resize: vertical; }
 
 .rq-admin-interaction-totals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (prefers-reduced-motion: reduce) { .rq-admin-side { transition: none !important; } }
+
+/* The visit behind a message, and the bars in the visitor report. */
+.rq-admin-journey { border: 1px solid #eedfe0; border-radius: 12px; font-size: 14px; }
+.rq-admin-journey summary { display: flex; align-items: center; gap: 8px; padding: 10px 14px; color: #500000; font-weight: 650; cursor: pointer; }
+.rq-admin-journey > p, .rq-admin-journey dl, .rq-admin-journey ol { margin: 0; padding: 4px 14px 14px; }
+.rq-admin-journey dl { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.rq-admin-journey dt { color: #75565f; font-size: 13px; }
+.rq-admin-journey dd { margin: 0; font-weight: 650; }
+.rq-admin-journey ol { max-height: 300px; overflow-y: auto; list-style: none; }
+.rq-admin-journey li { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: 12px; padding: 7px 0; border-top: 1px solid #f3e8e8; overflow-wrap: anywhere; }
+.rq-admin-journey :is(time, small) { color: #75565f; font-size: 13px; }
+.rq-admin-bars { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.rq-admin-bars li { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 7px 10px; margin-top: 5px; }
+.rq-admin-bars li::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--share); border-radius: 7px; background: #f3dede; }
+.rq-admin-bars li > * { position: relative; }
+.rq-admin-bars + p, .rq-admin-panel > p { margin: 8px 0 0; color: #75565f; font-size: 13px; line-height: 1.5; }
+@media (max-width: 560px) { .rq-admin-journey li { grid-template-columns: minmax(0, 1fr) auto; } .rq-admin-journey time { grid-column: 1 / -1; } }

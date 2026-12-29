@@ -411,6 +411,36 @@ test('visitor analytics requires consent, deduplicates events, and protects repo
     assert.equal((await request('/analytics/summary?days=999',{admin:true})).status,400);
 });
 
+test('a visit keeps listed details only, joins a message on request and can be erased', async () => {
+    const send = (route, body) => request('/analytics/' + route, { method: 'POST', headers: json(), body: JSON.stringify(body) });
+    const visitor = crypto.randomUUID(), eventId = crypto.randomUUID();
+    const before = await (await request('/analytics/summary?days=7', { admin: true })).json();
+    assert.equal((await send('view', { eventId, visitor, path: '/why-choose-us', consent: true, from: 'google', device: 'phone', browser: 'someone@example.invalid', language: 'bn', zone: 'Asia/Dhaka' })).status, 204);
+    assert.equal((await send('time', { eventId, visitor, seconds: 40, consent: true })).status, 204);
+    assert.equal((await send('time', { eventId, visitor, seconds: 12, consent: true })).status, 204);
+    assert.equal((await send('time', { eventId, visitor, seconds: 40, consent: false })).status, 400);
+    assert.equal((await send('time', { eventId, visitor: crypto.randomUUID(), seconds: 900, consent: true })).status, 204);
+    assert.equal((await send('view', { eventId: crypto.randomUUID(), visitor, path: '/why-choose-us', consent: true, action: 'whatsapp_clicked' })).status, 204);
+
+    assert.equal((await request('/analytics/visitor/' + visitor)).status, 401);
+    assert.equal((await request('/analytics/visitor/nobody', { admin: true })).status, 400);
+    const journey = await (await request('/analytics/visitor/' + visitor, { admin: true })).json();
+    assert.deepEqual([journey.from, journey.country, journey.device, journey.browser, journey.language], ['google', 'BD', 'phone', undefined, 'bn']);
+    assert.deepEqual(journey.steps.map(step => [step.action, step.seconds]), [[undefined, 40], ['whatsapp_clicked', undefined]]);
+    const report = await (await request('/analytics/summary?days=7', { admin: true })).json();
+    const count = (rows, key) => rows.find(row => row._id === key)?.count || 0;
+    assert.equal(count(report.from, 'google') - count(before.from, 'google'), 1);
+    assert.equal(count(report.countries, 'BD') - count(before.countries, 'BD'), 1);
+
+    const Message = mongoose.model('Message');
+    await Message.create({ id: 'visit-test', type: 'Contact', name: 'Test', email: 'test@example.invalid', subject: 'Test', message: 'Test', date: new Date().toISOString(), visitor });
+    assert.equal((await send('forget', { visitor: 'all' })).status, 400);
+    assert.equal((await send('forget', { visitor })).status, 204);
+    assert.equal(await mongoose.model('PageView').countDocuments({ visitor }), 0);
+    assert.equal((await Message.findOne({ id: 'visit-test' }).lean()).visitor, undefined);
+    await Message.deleteOne({ id: 'visit-test' });
+});
+
 test('Instagram refresh and visibility preserve the last good public feed', async () => {
     const fetchOriginal = global.fetch;
     const previous = [process.env.INSTAGRAM_ACCESS_TOKEN, process.env.INSTAGRAM_API_VERSION];
