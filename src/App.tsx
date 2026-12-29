@@ -1624,12 +1624,12 @@ const MainContent = () => {
                                 <div className="">
                                      <AboutHero />
                                      <FounderCard bn={language === 'bn'} />
+                                     <GrowthMap bn={language === 'bn'} />
                                      <WorkWords bn={language === 'bn'} />
                                     <div className="rq-about-team">
                                         <SectionTitle title={t('meetOurTeam')} center />
                                         <TeamSection />
                                     </div>
-                                    <GrowthMap bn={language === 'bn'} />
                                 </div>
                             )}
                         </div>
