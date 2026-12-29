@@ -1,4 +1,4 @@
-/* The guarantee and why choose us pages. One colour per card. */
+/* The guarantee and why choose us pages. One colour per promise, one shade of maroon per reason. */
 .rq-promises { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
 .rq-promises li { display: flex; flex-direction: column; padding: 28px; border-radius: 24px; background: var(--card); color: var(--ink); }
 .rq-promises [data-tone=maroon] { --card: linear-gradient(150deg, #7a1420, #4a0000); --ink: #fff; --soft: #f6dede; --chip: #ffffff24; --badge: #ffd766; --mark: #4a0000; }
@@ -27,7 +27,7 @@
 .rq-why-picture dt { color: #5c4343; font-size: 13px; line-height: 1.35; }
 .rq-why-picture dd { margin: 0; color: #7a1420; font-size: 27px; font-weight: 820; line-height: 1.15; }
 .rq-why-card { display: flex; flex-direction: column; padding: 24px; border-radius: 24px; background: var(--card); color: #fff; transition: transform .25s; }
-.rq-why-card:nth-child(2) { --card: #2563c9; } .rq-why-card:nth-child(3) { --card: #0f7a6c; } .rq-why-card:nth-child(4) { --card: #6a3fd0; } .rq-why-card:nth-child(5) { --card: #c7461a; }
+.rq-why-card:nth-child(2) { --card: #a83737; } .rq-why-card:nth-child(3) { --card: #8a2020; } .rq-why-card:nth-child(4) { --card: #6b1010; } .rq-why-card:nth-child(5) { --card: #450000; }
 .rq-why-card:hover { transform: translateY(-4px); }
 .rq-why-icon { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 16px; border-radius: 50%; background: #fff; color: var(--card); }
 .rq-why-icon svg { width: 22px; height: 22px; }

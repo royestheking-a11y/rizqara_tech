@@ -40,7 +40,7 @@ const pages = {
     '/offers': ['Offers on Websites, Software and Marketing | RizQara Tech', 'Current offers from RizQara Tech on websites, software, apps and digital marketing, with what you get and the last date.'],
     '/gallery': ['Gallery', 'Team activities and events at RizQara Tech.'],
     '/founder': ['Md Mizanur Rahman | Founder of RizQara Tech', 'Md Mizanur Rahman founded RizQara Tech in September 2024 and leads its AI agent work.'],
-    '/why-choose-us': ['Why Choose Us | RizQara Tech', 'Four things you will notice when you work with RizQara Tech: one team, safety planned early, clear updates and support after launch.'],
+    '/why-choose-us': ['Why Choose RizQara Tech | Software Company in Bangladesh', 'One team for your logo, website, app, SEO and marketing. You approve the design before we code, and maintenance is free for one year after delivery.'],
     '/guarantee': ['The RizQara Guarantee | RizQara Tech', 'What RizQara Tech promises on every project, and what costs extra. All of it is written down before we start.'],
     '/vision-2030': ['Vision 2030', 'Explore the future vision of RizQara Tech.'],
     '/registered-company': ['Registered Software Company in Bangladesh | RizQara Tech', 'RizQara Tech is a private limited company registered in Bangladesh. See our BIN, office address, office hours and how we deliver software projects.'],

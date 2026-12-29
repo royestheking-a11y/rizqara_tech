@@ -2,15 +2,17 @@ import { useData } from '../../context/DataContext';
 import { SEO } from '../SEO';
 import { PremiumComparison, SectionTitle } from '../premium/UIComponents';
 import { Guarantee } from '../trust/Guarantee';
+import { WhyChoose, whyChooseSchema } from '../trust/WhyChoose';
 
 /** Two sections that used to be on the homepage, each on a page of its own. */
 export function WhyChooseUsPage() {
     const bn = useData().language === 'bn';
     return (
         <section className="rq-promise-page container mx-auto px-6">
-            <SEO title="Why Choose Us | RizQara Tech" description="Four things you will notice when you work with RizQara Tech: one team, safety planned early, clear updates and support after launch." canonical="https://www.rizqara.tech/why-choose-us" />
-            <SectionTitle title={bn ? 'কেন আমাদের নির্বাচন করবেন' : 'Why Choose Us'} subtitle={bn ? 'আমাদের সঙ্গে কাজ করলে চারটা জিনিস আলাদা লাগবে।' : 'Four things you will notice when you work with us.'} as="h1" />
+            <SEO title="Why Choose RizQara Tech | Software Company in Bangladesh" description="One team for your logo, website, app, SEO and marketing. You approve the design before we code, and maintenance is free for one year after delivery." canonical="https://www.rizqara.tech/why-choose-us" schema={whyChooseSchema} />
+            <SectionTitle title={bn ? 'কেন RizQara Tech বেছে নেবেন' : 'Why choose RizQara Tech'} subtitle={bn ? 'এক টিম, আপনার পছন্দমতো কাজ, আর লাইভের পরেও পাশে থাকা।' : 'One team, work done your way, and help that continues after launch.'} as="h1" />
             <PremiumComparison />
+            <WhyChoose bn={bn} />
         </section>
     );
 }

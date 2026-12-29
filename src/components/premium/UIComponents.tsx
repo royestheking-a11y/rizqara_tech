@@ -588,7 +588,7 @@ const features = [
     {
         id: 'partnership', icon: Clock,
         title: ['We stay after launch', 'লাইভের পরেও পাশে থাকি'],
-        summary: ['We hand everything over, show your team how to use it, and look after it for about a year free.', 'সব বুঝিয়ে দিই, আপনার টিমকে চালানো দেখাই, আর প্রায় এক বছর ফ্রি দেখাশোনা করি।'],
+        summary: ['We hand everything over, show your team how to use it, and look after it free for one year.', 'সব বুঝিয়ে দিই, আপনার টিমকে চালানো দেখাই, আর এক বছর ফ্রি দেখাশোনা করি।'],
         points: [
             ['Agree on access, documentation, and ownership before handover.', 'হস্তান্তরের আগে প্রবেশাধিকার, নথি ও মালিকানা ঠিক করুন।'],
             ['Define how to report issues and what launch support includes.', 'সমস্যা জানানোর পদ্ধতি ও লঞ্চ সহায়তার পরিধি ঠিক করুন।'],
