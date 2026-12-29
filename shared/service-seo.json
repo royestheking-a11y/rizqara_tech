@@ -376,116 +376,946 @@
   "web-applications": {
     "title": "Web Application Development in Bangladesh",
     "description": "Custom web applications built in Bangladesh, with user accounts, role-based workflows and the integrations your team needs. Tell us what you want to build.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "What kind of web applications have you built?",
+          "bn": "আপনারা কী ধরনের ওয়েব অ্যাপ বানিয়েছেন?"
+        },
+        "a": {
+          "en": "Admission Bondu helps HSC students find a university, compare costs and follow their application. ElevateCV lets people make a CV in the browser. QuickHire is a job board where people apply in one click.",
+          "bn": "Admission Bondu-তে এইচএসসি শিক্ষার্থীরা বিশ্ববিদ্যালয় খোঁজে, খরচ মেলায় আর আবেদনের অবস্থা দেখে। ElevateCV-তে ব্রাউজারেই সিভি বানানো যায়। QuickHire একটি জব বোর্ড, এক ক্লিকে আবেদন করা যায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "What is the difference between a website and a web application?",
+          "bn": "ওয়েবসাইট আর ওয়েব অ্যাপ্লিকেশনের পার্থক্য কী?"
+        },
+        "a": {
+          "en": "A website mainly shows information. In a web application people sign in and do work, such as placing an order, approving a request or following an application.",
+          "bn": "ওয়েবসাইট মূলত তথ্য দেখায়। ওয়েব অ্যাপ্লিকেশনে মানুষ লগইন করে কাজ করে, যেমন অর্ডার দেওয়া, অনুরোধ অনুমোদন করা বা আবেদনের অবস্থা দেখা।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "saas-platforms": {
     "title": "SaaS Development Company in Bangladesh",
     "description": "We build SaaS platforms with customer accounts, subscriptions and billing, an admin panel and reports. Plan your first release with RizQara Tech.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "What should the first version of a SaaS product include?",
+          "bn": "SaaS প্রোডাক্টের প্রথম ভার্সনে কী থাকা উচিত?"
+        },
+        "a": {
+          "en": "One problem solved well, customer accounts, a way to pay and an admin panel. Other features can wait until real customers ask for them.",
+          "bn": "একটা সমস্যার ভালো সমাধান, গ্রাহকের অ্যাকাউন্ট, টাকা দেওয়ার উপায় আর একটা অ্যাডমিন প্যানেল। বাকি ফিচার আসল গ্রাহক চাইলে পরে যোগ করা যায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can one platform serve many companies separately?",
+          "bn": "এক প্ল্যাটফর্মে কি অনেক কোম্পানি আলাদাভাবে কাজ করতে পারে?"
+        },
+        "a": {
+          "en": "Yes. We plan the accounts so that each company sees only its own users, data and settings.",
+          "bn": "হ্যাঁ। অ্যাকাউন্ট এমনভাবে সাজানো হয়, যাতে প্রতিটি কোম্পানি শুধু নিজের ব্যবহারকারী, ডেটা আর সেটিং দেখে।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "business-management-systems": {
     "title": "Business Management Software in Bangladesh",
     "description": "Business management software for daily operations, records and team work, with role-based dashboards, permissions and reports. Made around how you work.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "Which organisations have you built management software for?",
+          "bn": "কোন ধরনের প্রতিষ্ঠানের ম্যানেজমেন্ট সফটওয়্যার বানিয়েছেন?"
+        },
+        "a": {
+          "en": "A large office, a school, a coaching centre, an internet service provider and a savings group. Shopno Sonchoy keeps every member, deposit, loan and instalment in one ledger instead of piles of registers.",
+          "bn": "বড় অফিস, স্কুল, কোচিং সেন্টার, ইন্টারনেট সেবা প্রতিষ্ঠান আর সঞ্চয় সমিতি। Shopno Sonchoy-এর সব সদস্য, জমা, ঋণ আর কিস্তি এখন অনেকগুলো রেজিস্টারের বদলে এক খাতায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can the owner run the business from a phone?",
+          "bn": "মালিক কি ফোন থেকেই ব্যবসা চালাতে পারবেন?"
+        },
+        "a": {
+          "en": "Yes. For one small business we built a website and an admin panel that works like a mobile app, and the owner now runs the business from a phone.",
+          "bn": "হ্যাঁ। একটি ছোট ব্যবসার জন্য ওয়েবসাইট আর মোবাইল অ্যাপের মতো চলা অ্যাডমিন প্যানেল বানিয়েছি। মালিক এখন ফোন থেকেই ব্যবসা চালান।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "kitchen-display-systems": {
     "title": "Kitchen Display System (KDS) for Restaurants",
     "description": "A kitchen display system that sends orders to the right station, shows what is ready, and connects to your restaurant POS. Built by RizQara Tech.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "How does a kitchen display system help a restaurant?",
+          "bn": "কিচেন ডিসপ্লে সিস্টেম রেস্টুরেন্টে কী কাজে লাগে?"
+        },
+        "a": {
+          "en": "Orders appear on a kitchen screen as soon as they are taken, so nobody carries paper tickets. Cooks mark items ready and the counter can see it.",
+          "bn": "অর্ডার নেওয়ার সঙ্গে সঙ্গে রান্নাঘরের স্ক্রিনে দেখা যায়, কাগজের টিকিট বইতে হয় না। রান্না শেষ হলে দাগ দিলেই কাউন্টার থেকে দেখা যায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can it work with the POS?",
+          "bn": "এটা কি পিওএসের সঙ্গে চলে?"
+        },
+        "a": {
+          "en": "Yes. In the POS we built for Pizzora, kitchen orders, tables, stock and the cash register are in the same system.",
+          "bn": "হ্যাঁ। পিজোরার জন্য বানানো পিওএসে রান্নাঘরের অর্ডার, টেবিল, স্টক আর ক্যাশ রেজিস্টার একই সিস্টেমে আছে।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "employee-hr-management": {
     "title": "HR & Attendance Software in Bangladesh",
     "description": "HR software for employee records, attendance and leave, with access controls, reports and payroll integration. Built by RizQara Tech in Bangladesh.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "What can the HR software manage?",
+          "bn": "এইচআর সফটওয়্যারে কী কী সামলানো যায়?"
+        },
+        "a": {
+          "en": "Employee profiles, attendance, leave requests, approvals and HR reports. Payroll can be connected if you already use a payroll system.",
+          "bn": "কর্মীর প্রোফাইল, হাজিরা, ছুটির আবেদন, অনুমোদন আর এইচআর রিপোর্ট। আগে থেকে পেরোল সিস্টেম থাকলে সেটাও যুক্ত করা যায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "Is HR software useful for a small team?",
+          "bn": "ছোট টিমে কি এইচআর সফটওয়্যার লাগে?"
+        },
+        "a": {
+          "en": "A shared sheet can be enough for a handful of people. Software starts to help when you have several branches or shifts, or when leave and attendance take hours to count each month.",
+          "bn": "অল্প কয়েকজন হলে একটা শেয়ার করা শিটেই চলে। একাধিক শাখা বা শিফট থাকলে, কিংবা প্রতি মাসে ছুটি আর হাজিরা গুনতে ঘণ্টার পর ঘণ্টা গেলে সফটওয়্যার কাজে দেয়।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "booking-appointment-systems": {
     "title": "Online Booking & Appointment Software",
     "description": "Online booking software with availability calendars, booking forms, reminders and staff scheduling, connected to the calendar you already use.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "Who can use an online booking system?",
+          "bn": "অনলাইন বুকিং সিস্টেম কারা ব্যবহার করতে পারে?"
+        },
+        "a": {
+          "en": "Clinics, salons, consultants, coaching centres, restaurants and service teams. On HR Glow, customers can ask for a beauty consultation from the same site where they shop.",
+          "bn": "ক্লিনিক, সেলুন, পরামর্শক, কোচিং সেন্টার, রেস্টুরেন্ট আর সেবা দেওয়া টিম। HR Glow-এ গ্রাহক কেনাকাটার সাইট থেকেই বিউটি কনসালটেশন চাইতে পারেন।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can it stop two people booking the same time?",
+          "bn": "একই সময়ে দুজনের বুকিং কি ঠেকানো যায়?"
+        },
+        "a": {
+          "en": "Yes. A time that is taken is no longer offered, and staff see the same calendar.",
+          "bn": "হ্যাঁ। যে সময় বুক হয়ে গেছে, তা আর দেখানো হয় না। কর্মীরাও একই ক্যালেন্ডার দেখেন।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "whatsapp-email-automation": {
     "title": "WhatsApp & Email Automation in Bangladesh",
     "description": "Automate order updates, reminders and follow-ups on WhatsApp and email through approved integrations, with customer consent and handover to your team.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "Which messages can be automated?",
+          "bn": "কোন মেসেজগুলো স্বয়ংক্রিয় করা যায়?"
+        },
+        "a": {
+          "en": "Order confirmations, delivery updates, payment reminders, appointments and follow-ups. Questions that need a person go to your team.",
+          "bn": "অর্ডার কনফার্মেশন, ডেলিভারির খবর, পেমেন্টের রিমাইন্ডার, অ্যাপয়েন্টমেন্ট আর ফলোআপ। মানুষের উত্তর দরকার এমন প্রশ্ন আপনার টিমের কাছে যায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can all customer messages come to one inbox?",
+          "bn": "গ্রাহকের সব মেসেজ কি এক ইনবক্সে আনা যায়?"
+        },
+        "a": {
+          "en": "Yes. For HushHawk we built one inbox for calls, texts and email. A reply is drafted, a person approves it, and a repair request becomes a ticket.",
+          "bn": "হ্যাঁ। HushHawk-এর জন্য কল, মেসেজ আর ইমেইলের এক ইনবক্স বানিয়েছি। উত্তরের খসড়া তৈরি হয়, একজন মানুষ অনুমোদন করেন, আর মেরামতের অনুরোধ টিকিট হয়ে যায়।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "api-integrations-webhooks": {
     "title": "API Integration & Webhook Development",
     "description": "We connect your apps, payment, courier and business systems with API integrations and webhooks, including retries, monitoring and testing.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "Which systems can you connect?",
+          "bn": "কোন কোন সিস্টেম যুক্ত করতে পারেন?"
+        },
+        "a": {
+          "en": "Payment, courier, SMS, email, CRM, POS and accounting tools that offer an API. We have connected an online store to the Steadfast courier so paid orders go straight to delivery.",
+          "bn": "পেমেন্ট, কুরিয়ার, এসএমএস, ইমেইল, সিআরএম, পিওএস আর হিসাবের যেসব টুলে API আছে। একটি অনলাইন স্টোর স্টেডফাস্ট কুরিয়ারে যুক্ত করেছি, পেমেন্ট করা অর্ডার সরাসরি ডেলিভারিতে যায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "What happens if the other system is down?",
+          "bn": "অন্য সিস্টেম বন্ধ থাকলে কী হয়?"
+        },
+        "a": {
+          "en": "The request is kept and tried again, and your team is told if it still fails. This way an order is not lost or sent twice.",
+          "bn": "অনুরোধটা রেখে দিয়ে আবার চেষ্টা করা হয়, তবু না হলে আপনার টিম জানতে পারে। তাই অর্ডার হারায় না, দুবারও যায় না।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "android-applications": {
     "title": "Android App Development in Bangladesh",
     "description": "Android app development in Bangladesh: interface design, development, backend connection, testing on real devices and release preparation.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "Which mobile apps have you worked on?",
+          "bn": "কোন মোবাইল অ্যাপ নিয়ে কাজ করেছেন?"
+        },
+        "a": {
+          "en": "QuakeShield helps families prepare for an earthquake and find each other after one. MAA Best Network has an app where internet subscribers check their package.",
+          "bn": "QuakeShield ভূমিকম্পের প্রস্তুতি নিতে আর পরে পরিবারকে খুঁজে পেতে সাহায্য করে। MAA Best Network-এর অ্যাপে ইন্টারনেট গ্রাহকরা নিজের প্যাকেজ দেখেন।"
+        }
+      },
+      {
+        "q": {
+          "en": "Do you help with the Google Play release?",
+          "bn": "গুগল প্লেতে ছাড়তে কি সাহায্য করেন?"
+        },
+        "a": {
+          "en": "Yes. We prepare the build, store text and screenshots and test on real devices. The developer account should be in your own name, so the app stays yours.",
+          "bn": "হ্যাঁ। অ্যাপের ফাইল, স্টোরের লেখা আর স্ক্রিনশট তৈরি করি, আসল ফোনে পরীক্ষাও করি। ডেভেলপার অ্যাকাউন্ট আপনার নামে থাকা ভালো, তাহলে অ্যাপ আপনারই থাকে।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "ios-applications": {
     "title": "iOS App Development in Bangladesh",
     "description": "iPhone and iPad app development in Bangladesh: interface design, development, connected services, testing and App Store release preparation.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "Do I need a separate app for iPhone?",
+          "bn": "আইফোনের জন্য কি আলাদা অ্যাপ লাগে?"
+        },
+        "a": {
+          "en": "Not always. A cross-platform app can serve both iPhone and Android. A separate iOS app makes sense when you need features or polish made only for Apple devices.",
+          "bn": "সবসময় না। একটা ক্রস-প্ল্যাটফর্ম অ্যাপ আইফোন আর অ্যান্ড্রয়েড দুটোতেই চলে। শুধু অ্যাপলের ফিচার বা মান দরকার হলে আলাদা iOS অ্যাপ ভালো।"
+        }
+      },
+      {
+        "q": {
+          "en": "What is needed for the App Store?",
+          "bn": "অ্যাপ স্টোরের জন্য কী লাগে?"
+        },
+        "a": {
+          "en": "An Apple developer account in your name, a privacy policy, screenshots and a tested build. Apple reviews every app, so we leave time for changes.",
+          "bn": "আপনার নামে অ্যাপল ডেভেলপার অ্যাকাউন্ট, প্রাইভেসি পলিসি, স্ক্রিনশট আর পরীক্ষা করা অ্যাপ। অ্যাপল প্রতিটি অ্যাপ যাচাই করে, তাই সংশোধনের জন্য সময় রাখি।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "cross-platform-applications": {
     "title": "Cross-Platform App Development in Bangladesh",
     "description": "One shared codebase for Android and iOS. We design, build and test cross-platform mobile apps that feel right on both kinds of phone.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "Why choose one app for Android and iOS?",
+          "bn": "অ্যান্ড্রয়েড আর iOS-এ এক অ্যাপ কেন?"
+        },
+        "a": {
+          "en": "Most of the code is shared, so new features reach both phones together and there is less to maintain.",
+          "bn": "বেশিরভাগ কোড এক, তাই নতুন ফিচার দুই ফোনে একসঙ্গে আসে আর দেখাশোনার কাজও কমে।"
+        }
+      },
+      {
+        "q": {
+          "en": "When is a cross-platform app not the best choice?",
+          "bn": "কখন ক্রস-প্ল্যাটফর্ম ভালো নয়?"
+        },
+        "a": {
+          "en": "When the app depends heavily on graphics or on special phone features. We tell you before the work starts if a native app would serve you better.",
+          "bn": "অ্যাপ যদি ভারী গ্রাফিক্স বা ফোনের বিশেষ ফিচারের ওপর চলে। নেটিভ অ্যাপ বেশি ভালো হলে কাজ শুরুর আগেই বলে দিই।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "business-mobile-applications": {
     "title": "Business Mobile App Development in Bangladesh",
     "description": "Mobile apps for employees, customers and field teams, connected to your business system with secure sign-in, role-based access and data sync.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "Can a business app connect to our current software?",
+          "bn": "ব্যবসার অ্যাপ কি এখনকার সফটওয়্যারে যুক্ত হয়?"
+        },
+        "a": {
+          "en": "Yes, when that software offers a safe way to connect. Staff then see the same customers, stock or tasks on the phone and in the office.",
+          "bn": "হ্যাঁ, ওই সফটওয়্যারে নিরাপদে যুক্ত হওয়ার ব্যবস্থা থাকলে। তখন কর্মীরা ফোনে আর অফিসে একই গ্রাহক, স্টক বা কাজ দেখেন।"
+        }
+      },
+      {
+        "q": {
+          "en": "What if a staff member loses the phone?",
+          "bn": "কোনো কর্মীর ফোন হারালে কী হবে?"
+        },
+        "a": {
+          "en": "Access belongs to the person, not the phone. You can close the account from the admin panel, and your data stays in the main system.",
+          "bn": "অনুমতি ফোনের নয়, মানুষের। অ্যাডমিন প্যানেল থেকে অ্যাকাউন্ট বন্ধ করা যায়, আর ডেটা মূল সিস্টেমেই থাকে।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "uiux-research-design": {
     "title": "UI/UX Design Services in Bangladesh",
     "description": "UI/UX design for websites, apps and software: user journeys, wireframes, finished screens and a design system your developers can use.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "Why design before development?",
+          "bn": "ডেভেলপমেন্টের আগে ডিজাইন কেন?"
+        },
+        "a": {
+          "en": "Changing a drawing takes minutes. Changing finished software takes much longer. You see and approve every screen before we write the code.",
+          "bn": "ডিজাইন বদলাতে কয়েক মিনিট লাগে, তৈরি সফটওয়্যার বদলাতে অনেক বেশি। কোড লেখার আগে আপনি প্রতিটি স্ক্রিন দেখে অনুমোদন দেন।"
+        }
+      },
+      {
+        "q": {
+          "en": "What will I receive?",
+          "bn": "আমি কী কী পাব?"
+        },
+        "a": {
+          "en": "User journeys, wireframes, finished screens for phone and computer, and a set of reusable components for the developers.",
+          "bn": "ব্যবহারকারীর ধাপ, ওয়্যারফ্রেম, ফোন ও কম্পিউটারের চূড়ান্ত স্ক্রিন, আর ডেভেলপারদের জন্য বারবার ব্যবহারের কম্পোনেন্ট।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "website-application-redesign": {
     "title": "Website Redesign Services in Bangladesh",
     "description": "Redesign an old website or app: we review what is not working, rework the layouts and user flows, and prepare designs ready to build.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "How do I know my website needs a redesign?",
+          "bn": "ওয়েবসাইট নতুন করে সাজানো দরকার, বুঝব কীভাবে?"
+        },
+        "a": {
+          "en": "It is hard to read on a phone, it loads slowly, customers call to ask what is already on the page, or your team cannot change anything without help.",
+          "bn": "ফোনে পড়তে কষ্ট হয়, খুলতে দেরি হয়, পেজে থাকা তথ্যই গ্রাহক ফোন করে জানতে চান, বা টিম নিজে কিছু বদলাতে পারে না।"
+        }
+      },
+      {
+        "q": {
+          "en": "Will I lose my place on Google after a redesign?",
+          "bn": "রিডিজাইনের পর কি গুগলে জায়গা হারাব?"
+        },
+        "a": {
+          "en": "There is a risk if addresses change without care. We keep the old addresses or redirect them, and keep the text that already brings visitors.",
+          "bn": "অসাবধানে পেজের ঠিকানা বদলালে ঝুঁকি থাকে। আমরা পুরোনো ঠিকানা রাখি বা নতুনটায় পাঠাই, আর যে লেখায় ভিজিটর আসে তা রেখে দিই।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "branding-graphic-design": {
     "title": "Branding & Graphic Design in Bangladesh",
     "description": "Branding and graphic design for your business: visual direction, social and campaign graphics, and consistent colours, type and layouts.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "What does branding include?",
+          "bn": "ব্র্যান্ডিংয়ে কী কী থাকে?"
+        },
+        "a": {
+          "en": "A visual direction, colours, fonts and ready designs for social posts, campaigns and print, so everything looks like one company.",
+          "bn": "ডিজাইনের ধরন, রং, ফন্ট আর সোশ্যাল পোস্ট, ক্যাম্পেইন ও প্রিন্টের তৈরি ডিজাইন, যাতে সবকিছু এক কোম্পানির মনে হয়।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can my own team make posts later?",
+          "bn": "পরে কি আমার টিম নিজেরাই পোস্ট বানাতে পারবে?"
+        },
+        "a": {
+          "en": "Yes. We can give you templates and simple rules, so new posts keep the same look.",
+          "bn": "হ্যাঁ। টেমপ্লেট আর সহজ নিয়ম দিয়ে দিতে পারি, তাহলে নতুন পোস্টও একই রকম থাকে।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "logo-visual-identity": {
     "title": "Logo Design & Visual Identity in Bangladesh",
     "description": "Logo design with concepts, refinement and a full visual identity: colours, typography, usage guidelines and ready-to-use brand files.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "What files will I get with my logo?",
+          "bn": "লোগোর সঙ্গে কোন কোন ফাইল পাব?"
+        },
+        "a": {
+          "en": "Files for print, website and social media, in colour and in one colour, with a short guide on how to use them.",
+          "bn": "প্রিন্ট, ওয়েবসাইট আর সোশ্যাল মিডিয়ার ফাইল, রঙিন ও এক রঙে, সঙ্গে ব্যবহারের ছোট একটা গাইড।"
+        }
+      },
+      {
+        "q": {
+          "en": "How does a logo project start?",
+          "bn": "লোগোর কাজ কীভাবে শুরু হয়?"
+        },
+        "a": {
+          "en": "With a talk about your business, your customers and the names near you in the market. Then we show concepts, and refine the one you choose.",
+          "bn": "আপনার ব্যবসা, গ্রাহক আর বাজারের অন্য নামগুলো নিয়ে কথা দিয়ে। এরপর কয়েকটা ধারণা দেখাই, আর যেটা বাছেন সেটা ঘষেমেজে শেষ করি।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "search-engine-optimization": {
     "title": "SEO Services in Bangladesh",
     "description": "SEO services in Bangladesh: we study what your customers search for, improve your pages and metadata, and report on your search visibility.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "How long does SEO take?",
+          "bn": "SEO-তে কত সময় লাগে?"
+        },
+        "a": {
+          "en": "Usually months, not days. Google has to read the changes, and trust grows with useful pages, reviews and links from other sites. Nobody can honestly promise the first place.",
+          "bn": "সাধারণত কয়েক মাস, কয়েক দিন নয়। গুগলকে বদলগুলো পড়তে হয়, আর ভালো লেখা, রিভিউ ও অন্য সাইটের লিংকে ভরসা বাড়ে। প্রথম স্থানের কথা কেউ সততার সঙ্গে দিতে পারে না।"
+        }
+      },
+      {
+        "q": {
+          "en": "What do you do first?",
+          "bn": "প্রথমে কী করেন?"
+        },
+        "a": {
+          "en": "We check whether Google can read your pages, what your customers search for, and which pages are close to being found. Then we improve those pages first.",
+          "bn": "গুগল আপনার পেজ পড়তে পারে কি না, গ্রাহক কী লিখে খোঁজেন, আর কোন পেজ সামনে আসার কাছাকাছি, সেটা দেখি। আগে ওই পেজগুলোই ভালো করি।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "technical-seo": {
     "title": "Technical SEO Services in Bangladesh",
     "description": "Find and fix what stops Google from reading your website: crawling, indexing, sitemaps, canonical links, structured data and page speed.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "What problems does technical SEO fix?",
+          "bn": "টেকনিক্যাল SEO কোন সমস্যা ঠিক করে?"
+        },
+        "a": {
+          "en": "Pages Google cannot read, the same page under two addresses, a wrong sitemap, missing structured data and slow loading.",
+          "bn": "গুগল পড়তে পারে না এমন পেজ, দুই ঠিকানায় একই পেজ, ভুল সাইটম্যাপ, স্ট্রাকচার্ড ডেটা না থাকা আর ধীরে লোড হওয়া।"
+        }
+      },
+      {
+        "q": {
+          "en": "Do you only send a report, or fix the problems too?",
+          "bn": "শুধু রিপোর্ট দেন, নাকি ঠিকও করে দেন?"
+        },
+        "a": {
+          "en": "We can do both. You get a list in order of importance, and we can make the changes in your website's code.",
+          "bn": "দুটোই করতে পারি। কোনটা আগে জরুরি সেই ক্রমে তালিকা পান, আর ওয়েবসাইটের কোডে বদলও করে দিতে পারি।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "digital-marketing": {
     "title": "Digital Marketing Services in Bangladesh",
     "description": "Digital marketing for Bangladeshi businesses: campaign planning, creative work, landing pages, tracking and clear reports on what worked.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "Which channels should my business use?",
+          "bn": "আমার ব্যবসার জন্য কোন মাধ্যম ভালো?"
+        },
+        "a": {
+          "en": "The ones your customers already use. Many shops in Bangladesh begin with Facebook and add search and a website as they grow. We suggest a small start and measure it.",
+          "bn": "গ্রাহকরা যেখানে আগে থেকেই আছেন। দেশের অনেক দোকান ফেসবুক দিয়ে শুরু করে, বড় হলে সার্চ আর ওয়েবসাইট যোগ করে। আমরা ছোট করে শুরু করে ফল মাপতে বলি।"
+        }
+      },
+      {
+        "q": {
+          "en": "How will I know if it works?",
+          "bn": "কাজ হচ্ছে কি না বুঝব কীভাবে?"
+        },
+        "a": {
+          "en": "We agree on the numbers first, such as calls, messages or orders, set up tracking, and report on them in plain language.",
+          "bn": "আগে ঠিক করি কোন সংখ্যা দেখব, যেমন কল, মেসেজ বা অর্ডার। তারপর ট্র্যাকিং বসাই আর সহজ ভাষায় রিপোর্ট দিই।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "social-media-management": {
     "title": "Social Media Management in Bangladesh",
     "description": "Social media management for your brand: content planning, post design, publishing, replies to your community and regular reports.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "What does social media management include?",
+          "bn": "সোশ্যাল মিডিয়া ম্যানেজমেন্টে কী কী থাকে?"
+        },
+        "a": {
+          "en": "A monthly content plan, post design and captions, publishing, a process for replies and a report on what people responded to.",
+          "bn": "মাসের কনটেন্ট প্ল্যান, পোস্টের ডিজাইন ও লেখা, পোস্ট করা, উত্তর দেওয়ার নিয়ম আর মানুষ কীসে সাড়া দিল তার রিপোর্ট।"
+        }
+      },
+      {
+        "q": {
+          "en": "Do I approve posts before they go out?",
+          "bn": "পোস্টের আগে কি আমার অনুমোদন লাগে?"
+        },
+        "a": {
+          "en": "Yes, if you want to. You see the plan and the designs first, and nothing about price or offers goes out without your word.",
+          "bn": "চাইলে অবশ্যই। প্ল্যান আর ডিজাইন আগে দেখেন, দাম বা অফার নিয়ে কিছুই আপনার কথা ছাড়া যায় না।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "performance-marketing": {
     "title": "Facebook & Google Ads Management in Bangladesh",
     "description": "Paid ad campaigns with conversion tracking, creative and audience testing, budget monitoring and reports that show what each campaign brings.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "What budget do I need for Facebook or Google ads?",
+          "bn": "ফেসবুক বা গুগল অ্যাডে কত বাজেট লাগে?"
+        },
+        "a": {
+          "en": "It depends on your product and area. We start small to learn what an order costs you, and spend more only on what works.",
+          "bn": "পণ্য আর এলাকার ওপর নির্ভর করে। ছোট করে শুরু করে দেখি একটা অর্ডার পেতে কত লাগে, তারপর যেটা কাজ করে তাতেই খরচ বাড়াই।"
+        }
+      },
+      {
+        "q": {
+          "en": "Who owns the ad account?",
+          "bn": "অ্যাড অ্যাকাউন্ট কার থাকে?"
+        },
+        "a": {
+          "en": "You do. The account, the page and the data should stay in your name, and we work with the access you give us.",
+          "bn": "আপনার। অ্যাকাউন্ট, পেজ আর ডেটা আপনার নামেই থাকা উচিত, আমরা আপনার দেওয়া অনুমতি দিয়ে কাজ করি।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "real-estate-technology": {
     "title": "Real Estate Software in Bangladesh",
     "description": "Real estate software for property listings, leads, bookings and customers, with management portals and dashboards for your team.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "What real estate work have you done?",
+          "bn": "রিয়েল এস্টেটে কী কাজ করেছেন?"
+        },
+        "a": {
+          "en": "HushHawk brings tenants' calls, texts and emails into one inbox and turns repair requests into tickets. Elite Homes USA is the website of a home buying company in Jacksonville, Florida.",
+          "bn": "HushHawk ভাড়াটিয়াদের কল, মেসেজ আর ইমেইল এক ইনবক্সে আনে, মেরামতের অনুরোধ টিকিট হয়ে যায়। Elite Homes USA ফ্লোরিডার জ্যাকসনভিলের একটি বাড়ি কেনার কোম্পানির ওয়েবসাইট।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can our team update listings without a developer?",
+          "bn": "ডেভেলপার ছাড়া কি টিম লিস্টিং বদলাতে পারবে?"
+        },
+        "a": {
+          "en": "Yes. We build an admin panel for listings, photos, forms and pages, so your team makes the changes.",
+          "bn": "হ্যাঁ। লিস্টিং, ছবি, ফর্ম আর পেজের জন্য অ্যাডমিন প্যানেল থাকে, টিম নিজেরাই বদলাতে পারে।"
+        }
+      }
+    ],
+    "pageOnly": true
   },
   "odoo-implementation": {
     "title": "Odoo Implementation in Bangladesh",
     "description": "Odoo setup for your business: we map your processes to modules, configure and customise them, move your data, connect other tools and hand over to your team.",
-    "faq": []
+    "faq": [
+      {
+        "q": {
+          "en": "Is Odoo right for my business?",
+          "bn": "Odoo কি আমার ব্যবসার জন্য ঠিক?"
+        },
+        "a": {
+          "en": "It suits you when you need sales, stock, purchasing and accounts together and can follow its standard steps. If your work is very different, custom software may fit better.",
+          "bn": "বিক্রি, স্টক, ক্রয় আর হিসাব একসঙ্গে দরকার হলে এবং এর সাধারণ নিয়মে চলতে পারলে মানায়। কাজের ধরন খুব আলাদা হলে নিজের মতো বানানো সফটওয়্যার ভালো হতে পারে।"
+        }
+      },
+      {
+        "q": {
+          "en": "Do we have to start with every module?",
+          "bn": "সব মডিউল কি একসঙ্গে শুরু করতে হবে?"
+        },
+        "a": {
+          "en": "No. Begin with the one that saves the most time, let the team get used to it, and add the next.",
+          "bn": "না। যেটায় সবচেয়ে বেশি সময় বাঁচে সেটা দিয়ে শুরু করুন, টিম অভ্যস্ত হলে পরেরটা যোগ করুন।"
+        }
+      }
+    ],
+    "pageOnly": true
+  },
+  "progressive-web-apps": {
+    "title": "Progressive Web App (PWA) Development",
+    "description": "Progressive web apps that install from the browser and feel like a mobile app, with offline support where it helps. Built by RizQara Tech in Bangladesh.",
+    "faq": [
+      {
+        "q": {
+          "en": "Should I choose a PWA or a mobile app?",
+          "bn": "PWA নেব, নাকি মোবাইল অ্যাপ?"
+        },
+        "a": {
+          "en": "A PWA suits you when customers should start at once from a link, without an app store. Choose a mobile app when you need deeper use of the phone or a place in the app stores.",
+          "bn": "লিংক থেকে সঙ্গে সঙ্গে ব্যবহার শুরু করাতে চাইলে PWA ভালো, অ্যাপ স্টোর লাগে না। ফোনের আরও গভীর সুবিধা বা অ্যাপ স্টোরে জায়গা দরকার হলে মোবাইল অ্যাপ নিন।"
+        }
+      },
+      {
+        "q": {
+          "en": "Does a PWA work without the internet?",
+          "bn": "ইন্টারনেট ছাড়া কি PWA চলে?"
+        },
+        "a": {
+          "en": "Some parts can, such as pages already opened. Anything that needs fresh data, like payment or live stock, still needs a connection. We agree on what must work offline first.",
+          "bn": "কিছু অংশ চলে, যেমন আগে খোলা পেজ। পেমেন্ট বা এখনকার স্টকের মতো নতুন তথ্য লাগলে ইন্টারনেট লাগবে। কোন অংশ অফলাইনে চলবে, তা আগেই ঠিক করি।"
+        }
+      }
+    ],
+    "pageOnly": true
+  },
+  "custom-dashboards-portals": {
+    "title": "Custom Dashboard & Portal Development",
+    "description": "Dashboards and portals for customers, staff and partners. Each person sees the right information and actions, with clear charts and reports.",
+    "faq": [
+      {
+        "q": {
+          "en": "What can a customer portal do?",
+          "bn": "গ্রাহকের পোর্টালে কী করা যায়?"
+        },
+        "a": {
+          "en": "Customers sign in to see their own orders, documents, payments or requests. In RizQara Global Education, students upload documents and follow each scholarship application from a dashboard.",
+          "bn": "গ্রাহক লগইন করে নিজের অর্ডার, কাগজপত্র, পেমেন্ট বা অনুরোধ দেখেন। RizQara Global Education-এ শিক্ষার্থীরা কাগজ আপলোড করে আর ড্যাশবোর্ডে প্রতিটি স্কলারশিপ আবেদনের অবস্থা দেখে।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can staff and managers see different things?",
+          "bn": "কর্মী আর ম্যানেজার কি আলাদা জিনিস দেখতে পারবেন?"
+        },
+        "a": {
+          "en": "Yes. Each role gets its own view and permissions, so people see only what they need for their work.",
+          "bn": "হ্যাঁ। প্রতিটি দায়িত্বের জন্য আলাদা স্ক্রিন আর অনুমতি থাকে, যার যতটুকু দরকার সে ততটুকুই দেখে।"
+        }
+      }
+    ],
+    "pageOnly": true
+  },
+  "lead-generation-management": {
+    "title": "Lead Management Software in Bangladesh",
+    "description": "Collect leads from your website and other sources, qualify them, send them to your CRM and follow up on time. Lead management built around your sales work.",
+    "faq": [
+      {
+        "q": {
+          "en": "Where can the leads come from?",
+          "bn": "লিড কোথা থেকে আসতে পারে?"
+        },
+        "a": {
+          "en": "Website forms, campaigns, messages and lists you are allowed to use. They arrive in one place with their source, so you know what brought each customer.",
+          "bn": "ওয়েবসাইটের ফর্ম, ক্যাম্পেইন, মেসেজ আর ব্যবহারের অনুমতি আছে এমন তালিকা থেকে। সব এক জায়গায় আসে, কোন লিড কোথা থেকে এলো তাও দেখা যায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "How does it stop leads from being forgotten?",
+          "bn": "লিড ভুলে যাওয়া কীভাবে ঠেকায়?"
+        },
+        "a": {
+          "en": "Each lead has an owner, a stage and a next step. The system reminds the person before the follow-up is late.",
+          "bn": "প্রতিটি লিডের একজন দায়িত্বপ্রাপ্ত, একটা ধাপ আর পরের কাজ ঠিক করা থাকে। দেরি হওয়ার আগেই সিস্টেম মনে করিয়ে দেয়।"
+        }
+      }
+    ],
+    "pageOnly": true
+  },
+  "data-collection-processing": {
+    "title": "Data Collection & Processing Services",
+    "description": "We collect, check, clean and organise business data from your sources, then process it on a schedule so your reports stay up to date.",
+    "faq": [
+      {
+        "q": {
+          "en": "What kind of data can you process?",
+          "bn": "কী ধরনের ডেটা নিয়ে কাজ করেন?"
+        },
+        "a": {
+          "en": "Sales files, spreadsheets, forms, product lists and data from other software. We check it, fix the format and remove duplicates before it reaches your reports.",
+          "bn": "বিক্রির ফাইল, স্প্রেডশিট, ফর্ম, পণ্যের তালিকা আর অন্য সফটওয়্যারের ডেটা। রিপোর্টে যাওয়ার আগে যাচাই করি, ফরম্যাট ঠিক করি আর দুবার থাকা তথ্য বাদ দিই।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can it run by itself every day?",
+          "bn": "প্রতিদিন কি নিজে থেকে চলতে পারে?"
+        },
+        "a": {
+          "en": "Yes. We can schedule the work and send a notice when a source is missing or a number looks wrong.",
+          "bn": "হ্যাঁ। নির্দিষ্ট সময়ে চালানো যায়। কোনো উৎস না পেলে বা সংখ্যা অস্বাভাবিক হলে জানিয়ে দেয়।"
+        }
+      }
+    ],
+    "pageOnly": true
+  },
+  "figma-prototypes": {
+    "title": "Figma Prototype Design Services",
+    "description": "Clickable Figma prototypes that let you try your website, app or software before development starts, with components ready for your developers.",
+    "faq": [
+      {
+        "q": {
+          "en": "What can I do with a prototype?",
+          "bn": "প্রোটোটাইপ দিয়ে কী করা যায়?"
+        },
+        "a": {
+          "en": "Click through the screens like a real app, show it to customers or investors, and find problems before you pay for development.",
+          "bn": "আসল অ্যাপের মতো ক্লিক করে দেখা যায়, গ্রাহক বা বিনিয়োগকারীকে দেখানো যায়, আর ডেভেলপমেন্টের খরচের আগেই ভুল ধরা পড়ে।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can another team build from your Figma file?",
+          "bn": "অন্য টিম কি আপনাদের Figma ফাইল থেকে বানাতে পারবে?"
+        },
+        "a": {
+          "en": "Yes. The file has named components, spacing and states, and we walk your developers through it.",
+          "bn": "হ্যাঁ। ফাইলে কম্পোনেন্ট, মাপ আর অবস্থাগুলো গুছিয়ে রাখা থাকে, আপনার ডেভেলপারদের বুঝিয়েও দিই।"
+        }
+      }
+    ],
+    "pageOnly": true
+  },
+  "saas-dashboard-design": {
+    "title": "SaaS Dashboard UI/UX Design",
+    "description": "Dashboard design for SaaS and business software: clear information, useful charts and responsive components, ready to hand over to developers.",
+    "faq": [
+      {
+        "q": {
+          "en": "What makes a dashboard easy to use?",
+          "bn": "ড্যাশবোর্ড সহজ হয় কীসে?"
+        },
+        "a": {
+          "en": "It answers the first question of the day at the top, uses few colours, and lets people open the details only when they need them.",
+          "bn": "দিনের প্রথম প্রশ্নের উত্তর সবার ওপরে থাকে, রং কম থাকে, আর দরকার হলেই শুধু বিস্তারিত খোলা যায়।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can you improve a dashboard we already have?",
+          "bn": "আমাদের এখনকার ড্যাশবোর্ড কি ভালো করা যায়?"
+        },
+        "a": {
+          "en": "Yes. We look at how your team uses it, remove what nobody reads, and redesign the screens that slow people down.",
+          "bn": "হ্যাঁ। টিম কীভাবে ব্যবহার করে দেখি, যা কেউ পড়ে না বাদ দিই, আর যেসব স্ক্রিনে সময় নষ্ট হয় নতুন করে সাজাই।"
+        }
+      }
+    ],
+    "pageOnly": true
+  },
+  "business-growth-strategy": {
+    "title": "Business Growth Strategy in Bangladesh",
+    "description": "Practical growth planning: we study your channels and customer journey, choose what to try first, and set up a way to measure the result.",
+    "faq": [
+      {
+        "q": {
+          "en": "What happens in a growth planning session?",
+          "bn": "গ্রোথ প্ল্যানিংয়ে কী হয়?"
+        },
+        "a": {
+          "en": "We follow the path of one customer from first hearing about you to paying, find where people leave, and choose a few things to try first.",
+          "bn": "একজন গ্রাহক প্রথম নাম শোনা থেকে টাকা দেওয়া পর্যন্ত কোন পথে যান দেখি, কোথায় মানুষ চলে যায় খুঁজি, আর আগে চেষ্টা করার কয়েকটা কাজ বাছি।"
+        }
+      },
+      {
+        "q": {
+          "en": "Is this only for large companies?",
+          "bn": "এটা কি শুধু বড় কোম্পানির জন্য?"
+        },
+        "a": {
+          "en": "No. A small shop often gains more, because one change, such as faster replies or a simpler order form, touches every customer.",
+          "bn": "না। ছোট দোকানের লাভ অনেক সময় বেশি, কারণ দ্রুত উত্তর বা সহজ অর্ডার ফর্মের মতো একটা বদলই সব গ্রাহকের কাজে লাগে।"
+        }
+      }
+    ],
+    "pageOnly": true
+  },
+  "data-scraping-collection": {
+    "title": "Web Data Scraping & Collection Services",
+    "description": "Data collection from public or authorised sources, with checking, duplicate removal, scheduling and exports your team can use.",
+    "faq": [
+      {
+        "q": {
+          "en": "Is data scraping allowed?",
+          "bn": "ডেটা স্ক্র্যাপিং কি অনুমোদিত?"
+        },
+        "a": {
+          "en": "It depends on the source and the data. We review the site's terms first, work only with public or authorised sources, and do not collect private personal data.",
+          "bn": "উৎস আর ডেটার ওপর নির্ভর করে। আগে সাইটের নিয়ম দেখি, শুধু উন্মুক্ত বা অনুমতি আছে এমন উৎস নিয়ে কাজ করি, ব্যক্তিগত গোপন তথ্য নিই না।"
+        }
+      },
+      {
+        "q": {
+          "en": "In which format do I get the data?",
+          "bn": "ডেটা কোন ফরম্যাটে পাব?"
+        },
+        "a": {
+          "en": "A spreadsheet, a database or a direct connection to your software, with duplicates removed and the date of collection noted.",
+          "bn": "স্প্রেডশিট, ডেটাবেস বা সরাসরি আপনার সফটওয়্যারে। দুবার থাকা তথ্য বাদ দেওয়া থাকে, কবে নেওয়া তাও লেখা থাকে।"
+        }
+      }
+    ],
+    "pageOnly": true
+  },
+  "business-intelligence-dashboards": {
+    "title": "Business Intelligence Dashboard Development",
+    "description": "Turn sales, stock and customer data into one dashboard. We connect your sources, define the numbers that matter and build reports for each role.",
+    "faq": [
+      {
+        "q": {
+          "en": "Which numbers should the dashboard show first?",
+          "bn": "ড্যাশবোর্ডে প্রথমে কোন সংখ্যা থাকা উচিত?"
+        },
+        "a": {
+          "en": "The few you act on, such as today's sales, items running out and unpaid bills. We agree how each number is counted, so everyone reads it the same way.",
+          "bn": "যেগুলো দেখে আপনি কাজ করেন, যেমন আজকের বিক্রি, শেষ হয়ে আসা পণ্য আর বাকি বিল। কোন সংখ্যা কীভাবে গোনা হবে আগে ঠিক করি, যাতে সবাই একই অর্থ বোঝে।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can it use our Excel files?",
+          "bn": "আমাদের এক্সেল ফাইল কি ব্যবহার করা যাবে?"
+        },
+        "a": {
+          "en": "Yes. We can begin with your spreadsheets and connect your POS, website or accounting software later.",
+          "bn": "হ্যাঁ। এক্সেল ফাইল দিয়ে শুরু করা যায়, পরে পিওএস, ওয়েবসাইট বা হিসাবের সফটওয়্যার যুক্ত করা যায়।"
+        }
+      }
+    ],
+    "pageOnly": true
+  },
+  "third-party-integrations": {
+    "title": "Third-Party Software Integration Services",
+    "description": "Connect your website, POS, courier, payment and other business tools, with secure sign-in, data sync, error recovery and monitoring.",
+    "faq": [
+      {
+        "q": {
+          "en": "What if our software has no API?",
+          "bn": "আমাদের সফটওয়্যারে API না থাকলে?"
+        },
+        "a": {
+          "en": "We look for another safe way, such as scheduled file exports. If there is none, we tell you before you spend money.",
+          "bn": "নির্দিষ্ট সময়ে ফাইল বের করার মতো অন্য নিরাপদ উপায় খুঁজি। কোনো উপায় না থাকলে খরচের আগেই জানিয়ে দিই।"
+        }
+      },
+      {
+        "q": {
+          "en": "Do you support local payment and courier services?",
+          "bn": "দেশি পেমেন্ট আর কুরিয়ার সেবা কি যুক্ত করেন?"
+        },
+        "a": {
+          "en": "Yes, where the provider gives access. We have built a system that sends bKash payment links and a store that sends orders to Steadfast.",
+          "bn": "হ্যাঁ, প্রতিষ্ঠান অনুমতি দিলে। বিকাশ পেমেন্ট লিংক পাঠায় এমন সিস্টেম আর স্টেডফাস্টে অর্ডার পাঠায় এমন স্টোর বানিয়েছি।"
+        }
+      }
+    ],
+    "pageOnly": true
+  },
+  "custom-database-solutions": {
+    "title": "Custom Database Design & Development",
+    "description": "Database design, migration and tuning for your application and reports, planned so your data stays correct as the business grows.",
+    "faq": [
+      {
+        "q": {
+          "en": "Can you move our data from spreadsheets?",
+          "bn": "স্প্রেডশিট থেকে কি ডেটা সরিয়ে দিতে পারেন?"
+        },
+        "a": {
+          "en": "Yes. We clean the sheets, plan the structure, move a copy first and compare the totals before you switch.",
+          "bn": "হ্যাঁ। শিট পরিষ্কার করি, কাঠামো ঠিক করি, আগে একটা কপি সরাই আর যোগফল মিলিয়ে তারপর নতুনটা চালু করি।"
+        }
+      },
+      {
+        "q": {
+          "en": "Why has our software become slow?",
+          "bn": "আমাদের সফটওয়্যার ধীর হয়ে গেল কেন?"
+        },
+        "a": {
+          "en": "Often the database was planned for less data. Better indexes and queries can help a lot without rebuilding the whole system.",
+          "bn": "অনেক সময় ডেটাবেস কম ডেটার কথা ভেবে বানানো থাকে। ইনডেক্স আর কোয়েরি ঠিক করলেই অনেক লাভ হয়, পুরো সিস্টেম নতুন করে বানাতে হয় না।"
+        }
+      }
+    ],
+    "pageOnly": true
+  },
+  "cloud-business-systems": {
+    "title": "Cloud-Based Business Software in Bangladesh",
+    "description": "Business software in the cloud that your team can use from the office, the shop or home, with secure access, backups and monitoring.",
+    "faq": [
+      {
+        "q": {
+          "en": "Is cloud software safe for our business data?",
+          "bn": "ক্লাউড সফটওয়্যারে ব্যবসার ডেটা কি নিরাপদ?"
+        },
+        "a": {
+          "en": "It can be, with separate accounts, limited permissions, encryption and tested backups. We plan these at the start, not after a problem.",
+          "bn": "আলাদা অ্যাকাউন্ট, সীমিত অনুমতি, এনক্রিপশন আর পরীক্ষা করা ব্যাকআপ থাকলে নিরাপদ রাখা যায়। এগুলো শুরুতেই ঠিক করি, সমস্যার পরে নয়।"
+        }
+      },
+      {
+        "q": {
+          "en": "What does it cost each month?",
+          "bn": "মাসে কত খরচ?"
+        },
+        "a": {
+          "en": "You pay for hosting and any outside services you use, and it grows with your users and files. We estimate it with you before launch.",
+          "bn": "হোস্টিং আর বাইরের যেসব সেবা ব্যবহার করবেন তার খরচ। ব্যবহারকারী আর ফাইল বাড়লে খরচও বাড়ে। চালুর আগে একসঙ্গে হিসাব করে নিই।"
+        }
+      }
+    ],
+    "pageOnly": true
   }
 }

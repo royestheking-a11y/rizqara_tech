@@ -38,7 +38,7 @@ import {
     ShieldCheck,
     Lock, Mail, Eye, EyeOff, ArrowLeft, ExternalLink, Share2,
     Cpu, Activity, Image as ImageIcon,
-    Building2, ChevronDown, Phone
+    Building2, ChevronDown, Phone, Star
 } from 'lucide-react';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation, useParams, Navigate } from 'react-router-dom';
@@ -1195,6 +1195,13 @@ const Footer = () => {
                         <span>
                             <strong>{language === 'bn' ? 'Clutch প্রোফাইল' : 'Clutch profile'}</strong>
                             <small>{language === 'bn' ? 'Clutch-এ আমাদের দেখুন' : 'See us on Clutch'}</small>
+                        </span>
+                    </a>
+                    <a href={officialSocialLinks.googleProfile} target="_blank" rel="noopener noreferrer" className="rq-footer-profile-card">
+                        <span className="rq-footer-profile-mark"><Star size={22} aria-hidden="true" /></span>
+                        <span>
+                            <strong>{language === 'bn' ? 'Google-এ রিভিউ দিন' : 'Review us on Google'}</strong>
+                            <small>{language === 'bn' ? 'আমাদের সঙ্গে কাজ করেছেন? মতামত লিখুন' : 'Worked with us? Share your experience'}</small>
                         </span>
                     </a>
                 </div>
