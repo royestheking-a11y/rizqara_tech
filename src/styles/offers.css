@@ -97,3 +97,15 @@ a.rq-offer-claim:hover { filter: brightness(1.12); }
 .rq-offer-row select { min-height: 34px; margin-left: 6px; padding: 4px 10px; border: 1px solid #e5d4d4; border-radius: 9px; background: #fff; font-weight: 700; }
 .rq-admin-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 14px; font-weight: 700; color: #654753; }
 .rq-admin-filter select { min-height: 42px; max-width: 100%; padding: 6px 12px; border: 1px solid #e5d4d4; border-radius: 11px; background: #fff; color: #230711; }
+.rq-greet-form { grid-template-columns: minmax(0, 1fr) 360px; }
+.rq-greet-mini { overflow: hidden; border-radius: 16px; }
+.rq-greet-play { display: inline-flex; align-items: center; gap: 7px; width: fit-content; min-height: 40px; padding: 7px 14px; border: 1px solid #e5d4d4; border-radius: 11px; background: #fff; color: #500000; font-size: 13.5px; font-weight: 700; }
+.rq-greet-scenes { margin-bottom: 16px; }
+.rq-greet-scenes legend { margin-bottom: 8px; color: #654753; font-size: 13px; font-weight: 700; }
+.rq-greet-scenes > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.rq-greet-scenes label { cursor: pointer; }
+.rq-greet-scenes input { position: absolute; opacity: 0; pointer-events: none; }
+.rq-greet-scenes span { display: block; padding: 10px 15px; border: 1px solid #e5d4d4; border-radius: 12px; background: #fff; color: #500000; font-size: 14px; font-weight: 700; }
+.rq-greet-scenes :checked + span { border-color: #500000; background: #500000; color: #fff; }
+.rq-greet-scenes :focus-visible + span { outline: 3px solid #500000; outline-offset: 2px; }
+@media (max-width: 760px) { .rq-greet-form { grid-template-columns: minmax(0, 1fr); } .rq-greet-form .rq-offer-look { max-width: none; } }

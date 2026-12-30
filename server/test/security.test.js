@@ -139,6 +139,22 @@ test('people register for an event and only the admin sees them', async () => {
     assert.equal((await renderPage(page, '/events/no-such-event', true)).status, 404);
 });
 
+test('a greeting shows only on its own days', async () => {
+    const { liveGreeting } = require('../greetings');
+    const save = body => request('/greetings', { admin: true, method: 'POST', headers: json(), body: JSON.stringify({ scene: 'celebration', title: 'Test day', startsOn: '2031-05-02', endsOn: '2031-05-03', seconds: 8, isActive: true, ...body }) });
+    assert.equal((await request('/greetings')).status, 401);
+    assert.equal((await request('/greetings', { method: 'POST', headers: json(), body: '{}' })).status, 401);
+    const greeting = await (await save()).json();
+    assert.equal((await save({ title: 'Switched off', isActive: false })).status, 201);
+    assert.equal((await save({ scene: 'unknown' })).status, 400);
+    // Days are counted in Bangladesh, six hours ahead.
+    assert.equal(await liveGreeting(Date.parse('2031-05-01T17:59:00Z')), null);
+    assert.equal((await liveGreeting(Date.parse('2031-05-01T18:01:00Z'))).id, greeting.id);
+    assert.equal((await liveGreeting(Date.parse('2031-05-03T17:59:00Z'))).id, greeting.id);
+    assert.equal(await liveGreeting(Date.parse('2031-05-03T18:01:00Z')), null);
+    assert.equal((await request('/greetings/live')).status, 200);
+});
+
 test('offers show only while they run, and count where people came from', async () => {
     const day = shift => new Date(Date.now() + 6 * 3600000 + shift * 86400000).toISOString().slice(0, 10);
     const save = body => request('/offers', { admin: true, method: 'POST', headers: json(), body: JSON.stringify({ title: 'Business website', badge: '20% off', description: 'Test offer', endsOn: day(3), isActive: true, ...body }) });

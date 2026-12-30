@@ -1,0 +1,23 @@
+[
+  {
+    "id": "greeting-new-year-2027", "scene": "new-year", "highlight": "2027",
+    "title": "Happy New Year", "title_bn": "হ্যাপি নিউ ইয়ার",
+    "message": "May the year ahead bring you good work, good health and good news. Warm wishes from RizQara Tech.",
+    "message_bn": "নতুন বছর আপনার জন্য ভালো কাজ, সুস্থতা আর সুখবর নিয়ে আসুক। RizQara Tech পরিবারের শুভেচ্ছা।",
+    "startsOn": "2027-01-01", "endsOn": "2027-01-10", "seconds": 8, "isActive": true
+  },
+  {
+    "id": "greeting-language-day-2027", "scene": "language-day", "highlight": "21",
+    "title": "International Mother Language Day", "title_bn": "আন্তর্জাতিক মাতৃভাষা দিবস",
+    "message": "We remember with respect everyone who gave their life for the Bangla language.",
+    "message_bn": "বাংলা ভাষার জন্য যাঁরা জীবন দিয়েছেন, তাঁদের প্রতি আমাদের গভীর শ্রদ্ধা।",
+    "startsOn": "2027-02-21", "endsOn": "2027-02-21", "seconds": 8, "isActive": false
+  },
+  {
+    "id": "greeting-independence-day-2027", "scene": "flag", "highlight": "26",
+    "title": "Happy Independence Day", "title_bn": "স্বাধীনতা দিবসের শুভেচ্ছা",
+    "message": "With respect to everyone who gave us a free Bangladesh.",
+    "message_bn": "যাঁদের ত্যাগে পেয়েছি স্বাধীন বাংলাদেশ, তাঁদের প্রতি শ্রদ্ধা।",
+    "startsOn": "2027-03-26", "endsOn": "2027-03-27", "seconds": 8, "isActive": false
+  }
+]
