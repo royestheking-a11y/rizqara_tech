@@ -37,6 +37,7 @@ const pages = {
     '/academy/responsive-web-sample': ['Build a Responsive Card Grid | RizQara Tech Academy', 'A free Responsive Website Studio sample lesson on CSS Grid and testing layouts at three screen widths.'],
     '/academy': ['RizQara Tech Academy | AI, Coding, Marketing and Design Courses', 'Explore 16 courses in AI, web development, digital marketing, SEO and design, explained in Bangla and English, and join our WhatsApp group for free lessons.'],
     '/team': ['Our Team | RizQara Tech', 'Meet the people behind RizQara Tech and learn about their roles and areas of focus.'],
+    '/events': ['Technology and AI Events in Bangladesh | RizQara Tech', 'Webinars, workshops and seminars on AI, software and digital business by RizQara Tech. See the dates and register online.'],
     '/offers': ['Offers on Websites, Software and Marketing | RizQara Tech', 'Current offers from RizQara Tech on websites, software, apps and digital marketing, with what you get and the last date.'],
     '/gallery': ['Gallery', 'Team activities and events at RizQara Tech.'],
     '/founder': ['Md Mizanur Rahman | Founder of RizQara Tech', 'Md Mizanur Rahman founded RizQara Tech in September 2024 and leads its AI agent work.'],
@@ -121,6 +122,15 @@ async function renderPage(file, pathname, ready) {
         if (offer?.image) image = new URL(offer.image, SITE_URL).href;
     }
 
+    const events = ready && /^\/events(\/|$)/.test(pathname) ? await require('./events').publicEvents() : [];
+    const eventPath = pathname.match(/^\/events\/([^/]+)(\/register)?$/);
+    const event = eventPath && events.find(item => item.slug === eventPath[1] || item.id === eventPath[1]);
+    if (event) {
+        page = [`${eventPath[2] ? 'Register: ' : ''}${event.title} | RizQara Tech`, event.description];
+        canonicalPath = '/events/' + encodeURIComponent(event.slug);
+        if (event.image) image = new URL(event.image.replace(/^(\/images\/events\/.*)\.svg$/, '$1.jpg'), SITE_URL).href;
+    }
+
     if (!page) {
         const [, collection, encoded] = pathname.split('/');
         const model = { services: Service, projects: Project, blog: Blog, 'case-studies': CaseStudy, videos: Video }[collection];
@@ -191,6 +201,9 @@ async function renderPage(file, pathname, ready) {
     const faq = isService ? serviceSeo[detail.slug]?.faq || [] : [];
     const faqContent = faq.length ? `<section><h2>Common questions</h2>${faq.map(item => `<h3>${escapeHTML(item.q.en)}</h3><p>${escapeHTML(item.a.en)}</p>`).join('')}</section>` : '';
     const offerContent = offers.map(offer => `<section><h2>${escapeHTML(offer.title)}</h2><p>${escapeHTML(offer.badge)}. ${escapeHTML(offer.description)}</p>${offer.includes ? `<ul>${offer.includes.split('\n').filter(line => line.trim()).map(line => `<li>${escapeHTML(line)}</li>`).join('')}</ul>` : ''}<p>Last date: ${escapeHTML(offer.endsOn)}</p></section>`).join('');
+    const eventContent = (event ? [event] : events).map(item => `<section><h2><a href="/events/${escapeHTML(item.slug)}">${escapeHTML(item.title)}</a></h2><p>${escapeHTML(item.type)}${item.startsOn ? `, ${escapeHTML(item.startsOn)}` : ''}${item.over ? ' (finished)' : ''}. ${escapeHTML(item.description)}</p>${event ? (item.details || '').split(/\n\s*\n/).filter(Boolean).map(part => `<p>${escapeHTML(part)}</p>`).join('') + `<ul>${(item.topics || '').split('\n').filter(line => line.trim()).map(line => `<li>${escapeHTML(line)}</li>`).join('')}</ul>` : ''}</section>`).join('');
+    const eventData = event && !eventPath[2] && require('./events').eventSchema(event, SITE_URL);
+    if (eventData) html = html.replace('</head>', () => schemaTag(eventData) + '</head>');
     const agent = pathname === '/ai-agent' && serviceEntries.find(item => item.slug === 'ai-sales-agent');
     const agentContent = agent ? `<section><h2>What RizQara Agent does</h2><ul>${agent.capabilities.map(value => `<li>${escapeHTML(value)}</li>`).join('')}</ul></section>` : '';
     if (isService) html = html.replace('</head>', () => schemaTag({ '@context': 'https://schema.org', '@type': 'Service', name: heading, description, url: canonical, areaServed: 'BD', provider: { '@id': organization['@id'], '@type': 'Organization', name: organization.name, url: organization.url } }) + '</head>');
@@ -216,7 +229,7 @@ async function renderPage(file, pathname, ready) {
             ? `<section><h2>Registration details</h2><p>RizQara Tech is a private limited company registered in Bangladesh.</p><ul><li>Company type: ${escapeHTML(registration.type.en)}</li><li>Founder: Md Mizanur Rahman</li><li>Founded: 12 September 2024</li><li>BIN (VAT registration number): ${escapeHTML(registration.bin)}</li><li>BIN issue date: ${escapeHTML(registration.issued.en)}</li><li>BIN effective date: ${escapeHTML(registration.effective.en)}</li><li>e-TIN: ${escapeHTML(registration.etin)}</li><li>Dhaka office: House 34, Nikunja 2, Dhaka, Bangladesh</li><li>Office hours: Sunday to Thursday, 10 am to 5 pm</li></ul></section><section><h2>Regional project guides</h2><ul>${internationalPages.map(item => `<li><a href="${item.path}" lang="${item.locale}">${escapeHTML(item.title)}</a></li>`).join('')}</ul></section>`
             : '';
 
-    const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(heading)}</h1><p>${escapeHTML(description)}</p>${offerContent}${academyContent}${agentContent}${storiesContent}${serviceContent}${restaurantContent}${detailContent}${faqContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;
+    const fallback = `<main class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><h1>${escapeHTML(heading)}</h1><p>${escapeHTML(description)}</p>${offerContent}${eventContent}${academyContent}${agentContent}${storiesContent}${serviceContent}${restaurantContent}${detailContent}${faqContent}${articleBody}${directory}${regionalContent}<nav aria-label="Site navigation">${navigation}</nav></main>`;
     if (build?.pages[pathname]) {
         // Entries kept in the database are listed after the page, for search engines.
         return { html: placePage(html, pathname, build.pages[pathname], directory && `<div class="sr-only" style="${hidden}">${directory}</div>`), status };

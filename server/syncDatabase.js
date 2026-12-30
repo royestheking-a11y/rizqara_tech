@@ -1,7 +1,7 @@
 const path = require('node:path');
 const fs = require('node:fs');
 const { createHash } = require('node:crypto');
-const { Service, Project, Carousel, CaseStudy, GalleryItem, Review, Blog, Video } = require('./models/Schemas');
+const { Service, Project, Carousel, CaseStudy, GalleryItem, Review, Blog, Video, Event } = require('./models/Schemas');
 
 const catalogPath = path.join(__dirname, '../shared/service-catalog.json');
 const conceptsPath = path.join(__dirname, '../src/data/project-concepts.json');
@@ -233,6 +233,11 @@ async function syncDatabase() {
     const videoChanges = await seedOnce(Video, videos, fresh);
     summary.videos = { total: await Video.countDocuments(), seeded: videoChanges };
   }
+
+  // 9. SYNC EVENTS
+  // Events are newer than the memory, so a database without one has never had them.
+  const eventChanges = await seedOnce(Event, require('../shared/events.json'), true);
+  summary.events = { total: await Event.countDocuments(), seeded: eventChanges };
 
   return summary;
 }

@@ -206,6 +206,50 @@ const OfferSchema = new mongoose.Schema({
     isActive: { type: Boolean, default: false }
 }, { timestamps: true });
 
+const clock = { type: String, match: /^(([01]\d|2[0-3]):[0-5]\d)?$/ };
+const EventSchema = new mongoose.Schema({
+    id: { type: String, required: true, unique: true },
+    slug: { type: String, index: true },
+    title: { type: String, required: true, maxlength: 140 },
+    title_bn: { type: String, maxlength: 140 },
+    type: { type: String, required: true, enum: ['Webinar', 'Workshop', 'Seminar', 'Conference', 'Meetup'] },
+    description: { type: String, required: true, maxlength: 300 },
+    description_bn: { type: String, maxlength: 300 },
+    details: { type: String, maxlength: 6000 },
+    details_bn: { type: String, maxlength: 6000 },
+    // One line for each subject.
+    topics: { type: String, maxlength: 2000 },
+    topics_bn: { type: String, maxlength: 2000 },
+    audience: { type: String, maxlength: 300 },
+    audience_bn: { type: String, maxlength: 300 },
+    speaker: { type: String, maxlength: 200 },
+    startsOn: day, endsOn: day, startTime: clock, endTime: clock, // Bangladesh time
+    mode: { type: String, enum: ['', 'Online', 'In person'], default: '' },
+    venue: { type: String, maxlength: 300 },
+    fee: { type: String, maxlength: 60 },
+    image: String,
+    finished: { type: Boolean, default: false },
+    registrationOpen: { type: Boolean, default: true },
+    isActive: { type: Boolean, default: false }
+}, { timestamps: true });
+
+const EventRegistrationSchema = new mongoose.Schema({
+    id: { type: String, required: true, unique: true },
+    eventId: { type: String, required: true },
+    eventTitle: { type: String, required: true },
+    name: { type: String, required: true, maxlength: 120 },
+    email: { type: String, required: true, maxlength: 300, match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
+    phone: { type: String, required: true, maxlength: 40 },
+    work: { type: String, maxlength: 160 },
+    question: { type: String, maxlength: 1000 },
+    visitor: String,
+    date: { type: String, required: true },
+    read: { type: Boolean, default: false },
+    status: { type: String, enum: ['New', 'Confirmed', 'Attended', 'Cancelled'], default: 'New' }
+}, { timestamps: true });
+// One place for each email address at an event.
+EventRegistrationSchema.index({ eventId: 1, email: 1 }, { unique: true });
+
 const NoticeSchema = new mongoose.Schema({
     id: { type: String, required: true, unique: true },
     text: { type: String, required: true },
@@ -227,7 +271,7 @@ const GalleryItemSchema = new mongoose.Schema({
     description_bn: String
 }, { timestamps: true });
 
-for (const schema of [MessageSchema, CareerApplicationSchema]) {
+for (const schema of [MessageSchema, CareerApplicationSchema, EventRegistrationSchema]) {
     schema.add({
         notificationStatus: { type: String, enum: ['pending', 'sending', 'sent', 'failed'], default: 'pending' },
         notificationAttempts: { type: Number, default: 0 },
@@ -303,6 +347,8 @@ const VoiceCallSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 module.exports = {
+    Event: mongoose.model('Event', EventSchema),
+    EventRegistration: mongoose.model('EventRegistration', EventRegistrationSchema),
     Offer: mongoose.model('Offer', OfferSchema),
     VoiceCall: mongoose.model('VoiceCall', VoiceCallSchema),
     TeamMember: mongoose.model('TeamMember', TeamMemberSchema),

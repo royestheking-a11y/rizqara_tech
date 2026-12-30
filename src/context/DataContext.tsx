@@ -1,4 +1,5 @@
 import type { Offer } from '../utils/offers';
+import type { EventRegistration, SiteEvent } from '../utils/events';
 import React, { useState, useEffect, useRef, createContext, useContext } from 'react';
 import { toast } from "sonner";
 import { translations, Language } from '../utils/translations';
@@ -329,6 +330,8 @@ export type DataContextType = {
   careerApplications: CareerApplication[];
   caseStudies: CaseStudy[];
   offers: Offer[];
+  events: SiteEvent[];
+  eventRegistrations: EventRegistration[];
   notices: Notice[];
   galleryItems: GalleryItem[];
   language: Language;
@@ -527,6 +530,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [careerApplications, setCareerApplications] = useState<CareerApplication[]>([]);
   const [caseStudies, setCaseStudies] = useState<CaseStudy[]>(initialCaseStudies as CaseStudy[]);
   const [offers, setOffers] = useState<Offer[]>([]);
+  const [events, setEvents] = useState<SiteEvent[]>([]);
+  const [eventRegistrations, setEventRegistrations] = useState<EventRegistration[]>([]);
   const [notices, setNotices] = useState<Notice[]>(INITIAL_NOTICES);
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
   const [voiceCalls, setVoiceCalls] = useState<VoiceCallRecord[]>([]);
@@ -600,6 +605,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setCaseStudies(merged);
     },
     offers: setOffers,
+    events: setEvents,
+    eventRegistrations: setEventRegistrations,
     notice: setNotices,
     galleryItems: setGalleryItems,
     voiceCalls: setVoiceCalls,
@@ -681,12 +688,12 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [loadAttempt]);
   const fetchCourses = async () => { commit('courses', await getCollection('courses')); };
   const fetchAdminData = async () => {
-    const results = await Promise.allSettled(['messages', 'careerApplications', 'voiceCalls', 'offers', 'reviews'].map(async key => commit(key, await getCollection(key))));
+    const results = await Promise.allSettled(['messages', 'careerApplications', 'voiceCalls', 'offers', 'events', 'eventRegistrations', 'reviews'].map(async key => commit(key, await getCollection(key))));
     if (results.some(result => result.status === 'rejected')) throw new Error('Unable to load private documents. Please sign in again.');
   };
   // Brings in new messages and call leads while the admin is open. It never replaces a list that is being edited.
   const refreshLeads = async () => {
-    await Promise.allSettled(['messages', 'voiceCalls'].map(async key => {
+    await Promise.allSettled(['messages', 'voiceCalls', 'eventRegistrations'].map(async key => {
       const before = snapshots.current[key];
       if (pendingWrites.current.has(key)) return;
       const latest = await getCollection(key);
@@ -752,7 +759,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <DataContext.Provider value={{ services, projects, courses, fetchCourses, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, offers, notices, galleryItems, teamMembers, voiceCalls, language, setLanguage, t, updateData, resetData, addMessage, addCareerApplication, addVideoComment, deleteData, deleteMessage, markMessageRead, loading, contentReady, secondaryLoading, loadErrors, retryLoad, fetchAdminData, refreshLeads }}>
+    <DataContext.Provider value={{ services, projects, courses, fetchCourses, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, offers, events, eventRegistrations, notices, galleryItems, teamMembers, voiceCalls, language, setLanguage, t, updateData, resetData, addMessage, addCareerApplication, addVideoComment, deleteData, deleteMessage, markMessageRead, loading, contentReady, secondaryLoading, loadErrors, retryLoad, fetchAdminData, refreshLeads }}>
       {children}
     </DataContext.Provider>
   );

@@ -90,3 +90,10 @@ a.rq-offer-claim:hover { filter: brightness(1.12); }
     .rq-offer-pop-badge { min-height: 84px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .rq-offer-pop { animation: none; } }
+.rq-offer-look .rq-event-card h3 { font-size: 18px; }
+.rq-event-view, .rq-event-contact a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: #7a0c0c; font-weight: 700; }
+.rq-event-contact { overflow-wrap: anywhere; }
+.rq-event-question { padding: 12px 14px; border-radius: 12px; background: #faf4f3; line-height: 1.6; white-space: pre-line; }
+.rq-offer-row select { min-height: 34px; margin-left: 6px; padding: 4px 10px; border: 1px solid #e5d4d4; border-radius: 9px; background: #fff; font-weight: 700; }
+.rq-admin-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 14px; font-weight: 700; color: #654753; }
+.rq-admin-filter select { min-height: 42px; max-width: 100%; padding: 6px 12px; border: 1px solid #e5d4d4; border-radius: 11px; background: #fff; color: #230711; }

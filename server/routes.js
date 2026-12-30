@@ -7,12 +7,12 @@ const cloudinary = require('cloudinary').v2;
 const multer = require('multer');
 const { getStarterResource } = require('./academy/starter-courses');
 const { requireAdmin, hasAdminSession, rateLimit, mountAuth } = require('./security');
-const { Course, Service, Project, Review, Blog, Job, Video, Carousel, BuildOption, Message, Promotion, CareerApplication, CaseStudy, Notice, GalleryItem, TeamMember, VoiceCall, Offer } = require('./models/Schemas');
+const { Course, Service, Project, Review, Blog, Job, Video, Carousel, BuildOption, Message, Promotion, CareerApplication, CaseStudy, Notice, GalleryItem, TeamMember, VoiceCall, Offer, Event, EventRegistration } = require('./models/Schemas');
 const { bundledMembers } = require('./team');
 const router = express.Router();
-const models = Object.freeze({ offers: Offer, teamMembers: TeamMember, voiceCalls: VoiceCall, courses: Course, services: Service, projects: Project, reviews: Review, blogs: Blog, jobs: Job, videos: Video, carousel: Carousel, buildOptions: BuildOption, messages: Message, promotion: Promotion, careerApplications: CareerApplication, caseStudies: CaseStudy, notice: Notice, galleryItems: GalleryItem });
+const models = Object.freeze({ events: Event, eventRegistrations: EventRegistration, offers: Offer, teamMembers: TeamMember, voiceCalls: VoiceCall, courses: Course, services: Service, projects: Project, reviews: Review, blogs: Blog, jobs: Job, videos: Video, carousel: Carousel, buildOptions: BuildOption, messages: Message, promotion: Promotion, careerApplications: CareerApplication, caseStudies: CaseStudy, notice: Notice, galleryItems: GalleryItem });
 const bundledProjects = new Map([...require('../src/data/project-concepts.json'), ...require('../src/data/selected-concepts.json')].map(project => [project.id, project]));
-const privateCollections = new Set(['messages', 'careerApplications', 'courses', 'voiceCalls', 'offers']);
+const privateCollections = new Set(['messages', 'careerApplications', 'courses', 'voiceCalls', 'offers', 'events', 'eventRegistrations']);
 const cvDirectory = path.resolve(process.env.PRIVATE_UPLOAD_DIR || path.join(__dirname, 'private-uploads'));
 cloudinary.config({ cloud_name: process.env.CLOUDINARY_CLOUD_NAME, api_key: process.env.CLOUDINARY_API_KEY, api_secret: process.env.CLOUDINARY_API_SECRET });
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 10, fieldSize: 20000 } });
@@ -26,6 +26,7 @@ mountInstagram(router, ready);
 const { mountVoiceAgent, SPOKEN } = require('./voice-agent');
 mountVoiceAgent(router, ready);
 require('./offers').mountOffers(router, ready);
+require('./events').mountEvents(router, ready);
 function modelFor(req, res, next) {
     if (!Object.hasOwn(models, req.params.collection)) return res.status(404).json({ error: 'Collection not found' });
     req.model = models[req.params.collection]; next();
@@ -257,7 +258,7 @@ router.put('/:collection/:id', async (req, res) => {
     const version = req.body?.__v;
     if (!Number.isInteger(version) || version < 0) return res.status(400).json({ error: 'A record version is required' });
     const data = safeBody(req.model, req.body);
-    if (['messages', 'careerApplications', 'voiceCalls'].includes(req.params.collection) && Object.keys(data).some(key => !['read', 'status'].includes(key))) return res.status(400).json({ error: 'Only status and read state can be updated' });
+    if (['messages', 'careerApplications', 'voiceCalls', 'eventRegistrations'].includes(req.params.collection) && Object.keys(data).some(key => !['read', 'status'].includes(key))) return res.status(400).json({ error: 'Only status and read state can be updated' });
     const existing = await req.model.findOne({ id: req.params.id });
     if (!existing) {
         const bundled = { projects: bundledProjects, teamMembers: bundledMembers }[req.params.collection]?.get(req.params.id);

@@ -38,6 +38,8 @@ async function sitemap(){
  }
  const offers=await require('./offers').liveOffers();
  if(offers.length)paths.push('/offers',...offers.filter(item=>item.slug).map(item=>'/offers/'+item.slug));
+ const events=await require('./events').publicEvents();
+ if(events.length)paths.push('/events',...events.filter(item=>item.slug).map(item=>'/events/'+item.slug));
  return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...new Set(paths)].filter(p=>!retired.has(p)).map(p=>`<url><loc>${escape(origin+p)}</loc>${changed.has(p)?`<lastmod>${changed.get(p)}</lastmod>`:''}</url>`).join('')+'</urlset>';
 }
 module.exports={sitemap};
