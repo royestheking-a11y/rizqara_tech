@@ -875,7 +875,7 @@ test('fixed pages arrive with their real text, without leaking the homepage', as
     const { writeFile, mkdtemp } = require('node:fs/promises');
     const folder = await mkdtemp(path.join(directory, 'rendered-'));
     const shell = '<html><head><title>Default</title></head><body><!--app-root-start--><div id="root"><p>Loading</p></div><!--app-root-end--></body></html>';
-    const pages = { '/': '<main><h1>Home text</h1></main>', '/about': '<main><h1>About text</h1></main>', '/projects': '<main><h1>Projects text</h1></main>' };
+    const pages = { '/': '<main><h1>Home text</h1></main>', '/about': '<main><h1>About text</h1></main>', '/projects': '<link rel="stylesheet" href="/assets/own.css"><main><h1>Projects text</h1></main>' };
     await writeFile(path.join(folder, PAGES_FILE), JSON.stringify({ shell, pages }));
     const file = path.join(folder, 'index.html');
     await writeFile(file, placePage(shell, '/', pages['/']));
@@ -884,7 +884,9 @@ test('fixed pages arrive with their real text, without leaking the homepage', as
         const { html, status } = await renderPage(file, route, true);
         assert.equal(status, 200, route);
         assert.equal((html.match(/<h1>/g) || []).length, 1, route);
-        assert.ok(html.includes(`<div id="root" data-prerendered><main><h1>${text}`), route);
+        // The language check runs before the text, and a page's own styles load before both.
+        assert.match(html, new RegExp(`<div id="root" data-prerendered><script>[^<]*</script><main><h1>${text}`), route);
+        assert.equal(html.includes('<link rel="stylesheet" href="/assets/own.css"><div id="root"'), route === '/projects', route);
     }
     const detail = (await renderPage(file, '/services/pos-systems', true)).html;
     assert.ok(!detail.includes('Home text') && !detail.includes('data-prerendered'));

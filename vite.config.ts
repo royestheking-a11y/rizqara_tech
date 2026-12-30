@@ -37,6 +37,16 @@ function prerenderPages(): Plugin {
       for (const route of staticPages) pages[route] = (await render(route)).replace(/ style="opacity:0(?:;transform:[^";]*)?"/g, '');
       const index = path.join(outDir, 'index.html');
       const shell = await fs.readFile(index, 'utf8');
+      // A page in its own file has its own styles too. Any style file whose class names the text uses, and the main one lacks, is linked ahead of it.
+      const names = (css: string) => new Set(Array.from(css.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g), match => match[1]));
+      const styles = await Promise.all((await fs.readdir(path.join(outDir, 'assets'))).filter(file => file.endsWith('.css'))
+        .map(async file => ({ href: `/assets/${file}`, names: names(await fs.readFile(path.join(outDir, 'assets', file), 'utf8')) })));
+      const shared = new Set(styles.filter(style => shell.includes(style.href)).flatMap(style => [...style.names]));
+      for (const route of staticPages) {
+        const used = new Set(Array.from(pages[route].matchAll(/ class="([^"]*)"/g), match => match[1].split(/\s+/)).flat());
+        const own = styles.filter(style => !shell.includes(style.href) && [...style.names].some(name => used.has(name) && !shared.has(name)));
+        pages[route] = own.map(style => `<link rel="stylesheet" crossorigin href="${style.href}">`).join('') + pages[route];
+      }
       await fs.writeFile(path.join(outDir, PAGES_FILE), JSON.stringify({ shell, pages }));
       await fs.writeFile(index, placePage(shell, '/', pages['/']));
       console.log(`Rendered ${staticPages.length} pages to HTML`);

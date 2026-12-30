@@ -52,6 +52,9 @@ const EventsPage = lazyPage(() => import('./components/pages/EventsPage').then(m
 const AcademyPage = lazyPage(() => import('./components/pages/AcademyPage').then(module => ({ default: module.AcademyPage })));
 const AgentLandingPage = lazyPage(() => import('./components/pages/AgentLandingPage').then(module => ({ default: module.AgentLandingPage })));
 const AdminDashboard = lazyPage(() => import('./components/AdminDashboard').then(module => ({ default: module.AdminDashboard })));
+
+/** Pages in their own file that arrive with their text. main.tsx fetches the file first, so neither the text nor the logo gives way to an empty page. */
+export const preloadPage = (path: string) => path === '/ai-agent' ? AgentLandingPage.preload() : path === '/academy' ? AcademyPage.preload() : undefined;
 import { GalleryPage } from './components/pages/GalleryPage';
 
 import { SEO } from './components/SEO';
