@@ -250,6 +250,20 @@ const EventRegistrationSchema = new mongoose.Schema({
 // One place for each email address at an event.
 EventRegistrationSchema.index({ eventId: 1, email: 1 }, { unique: true });
 
+const requiredDay = { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ };
+const GreetingSchema = new mongoose.Schema({
+    id: { type: String, required: true, unique: true },
+    scene: { type: String, required: true, enum: ['new-year', 'language-day', 'flag', 'eid', 'celebration'] },
+    title: { type: String, required: true, maxlength: 80 },
+    title_bn: { type: String, maxlength: 80 },
+    message: { type: String, maxlength: 160 },
+    message_bn: { type: String, maxlength: 160 },
+    highlight: { type: String, match: /^\d{0,4}$/ },
+    startsOn: requiredDay, endsOn: requiredDay,
+    seconds: { type: Number, min: 4, max: 20, default: 8 },
+    isActive: { type: Boolean, default: false }
+}, { timestamps: true });
+
 const NoticeSchema = new mongoose.Schema({
     id: { type: String, required: true, unique: true },
     text: { type: String, required: true },
@@ -347,6 +361,7 @@ const VoiceCallSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 module.exports = {
+    Greeting: mongoose.model('Greeting', GreetingSchema),
     Event: mongoose.model('Event', EventSchema),
     EventRegistration: mongoose.model('EventRegistration', EventRegistrationSchema),
     Offer: mongoose.model('Offer', OfferSchema),

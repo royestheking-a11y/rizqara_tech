@@ -88,6 +88,7 @@ import teamRoster from './data/team-members.json';
 import FounderPage from './components/pages/FounderPage';
 import { Vision2030Page } from './components/pages/Vision2030Page';
 import { PrivacyPolicy, TermsOfService } from './components/LegalPages';
+import { SiteGreeting } from './components/greetings/SiteGreeting';
 import { OfferPopup } from './components/offers/OfferPopup';
 import { OffersPage } from './components/offers/OffersPage';
 import { noteSource, useOffers } from './utils/offers';
@@ -1708,6 +1709,7 @@ const MainContent = () => {
             {!location.pathname.startsWith('/admin') && <Footer />}
 
             {!location.pathname.startsWith('/admin') && <RizqAIBot />}
+            <SiteGreeting />
             {!location.pathname.startsWith('/admin') && <OfferPopup />}
             {!location.pathname.startsWith('/admin') && <CookieConsent />}
         </div>

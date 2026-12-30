@@ -1,5 +1,6 @@
 import type { Offer } from '../utils/offers';
 import type { EventRegistration, SiteEvent } from '../utils/events';
+import type { Greeting } from '../utils/greetings';
 import React, { useState, useEffect, useRef, createContext, useContext } from 'react';
 import { toast } from "sonner";
 import { translations, Language } from '../utils/translations';
@@ -331,6 +332,7 @@ export type DataContextType = {
   caseStudies: CaseStudy[];
   offers: Offer[];
   events: SiteEvent[];
+  greetings: Greeting[];
   eventRegistrations: EventRegistration[];
   notices: Notice[];
   galleryItems: GalleryItem[];
@@ -531,6 +533,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [caseStudies, setCaseStudies] = useState<CaseStudy[]>(initialCaseStudies as CaseStudy[]);
   const [offers, setOffers] = useState<Offer[]>([]);
   const [events, setEvents] = useState<SiteEvent[]>([]);
+  const [greetings, setGreetings] = useState<Greeting[]>([]);
   const [eventRegistrations, setEventRegistrations] = useState<EventRegistration[]>([]);
   const [notices, setNotices] = useState<Notice[]>(INITIAL_NOTICES);
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
@@ -606,6 +609,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     },
     offers: setOffers,
     events: setEvents,
+    greetings: setGreetings,
     eventRegistrations: setEventRegistrations,
     notice: setNotices,
     galleryItems: setGalleryItems,
@@ -688,7 +692,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [loadAttempt]);
   const fetchCourses = async () => { commit('courses', await getCollection('courses')); };
   const fetchAdminData = async () => {
-    const results = await Promise.allSettled(['messages', 'careerApplications', 'voiceCalls', 'offers', 'events', 'eventRegistrations', 'reviews'].map(async key => commit(key, await getCollection(key))));
+    const results = await Promise.allSettled(['messages', 'careerApplications', 'voiceCalls', 'offers', 'events', 'greetings', 'eventRegistrations', 'reviews'].map(async key => commit(key, await getCollection(key))));
     if (results.some(result => result.status === 'rejected')) throw new Error('Unable to load private documents. Please sign in again.');
   };
   // Brings in new messages and call leads while the admin is open. It never replaces a list that is being edited.
@@ -759,7 +763,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <DataContext.Provider value={{ services, projects, courses, fetchCourses, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, offers, events, eventRegistrations, notices, galleryItems, teamMembers, voiceCalls, language, setLanguage, t, updateData, resetData, addMessage, addCareerApplication, addVideoComment, deleteData, deleteMessage, markMessageRead, loading, contentReady, secondaryLoading, loadErrors, retryLoad, fetchAdminData, refreshLeads }}>
+    <DataContext.Provider value={{ services, projects, courses, fetchCourses, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, offers, events, greetings, eventRegistrations, notices, galleryItems, teamMembers, voiceCalls, language, setLanguage, t, updateData, resetData, addMessage, addCareerApplication, addVideoComment, deleteData, deleteMessage, markMessageRead, loading, contentReady, secondaryLoading, loadErrors, retryLoad, fetchAdminData, refreshLeads }}>
       {children}
     </DataContext.Provider>
   );
