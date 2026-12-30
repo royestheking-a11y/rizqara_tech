@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { inBangla, type Greeting, type Scene } from '../../utils/greetings';
 import { confetti, fireworks, petals } from './particles';
 import '../../styles/greetings.css';
@@ -70,21 +70,53 @@ function Highlight({ value, bn, roll }: { value: string; bn: boolean; roll: bool
     </p>;
 }
 
+/** Phones can use their own wider or larger letters. Makes the figures, then all the words, just small enough for the card. */
+function fitWords(words: HTMLElement) {
+    const figures = words.querySelector<HTMLElement>('.rq-greet-big > [aria-hidden]');
+    let big = 1, all = 1;
+    const apply = () => { words.style.setProperty('--fit-big', String(big)); words.style.setProperty('--fit', String(all)); };
+    // offsetTop and offsetHeight ignore the entrance animation.
+    const tooTall = () => {
+        const last = words.lastElementChild as HTMLElement | null, first = words.firstElementChild as HTMLElement | null;
+        return Boolean(last && first) && (last!.offsetTop + last!.offsetHeight > words.clientHeight * .96 || first!.offsetTop < 0);
+    };
+    apply();
+    if (figures) {
+        const { paddingLeft, paddingRight } = getComputedStyle(words);
+        const room = words.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+        if (figures.offsetWidth > room) { big = room / figures.offsetWidth; apply(); }
+        while (tooTall() && big > .6) { big -= .05; apply(); }
+    }
+    while (tooTall() && all > .6) { all -= .04; apply(); }
+}
+
 /** One greeting picture with its words. It fills the box it is placed in. */
 export function GreetingCard({ greeting, bn }: { greeting: Greeting; bn: boolean }) {
     const canvas = useRef<HTMLCanvasElement>(null);
+    const words = useRef<HTMLDivElement>(null);
     const { scene } = greeting;
     useEffect(() => {
         const effect = effects[scene];
         if (canvas.current && effect && !calm()) return effect(canvas.current);
     }, [scene]);
+    useLayoutEffect(() => {
+        const box = words.current;
+        if (!box) return;
+        const fit = () => fitWords(box);
+        fit();
+        const watch = new ResizeObserver(fit);
+        watch.observe(box);
+        // Letters that arrive late have another width.
+        document.fonts?.addEventListener('loadingdone', fit);
+        return () => { watch.disconnect(); document.fonts?.removeEventListener('loadingdone', fit); };
+    });
     const Backdrop = backdrops[scene] || backdrops.celebration;
     const message = (bn && greeting.message_bn) || greeting.message;
     return (
         <div className="rq-greet" data-scene={scene} lang={bn ? 'bn' : 'en'}>
             <Backdrop />
             <canvas ref={canvas} aria-hidden="true" />
-            <div className="rq-greet-words">
+            <div ref={words} className="rq-greet-words">
                 <p className="rq-greet-title">{(bn && greeting.title_bn) || greeting.title}</p>
                 {greeting.highlight && <Highlight key={greeting.highlight + bn} value={greeting.highlight} bn={bn} roll={scene === 'new-year'} />}
                 {message && <p className="rq-greet-message">{message}</p>}

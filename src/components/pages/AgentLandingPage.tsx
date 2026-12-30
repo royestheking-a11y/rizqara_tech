@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { prerendered } from '../../utils/prerendered';
 import {
     ArrowRight, Check, MessageCircle, Instagram, Facebook, Globe2, ShieldCheck, Users,
     Sparkles, Mic, ImageIcon, Truck, PackageCheck, LineChart, Languages, Lock, Headphones, Loader2
@@ -228,7 +229,7 @@ export const AgentLandingPage: React.FC = () => {
             <section className="rqa-hero">
                 <div className="rqa-hero-glow" aria-hidden />
                 <div className="rqa-wrap rqa-hero-grid">
-                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+                    <motion.div initial={!prerendered && { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
                         <nav className="rqa-crumbs" aria-label="Breadcrumb">
                             <Link to="/services">{lang === 'bn' ? 'সেবাসমূহ' : 'Services'}</Link><span>/</span>
                             <Link to="/services#ai-automation">{lang === 'bn' ? 'AI ও অটোমেশন' : 'AI & Automation'}</Link>
@@ -248,7 +249,7 @@ export const AgentLandingPage: React.FC = () => {
                         </ul>
                         <p className="rqa-founding"><Sparkles size={14} />{pick(t.founding, lang)}</p>
                     </motion.div>
-                    <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.15 }} className="rqa-hero-visual">
+                    <motion.div initial={!prerendered && { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.15 }} className="rqa-hero-visual">
                         <ChatDemo lang={lang} />
                     </motion.div>
                 </div>
