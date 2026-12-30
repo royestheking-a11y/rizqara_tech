@@ -106,6 +106,39 @@ test('public messages persist with server-owned identity/status and private resp
     const privateResponse = await request('/messages', { admin: true }); assert.equal(privateResponse.status,200); assert.equal(privateResponse.headers.get('cache-control'),'no-store');
     assert.equal((await request('/messages', { method: 'POST', headers: json(), body: '{"email":"bad"}' })).status,400);
 });
+test('people register for an event and only the admin sees them', async () => {
+    const day = shift => new Date(Date.now() + 6 * 3600000 + shift * 86400000).toISOString().slice(0, 10);
+    const save = body => request('/events', { admin: true, method: 'POST', headers: json(), body: JSON.stringify({ title: 'AI talk', type: 'Webinar', description: 'Test event', isActive: true, ...body }) }).then(response => response.json());
+    const [coming, past, hidden] = [await save({ title: 'Coming talk', startsOn: day(2), mode: 'Online' }), await save({ title: 'Past talk', startsOn: day(-2) }), await save({ isActive: false })];
+    assert.equal((await request('/events')).status, 401);
+    assert.equal((await request('/eventRegistrations')).status, 401);
+    assert.equal((await request('/eventRegistrations', { method: 'POST', headers: json(), body: '{}' })).status, 401);
+    const live = await (await request('/events/live')).json();
+    const at = event => live.findIndex(item => item.id === event.id);
+    assert.ok(at(coming) >= 0 && at(coming) < at(past) && at(hidden) === -1);
+    const person = { name: 'Test Person', email: 'Person@Example.com', phone: '01700000000', question: 'Is it free?' };
+    const join = (event, body = person) => request(`/events/${event.id}/register`, { method: 'POST', headers: json(), body: JSON.stringify(body) }).then(response => response.status);
+    assert.equal(await join(coming), 201);
+    assert.equal(await join(coming), 201);
+    assert.equal(await join(coming, { ...person, email: 'other@example.com', website: 'spam' }), 201);
+    assert.equal(await join(coming, { ...person, email: 'wrong' }), 400);
+    assert.equal(await join(coming, { ...person, name: { $ne: '' } }), 400);
+    assert.equal(await join(past), 409);
+    assert.equal(await join(hidden), 404);
+    const list = (await (await request('/eventRegistrations', { admin: true })).json()).filter(item => item.eventId === coming.id);
+    assert.equal(list.length, 1);
+    assert.equal(list[0].email, 'person@example.com');
+    const change = body => request(`/eventRegistrations/${list[0].id}`, { admin: true, method: 'PUT', headers: json(), body: JSON.stringify({ __v: 0, ...body }) }).then(response => response.status);
+    assert.equal(await change({ name: 'Someone else' }), 400);
+    assert.equal(await change({ status: 'Confirmed', read: true }), 200);
+    const page = path.join(__dirname, '../../index.html');
+    const { renderPage } = require('../render');
+    const shared = await renderPage(page, '/events/' + coming.slug, true);
+    assert.equal(shared.status, 200);
+    assert.match(shared.html, /"@type":"Event"/);
+    assert.equal((await renderPage(page, '/events/no-such-event', true)).status, 404);
+});
+
 test('offers show only while they run, and count where people came from', async () => {
     const day = shift => new Date(Date.now() + 6 * 3600000 + shift * 86400000).toISOString().slice(0, 10);
     const save = body => request('/offers', { admin: true, method: 'POST', headers: json(), body: JSON.stringify({ title: 'Business website', badge: '20% off', description: 'Test offer', endsOn: day(3), isActive: true, ...body }) });

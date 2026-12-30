@@ -48,6 +48,7 @@ import { Toaster, toast } from 'sonner';
 import { DataProvider, useData, Project } from './context/DataContext';
 import { ADMIN_SESSION_ENDED, ApiError, apiRequest } from './utils/api';
 import { lazyPage } from './utils/lazyPage';
+const EventsPage = lazyPage(() => import('./components/pages/EventsPage').then(module => ({ default: module.EventsPage })));
 const AcademyPage = lazyPage(() => import('./components/pages/AcademyPage').then(module => ({ default: module.AcademyPage })));
 const AgentLandingPage = lazyPage(() => import('./components/pages/AgentLandingPage').then(module => ({ default: module.AgentLandingPage })));
 const AdminDashboard = lazyPage(() => import('./components/AdminDashboard').then(module => ({ default: module.AdminDashboard })));
@@ -1123,6 +1124,7 @@ const Footer = () => {
                                 { key: 'caseStudies', path: '/case-studies' },
                                 { key: 'team', path: '/team' },
                                 { key: language === 'bn' ? 'ভিডিও' : 'Videos', path: '/videos' },
+                                { key: language === 'bn' ? 'ইভেন্ট' : 'Events', path: '/events' },
                                 ...(offers.length ? [{ key: language === 'bn' ? 'অফার' : 'Offers', path: '/offers' }] : [])
                             ].map(item => (
                                 <li key={item.key}>
@@ -1642,6 +1644,7 @@ const MainContent = () => {
                     <Route path="/academy/courses/:courseId" element={<Suspense fallback={<div className="min-h-screen bg-white" />}><AcademyPage /></Suspense>} />
                     <Route path="/academy/responsive-web-sample" element={<AcademySample />} />
                     {teamRoster.map(({ slug }) => <Route key={slug} path={`/${slug}`} element={<TeamProfile key={slug} slug={slug} />} />)}
+                    {['/events', '/events/:slug', '/events/:slug/register'].map(path => <Route key={path} path={path} element={<Suspense fallback={<div className="min-h-screen bg-white" />}><EventsPage /></Suspense>} />)}
                     <Route path="/offers" element={<OffersPage />} />
                     <Route path="/offers/:slug" element={<OffersPage />} />
                     <Route path="/updates" element={<InstagramUpdates />} />

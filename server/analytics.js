@@ -76,7 +76,7 @@ module.exports = function (router) {
         const { visitor } = req.body || {};
         if (!isId(visitor)) return res.status(400).json({ error: 'Invalid visitor' });
         try {
-            await Promise.all([View.deleteMany({ visitor }), mongoose.model('Message').updateMany({ visitor }, { $unset: { visitor: 1 } })]);
+            await Promise.all([View.deleteMany({ visitor }), ...['Message', 'EventRegistration'].map(name => mongoose.model(name).updateMany({ visitor }, { $unset: { visitor: 1 } }))]);
             res.sendStatus(204);
         } catch (error) { next(error); }
     });

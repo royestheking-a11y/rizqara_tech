@@ -21,6 +21,7 @@ const sources = {
     '/guarantee': ['shared/commitments.json'],
     '/why-choose-us': ['src/components/trust/WhyChoose.tsx'],
     '/academy': ['shared/courses.json'],
+    '/events': ['shared/events.json'],
     '/privacy-policy': ['src/components/LegalPages.tsx'],
     '/terms-of-service': ['src/components/LegalPages.tsx'],
     [require('../shared/restaurant-service.json').path]: ['shared/restaurant-service.json'],

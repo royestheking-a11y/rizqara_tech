@@ -14,11 +14,12 @@ import {
     LayoutDashboard, Briefcase, Users, MessageSquare,
     Plus, Trash2, Edit2, Save, X, RotateCcw,
     FileText, PlayCircle, Image, LogOut,
-    ChevronRight, Search, Globe, Inbox, Mail, FileDown, Tag, Bell, Sparkles, BookOpen, Contact, PhoneCall, Menu, ExternalLink
+    ChevronRight, Search, Globe, Inbox, Mail, FileDown, Tag, Bell, Sparkles, BookOpen, Contact, PhoneCall, Menu, ExternalLink, CalendarDays, Ticket
 } from 'lucide-react';
 import { ImageUploader } from './admin/ImageUploader';
 import { UserInteractionAnalytics } from './admin/UserInteractionAnalytics';
 import { getYoutubeId } from './premium/UIComponents';
+import { EventFields, EventRow, RegistrationRow } from './admin/EventsAdmin';
 import { OfferFields, OfferRow, useOfferCounts } from './admin/OffersAdmin';
 
 const generateId = () => Math.random().toString(36).substr(2, 9);
@@ -50,7 +51,7 @@ const AdminClock = ({ language }: { language: string }) => {
 };
 
 export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
-    const { services, projects, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, offers, notices, galleryItems, teamMembers, voiceCalls, courses, fetchCourses, updateData, resetData, language, deleteData, fetchAdminData, markMessageRead, refreshLeads } = useData();
+    const { services, projects, reviews, blogs, jobs, videos, carouselSlides, buildOptions, messages, careerApplications, caseStudies, offers, events, eventRegistrations, notices, galleryItems, teamMembers, voiceCalls, courses, fetchCourses, updateData, resetData, language, deleteData, fetchAdminData, markMessageRead, refreshLeads } = useData();
 
     const [privateStatus, setPrivateStatus] = useState<'loading' | 'ready' | 'error'>('loading');
     const [privateAttempt, setPrivateAttempt] = useState(0);
@@ -81,7 +82,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
     const [editingItem, setEditingItem] = useState<any>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const dialogRef = useDialog(isModalOpen, () => setIsModalOpen(false));
-    const [modalType, setModalType] = useState<'service' | 'project' | 'review' | 'blog' | 'job' | 'video' | 'carousel' | 'caseStudy' | 'notice' | 'offer' | 'galleryItem' | 'course' | 'teamMember'>('service');
+    const [modalType, setModalType] = useState<'service' | 'project' | 'review' | 'blog' | 'job' | 'video' | 'carousel' | 'caseStudy' | 'notice' | 'offer' | 'event' | 'galleryItem' | 'course' | 'teamMember'>('service');
     const [menuOpen, setMenuOpen] = useState(false);
     const menuRef = useDialog(menuOpen, () => setMenuOpen(false));
     const [searchTerm, setSearchTerm] = useState('');
@@ -94,6 +95,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
     const [uploadingCount, setUploadingCount] = useState(0);
     const isUploadingImage = uploadingCount > 0;
 
+    const [eventFilter, setEventFilter] = useState('');
     const offerCounts = useOfferCounts(activeTab === 'offers');
 
     // --- Handlers ---
@@ -115,6 +117,8 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         if (type === 'caseStudy') await deleteData('caseStudies', id);
         if (type === 'notice') await deleteData('notice', id);
         if (type === 'offer') await deleteData('offers', id);
+        if (type === 'event') await deleteData('events', id);
+        if (type === 'eventRegistration') await deleteData('eventRegistrations', id);
         if (type === 'galleryItem') await deleteData('galleryItems', id);
         if (type === 'course') await deleteData('courses', id);
         } catch (error) { toast.error(error instanceof Error ? error.message : 'Delete failed'); }
@@ -221,6 +225,10 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         }
 
         if (modalType === 'offer') { data.isActive = data.isActive === 'on'; data.popup = data.popup === 'on'; }
+        if (modalType === 'event') {
+            for (const key of ['isActive', 'registrationOpen', 'finished']) data[key] = data[key] === 'on';
+            if (!data.startsOn || data.endsOn < data.startsOn) data.endsOn = data.startsOn;
+        }
 
         if (modalType === 'notice') {
             const newItem = {
@@ -255,6 +263,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         if (modalType === 'teamMember') await updateData('teamMembers', newItem);
         if (modalType === 'course') await updateData('courses', newItem);
         if (modalType === 'offer') await updateData('offers', newItem);
+        if (modalType === 'event') await updateData('events', newItem);
         if (modalType === 'galleryItem') await updateData('galleryItems', editingItem ? galleryItems.map(g => g.id === editingItem.id ? newItem : g) : [...galleryItems, newItem]);
 
         setIsModalOpen(false);
@@ -369,7 +378,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                 </button>
                             )}
                         </div>
-                        {!['message', 'application', 'voiceCall', 'teamMember'].includes(type) && (
+                        {!['message', 'application', 'voiceCall', 'teamMember', 'eventRegistration'].includes(type) && (
                             <AdminButton onClick={() => openModal(type)} className="whitespace-nowrap">
                                 <Plus size={16} /> {language === 'bn' ? 'নতুন যোগ করুন' : 'Add New'}
                             </AdminButton>
@@ -387,7 +396,7 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                 {renderItem(item)}
                             </div>
                             <div className="rq-admin-record-actions">
-                                {!['message', 'application', 'voiceCall'].includes(type) && (
+                                {!['message', 'application', 'voiceCall', 'eventRegistration'].includes(type) && (
                                     <AdminButton
                                         aria-label="Edit record"
                                         variant="secondary"
@@ -527,6 +536,8 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
         { id: 'dashboard', icon: LayoutDashboard, label: language === 'bn' ? 'ড্যাশবোর্ড' : 'Dashboard' },
         { id: 'inbox', icon: Inbox, label: language === 'bn' ? 'বার্তা' : 'Messages', count: messages.filter(m => !m.read).length },
         { id: 'calls', icon: PhoneCall, label: language === 'bn' ? 'কল' : 'Calls', count: newLeads },
+        { id: 'eventRegistrations', icon: Ticket, label: language === 'bn' ? 'ইভেন্ট রেজিস্ট্রেশন' : 'Event registrations', count: eventRegistrations.filter(item => !item.read).length },
+        { id: 'events', icon: CalendarDays, label: language === 'bn' ? 'ইভেন্ট' : 'Events' },
         { id: 'offers', icon: Tag, label: language === 'bn' ? 'অফার' : 'Offers' },
         { id: 'carousel', icon: Image, label: language === 'bn' ? 'হিরো ক্যারোজেল' : 'Hero Carousel' },
         { id: 'services', icon: Briefcase, label: language === 'bn' ? 'সেবাসমূহ' : 'Services' },
@@ -546,9 +557,9 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
 
     const navGroups = [
         { title: '', ids: ['dashboard'] },
-        { title: language === 'bn' ? 'লিড ও আবেদন' : 'Leads', ids: ['inbox', 'calls', 'applications'] },
+        { title: language === 'bn' ? 'লিড ও আবেদন' : 'Leads', ids: ['inbox', 'calls', 'eventRegistrations', 'applications'] },
         { title: language === 'bn' ? 'কাজ ও সেবা' : 'Work', ids: ['services', 'projects', 'caseStudies', 'reviews'] },
-        { title: language === 'bn' ? 'কনটেন্ট' : 'Content', ids: ['carousel', 'offers', 'notice', 'blogs', 'videos', 'gallery', 'instagram'] },
+        { title: language === 'bn' ? 'কনটেন্ট' : 'Content', ids: ['carousel', 'events', 'offers', 'notice', 'blogs', 'videos', 'gallery', 'instagram'] },
         { title: language === 'bn' ? 'টিম ও শেখা' : 'People', ids: ['team', 'jobs', 'academy'] },
     ];
 
@@ -635,6 +646,20 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                             </p>
                         </div>
                     ))}
+
+                    {activeTab === 'events' && renderList(events, 'event', item => <EventRow event={item} registrations={eventRegistrations} bn={language === 'bn'}
+                        onOpen={() => { setEventFilter(item.id); openTab('eventRegistrations'); }} />)}
+
+                    {activeTab === 'eventRegistrations' && <>
+                        <label className="rq-admin-filter">{language === 'bn' ? 'কোন ইভেন্ট' : 'Event'}
+                            <select value={eventFilter} onChange={change => setEventFilter(change.target.value)}>
+                                <option value="">{language === 'bn' ? 'সব ইভেন্ট' : 'All events'}</option>
+                                {[...new Map([...eventRegistrations.map(item => [item.eventId, item.eventTitle] as const), ...events.map(item => [item.id, (language === 'bn' && item.title_bn) || item.title] as const)])].map(([id, title]) => <option key={id} value={id}>{title}</option>)}
+                            </select>
+                        </label>
+                        {renderList(eventRegistrations.filter(item => !eventFilter || item.eventId === eventFilter), 'eventRegistration', item => <RegistrationRow item={item} bn={language === 'bn'}
+                            onChange={change => { void updateData('eventRegistrations', [{ id: item.id, ...change }], true).catch(() => {}); }} />)}
+                    </>}
 
                     {activeTab === 'offers' && renderList(offers, 'offer', item => <OfferRow offer={item} counts={offerCounts} bn={language === 'bn'} />)}
 
@@ -1343,6 +1368,9 @@ export const AdminDashboard = ({ onLogout }: { onLogout: () => void }) => {
                                         />
                                     </div>
                                 </>}
+
+                                {modalType === 'event' && <EventFields key={editingItem?.id || 'new'} event={editingItem} bn={language === 'bn'}
+                                    onUploadStart={() => setUploadingCount(value => value + 1)} onUploadEnd={() => setUploadingCount(value => value - 1)} />}
 
                                 {modalType === 'offer' && <OfferFields key={editingItem?.id || 'new'} offer={editingItem} bn={language === 'bn'}
                                     onUploadStart={() => setUploadingCount(value => value + 1)} onUploadEnd={() => setUploadingCount(value => value - 1)} />}
