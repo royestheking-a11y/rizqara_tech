@@ -130,6 +130,7 @@
   isolation: isolate;
   overflow: hidden;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(36px, 6vw, 76px);
   margin-top: clamp(28px, 5vw, 58px);
   padding: clamp(26px, 5vw, 64px);
@@ -159,3 +160,24 @@
 .rq-registry-numbers dt { color: #f3dede; font-size: 15px; }
 .rq-registry-numbers dd { margin: 4px 0 0; font-size: clamp(27px, 3.7vw, 44px); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1.15; }
 .rq-registry-numbers .rq-registry-note { margin-top: 8px; color: #f3dede; font-size: 15px; font-weight: 400; letter-spacing: 0; line-height: 1.5; }
+.rq-registry-numbers dd:not(.rq-registry-note) { display: flex; align-items: center; gap: 14px; }
+.rq-registry-numbers dd > span[aria-hidden] { letter-spacing: .04em; white-space: nowrap; user-select: none; }
+.rq-registry-numbers button { display: grid; flex: none; place-items: center; width: 46px; height: 46px; border: 1px solid #ffffff52; border-radius: 13px; background: #ffffff1c; color: #fff; cursor: pointer; transition: background .2s; }
+.rq-registry-numbers button:hover { background: #ffffff38; }
+.rq-registry button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#registry-request:not([hidden]) { margin-top: 32px; animation: rq-registry-open .4s cubic-bezier(.2, .8, .2, 1); }
+#registry-request form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; align-items: end; max-width: 900px; padding: clamp(18px, 3vw, 28px); border-radius: 18px; background: #fff; color: #2a1214; }
+.rq-company-info .rq-registry form p { grid-column: 1 / -1; max-width: 640px; margin: 0; color: #5c4444; font-size: 16px; line-height: 1.55; }
+.rq-company-info .rq-registry form p[role=alert] { color: #a01525; font-weight: 600; }
+#registry-request label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; }
+#registry-request input { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #d9c6c1; border-radius: 13px; background: #fdf9f7; color: #211a1a; font-size: 16px; font-weight: 400; }
+#registry-request input:focus-visible { outline: 2px solid #500000; outline-offset: 2px; }
+#registry-request form button { min-height: 50px; padding: 12px 26px; border-radius: 13px; background: #500000; color: #fff; font-weight: 700; cursor: pointer; }
+#registry-request form button:hover { background: #741212; }
+#registry-request form button:focus-visible { outline-color: #500000; }
+#registry-request form button:disabled { opacity: .65; cursor: default; }
+.rq-registry-done { display: flex; align-items: center; gap: 14px; max-width: 640px; padding: 20px 24px; border-radius: 18px; background: #fff; color: #500000; }
+.rq-registry-done svg { flex: none; }
+.rq-company-info .rq-registry .rq-registry-done p { margin: 0; color: #2a1214; line-height: 1.55; }
+@keyframes rq-registry-open { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { #registry-request:not([hidden]) { animation: none; } }

@@ -905,3 +905,13 @@ test('merged pages redirect to the page that stays and leave the sitemap', async
         assert.match(xml, /\/about<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
     } finally { await Project.deleteOne({ id }); }
 });
+test('the tax numbers stay off the website and can be asked for', async () => {
+    const { organization } = require('../../shared/site-seo.json');
+    const registration = require('../../shared/company-registration.json');
+    for (const key of ['taxID', 'vatID']) assert.ok(!(key in organization), key);
+    for (const key of ['bin', 'etin']) assert.ok(!(key in registration), key);
+    const ask = email => request('/messages', { method: 'POST', headers: json(), body: JSON.stringify({ type: 'Registration', name: 'Buyer', email, subject: 'Asked to see our BIN and e-TIN', message: 'Phone: 01700000000' }) });
+    assert.equal((await ask('not an address')).status, 400);
+    assert.equal((await ask('buyer@example.com')).status, 201);
+    assert.equal((await mongoose.model('Message').findOne({ type: 'Registration' })).name, 'Buyer');
+});

@@ -1193,7 +1193,7 @@ const Footer = () => {
                         <span className="rq-footer-profile-mark"><Building2 size={22} aria-hidden="true" /></span>
                         <span>
                             <strong>{language === 'bn' ? 'নিবন্ধিত কোম্পানি' : 'Registered company'}</strong>
-                            <small>{language === 'bn' ? 'বিআইএন ও নিবন্ধনের বিবরণ' : 'BIN and registration details'}</small>
+                            <small>{language === 'bn' ? 'নিবন্ধনের বিবরণ' : 'Registration details'}</small>
                         </span>
                     </Link>
                     <a href="https://clutch.co/profile/rizqara-tech" target="_blank" rel="noopener noreferrer" className="rq-footer-profile-card">
