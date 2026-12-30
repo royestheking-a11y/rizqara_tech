@@ -86,7 +86,7 @@ router.post('/translate', requireAdmin, rateLimit('translate', 20), async (req, 
 });
 router.post('/messages', rateLimit('message', 5, 15 * 60000), ready, async (req, res) => {
     const data = publicFields(req.body, ['name', 'email', 'subject', 'message', 'type']);
-    if (!['Contact', 'Build', 'Chatbot', 'Newsletter', 'Order', 'Waitlist'].includes(data.type)) return res.status(400).json({ error: 'Invalid message type' });
+    if (!['Contact', 'Build', 'Chatbot', 'Newsletter', 'Order', 'Waitlist', 'Registration'].includes(data.type)) return res.status(400).json({ error: 'Invalid message type' });
     if (isId(req.body.visitor)) data.visitor = req.body.visitor;
     await Message.create({ ...data, id: crypto.randomUUID(), date: new Date().toISOString(), read: false, status: 'Pending' });
     res.status(201).json({ accepted: true });

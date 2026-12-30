@@ -199,7 +199,7 @@ export type Message = {
   slug?: string;
   previousSlugs?: string[];
   __v?: number;
-  type: 'Contact' | 'Build' | 'Chatbot' | 'Newsletter' | 'Order' | 'Waitlist';
+  type: 'Contact' | 'Build' | 'Chatbot' | 'Newsletter' | 'Order' | 'Waitlist' | 'Registration';
   name: string;
   email: string;
   subject: string;

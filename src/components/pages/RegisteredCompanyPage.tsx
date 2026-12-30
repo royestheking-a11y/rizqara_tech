@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 import { Globe, MapPin } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 import { SEO } from '../SEO';
-import registration from '../../../shared/company-registration.json';
+import { RegistryNumbers } from '../trust/RegistryNumbers';
 import internationalPages from '../../../shared/international-pages.json';
 import '../../styles/company-information.css';
 
 const title = 'Registered Software Company in Bangladesh';
-const description = 'RizQara Tech is a private limited company registered in Bangladesh. See our BIN, office address, office hours and how we deliver software projects.';
+const description = 'RizQara Tech is a private limited company registered in Bangladesh. See our registration, office address, office hours and how we deliver software projects.';
 
 const markets = [
     { code: 'GB', name: 'United Kingdom', nameBn: 'যুক্তরাজ্য', detail: 'Plan demos during UK mornings and confirm the recurring meeting time when UK clocks change.', detailBn: 'যুক্তরাজ্যের সকাল অনুযায়ী ডেমোর সময় ঠিক করুন এবং ঘড়ির সময় বদলালে নিয়মিত সভার সময় নিশ্চিত করুন।' },
@@ -59,19 +59,7 @@ export const RegisteredCompanyPage = () => {
                     <h2 id="company-registration">{bn ? 'বাংলাদেশে নিবন্ধিত প্রাইভেট লিমিটেড কোম্পানি' : 'A private limited company, registered in Bangladesh'}</h2>
                     <p>{bn ? 'মোঃ মিজানুর রহমান ১২ সেপ্টেম্বর ২০২৪ তারিখে RizQara Tech প্রতিষ্ঠা করেন।' : 'Founded by Md Mizanur Rahman on 12 September 2024.'}</p>
                 </div>
-                <dl className="rq-registry-numbers">
-                    <div>
-                        <dt>{bn ? 'বিআইএন, ভ্যাট নিবন্ধন নম্বর' : 'BIN, VAT registration number'}</dt>
-                        <dd>{registration.bin}</dd>
-                        <dd className="rq-registry-note">{bn
-                            ? `ইস্যু ${registration.issued.bn}, কার্যকর ${registration.effective.bn}`
-                            : `Issued ${registration.issued.en}, effective ${registration.effective.en}`}</dd>
-                    </div>
-                    <div>
-                        <dt>{bn ? 'ই-টিআইএন, কর শনাক্তকরণ নম্বর' : 'e-TIN, taxpayer identification number'}</dt>
-                        <dd>{registration.etin}</dd>
-                    </div>
-                </dl>
+                <RegistryNumbers bn={bn} />
             </section>
 
             <section className="rq-company-section" aria-labelledby="company-markets">
